@@ -110,6 +110,10 @@ Not read and worth a look when a job needs them: `attacks-you-can-use-mid-jump` 
   of the attack's action lasts trunc(frame delay x **(10 + speed tier) / 16**), tier = the weapon's speed (+ a
   Booster's change) held to 0..10; the action's length = the sum. The time shown to players = that rounded **up
   to a multiple of 30 ms** ("remains a model").
+- **The names of the tiers** (re-read 2026-11-28, the page still "Updated 2026-10-10"): 0-1 Super Fast, 2-3 Very
+  Fast, 4-5 Fast, 6 Average, **7-8 Slow**, 9 Very Slow, 10-12 Super Slow - "the name on a weapon covers one or more
+  numbered tiers", so a tooltip's word alone does not give the tier (HC's v83 names differ: FAST 1-4, NORMAL 5-6,
+  SLOW 7-9). The weapon file gives it: CW `Character/weapons.json` 1442001 (v83's name: Mithril Pole Arm) = 8.
 - A matching weapon Booster = **2 tiers faster** at every skill level (100-300 s); Spell Booster 1 tier at levels
   1-10, 2 from 11 (Fire/Poison and Ice/Lightning only).
 - An ordinary attack, by tier: 0 510 ms, 1 570, 2 600, 3 660, 4 720, 5 750, 6 810, 7 870, **8 900**, 9 960,
