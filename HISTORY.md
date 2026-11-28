@@ -4860,3 +4860,34 @@ Next: step 5 (events, xhigh, with the meter; its prompt carries the user's chang
   `q` / `c` until they are. Seen in the footage: q Power Strike, w Slash Blast, e Rush (PLAN-tracker.md
   measurement 6); the profile file of its step 6 is where they will live.
 - **Polearm Mastery's level** (adds JenkinsJob's speed; PLAN-tracker design 9) - for step 6.
+
+## 2026-11-28 - tracker step 6b: the old status row and waiting items (moved from HANDOFF.md)
+The order table's row 4, status, before step 6b:
+**Steps 1, 2, 3 (+ the slope fix: L1 98.98 %, accepted) and 7 DONE** (their plan sections; 2 is in `dev`). **Steps 3b, 4a, 4b DONE** (their plan sections; 4b: the plan's "Step 4b, close", 743c600 - A and B undone, try 3's sampling: players found 95.8 %, the cover 9.6 %, pet / player 2.87 %, the node 96.5 %, step 3's rows and the hops gate equal, the ms live p50 0.5 / p90 0.8 against the user's line 0.5 / 1.0; accepted: non-players 2.13 %, "FreakyRafiki", L1 us 95.05 %; a cheaper body call left for step 9). **Step 5a:** tries 1-2 and the user's answers: the plan. **The close (e9776a5, the plan's "Step 5a, close"): the guard against unseen tracks dropped (the user's (a), design 1 relaxed) - L9's read meters tied 83 of 83, 0 wrong; step 3's rows identical; bot speed 15.9 ms; STOPPED on a wrong tie outside L9** (Cave 7 frame 35601: the fit missed a Zombie Mushroom behind an Evil Eye, and the Zombie's meter was taught to the Evil Eye; over the 13 captures at most 36 of 15,809 readings carry an unseen track's fill; a track's HP rose 29 times, try 2 5). Part 2 (report only): the meters decide 50 of 994 fair id errors (11 against the tracker, ~8 right by eye) and 1 of 187 overlapped deaths. **Step 5a DONE (2026-11-28, the user: "keep" - (a) as built; the meters at overlaps dropped completely). Step 6 BUILT (2026-11-28, 804f341 on `tracker-build-facts`, the plan's "Step 6, 2026-11-28"): every row MET - walk 153.5 px/s, climb 123.8, the swing 0.862 s, potions +198 / +150, Bubbling x 2.02, `gate.py` SAME, tick 15.1 ms; two readings for the user (below); merged into `tracker-build` on the user's word. Next: step 5 (events, xhigh, with the meter; its prompt carries the user's changes of 2026-11-28 - it waits for the user's multi-hit footage, the plan's "Footage asked of the user" 5; it gives `track/measure.py` its `cast` / `mob_hit` / `mob_died` events in place of step 6's stand-ins)**, **then 8** (the stored tables, medium: needs 5). Step 5's session puts question 8 (EXP in the kill rule) to the user before it builds
+
+Open items:
+- **Step 6's two readings, for the user (PLAN-tracker "Step 6, 2026-11-28"):** the swing 0.862 s rests on the rule's stab length for "a press inside the swing" (0.878 with nothing from the rule); hits per kill (56 of one hit, 5 of two) comes from a stand-in for step 5's events. `w` / `e` are in JenkinsJob's profile now; the bank's farming label
+  still counts only the attack and the plain attack (`Keys().swing_keys`).
+
+Branches:
+- **`tracker-build`** (2026-11-24, off `dev` at 8f00b8e): PLAN-tracker's steps; **the main folder is on it** (step 5a
+  close, e9776a5, pushed); `dev` merged in (steps 2, 7); a step beside another works in a worktree on
+  `tracker-build-<step>`, merged back. Deletable: `tracker-build-drops` + `.claude/worktrees/drops` (merged 11-25),
+  `.claude/worktrees/slots` (an empty leftover). **`tracker-build-facts`** (`.claude/worktrees/facts`, pushed): step 6, NOT merged yet; its `runs` is a junction to the main folder's (remove the junction first, never by a recursive delete). The main folder's untracked `profiles/yoav.toml` (a per-player draft) is replaced in content by `profiles/JenkinsJob.toml` / `Beeperz.toml`: its owner decides.
+
+Waiting on the user (both done by 2026-11-28: the footage filed, step 6 merged, JenkinsJob's levels given):
+- **The multi-hit footage for step 5** (PLAN-tracker "Footage asked of the user" 5): the spearman, 15-20 min farming
+  where most mobs need 3+ hits, other players on the mobs if possible. Step 5 waits for it.
+- **Step 6: the word to merge `tracker-build-facts` into `tracker-build`**, and the unknown levels (edit `profiles/JenkinsJob.toml`): Polearm Mastery (the measured walk says 2 or 3), Improved HP Recovery (x 1.24 = level 3 in the files), Slash Blast (18 or 19); Beeperz's passives.
+
+Open items shortened to pointers (the plan holds them):
+- **The mob finder's misses, found by tracker step 3 (not in its scope, stop rule 4; cases in PLAN-tracker.md
+  "Step 3, 2026-11-24" and "Step 3, try 2"):** 46 L1-labelled mobs no track saw (the labellers added them, the fit
+  missed them); 5 L2 mobs in plain view the fit missed (cases 24, 29, 34, 36, 71); 6 mobs with the fit's feet 9-35 px
+  off the surface (L1 cases 24, 29, 34, 35, 42, 158: Evil Eye `jump_0` / `hit1_0`, Zombie Mushroom).
+- **Found by step 5a (try 2's assassin capture `20261126_200826_2#0`, the close), for steps 5-6:** perception finds US by
+  the warrior's own-tag picture (`assets/self_tag_gray.npy`): another character needs its own (`meter_ranged.py tag`,
+  `dump.py --self-tag`; step 6's profile); a HELD attack key casts again with no key-down (step 5); its `c` = the basic
+  attack. A track's taught HP rising > 3 points flags an id error (29 times, 21 at a fair switch: step 5); a death a
+  living pose takes back can land on the wrong mob (Line 1 frames 5764-5776); 3 overlapped deaths may be one body
+  under two ids (step 5's corpse-track row).

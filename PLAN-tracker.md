@@ -77,7 +77,13 @@ row MET** - the registry (every fact with its source), one profile per character
 `--character`), `assets/mcw/skills.json` (35 skills); on the 30-minute capture walk 153.5 px/s, climb 123.8, the swing
 0.862 s, potions +198 / +150, Bubbling x 2.02, hits per kill 56 / 5; `gate.py` SAME, pytest green, tick 15.1 ms. Two
 readings for the user: the swing rests on the rule's stab length (0.878 without it), hits per kill on a stand-in for
-step 5's events.
+step 5's events. **Merged into `tracker-build` (2026-11-28).**
+**Step 6b (2026-11-28, "Step 6b, 2026-11-28", e14a191 on `tracker-build`): the weapon by name BUILT** (Mithril Pole Arm
+= 1442004 in Classic World, v83's 1442001 is "Iron Ball"; Meba 1472007, attackSpeed 3; `assets/mcw/weapons.json`; the
+attack speed from the profile; JenkinsJob's swing 0.90 s unchanged; pytest green, tick 16.3 ms); **the one check
+MISSED - stopped**: the MP-step gaps jitter ~0.3 s (a median cannot meet 17 ms); held Power Strike recasts every 0.836
+s, shorter than either stance (both skills mix stabs and swings, by eye); Claw Booster lv 1 = 1 tier, not 2. The user
+decides (a)-(d) there. Step 5 needs 6b DONE.
 The model this tracker fills: `docs/state_model.md` (OK'd by the user 2026-11-23). Every number below was measured
 in this session on the kept replay (no GPU); the tools are in `tools/perc/track/` (branch `tracker-plan`).
 
