@@ -2654,7 +2654,8 @@ on a mob with no meter: a hit pose with no hit of ours - step 5a's clarification
 (the die pose under the fade rule, the meter going with it) with its credit and damage share; every HUD step's
 cause; drop and player events from 4a / 4b. Checks: corpse tracks (a dead body read as a live pose) give no second
 death or new mob; hits and deaths while two mobs overlap (design 1), reported. Gate: step 5's row; step 3's rows
-unchanged; pytest + the bot speed line. Numbers into the plan under "Step 5"; a gate missed: stop.
+unchanged; pytest + the bot speed line. Numbers into the plan under "Step 5"; a gate missed: stop. Commit and push
+on tracker-build. End with the handoff skill.
 ```
 ```text
 Tracker, step 6 (facts, the profile, Skill.img). Worktree C:\Users\Yoav\dev\maple-work\.claude\worktrees\facts,
