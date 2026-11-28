@@ -149,6 +149,7 @@ kept replay where one exists) and writes:
   | jump-shot | attack-down offset, both holds, the walk key's own up or down inside it | walk key held or not; first of a run or continuing | 705 |
   | jump (no shot) | the hold; up-down offset and hold when it grabs a rope | travelling, grabbing a rope, dropping down | 253 |
   | ground shot | the hold | a walk key held or not | 98 |
+  | held attack | the hold's length against the casts it gave (the key kept down: the game casts again with no new press) | the target needs 2 casts or more | 22 of 0.5 s or more on `20261127_235920_1#2` (median 1.1 s), 3 on `20261126_200826_2#0` |
   | turn | new-down minus old-up (negative: both down); a tap's hold | in a chord or between gestures | 472 changes, 283 taps |
   | loot burst | the number of presses, each hold and gap | walking or standing | 78 bursts, 838 presses |
   | potion tap | the hold; its place after the last jump press | in a flight, walking, standing | 171 |
@@ -173,7 +174,7 @@ With humanizing off (tests): each kind's most central instance, no grid, no reac
 ### E4. The Motor: the brain's one door to the keys
 ```python
 motor.play(intent, anchor=None)   # JumpShot(side, moving), Jump(side, moving), GroundShot(side), Turn(side),
-                                  # LootBurst(n), Tap(role), BuffCast(role)  -> a handle (done / cancelled / refused)
+                                  # HeldShot(side), LootBurst(n), Tap(role), BuffCast(role)  -> a handle (done / cancelled / refused)
 motor.hold(keys)                  # the walk and climb keys to keep down (replaces the last set)
 motor.tap(key, secs, after=0.0)   # the old verb (brain v2, moves.py)
 motor.cancel(handle), motor.busy(role), motor.held(), motor.release_all()

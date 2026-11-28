@@ -11,6 +11,7 @@ only with up or down down). Nothing decoded: no video, no GPU.
 """
 import bisect
 import glob
+import os
 import json
 import pickle
 import sys
@@ -35,7 +36,13 @@ class Cap:
         self.pr = presses(self.keys)
         self.dur = self.stay["t"][1] - self.stay["t"][0]
         self.has_state = False
-        tdir = Path(CORPUS) / "work" / cap / "track"
+        # the kept replay: work/<cap>/track, or another kept folder of it (BRAIN_KEPT=name, else the newest one)
+        base = Path(CORPUS) / "work" / cap
+        want = os.environ.get("BRAIN_KEPT")
+        cands = [base / want] if want else [base / "track"] + sorted(
+            (d for d in base.glob("*") if (d / "meta.json").exists()), key=lambda d: -(d / "meta.json").stat().st_mtime)
+        tdir = next((d for d in cands if list(d.glob("rows_*.pkl"))), base / "track")
+        self.kept = tdir.name
         files = sorted(tdir.glob("rows_*.pkl"))
         if not files or not need_state:
             return
