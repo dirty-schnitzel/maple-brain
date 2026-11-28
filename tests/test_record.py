@@ -187,6 +187,69 @@ def test_lie_watch_sounds_the_siren_until_the_window_is_gone_and_saves_the_frame
     assert "LIE DETECTOR on screen" in said[0] and said[-1] == "lie detector window gone"
 
 
+class AnsweredLieScreen(FakeScreen):
+    """The Lie Detector's mini-game on every frame until `answered` is set (by the siren: the user answers it)."""
+    answered = False
+
+    def __init__(self, hwnd):
+        super().__init__(hwnd)
+        self.lie = cv2.imread(str(FX / "lie_detector_game.jpg"))
+        self.none = cv2.imread(str(FX / "lie_detector_none.jpg"))
+
+    def grab(self):
+        time.sleep(0.005)                                    # (a frame takes a moment, as the capture's does)
+        return self.none if self.answered else self.lie
+
+
+def test_serve_records_a_lie_detector_until_it_has_been_gone_a_while_then_files_it_into_lie(tmp_path, monkeypatch):
+    """record_lie: every frame from the sighting on into incoming/<date_time>_lie, the siren from its watch; once
+    no look has seen it for lie_gone_s the clip ends by itself and is handed to `corpus.py lie-add`."""
+    from maplebrain.humanize import Humanizer
+    from maplebrain.perception.liedetector import LieDetector
+    monkeypatch.setattr(record, "VideoWriter", FakeVideo)
+    monkeypatch.setattr(record, "free_gb", lambda path: 500.0)
+    filed, sirens = [], []
+    monkeypatch.setattr(record, "file_later", lambda out, say=print, cmd="add": filed.append((Path(out), cmd)))
+    screen = AnsweredLieScreen(1)
+
+    def siren(still_there, max_s=120.0):
+        while still_there():
+            sirens.append(1)
+            screen.answered = len(sirens) >= 2
+            time.sleep(0.05)
+    monkeypatch.setattr(record, "lie_alarm", siren)
+    cfg = Config()
+    cfg.perception.lie_gone_s = 1.5
+    said = []
+    out, status = record.record_lie(tmp_path / "incoming", cfg, FakeKeyboard(1), screen,
+                                    LieDetector.load(FX, background=False), Humanizer(0.0), said.append)
+    v = FakeVideo.last
+    assert status == "the Lie Detector not seen for 1.5 s" and out.parent == tmp_path / "incoming"
+    assert out.name.endswith("_lie") and v.note == {"by": "serve", "lie": True, "pieces": True}
+    assert len(sirens) >= 2 and filed == [(out, "lie-add")]      # (it hears of the answer at the next look)
+    lie_frames = sum(1 for *_, f in v.frames if f is screen.lie)
+    assert lie_frames > 5 and len(v.frames) > lie_frames + 20     # the answered tail: lie_gone_s of frames
+    log = (out / "log.txt").read_text(encoding="utf-8")
+    assert "LIE DETECTOR on screen" in log and "lie detector window gone" in log and (out / "session.json").exists()
+
+
+def test_a_lie_detector_clip_ends_at_its_limit(tmp_path, monkeypatch):
+    from maplebrain.humanize import Humanizer
+    from maplebrain.perception.liedetector import LieDetector
+    monkeypatch.setattr(record, "VideoWriter", FakeVideo)
+    monkeypatch.setattr(record, "free_gb", lambda path: 500.0)
+    monkeypatch.setattr(record, "file_later", lambda out, say=print, cmd="add": None)
+    monkeypatch.setattr(record, "lie_alarm", lambda still_there, max_s=120.0: None)
+    cfg = Config()
+    cfg.perception.lie_clip_max_s = 0.5
+    _, status = record.record_lie(tmp_path / "incoming", cfg, FakeKeyboard(1), AnsweredLieScreen(1),
+                                  LieDetector.load(FX, background=False), Humanizer(0.0), lambda s: None)
+    assert status == "the Lie Detector clip's limit (0.5 s)"
+    monkeypatch.setattr(record, "free_gb", lambda path: 2.0)              # no room: nothing recorded, said why
+    out, why = record.record_lie(tmp_path / "incoming", cfg, FakeKeyboard(1), AnsweredLieScreen(1), None, None, print)
+    assert out is None and "only 2 GB free" in why
+
+
 def test_gaps_line_counts_late_frames():
     line = record._gaps([1 / 60] * 98 + [0.034, 0.051])
     assert "p50 16.7" in line and "max 51.0 ms" in line and "2 over 25 ms" in line

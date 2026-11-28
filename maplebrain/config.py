@@ -102,6 +102,10 @@ class Perception:
                                     # camera's seed); every tick otherwise (step 2.6)
     lie_gpu: bool = True            # the Lie Detector look on the uploaded frame (liedetector.GpuLieLook, ~3.5 ms each
                                     # `every_s`) instead of the CPU thread (step 2.8)
+    lie_gone_s: float = 5.0         # `serve` records every Lie Detector it sees (runtime/record.py record_lie): the clip
+                                    # ends once no look has seen it for this long (the warning panel and the mini-game
+                                    # can be seconds apart: corpus.py LIE_JOIN_S) ...
+    lie_clip_max_s: float = 300.0   # ... or after this long at most
     drops: bool = True              # drops on the ground (perception/drops.py, PLAN-loot.md; in shadow: FrameFacts.drops,
                                     # nothing reads them): a CUDA graph beside the fit, on clean maps
     meters: bool = True             # the HP meters over the mobs WE hit (perception/meters.py, PLAN-tracker step 5a; in

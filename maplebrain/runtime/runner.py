@@ -14,7 +14,8 @@ Safety that does not depend on the brain:
   * no clean scene model for the map / not a native 1366x768 window -> the hunt doesn't start (`refuse`)
   * the scene camera not found mid-hunt -> every key released, no presses until it is found again (hunt_v2)
   * Stop (HP) -> release, alarm beep, end the hunt
-  * Stop (Lie Detector) -> release, keep sounding a siren until its window is gone (the user answers it), end
+  * Stop (Lie Detector) -> release, keep sounding a siren until its window is gone (the user answers it), end;
+    serve records every Lie Detector meanwhile, between hunts too, into the corpus' lie/ (`_lie_clip`)
   * every key released when a hunt ends, whatever happened
 """
 import ctypes
@@ -103,6 +104,8 @@ class Rig:
     ident: object = None            # nav.identify.MapIdentifier: no --map -> the map is recognised on every start
     maps: dict = None               # map id -> (kit, locator), loaded once per process
     drops: object = None            # perception.drops.DropFinder: built once per process with the first clean map
+    on_lie: object = None           # serve: on_lie(say) records the Lie Detector seen now until it is gone (siren
+                                    # included; `_lie_clip`); None (`run`): the siren alone
 
 
 def _map_name(map_id: int) -> str:
@@ -273,6 +276,32 @@ def _setup(cfg: Config, say, focus: bool):
     return rig
 
 
+def _on_lie(rig: Rig, say, what: str) -> None:
+    """A Lie Detector seen now (`what` begins the log line): `rig.on_lie` records it (serve), else the siren alone;
+    returns once its window is gone."""
+    if getattr(rig, "on_lie", None) is not None:
+        say(f"{what} -> recorded until its window is gone (siren)")
+        rig.on_lie(say)
+    else:
+        say(f"{what} -> siren until its window is gone")
+        lie_alarm(lambda: rig.lie.seen(rig.screen.grab()))
+        say("lie detector window gone")
+    rig.lie.reset()                              # (its last 'on screen' is from before: not the next frame's)
+
+
+def _lie_clip(rig: Rig, root: Path, facts: dict, say) -> None:
+    """serve's `on_lie`: every frame from now until the Lie Detector is gone, filed into the corpus' lie/
+    (runtime/record.py record_lie). Can't record (no room, no drive) -> the siren alone. Ctrl+C -> quits serve."""
+    from .record import QUIT, record_lie
+    out, status = record_lie(root, rig.cfg, rig.kb, rig.screen, rig.lie, rig.hz, say, facts)
+    if out is None:
+        say(f"the Lie Detector NOT recorded: {status} -> siren until its window is gone")
+        lie_alarm(lambda: rig.lie.seen(rig.screen.grab()))
+        say("lie detector window gone")
+    elif status == QUIT:
+        raise KeyboardInterrupt
+
+
 def _hunt(rig: Rig, rec: Recorder, t0: float, until, observe: bool = False, area=None) -> str:
     """A hunt (runtime/hunt_v2.py; `area`: platform mode's marked platforms) or, `observe`, a recording: perceive
     and record only until `until()` returns a reason - no brain, no key ever sent or released (the player plays;
@@ -312,9 +341,7 @@ def _hunt(rig: Rig, rec: Recorder, t0: float, until, observe: bool = False, area
                 obs = perceiver.observe(frame, time.perf_counter() - t0, screen.cursor())
                 tp = time.perf_counter()
                 if obs.lie_detector:
-                    say("LIE DETECTOR on screen -> siren until its window is gone")
-                    lie_alarm(lambda: rig.lie.seen(screen.grab()))
-                    say("lie detector window gone")
+                    _on_lie(rig, say, "LIE DETECTOR on screen")
                 timings = {"grab_ms": round(1000 * (tg - tick0)), "perceive_ms": round(1000 * (tp - tg)),
                            "total_ms": round(1000 * (time.perf_counter() - tick0))}
                 parts = getattr(perceiver, "parts", None)
@@ -441,12 +468,16 @@ def _mark_here(rig: Rig, marks: Marks, say, out_root: Path):
 
 def serve(out_root: Path, cfg: Config, frames: int = 0,
           hotkeys: Hotkeys | None = None, poll_s: float = 0.03, max_hunts: int | None = None,
-          observe: bool = False, frames_png: bool = False, video: bool = False) -> int:
+          observe: bool = False, frames_png: bool = False, video: bool = False, lie_root: Path | None = None) -> int:
     """Stay loaded: cfg.keys.start starts a hunt, cfg.keys.stop stops it; Ctrl+C in the console quits. Each hunt is
     recorded in its own folder under `out_root` (log + ticks; every `frames`-th frame, 0 = none; True = 3). `frames_png`:
     lossless frames. `video`: every frame of a hunt into its lossless video (runtime/video.py; --video). `max_hunts`:
     for tests.
-    `observe`: the start key starts a recording only - the player plays, the bot never touches a key."""
+    `observe`: the start key starts a recording only - the player plays, the bot never touches a key.
+    **Every Lie Detector is recorded** (the user, 2026-11-28), whatever runs - between hunts, a hunt (which it
+    ends), an observe run: from the look that sees it until it has been gone a few seconds, every frame + the keys
+    + the mouse into `lie_root` (default: the corpus' incoming/), then filed into the corpus' lie/ by itself
+    (runtime/record.py record_lie). Nothing is buffered before it: no cost until one shows up."""
     out_root = Path(out_root)
     out_root.mkdir(parents=True, exist_ok=True)
     t0 = time.perf_counter()
@@ -457,6 +488,13 @@ def serve(out_root: Path, cfg: Config, frames: int = 0,
     rig = _setup(cfg, say, focus=False)
     if rig is None:
         return 1
+    from . import session
+    from ..config import corpus_root
+    lie_root = Path(lie_root) if lie_root is not None else corpus_root() / "incoming"
+    facts = session.facts(cfg, "serve", ASSETS, ["lie"],
+                          {"kind": getattr(rig.screen, "kind", None), "note": getattr(rig.screen, "note", None)})
+    rig.on_lie = lambda said: _lie_clip(rig, lie_root, facts, said)
+    say(f"every Lie Detector is recorded -> {lie_root}, then filed into the corpus' lie/")
     start_key, stop_key, mark_key, mode_key = cfg.keys.start, cfg.keys.stop, cfg.keys.mark, cfg.keys.mode
     hk = hotkeys or Hotkeys([start_key, stop_key, mark_key, mode_key])
     what = "start recording (observe: the bot presses no keys, yours are recorded)" if observe else "start hunting"
@@ -495,9 +533,7 @@ def serve(out_root: Path, cfg: Config, frames: int = 0,
                         n_lie += 1
                         import cv2
                         cv2.imwrite(str(out_root / f"lie_idle_{datetime.now():%H%M%S}_{n_lie}.png"), frame)
-                        say("LIE DETECTOR on screen (idle, between hunts) -> siren until its window is gone")
-                        lie_alarm(lambda: rig.lie.seen(rig.screen.grab()))
-                        say("lie detector window gone")
+                        _on_lie(rig, say, "LIE DETECTOR on screen (idle, between hunts)")
                 time.sleep(poll_s)
                 continue
             if not rig.kb.focused():

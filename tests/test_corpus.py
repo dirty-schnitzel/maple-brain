@@ -551,6 +551,43 @@ def test_a_lie_detector_met_while_recording_is_copied_to_lie_with_the_keys_and_t
     fr._VIDEOS.clear()
 
 
+@needs_encoder
+def test_serve_s_lie_detector_clip_goes_straight_into_lie_and_nothing_else_is_kept(home):
+    """`lie-add`: serve's clip (incoming/<date_time>_lie) -> one section in lie/ (named for the map its minimap
+    shows), sessions/SESSION/ with its facts, no stay under maps/, the original gone. A clip without a Lie Detector
+    in it is refused and left where it is."""
+    from maplebrain.perception.liedetector import NAMES
+    title = np.load(ROOT / "assets" / NAMES[0])
+    frames = [f.copy() for f in _frames(180)]
+    for f in frames[:150]:
+        f[300:300 + title.shape[0], 600:600 + title.shape[1]] = title[..., None]
+    run = home / "incoming" / "20261128_101500_lie"
+    _recording(run, frames, keys=[(0.4, "1"), (0.9, "enter")])
+    (run / "session.json").write_text(json.dumps({"v": 2, "by": "serve", "labels": ["lie"], "epoch": 1795000500.0}))
+    (run / "log.txt").write_text("   0.10s LIE DETECTOR on screen -> siren\n")
+    said = []
+    (info,) = corpus.lie_add(run, say=said.append)
+    ((same, d),) = corpus.lie_dirs()
+    assert same == info and info["id"] == "20261128_101500_lie@ld1" and info["stays"] == [] and info["map"] == ANT4
+    assert info["seen_frames"] == [0, 149] and info["key_presses"] == 2 and d.name.endswith("_Ant Tunnel IV_0m02s_ld1")
+    v = fr.Video(d)
+    assert np.array_equal(v.frame(0), frames[0]) and len(v) == info["n_frames"]
+    v.close()
+    assert corpus.load() == [] and not run.exists() and not list((home / "maps").rglob("*.mkv"))   # no stay
+    ses = home / "sessions" / "20261128_101500_lie"
+    assert json.loads((ses / "lie.json").read_text())["sections"] == [info["id"]] and (ses / "session.json").exists()
+    told = []
+    assert corpus.verify(frames=True, say=told.append) == 0 and "1 Lie Detector section(s)" in told[-1]
+    with pytest.raises(corpus.Problem, match="in the corpus already"):
+        corpus.lie_add(run, say=said.append)
+    none = home / "incoming" / "20261128_102000_lie"
+    _recording(none, _frames(60))
+    with pytest.raises(corpus.Problem, match="no Lie Detector"):
+        corpus.lie_add(none, say=said.append)
+    assert none.exists() and len(corpus.lie_dirs()) == 1 and not (home / "sessions" / none.name).exists()
+    fr._VIDEOS.clear()
+
+
 def _bar(level: str, job: str = "Spearman") -> np.ndarray:
     """A frame with the status bar's level digits and class line drawn from hud_glyphs.json."""
     g = json.loads(corpus.GLYPHS.read_text())

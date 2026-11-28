@@ -68,6 +68,8 @@ class LieWatch:
         self.lie, self.say, self.out, self.every_s = lie, say, Path(out), every_s
         self.alarm = alarm or lie_alarm
         self.seen = 0
+        self.last_seen = time.perf_counter()         # the last look that saw it (from the start: `serve`'s clip
+                                                     # begins with it on screen)
         self._frame, self._next = None, 0.0
         self._wake, self._stop = threading.Event(), False
         self._thread = threading.Thread(target=self._run, name="lie-watch", daemon=True)
@@ -88,17 +90,23 @@ class LieWatch:
                 return
             frame = self._frame
             try:
-                if frame is None or not self.lie.seen(frame):
+                if frame is None or not self._there(frame):
                     continue
                 self.seen += 1
                 import cv2
                 self.out.mkdir(parents=True, exist_ok=True)
                 cv2.imwrite(str(self.out / f"lie_{datetime.now():%H%M%S}_{self.seen}.png"), frame)
                 self.say("LIE DETECTOR on screen -> siren until its window is gone (the recording goes on)")
-                self.alarm(lambda: self._frame is not None and self.lie.seen(self._frame))
+                self.alarm(lambda: self._frame is not None and self._there(self._frame))
                 self.say("lie detector window gone")
             except Exception as e:                           # noqa: BLE001 - a failed look must not end the watch
                 self.say(f"lie detector look failed: {type(e).__name__}: {e}")
+
+    def _there(self, frame) -> bool:
+        hit = self.lie.seen(frame)
+        if hit:
+            self.last_seen = time.perf_counter()
+        return hit
 
     def close(self) -> None:
         self._stop = True
@@ -106,14 +114,15 @@ class LieWatch:
         self._thread.join(5.0)
 
 
-def file_later(out: Path, say=print):
-    """The recording `out` (CORPUS/incoming/NAME) files itself: `corpus.py add` in its own process, below normal
-    priority, out of reach of the console's Ctrl+C; what it says goes to CORPUS/work/filing/NAME.log and, when it
-    is done, through `say`. -> the process (None: `out` is not in a corpus' incoming folder - said, not filed)."""
+def file_later(out: Path, say=print, cmd: str = "add"):
+    """The recording `out` (CORPUS/incoming/NAME) files itself: `corpus.py add` (`cmd`: `lie-add` for `serve`'s
+    Lie Detector clips) in its own process, below normal priority, out of reach of the console's Ctrl+C; what it
+    says goes to CORPUS/work/filing/NAME.log and, when it is done, through `say`. -> the process (None: `out` is not
+    in a corpus' incoming folder - said, not filed)."""
     out = Path(out)
     tool = Path(__file__).resolve().parents[2] / "tools" / "data" / "corpus.py"
     if out.parent.name != "incoming" or not tool.exists():
-        say(f"not filed by itself (not in a corpus' incoming folder): python tools/data/corpus.py add {out}")
+        say(f"not filed by itself (not in a corpus' incoming folder): python tools/data/corpus.py {cmd} {out}")
         return None
     root = out.parent.parent
     log = root / "work" / "filing" / f"{out.name}.log"
@@ -121,7 +130,7 @@ def file_later(out: Path, say=print):
     flags = (getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0) | getattr(subprocess, "BELOW_NORMAL_PRIORITY_CLASS", 0)
              | getattr(subprocess, "CREATE_NO_WINDOW", 0))
     with open(log, "w", encoding="utf-8") as f:
-        proc = subprocess.Popen([sys.executable, "-u", str(tool), "--corpus", str(root), "add", "--brief", str(out)],
+        proc = subprocess.Popen([sys.executable, "-u", str(tool), "--corpus", str(root), cmd, "--brief", str(out)],
                                 stdin=subprocess.DEVNULL, stdout=f, stderr=subprocess.STDOUT, cwd=str(tool.parents[2]),
                                 creationflags=flags)
     say(f"filing {out.name} in the background (its words: {log})")
@@ -162,10 +171,12 @@ def _gaps(dt: list) -> str:
 
 
 def record_one(out: Path, cfg: Config, kb, screen, lie, hz, until, where: str = "", facts: dict | None = None,
-               mouse=None) -> str:
+               mouse=None, lie_clip: bool = False) -> str:
     """One recording into `out` until `until()` gives a reason. Returns the status (the reason / why it was
     aborted). `where`: the log's words about the captured picture. `facts`: session.json's content known before
-    the start (session.facts). `mouse()`: the mouse buttons held, asked once per frame (session.buttons)."""
+    the start (session.facts). `mouse()`: the mouse buttons held, asked once per frame (session.buttons).
+    `lie_clip` (`record_lie`): it began with the Lie Detector on screen and ends by itself once no look has seen it
+    for cfg.perception.lie_gone_s, or after cfg.perception.lie_clip_max_s."""
     mouse = mouse or session.buttons
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
@@ -180,11 +191,12 @@ def record_one(out: Path, cfg: Config, kb, screen, lie, hz, until, where: str = 
 
     say(f"recording -> {out} ({where}); {free_gb(out):.0f} GB free on the drive")
     from .keylog import KeyLogger
-    vw = VideoWriter(out, note={"by": "record", "pieces": True})
+    vw = VideoWriter(out, note={"by": "serve", "lie": True, "pieces": True} if lie_clip else {"by": "record", "pieces": True})
     keylog = KeyLogger(out / "keys.jsonl", t0, focused=kb.focused).start()        # the same clock as frames.jsonl
     say("recording your keys -> keys.jsonl" + (f" - FAILED: {keylog.error}" if keylog.error else "")
         + f"; marker key {cfg.keys.note.upper()} (optional: one line per press in notes.txt afterwards)")
     watch = LieWatch(lie, say, out)
+    gone_s, end = cfg.perception.lie_gone_s, t0 + cfg.perception.lie_clip_max_s
     status, n, active, dt, last, next_room = "ok", 0, 0.0, [], None, 0.0
     black, loads = 0, 0                                      # dark frames in a row; loading screens so far
     try:
@@ -211,6 +223,12 @@ def record_one(out: Path, cfg: Config, kb, screen, lie, hz, until, where: str = 
                 watch.offer(frame, now)
                 if vw.error:
                     status = f"aborted: {vw.error}"
+                    break
+                if lie_clip and now - watch.last_seen > gone_s:
+                    status = f"the Lie Detector not seen for {gone_s:g} s"
+                    break
+                if lie_clip and now >= end:
+                    status = f"the Lie Detector clip's limit ({cfg.perception.lie_clip_max_s:g} s)"
                     break
                 if now >= next_room:                 # (a cheap look every 10 s: never fill the drive)
                     next_room = now + 10.0
@@ -252,6 +270,33 @@ def record_one(out: Path, cfg: Config, kb, screen, lie, hz, until, where: str = 
         say(f"lie detector seen {watch.seen} time(s)")
     log.close()
     return status
+
+
+def record_lie(root: Path, cfg: Config, kb, screen, lie, hz, say, facts: dict | None = None, file: bool = True):
+    """A Lie Detector `serve` saw (between hunts, in a hunt or an observe run): every frame from now on, with the
+    player's keys and mouse, into its own recording ROOT/<date_time>_lie (`record_one` with `lie_clip`: the siren
+    from its LieWatch, the end once the window has been gone for a while), then filed in the background straight
+    into the corpus' lie/ (`corpus.py lie-add`: no stay under maps/ - only the Lie Detector is kept). Nothing
+    before the sighting: the warning panel stays up for seconds, the look comes every ~0.3 s. -> (the folder,
+    its status); (None, why) when nothing could be recorded."""
+    root = Path(root)
+    try:
+        root.mkdir(parents=True, exist_ok=True)
+        room = free_gb(root)
+    except OSError as e:
+        return None, f"can't write {root}: {e}"
+    if room < STOP_FREE_GB:
+        return None, f"only {room:.0f} GB free on the drive of {root}"
+    out = root / f"{datetime.now():%Y%m%d_%H%M%S}_lie"
+    say(f"recording the Lie Detector -> {out}")
+    where = _picture(screen) if getattr(screen, "cols", None) else ""
+    status = record_one(out, cfg, kb, screen, lie, hz, lambda: None, where, facts, lie_clip=True)
+    say(f"the Lie Detector clip ended: {status}")
+    if file and not status.startswith("aborted"):
+        file_later(out, say, "lie-add")
+    else:
+        say(f"not filed: python tools/data/corpus.py lie-add {out}")
+    return out, status
 
 
 def record(out_root: Path, cfg: Config, hotkeys: Hotkeys | None = None, poll_s: float = 0.03,
