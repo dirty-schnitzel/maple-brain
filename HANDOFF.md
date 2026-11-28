@@ -14,17 +14,19 @@ a research paper (the user, 2026-11-24)** - what it needs and the reviewers' ris
 release without the frames, live-run ethics, other players' names, small n): the `north-star-learning-curve`
 memory; nothing scheduled for it yet. **Priorities
 (2026-11-20):** "good tracking ready for ML applications, and a simulator that can 1 - show the current state of
-the game live just like livemap but with real assets, 2 - take our input and be used to train AI". **Left open by
-the user:** a full FSM or a cloned-behaviour AI. **OK'd 2026-11-23 with the tracker plan's prompt:** no guessing
+the game live just like livemap but with real assets, 2 - take our input and be used to train AI". **Decided
+2026-11-29:** "utility plan is the following plan after tracking, all ai and learning options are postponed until it
+is functional" (PLAN-utility.md + PLAN-motor.md, both APPROVED; they replace tracker step 9). **OK'd 2026-11-23 with the tracker plan's prompt:** no guessing
 in the tracker, the data model first, no simulator engine now (the model: `docs/state_model.md`; the discussion
 that led to it: HISTORY.md, the block of 2026-11-24).
 
 ### The order from here
 | # | Session | Run as | Status | Prompt |
 |---|---|---|---|---|
-| 4 | **PLAN-tracker.md's steps, one executor session each** (branch `tracker-build`): 1 label sets, 2 the graph and placement, 3 mobs in shadow, 3b spawn points, 4a drops, 4b other players and us, 5a the HP meter, 5 events, 6 the facts registry + profile + Skill.img, 6b the weapon and the swing, 7 the hotkey reader, 8 the stored tables, 9 the switch (the brain reads the new state, `world.py` goes). Beside it, at any time: the viewer (PLAN-livemap.md Session 1: use `dev`). No engine session | Opus (effort per step: 5 xhigh, 8 medium, 9 high) | **Steps 1-4b, 5a, 6, 6b, 7 DONE. Step 5 (6886b0d, "Step 5, 2026-11-28" in the plan): BUILT, the gate MISSED on 4 rows - stopped.** Met: casts 503 / 78 / 10 (q / e / w; 500 / 78 / 10 asked), "by us" by chance 0.43 %, corpse tracks 0 / 0, step 3's rows identical (110,082 of 110,082 frames). Missed: one HUD step without a cause (MP -15, frame 11806: the prototype's too), an `ours` death with no whole EXP step 1.05 % (<= 1), whole-EXP kills not `ours` 4.08 % (<= 2; the prototype's window rule alone already 2.08 % on these tracks), L4 88.5 % (>= 95; the prototype's own verdicts 82-87 %). **Stop rule 7:** the multi-hit footage contradicts Rush's meter window (0.15-0.65 s; meters up to 0.87 s) and Slash Blast's (0.20-0.80; falls to 1.1 s); a what-if with both widened still misses (2.81 %). **Next: the user's 4 answers ("For the user to decide" under the plan's "Step 5, 2026-11-28"), then step 5 try 2 or step 5 accepted; then 8** (the stored tables, medium: needs 5) | `PLAN-tracker.md`, "Session prompts" (step 5 try 2's prompt: written by the plan manager on the user's answers) |
+| 4 | **PLAN-tracker.md's steps, one executor session each** (branch `tracker-build`): 1 label sets, 2 the graph and placement, 3 mobs in shadow, 3b spawn points, 4a drops, 4b other players and us, 5a the HP meter, 5 events, 6 the facts registry + profile + Skill.img, 6b the weapon and the swing, 7 the hotkey reader, 8 the stored tables, ~~9 the switch~~ (replaced by PLAN-utility, row 4a). Beside it, at any time: the viewer (PLAN-livemap.md Session 1: use `dev`). No engine session | Opus (effort per step: 5 xhigh, 8 medium, 9 high) | **Steps 1-4b, 5a, 6, 6b, 7 DONE. Step 5 (6886b0d, "Step 5, 2026-11-28" in the plan): BUILT, the gate MISSED on 4 rows - stopped.** Met: casts 503 / 78 / 10 (q / e / w; 500 / 78 / 10 asked), "by us" by chance 0.43 %, corpse tracks 0 / 0, step 3's rows identical (110,082 of 110,082 frames). Missed: one HUD step without a cause (MP -15, frame 11806: the prototype's too), an `ours` death with no whole EXP step 1.05 % (<= 1), whole-EXP kills not `ours` 4.08 % (<= 2; the prototype's window rule alone already 2.08 % on these tracks), L4 88.5 % (>= 95; the prototype's own verdicts 82-87 %). **Stop rule 7:** the multi-hit footage contradicts Rush's meter window (0.15-0.65 s; meters up to 0.87 s) and Slash Blast's (0.20-0.80; falls to 1.1 s); a what-if with both widened still misses (2.81 %). **Next: the user's 4 answers ("For the user to decide" under the plan's "Step 5, 2026-11-28"), then step 5 try 2 or step 5 accepted; then 8** (the stored tables, medium: needs 5) | `PLAN-tracker.md`, "Session prompts" (step 5 try 2's prompt: written by the plan manager on the user's answers) |
+| 4a | **The utility brain and its input, after the tracker:** PLAN-motor M1 the key clock + the Motor's shell, M2 the style file, gestures, likeness score (offline), M3 the gestures live; then PLAN-utility 1 skeleton + Potion, 2 Combat's shot, 3 Combat's where, 4 Loot, 5 Buff + Rest, 6 the long run + the dial, 7 the switch (`world.py`, brain v2 / v3 and the old KeyDriver deleted). Branches `motor-build` off `tracker-build`, then `utility-build` off it with `motor-build` merged in | Opus (effort per step in each plan) | **APPROVED 2026-11-29** (answers in both plans, "Questions for the user"). Open: utility question 2 (rest) - the user answers after the reference recording is analysed; step 5 waits for it. M1 and utility steps 1-2 do not need tracker step 5 | PLAN-motor.md / PLAN-utility.md, "Session prompts" (branch `utility-plan`, rebased onto a33531f) |
 | 4b | Wide maps: plan, then execute, the scrolling minimap placed by several agreeing patches (Open items, "Ideas from another bot") | Fable, max -> Opus | after the tracker (the user, 2026-11-22) | - |
-| 5 | FSM or clone, decided on what both score in live runs, counted by the tracker's events | - | open | - |
+| 5 | **All AI and learning options** (FSM or clone, the clone, the benchmark) | - | **postponed until the utility brain is functional** (the user, 2026-11-29) | - |
 
 ### Decided by the user (also: the rules' sources - `.claude/rules/gamedata.md`; the graphics settings -
 `.claude/rules/perception.md`; earlier ones in HISTORY.md)
@@ -70,11 +72,10 @@ that led to it: HISTORY.md, the block of 2026-11-24).
 - **No simulator engine now** (the user, 2026-11-22: "there might be an engine down the line, but after
   tracking and at least full fsm behavior"). A clone learns from recordings (the state + the user's keys); FSM
   and clone are benchmarked in live runs counted by the tracker's events. The viewer stays.
-- **Parked until the FSM-or-clone decision:** REWORKS.md's Execution and Brain reworks (Execution takes two ideas
-  from another bot: Open items), v3 steps 4-6 (the FSM path); hours of recordings on one map, the dataset builder,
-  the training code (the clone path). Parked without a date: by-eye validation of every map (PLAN-data Sessions
-  2-3), the one gate list on the bank, the CPU mode. PLAN-utility.md + PLAN-motor.md (branch `utility-plan`,
-  PROPOSED 2026-11-28: the `utility-ai-design` memory) would replace tracker step 9.
+- **REWORKS.md's Execution and Brain reworks are now PLAN-motor.md and PLAN-utility.md** (row 4a; v3 steps 4-6 and
+  PLAN-brain.md are only their reference). **Postponed until the utility brain is functional:** hours of recordings
+  on one map, the dataset builder, the training code (the clone path). Parked without a date: by-eye validation of
+  every map (PLAN-data Sessions 2-3), the one gate list on the bank, the CPU mode.
 - **The code no plan reworks** (brain, execution, navmap's edges, the EXP meter, the Lie Detector, the viewers):
   REWORKS.md, "Left to rework".
 
@@ -138,7 +139,11 @@ that led to it: HISTORY.md, the block of 2026-11-24).
   windows (stop rule 7: take Rush 0.15-0.90 / Slash Blast 0.20-1.00 from the multi-hit footage, or keep step 5a's);
   2 the credit rows against EXP (accept as measured, or `unknown` blows count as ours, or another's lone hit pose does
   not make a death `shared`, or else); 3 L4 88.5 % (accept, or a second witness to measure); 4 the one MP -15 step.
-- Beeperz's passive levels (`profiles/Beeperz.toml`: "?").
+- Beeperz's passive levels (`profiles/Beeperz.toml`: Keen Eyes 15 since 2026-11-29; Claw Mastery, Critical Throw,
+  Nimble Body still "?").
+- **The utility plan's reference recording** (coming, the user 2026-11-29): 30 minutes of assassin farming on Ant
+  Tunnel IV, `record --label assassin --label farming --label reference`; after its analysis the user answers
+  PLAN-utility question 2 (rest).
 - **The fade-in measured: 0.82 s** (v83 E3: 0.32; PLAN-tracker "Step 3b, try 2") - into game_rules.md E3? (not asked)
 - **The tracker plan's footage** ("Footage asked of the user"): welcome - a map with flying mobs, an Ant Tunnel map.
 - PLAN-moving-scenery.md's questions (its last section), if any are still open; footage for its steps 6-7.

@@ -36,7 +36,7 @@ level = "?"
 
 [[skill]]
 name = "Keen Eyes"                      # the stars' range
-level = "?"
+level = 15                               # the user, 2026-11-29 (PLAN-utility question 8: a cast reached 401 px)
 
 [[skill]]
 name = "Critical Throw"
