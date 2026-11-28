@@ -2541,7 +2541,8 @@ measurement 6, design 1 and 8, "Step 5a", step 5's row, the stop rules - docs/st
 tools/perc/track/proto_events.py (the reference: re-run it on the tracker's own tracks first and compare with
 measurement 6; a difference: report it). Branch tracker-build (the main folder).
 Changed by the user 2026-11-28 (they override the text below where it differs): (1) the user's MULTI-HIT footage
-(most mobs need 3+ hits; its name in "Footage asked of the user" once filed) joins the 30-minute capture: make its
+(most mobs need 3+ hits: `20261128_194822_4#0`, The Cave of Evil Eye I, 6.1 min, "enough" - the user; "Footage
+asked of the user" 5) joins the 30-minute capture: make its
 kept replay first (dump.py, the GPU, its own folder - stop rule 5) and grade hits per kill, the meter as a hit's
 witness and a death's credit on it too, its numbers beside the 30-minute capture's; (2) a HELD attack key casts again
 with no new key-down (step 5a try 2: space held 2.76 s = 2 casts) - the cast rule counts holds, not only key-downs;
@@ -2551,7 +2552,10 @@ before our first hit; (4) the assassin capture 20261126_200826_2#0 (kept replay 
 space = Lucky Seven, c = the plain attack, shift jump, z loot, 1 / 2 buffs, Del / End / Home potions), REPORT only:
 casts by MP step, held casts, hits, deaths; (5) nothing of 5a's Part 2 (the meters at overlaps: dropped); (6) the
 swing is the rule from the profile's weapon (step 6b, checked once on the `swing` recording): the row "the swing
-length measured live within 0.03 s of 0.85 / 0.87" is gone, the cast finder uses the rule's swing per skill.
+length measured live within 0.03 s of 0.85 / 0.87" is gone, the cast finder uses the rule's swing per skill; (7)
+needs step 6b DONE; the keys come from the profiles (`profiles/*.toml`) - JenkinsJob's plain attack was `c` until
+the user moved it to `space` on 2026-11-28 (every capture graded here is older: `c`); Slash Blast's level 19 (the
+user) gives `w`'s MP cost.
 The user's answers (2026-11-26),
 write them under step 5 first: question 8 = (a) - EXP is out of the live rule and is the offline grader on solo
 captures; solo only, parties later ("in party exp comes from all sources and it will be more complicated to
@@ -2674,7 +2678,8 @@ ask the user for the 3-minute hunt on Line 1. Numbers into the plan; a gate miss
    **DONE 2026-11-28 (label `aoe`, 0 frames dropped):** the main capture `20261128_194822_4#0`, The Cave of Evil Eye I,
    6.14 min in one stay, 173 attacks; beside it short stays of the same session on Ant Tunnel III / IV, Dark Cave,
    Dangerous Steam, Deep Ant Tunnel II, Evil Eye I (`20261128_194234_1#0..5`, `20261128_194712_3#0`; 0.3-0.6 min
-   each), two hold-out stays (Deep Ant Tunnel I, Ant Tunnel Park, Evil Eye II: not for grading).
+   each), two hold-out stays (Deep Ant Tunnel I, Ant Tunnel Park, Evil Eye II: not for grading). **Enough** (the user,
+   2026-11-28).
 6. **Held attack keys, for step 6b (2026-11-28):** label `swing`, chat minimized, a safe place, MP kept up with
    potions between the holds. JenkinsJob: hold `q` 15 s, `w` 15 s, `c` 15 s. Beeperz: hold `space` 15 s with no
    Booster running, then `2` (Claw Booster) and `space` 15 s again, then `c` 15 s. Step 6b waits for it.
