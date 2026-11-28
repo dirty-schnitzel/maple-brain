@@ -10,6 +10,12 @@ from pathlib import Path
 
 from .config import Combat, Keys, corpus_root
 
+# TEMP (branch lie-record, 2026-11-29) - REMOVE BEFORE MERGE: run / serve default to the beginner character's
+# Hand Axe (item 1312000 = attacks.json type swordOL, attackSpeed 4 = that type's usual one) instead of
+# Combat.weapon (the polearm). Config stays on the polearm so the tests keep their reach. Restore: use
+# Combat.weapon in both --weapon defaults below and delete this block.
+TEMP_WEAPON = "swordOL"
+
 
 CHARACTER_HELP = ("the character played: its profile profiles/NAME.toml gives the game keys, the skills and the "
                   "name tag perception finds us by (default: the environment variable MAPLE_CHARACTER, else "
@@ -36,7 +42,7 @@ def main(argv=None) -> int:
     r.add_argument("--hp-stop", type=float, default=0.45)
     r.add_argument("--map", type=int, default=None, help="Classic World map id (42 = Snail Hunting Ground III); "
                    "default: recognised from the minimap at the start")
-    r.add_argument("--weapon", default=Combat.weapon, help=WEAPON_HELP)
+    r.add_argument("--weapon", default=TEMP_WEAPON, help=WEAPON_HELP)
     r.add_argument("--attack-speed", type=int, default=None, help=SPEED_HELP)
     r.add_argument("--no-focus", action="store_true", help="don't bring the game to front; wait for you to")
     r.add_argument("--frames-every", type=int, default=3, help="save every Nth frame (1 = all, for tracker tests)")
@@ -52,7 +58,7 @@ def main(argv=None) -> int:
     v.add_argument("--jump", default=None, help="the jump key" + KEY_HELP)
     v.add_argument("--hp-stop", type=float, default=0.45)
     v.add_argument("--map", type=int, default=None, help="fix the map; default: recognised from the minimap on every start")
-    v.add_argument("--weapon", default=Combat.weapon, help=WEAPON_HELP)
+    v.add_argument("--weapon", default=TEMP_WEAPON, help=WEAPON_HELP)
     v.add_argument("--attack-speed", type=int, default=None, help=SPEED_HELP)
     v.add_argument("--start-key", default=Keys.start)
     v.add_argument("--stop-key", default=Keys.stop)
