@@ -90,6 +90,10 @@ the gate MISSED on 4 rows - stopped, the user decides.** Met: casts 503 / 78 / 1
 tracks 0 / 0, step 3's rows identical. Missed: one HUD step without a cause (MP -15, the prototype's too), `ours` with no
 whole EXP 1.05 % (<= 1), whole-EXP kills not `ours` 4.08 % (<= 2; the window rule alone already 2.08 %), L4 88.5 % (the
 prototype's own verdicts 82-87 %). Stop rule 7: the multi-hit footage contradicts Rush's and Slash Blast's meter windows.
+**Step 5 ACCEPTED as built (the user, 2026-11-29)**, the multi-hit capture included ("all I wanted was to get the aoe
+basics down ... when doing a proper multi hit build I will record more footage"); the two widened meter windows go into
+step 5b. **Next: step 5b, the assassin's events** (added by the user 2026-11-29; PLAN-utility step 3 needs it). Step 9
+is replaced by PLAN-utility (APPROVED 2026-11-29, branch `utility-plan`), its step 7 the switch.
 The model this tracker fills: `docs/state_model.md` (OK'd by the user 2026-11-23). Every number below was measured
 in this session on the kept replay (no GPU); the tools are in `tools/perc/track/` (branch `tracker-plan`).
 
@@ -583,6 +587,7 @@ in `tools/perc/track/` are the reference: port their rules and constants, do not
 | **4b** | **Other players and us** (`track/players.py`, `us.py`): design 6-7 | L5: players found >= 95 %, non-players called players <= 1 %, a pet called a player or a player called a pet <= 5 %, the node on >= 95 % of standing players; the 2 s players' cover (question 5): the same player back under a new number on <= 29 of the 30-minute capture's 308 tracks (within 1 %); L1 us: >= 99 %; every stuck case `nav/selfstate.py`'s docstring lists is a test; us against `SelfState` on the 30-minute capture: the same place on >= 99 % of frames, every difference listed; our feet known on >= 97.5 % of frames (today 96.7; the tag list gives 1.1 points); ms p50 <= 0.1 | 4a |
 | **5a** | **The HP meter** (added by the user 2026-11-26, BEFORE step 5; "Step 5a" below): `perception/` finds the HP meters Classic World draws over mobs WE hit and reads each one's green share; the mob tracker ties each meter to its track; the mob record gets `hp` | first, measured from the recordings only: the meter's picture, its place above the mob across mob sizes (against the sprite box and `mob.json`'s `head` point), when it appears after our hit and goes at the death, whether it ever shows on a mob we did not hit, several meters, two mobs close; a label set L9 by eye (100 meters: its mob, its fill %; 10 % twice, blind, >= 95 % agree); then: meters found on >= 99 % of L9's frames, tied to the right mob >= 99 %, the fill within 3 % of the eye's; 0 meters on a mob we did not hit (the kept replay against our hit windows); ms p50 <= 0.1, **more than 1 ms added a frame: stop and discuss** (the user) | 6, 8 |
 | **5** | **Events** (`track/events.py`; needs 3-4 and 5a): design 8, with the meter | 30-minute capture, from the kept replay and its keys: casts 500 / 78 / 10 (q / e / w) within 1 %; every HUD step has a cause; "by us" by chance <= 1 % (windows moved in time); a death's credit `ours` / `shared` / `theirs` / `unknown` against EXP on solo captures (the offline grader, question 8): an `ours` death with no whole EXP step <= 1 %, whole-EXP kills missed <= 2 %, a partial EXP step matched by a `shared` death (reported); L4 >= 95 %; the swing length measured live within 0.03 s of 0.85 / 0.87; corpse tracks: no second death or new mob from a dead body; overlaps: hits and deaths of two mobs overlapping, reported | 6 |
+| **5b** | **The assassin's events** (added by the user 2026-11-29, after step 5; "Step 5b" below): Lucky Seven's windows and box measured, the buffs as casts, the two widened meter windows; a report of steps 3, 4a, 4b, 7 on the assassin | the assassin captures: every HUD step has a cause (each exception listed); "by us" by chance <= 1 %; every Haste / Claw Booster cast confirmed; corpse tracks 0 / 0; the credit against EXP reported; the 30-minute warrior capture no worse than step 5's rows; step 3's rows unchanged | 8 |
 | **6** | **Facts, the profile, Skill.img** (`track/facts.py`, `gamedata.py`, the profile file; `kinds.py` reads the registry): design 9 | every fact of state_model.md 5 is in the registry with its source; a profile edit is read without a restart and gives a `fact` event (a test); measured live on the 30-minute capture: walk 152-157 px/s, climb 121-127, the swing 0.85-0.87 s, potions +150 / +198, each kind's speed factor 1.95-2.05, hits per kill; a changed jump height rebuilds the edges on the worker (a test) | 5, 8 |
 | **6b** | **The weapon and the swing** (added by the user 2026-11-28, BEFORE step 5; "Step 6b" below): the profile names the weapon, the files give its attack speed, the swing = the rule; checked once on the user's held-key recording, then trusted | the weapon's name -> its id -> attackSpeed from Classic World's own files (JenkinsJob: 8); today's `Keys` and swing for JenkinsJob unchanged (a test); on the `swing` recording, each held skill's gaps between casts: the median within one frame (17 ms) of the rule frame-exact OR rounded up to 30 ms - which one, reported; the Booster = 2 tiers faster (Lucky Seven) | - |
 | **7** | **The hotkey reader** (`perception/slots.py`, FrameFacts `slots`, the picture pack built by `assets build`; tracked in `us`): design 7, measurement 8 | the self-test: 0 wrong apart from pictures that are identical under the label or digits; the 30-minute capture, every frame: all 8 keys exact on >= 99.99 % of frames, 79 of 79 steps both ways, 0 misreads; the 43 captures: an unreadable cell only in a map change's fade or under a window, each stretch listed; L7: 100 % of frames right where the bar is readable or a reading is held, never a wrong item (the user, 2026-11-24; was "100 of 100"); the new footage (`20261124_093410_1#0`): a skill on a key read, an amount 0 read, a tooltip over a slot "unreadable" or read right, never a wrong item (no window over the bar in it: skipped by the user; the covered-cell case is the 43 captures' fades and "something over the bar"); ms <= 0.02 a frame on average, <= 1 for a full read | 1, 2 (its speed line alone) |
@@ -2197,6 +2202,27 @@ corpse: 2 second deaths, 1 new mob left (frames 1283, 20369).
    82-87 % on the same labels). Accept, or a design change (a second witness the plan has not measured).
 4. **The one MP step of -15** (30-minute capture, frame 11806, 196.75 s): no key near it - look by eye, or accept.
 
+**The user's decision (2026-11-29): step 5 ACCEPTED as built**, the multi-hit capture included: "all I wanted was to get
+the aoe basics down, main goal is assassin jump shot gameplay for now anyways, when doing a proper multi hit build I
+will record more footage for it". So: 1 - the widened windows (Rush 0.15-0.90 s, Slash Blast 0.20-1.00 s) are taken as
+observed and built in step 5b; 2 - the credit rows accepted as measured (the 30-minute capture 1.04 % / 2.81 % with the
+windows, the multi-hit 13.2 %); (b) / (c) not built; 3 - L4 88.5 % accepted; 4 - the -15 MP step accepted. **Step 5
+DONE.**
+
+### Step 5b - the assassin's events (added by the user, 2026-11-29; one executor session, measure then build)
+**Why:** the main goal now is the assassin's jump-shot play (PLAN-utility, APPROVED 2026-11-29); its kill counts and
+`hits` fact come from the events "for a ranged class" (PLAN-utility "What must exist first"), and step 5 ran the
+assassin as a report only, with the warrior's default windows: chance 3.4 %, Claw Booster 0 of 3 confirmed, 11 MP steps
+without a cause, no window or box measured for Lucky Seven's star.
+- **Measure first** (change nothing), on `20261126_200826_2#0` and `20261126_202434_4#0` (its kept replay made first -
+  PLAN-utility needs it too): Lucky Seven's delay from the key-down (or a held cast) to a new meter, a meter's fall and a
+  hit pose, against the distance (the star's flight); the box where the hit mobs stood at the press, both facings
+  (against the 360 px default); one-shot kills; held casts; the buffs' MP steps; each MP step without a cause.
+- **Build** into `config.Events` / `events.py`, per skill name: Lucky Seven's windows and box, Haste and Claw Booster as
+  casts; Rush 0.15-0.90 s and Slash Blast 0.20-1.00 s (the user, above).
+- **Report only, no gate** (every gate so far was graded on the warrior): steps 3, 4a, 4b and 7's label-free numbers on
+  the assassin captures beside the warrior's - anything far off listed with a picture.
+
 ### Step 3b - spawn points as tracked things (added by the user, 2026-11-25; one executor session, measure then build)
 **The user, 2026-11-25:** "keeping track of the time since last spawn (on spawn point) is a valid tracking object. It
 would not be trying to add predictive abilities to the tracking behavior (my original rule), it is a part of
@@ -2792,6 +2818,33 @@ cause; drop and player events from 4a / 4b. Checks: corpse tracks (a dead body r
 death or new mob; hits and deaths while two mobs overlap (design 1), reported. Gate: step 5's row; step 3's rows
 unchanged; pytest + the bot speed line. Numbers into the plan under "Step 5"; a gate missed: stop. Commit and push
 on tracker-build. End with the handoff skill.
+```
+```text
+Tracker, step 5b (the assassin's events; added by the user 2026-11-29). Opus, high. Branch tracker-build (the main
+folder). Read PLAN-tracker.md - design 8, "Step 5 - the user's answers", "Step 5, 2026-11-28" (its assassin report and
+"The user's decision (2026-11-29)"), "Step 5b", the stop rules - PLAN-utility.md on branch utility-plan
+(`git show origin/utility-plan:PLAN-utility.md`): "What must exist first" and measurements 1-2 -
+maplebrain/track/events.py (its docstring), config.Events, profiles/Beeperz.toml, tools/perc/track/replay_events.py.
+Footage: the assassin capture 20261126_200826_2#0 (Ant Tunnel IV, 7.6 min, its kept replay with its own tag); make
+the kept replay of 20261126_202434_4#0 first (dump.py --self-tag, the GPU, its own folder - stop rule 5; PLAN-utility
+uses it too); the user's 30-minute assassin reference too if it is filed.
+1. MEASURE FIRST, change nothing: Lucky Seven's delay from the key-down (or a held cast) to a new meter, a meter's
+   fall and a hit pose, against the distance from our feet (the star's flight); the box where the mobs it hit stood
+   at the press, both facings (against the 360 px default); one-shot kills (a die pose with no meter); held casts;
+   Haste's and Claw Booster's MP steps and why step 5 left them "other"; each of the 11 MP steps without a cause.
+2. Build into config.Events / events.py from these numbers (per skill name, as the warrior's): Lucky Seven's windows
+   and box, the buffs as casts. Also Rush's meter window 0.15-0.90 s and Slash Blast's 0.20-1.00 s, measured on the
+   multi-hit capture (step 5's stop rule 7; the user, 2026-11-29: take them).
+3. REPORT only, no gate: steps 3, 4a, 4b and 7's label-free numbers on the assassin captures beside the warrior's
+   (mobs found against the fit's sightings, ids kept across a cover, deaths noticed; drops' lives and "we took it" with
+   the loot key down; players / pets and our own tag found; the 8 slots read on every frame, their steps both ways) -
+   anything far off listed with a picture sheet.
+Gate, on the assassin captures: every HUD step has a cause (each exception listed and looked at); "by us" by chance
+<= 1 % (windows moved in time); every Haste and Claw Booster cast confirmed; corpse tracks: no second death or new
+mob; a death's credit against EXP reported (a crowded map: not gated). The 30-minute warrior capture re-run: casts
+503 / 78 / 10, chance and corpse rows no worse than "Step 5, 2026-11-28"; step 3's rows unchanged on both. pytest +
+the bot speed line. Numbers under "Step 5b" in the plan; a gate missed: stop. Commit and push on tracker-build. End
+with the handoff skill.
 ```
 ```text
 Tracker, step 6 (facts, the profile, Skill.img). Worktree C:\Users\Yoav\dev\maple-work\.claude\worktrees\facts,
