@@ -505,7 +505,8 @@ servers of its family, not Classic World's.
     frame-exact): the rule's stance length does not give a held skill's rhythm. **Claw Booster lv 1 made Lucky Seven
     1 tier faster** (tier 3 -> 2: 648 / 660 -> 599 / 600 ms), not the 2 its Skill.img text and meowdb say. The MP
     step trails the press by 0.15-0.24 s and jitters by ~0.3 s, so one gap cannot decide frame-exact against rounded:
-    NOT decided. Weapon ids: Classic World names 1442004 "Mithril Pole Arm" (v83: 1442001, in CW "Iron Ball").
+    not decided by the footage. **The user (2026-11-28): close enough - the rule from the files is used** (a Booster
+    = its Skill.img change; the swing = the longest stance x (10 + tier) / 16); not checked further. Weapon ids: Classic World names 1442004 "Mithril Pole Arm" (v83: 1442001, in CW "Iron Ball").
 - Fields: `assets/mcw/attacks.json` `stance_ms`, `items` (weapon id -> type, `attackSpeed`); skill 1301002 Spear
   Booster `x` = -2.
 - Ours: `brain/reach.py:94` - **same** as MW (the per-frame truncation and the 30 ms display rounding aside);
