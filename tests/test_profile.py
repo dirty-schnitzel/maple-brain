@@ -1,6 +1,7 @@
 """maplebrain/profile.py (PLAN-tracker.md step 6, design 9): one TOML file per character; config.Keys' game keys
 come from the active one; a changed file is read again while running."""
 import os
+import re
 import shutil
 import time
 from pathlib import Path
@@ -86,8 +87,21 @@ def test_jenkinsjobs_tag_is_todays_picture_byte_for_byte():
     assert profile.load("Beeperz").tag_path().parent == ROOT / "profiles"
 
 
-def test_the_profiles_fields():
-    p = profile.load("JenkinsJob")
+def _jenkins(tmp_path, polearm='"?"', slash='"?"') -> Path:
+    """The real JenkinsJob.toml with the levels these tests rest on set here: the user edits the levels in the real
+    file (2026-11-28: Polearm Mastery 3, Slash Blast 19), and a test must not break on that."""
+    text = (ROOT / "profiles" / "JenkinsJob.toml").read_text(encoding="utf-8")
+    text = re.sub(r'(name = "Polearm Mastery"[^\n]*\n)level = [^\n]*', rf"\g<1>level = {polearm}", text)
+    text = re.sub(r'(name = "Slash Blast"\nkey = "w"\n)level = [^\n]*', rf"\g<1>level = {slash}", text)
+    p = tmp_path / "JenkinsJob.toml"
+    p.write_text(text.replace("../assets/", (ROOT / "assets").as_posix() + "/"), encoding="utf-8")
+    return p
+
+
+def test_the_profiles_fields(tmp_path):
+    real = profile.load("JenkinsJob")
+    assert all(s.level is None or isinstance(s.level, int) for s in real.skills)    # the user's levels: any
+    p = profile.load(_jenkins(tmp_path))
     assert (p.name, p.job, p.speed, p.jump, p.weapon) == ("JenkinsJob", 130, 100, 100, "poleArm")
     assert [(s.name, s.key, s.level, s.use, s.hold) for s in p.skills[:3]] == \
         [("Power Strike", "q", 20, "single", True), ("Slash Blast", "w", None, "area", False),
@@ -112,14 +126,10 @@ def test_speed_and_jump_are_the_base_plus_the_skills_bonus_from_the_files(tmp_pa
     assert b.speed_now(skills)[0] == 100 and b.jump_now(skills)[0] == 100          # Haste not running
     v, parts, unknown = b.speed_now(skills, active=("Haste",))
     assert (v, parts) == (110, [("Haste", 1, 10)]) and b.jump_now(skills, ("Haste",))[0] == 101
-    j = profile.load("JenkinsJob")
+    j = profile.load(_jenkins(tmp_path))
     v, parts, unknown = j.speed_now(skills)
-    assert v == 100 and unknown == ["Polearm Mastery"]                             # its level: the user, later
-    p = tmp_path / "J.toml"
-    p.write_text((ROOT / "profiles" / "JenkinsJob.toml").read_text(encoding="utf-8").replace(
-        'name = "Polearm Mastery"                # a passive: adds Speed (+1 a level in the client files). Its level: '
-        'the user\nlevel = "?"', 'name = "Polearm Mastery"\nlevel = 7'), encoding="utf-8")
-    v, parts, unknown = profile.load(p).speed_now(skills)
+    assert v == 100 and unknown == ["Polearm Mastery"]                             # its level not known
+    v, parts, unknown = profile.load(_jenkins(tmp_path, polearm=7)).speed_now(skills)
     assert (v, parts, unknown) == (107, [("Polearm Mastery", 7, 7)], [])
 
 
@@ -158,19 +168,15 @@ def test_a_profile_edit_is_read_without_a_restart_and_gives_fact_events(tmp_path
     """Step 6's gate: the file edited while running -> the registry holds the new values, each change a `fact`
     event with its old and new value; the derived Speed follows; a half-saved file keeps the last good profile."""
     from maplebrain.track import facts as F
-    p = tmp_path / "JenkinsJob.toml"
-    text = (ROOT / "profiles" / "JenkinsJob.toml").read_text(encoding="utf-8")
-    p.write_text(text.replace("../assets/", (ROOT / "assets").as_posix() + "/"), encoding="utf-8")
+    p = _jenkins(tmp_path)
     w = Watcher(profile.load(p), every_s=1.0)
     f = F.base()
     F.add_profile(f, w.profile)
     assert f.drain() == [] and f["key.q"] == "skill:Power Strike" and f["us.speed"] == 100
     assert w.poll(10.0) is None                                         # nothing changed
-    new = p.read_text(encoding="utf-8").replace(
-        'name = "Polearm Mastery"                # a passive: adds Speed (+1 a level in the client files). Its level: '
-        'the user\nlevel = "?"', 'name = "Polearm Mastery"\nlevel = 3')
+    new = re.sub(r'(name = "Polearm Mastery"[^\n]*\n)level = "\?"', r"\g<1>level = 3", p.read_text(encoding="utf-8"))
     new = new.replace('name = "Lemon"\nkey = "end"', 'name = "Lemon"\nkey = "home"')
-    assert new.count("level = 3") == 1 and 'key = "home"' in new
+    assert re.search(r'name = "Polearm Mastery"[^\n]*\nlevel = 3\n', new) and 'key = "home"' in new
     _touch(p, new)
     assert w.poll(10.5) is None                                         # looked at once a second
     prof = w.poll(11.5)

@@ -21,7 +21,7 @@ hold = true                             # the game swings on while the key is th
 [[skill]]
 name = "Slash Blast"
 key = "w"
-level = "?"                             # -13 MP -15 HP seen: level 18 or 19 in the client files
+level = 19                              # the user, 2026-11-28 (-13 MP -15 HP seen: 18 or 19 in the client files)
 use = "area"
 hold = false
 
@@ -33,12 +33,12 @@ use = "mobility"
 hold = false
 
 [[skill]]
-name = "Polearm Mastery"                # a passive: adds Speed (+1 a level in the client files). Its level: the user
-level = "?"
+name = "Polearm Mastery"                # a passive: adds Speed (+1 a level in the client files)
+level = 3                               # the user, 2026-11-28 (the walk 153.5 px/s = Speed ~102.3: 2 or 3)
 
 [[skill]]
 name = "Improved HP Recovery"           # a passive: HP items give more (measured x 1.24 = level 3 in the client files)
-level = "?"
+level = 3                               # the user, 2026-11-28
 
 [[basic_action]]
 name = "attack"                         # the plain swing, no MP
