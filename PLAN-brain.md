@@ -1,8 +1,9 @@
 # PLAN-brain: the goal planner (utility AI) - an assassin's farming loop
 
-**Status: PROPOSED 2026-11-27; questions 2 and 3 answered 2026-11-28; four humanizing additions 2026-11-28 (the
-user's review of an outside list: D3 the legs held in the air, D4 the shot after our kill, D5 the drawn shooting
-distance and way across, D9 "a node cleared")** by the brain plan session (branch `brain-plan`, worktree `.claude/worktrees/brain-plan`,
+**Status: PROPOSED 2026-11-27 (not OK'd yet, the user 2026-11-28); questions 1-8 and 10 answered 2026-11-28 (9 open;
+10 has a point to confirm); four humanizing additions 2026-11-28 (the user's review of an outside list: D3 the legs
+held in the air, D4 the shot after our kill, D5 the drawn shooting distance and way across, D9 "a node cleared");
+the steps reordered 2026-11-28: the Potion goal first (answer 1); EXP an hour is reported, not a gate (answer 8)** by the brain plan session (branch `brain-plan`, worktree `.claude/worktrees/brain-plan`,
 off `tracker-build` at 32cd470). Nothing is built in `maplebrain/`. The measurements and prototypes are in
 `tools/brain/` (`proto_play.py`, `proto_where.py`, `draw_play.py`); their outputs are in
 `F:\dev\maple-corpus\work\brain-plan\`. **This plan replaces PLAN-tracker's step 9** (the user, 2026-11-27): the new
@@ -52,7 +53,8 @@ and 6 (section "What the tracker must add first").
   nearest platform 41 %, a one-step score 38-46 % (its constants tuned on those same decisions: the shape is shown,
   the constants are not).
 - **Steps:** 1 the skeleton (state -> planner -> motor -> keys, the decision log, the bot's own keys.jsonl) with the
-  shot rule only; 2 combat movement and "where next" in the area; 3 the potion goal; 4 the buff goal; 5 the loot goal;
+  Potion goal (the user, 2026-11-28: potions first); 2 the shot; 3 combat movement and "where next" in the area; 4
+  the buff goal; 5 the loot goal;
   6 the long run and the style calibration; 7 the switch (the old brain and `world.py` out). Each step: tests, a sim
   check, an open-loop check on the user's footage, then a live run the user watches.
 
@@ -170,7 +172,7 @@ candidate was scored from the state of that frame. `known` = mobs the tracker ho
 Over the 9 settings tried (lam 0.3 / 0.5 / 1.0 x tau 1.5 / 3 / 5) the two-step rule beat the one-step rule on 7 and
 tied on 2; lam = 1.0 is worse for both (28-36 %). It was
 tuned on the same 39 decisions, so it proves the *shape* (look ahead, count what is known and what is due, pay for
-travel), not the constants: step 2 fixes them on capture 1 and grades them on another capture. The user's choice from
+travel), not the constants: step 3 fixes them on capture 1 and grades them on another capture. The user's choice from
 477 was 468 (2.2 s up) far more often than 235 (0.8 s down, more spawn points): a rotation that keeps the next hop
 short, which a one-step score cannot see.
 
@@ -247,13 +249,13 @@ At our swing's end (the swing clock), on what is on screen now:
 | none in either box | nothing (the style's rare "air shot": 14 of 341 shots of the user's) | 0 |
 The punch zone makes the jump part of Combat's choice, not only style: a grounded shot is never proposed with a mob
 inside 65 px in front (the nearest mob is the one hit, so it would take the punch). Whether 65 px is measured from
-our feet to the mob's feet or to its body box's near edge is checked in step 1 (the punch is visible: no star flies).
+our feet to the mob's feet or to its body box's near edge is checked in step 2 (the punch is visible: no star flies).
 Never at a mob that is only remembered (PLAN-tracker step 9's check, kept). DRY, as in v2: shots with no reaction in
 front for two swings and a bit -> doubt our facing, turn. The game's rules kept from v2 (rules/brain.md): one press
 = one swing; a key-down during a swing is ignored; a direction key released during a swing is dropped. The style may
 add a second press during a swing (the user's mashing: 55 of 341 presses had no MP step) - harmless, the game
 ignores it. **The shot just after our kill** (2026-11-28): a human often shoots once more before the kill registers.
-Step 6 measures, with step 5's `mob_died` by us, whether the user's air shots (14 of 341) and presses with no mob in
+Step 6 measures, with PLAN-tracker step 5's `mob_died` by us, whether the user's air shots (14 of 341) and presses with no mob in
 the box cluster in the second after our kill; if they do, the air-shot share is split into "just after our kill" and
 "otherwise", each at the user's rate (it costs 16 MP, two stars and a swing: never more than the user's rate).
 
@@ -285,7 +287,8 @@ the box cluster in the second after our kill; if they do, the air-shot share is 
 ### D6. Potions (item channel)
 - **HP:** at each episode (HP falling through the upper part of the user's range) a line theta is drawn from the user's
   distribution of HP shares at their presses (p10 0.13, p50 0.29, p90 0.47). Under theta: rank 2, score rising as HP
-  falls. Under the critical line (the profile; proposal 0.15): rank 3. The press, then its HUD step is awaited (+160
+  falls. Under the critical line (the profile: **0.28 of max HP**, the user 2026-11-28; question 10's point to
+  confirm): rank 3. The press, then its HUD step is awaited (+160
   within ~0.6 s); none: one more press after a varied gap.
 - **MP:** the same with the user's MP distribution (p50 ~0.15), plus rank 2 when MP is under one cast. Two keys (end
   +150, home +200): end first, home when end's count is 0, or at the user's ratio (8 of 35).
@@ -309,7 +312,8 @@ the box cluster in the second after our kill; if they do, the air-shot share is 
   class weight of the drop / (1 + detour seconds), x a style weight fitted so the share of the user's seconds spent
   looting (15.6 %) is matched.
 - **Drops last 130 s** (the user's rule): no hurry while there are mobs.
-- **Not taken:** a drop that stays under us after N taps is marked "cannot take" (a full inventory - question 6).
+- **No inventory rule now** (the user, 2026-11-28: "ignore inventory concerns for now, keep looting"): every drop
+  stays a loot target; a full inventory is not detected.
 
 ### D9. Humanized input: the motor (the user's question)
 Three layers, each from the user's own recordings where they exist, the Humanizer elsewhere; with humanizing off,
@@ -347,10 +351,11 @@ bot and the user alike.
 The Lie Detector, the focus, the window and a lost scene camera: as today (runtime). Stops with a log line and a chirp:
 HP under the critical line with no HP potion; we died (HP 0); MP potions gone and MP under one cast; **out of stars**
 (K casts in a row with no MP step while MP was enough); the dead-man release fired twice in a minute. A stuck watch:
-10 s with no kill, no move and no shot while mobs are known in the area -> logged as `stuck` (step 2's gate counts it).
+10 s with no kill, no move and no shot while mobs are known in the area -> logged as `stuck` (step 3's gate counts it).
 
 ### D12. What this plan does not do
-Restock, portals, channel changes, breaks and rests, fidgeting, fatigue, the chair, avoiding crowded platforms,
+A full inventory (question 6); stopping in a safe spot before a stop (the user, 2026-11-28, for later: today a stop
+is where we stand); restock, portals, channel changes, breaks and rests, fidgeting, fatigue, the chair, avoiding crowded platforms,
 parties, other classes (the warrior comes back later as a class profile on this brain), the wide maps, learning (P1).
 Each is a later goal or a later plan; the arbiter's ranks 0 and 2 leave room for them.
 
@@ -379,15 +384,15 @@ exists: capture 1's numbers in measurement 1). "Open loop" = `tools/brain/replay
 | # | What | Gate | Effort |
 |---|---|---|---|
 | **0** | **Before step 1 (the user, the plan manager, the tracker's sessions):** tracker steps 5 and 6 with the additions above; the 30-minute reference recording, filed, with its kept replay; a kept replay of capture 2 (`20261126_202434_4#0`); the answers to the questions | each in the bank or the plan | - |
-| **1** | **The skeleton + the shot.** `brain/v4/`: situation, planner (ranks, channels, commitment, the log), motor (gestures from the 4 assassin captures, reaction defaults), Combat's shot only (D4: shoot, turn, DRY; no walking); `runtime/hunt_v4.py`; `serve` / `run --brain v4 --profile assassin`; platform marks with graph ids (F9 / F10, `--area`); our sent keys -> the tracker live and -> keys.jsonl; the dead-man release; today's potion reflex (HP 50 %, MP 10 %) kept as a **scaffold** until step 3 (question 1); tools `replay_brain.py`, `play_stats.py` (from `proto_play.py`), `scores.py`, `gestures.py` | **Tests:** the arbiter (a higher rank wins a channel; two channels run together; the margin and the minimum stay hold; an event ends a stay), the hit box against hand-made cases both facings, the motor deterministic with humanizing off, the dead-man release, keys.jsonl's format = the recorder's. **Open loop** on capture 1: at the user's 286 confirmed casts the shot rule says shoot or turn-and-shoot on >= 90 %; every case it does not, listed with a picture sheet. **Live** (Ant Tunnel IV, platform mode, node 16 marked, standing): 5 minutes - shots with a reaction from a mob in the box (the events) >= 90 %, 0 shots at a remembered-only mob, 0 keys down for more than 3 s but walk keys, no death; the brain's ms p50 <= 0.5, p90 <= 1.5 | xhigh |
-| **2** | **Combat movement and where next** (D5): inside a node, jump-shots, the shooting distance drawn per approach, stay-or-leave, the two-step look-ahead, routes with the drawn way across, off-area fight-back and leash, wait | **Open loop:** the constants fitted on capture 1, then graded on capture 2 and the reference: the first choice = the user's next node >= the nearest-node rule on each, and >= 50 %; the way across (on edges with two close ways) = the user's at least as often as "always the fastest", reported per edge. **Live:** the distance to the nearest mob in front at our shots, p10 / p50 / p90 reported beside the user's (39 / 139 / 344 px). **Sim** (tests, Ant Tunnel IV's graph, fake mobs respawning on spawn points): no target off the area but fight-back; back on the area within leash + route + 15 s after forced drops; no `stuck`. **Live:** 10 minutes in the user's area (question 4) - EXP an hour >= 75 % of the user's reference; visits' length and "ended empty" share reported beside the user's (4.8 s, 36 of 51); jumps and shots a minute reported; 0 `stuck`, 0 deaths | xhigh |
-| **3** | **Potions** (D6): the goal replaces the scaffold | **Open loop:** the drawn lines' p10 / p50 / p90 within 0.05 of the user's HP and MP shares at their presses (the reference). **Live** 15 minutes: the HP share at our HP presses p50 within 0.07 of the user's; never under 0.10 with a potion left; MP likewise; a HUD step after >= 80 % of presses; shots a minute >= 95 % of step 2's (the item channel costs no shot); the scaffold gone from the code | high |
-| **4** | **Buffs** (D7) | **Live** 15 minutes: Haste and Claw Booster each up >= 97 % of the time; every cast confirmed by its MP / HP step; presses per cast within the user's 1-5; the time left at a recast inside the user's range (from the reference, with the lengths from step 6); EXP an hour >= 95 % of step 3's | high |
-| **5** | **Loot** (D8) | **Replay:** the live drop tracker = its kept-replay rows on capture 1 on >= 99.5 % (PLAN-tracker 4a's port check). **Live** 15 minutes: of the drops of mobs we killed inside the area, taken before 130 s >= 90 %; loot taps a minute within 0.8 x / 1.2 x the user's two captures' range (35-50); EXP an hour >= 95 % of step 4's; the "cannot take" rule shown in the sim | high |
-| **6** | **The long run and the style** (D9): reaction delays fitted from the reference (stimulus -> key gaps, "a node cleared" among them), the shot just after our kill (D4: measured; split only if the footage shows it), the gesture library rebuilt from all assassin captures, the where-next constants and the way-across weights re-checked; the reference's 5-minute windows read for a drift over the half hour (fatigue: reported only - D12) | **Live** 60 minutes in the user's area (the user watches the start and the end): no stop but by potions or the user; 0 deaths; **EXP an hour >= 90 % of the user's reference** with the players in view within 0.5 of the reference's mean; in each 5-minute window, shots, jumps, loot taps and potions a minute, the activity shares, the jump -> shot gap and the key holds inside the band of the reference's 5-minute windows (p10-p90) on >= 80 % of windows; the brain's ms. Then the user's look: 2 minutes of the run beside 2 minutes of theirs | high |
+| **1** | **The skeleton + the Potion goal** (the user, 2026-11-28: potions first, no scaffold). `brain/v4/`: situation, planner (ranks, channels, commitment, the log), motor (gestures from the assassin captures, reaction defaults), the Potion goal (D6: HP and MP, the drawn lines, the critical rank at 0.28, the HUD-step wait); `runtime/hunt_v4.py`; `serve` / `run --brain v4 --profile assassin`; platform marks with graph ids (F9 / F10, `--area`); our sent keys -> the tracker live and -> keys.jsonl; the dead-man release; tools `replay_brain.py`, `play_stats.py` (from `proto_play.py`), `scores.py`, `gestures.py` | **Tests:** the arbiter (a higher rank wins a channel; two channels run together; the margin and the minimum stay hold; an event ends a stay), the potion lines drawn per episode, the critical rank, the HUD-step wait and the second press, the motor deterministic with humanizing off, the dead-man release, keys.jsonl's format = the recorder's. **Open loop** on capture 1 and the reference: the drawn HP and MP lines' p10 / p50 / p90 within 0.05 of the user's shares at their presses (the HP rows above 0.28 only, if question 10's point stands). **Live** (Ant Tunnel IV, node 16, standing, not attacking: the mobs' hits drain HP): 5 minutes - a HUD step after >= 80 % of HP presses, HP never under 0.10 with a potion left, the HP share at our presses reported beside the user's, 0 keys down for more than 3 s, no death; the brain's ms p50 <= 0.5, p90 <= 1.5 | xhigh |
+| **2** | **The shot** (D4: shoot, turn, DRY, the jump-shot chord; no walking) | **Tests:** the hit box and the punch zone against hand-made cases, both facings. **Open loop** on capture 1: at the user's 286 confirmed casts the shot rule says shoot or turn-and-shoot on >= 90 %; every case it does not, listed with a picture sheet. **Live** (Ant Tunnel IV, node 16, standing): 10 minutes - shots with a reaction from a mob in the box (the events) >= 90 %, 0 shots at a remembered-only mob, 0 keys down for more than 3 s but walk keys, no death; the MP share at our MP presses reported beside the user's; shots a minute while a potion is pressed = without (the item channel costs no shot); the brain's ms | xhigh |
+| **3** | **Combat movement and where next** (D5): inside a node, jump-shots, the shooting distance drawn per approach, stay-or-leave, the two-step look-ahead, routes with the drawn way across, off-area fight-back and leash, wait | **Open loop:** the constants fitted on capture 1, then graded on capture 2 and the reference: the first choice = the user's next node >= the nearest-node rule on each, and >= 50 %; the way across (on edges with two close ways) = the user's at least as often as "always the fastest", reported per edge. **Live:** the distance to the nearest mob in front at our shots, p10 / p50 / p90 reported beside the user's (39 / 139 / 344 px). **Sim** (tests, Ant Tunnel IV's graph, fake mobs respawning on spawn points): no target off the area but fight-back; back on the area within leash + route + 15 s after forced drops; no `stuck`. **Live:** 10 minutes in the user's cluster (answer 4) - EXP an hour reported beside the user's reference, with the players in view (answer 8: no EXP line yet); visits' length and "ended empty" share reported beside the user's (4.8 s, 36 of 51); jumps and shots a minute reported; 0 `stuck`, 0 deaths | xhigh |
+| **4** | **Buffs** (D7) | **Live** 15 minutes: Haste and Claw Booster each up >= 97 % of the time; every cast confirmed by its MP / HP step; presses per cast within the user's 1-5; the time left at a recast inside the user's range (from the reference, with the lengths from tracker step 6); the potion rows of step 1 hold (the HP share at our presses p50 within 0.07 of the user's); EXP an hour reported beside step 3's, with the players in view | high |
+| **5** | **Loot** (D8) | **Replay:** the live drop tracker = its kept-replay rows on capture 1 on >= 99.5 % (PLAN-tracker 4a's port check). **Live** 15 minutes: of the drops of mobs we killed inside the area, taken before 130 s >= 90 %; loot taps a minute within 0.8 x / 1.2 x the user's two captures' range (35-50); EXP an hour reported beside step 4's, with the players in view | high |
+| **6** | **The long run and the style** (D9): reaction delays fitted from the reference (stimulus -> key gaps, "a node cleared" among them), the shot just after our kill (D4: measured; split only if the footage shows it), the gesture library rebuilt from all assassin captures, the where-next constants and the way-across weights re-checked; the reference's 5-minute windows read for a drift over the half hour (fatigue: reported only - D12) | **Live** 60 minutes in the user's area (the user watches the start and the end): no stop but by potions or the user; 0 deaths; **EXP an hour reported beside the user's reference**, with the players in view (answer 8: the user sets the line once steps 3-5 have measured it); in each 5-minute window, shots, jumps, loot taps and potions a minute, the activity shares, the jump -> shot gap and the key holds inside the band of the reference's 5-minute windows (p10-p90) on >= 80 % of windows; the brain's ms. Then the user's look: 2 minutes of the run beside 2 minutes of theirs | high |
 | **7** | **The switch:** v4 the default of `run` / `serve`; `world.py` and the looks only it needs, `brain_v2.py`, `v2/`, `v3/` removed or kept as the user says (question 9); `tools/perc/replay/gate.py` and the bench re-based in that commit; CLAUDE.md's code map | pytest green; the bench not slower than the baseline; the user's live check: 5 minutes as step 6's first 5 | high |
 
-Steps 3, 4 and 5 touch different goals and could run beside each other in their own worktrees, but each needs the
+Steps 4 and 5 touch different goals and could run beside each other in their own worktrees, but each needs the
 game for its live gate: one live run at a time (stop rule 8). The plan manager decides the order with the user.
 
 ## Stop rules
@@ -406,9 +411,8 @@ game for its live gate: one live run at a time (stop rule 8). The plan manager d
 ---
 
 ## Questions for the user
-1. **Potions in step 1.** "Combat only" cannot run long without them: the user's MP covers ~62 casts (~1.7 minutes at
-   37 casts a minute) and HP ~4 minutes of hits. Recommendation: step 1 keeps today's potion reflex (HP 50 %, MP 10 %)
-   as a scaffold that step 3 removes. Or: the Potion goal first, combat second.
+1. **Potions in step 1 - ANSWERED (the user, 2026-11-28): "potion goal first".** Step 1 builds the skeleton with the
+   Potion goal (no scaffold); the shot is step 2, movement step 3.
 2. **The jump-shot - ANSWERED (the user, 2026-11-28):** "when a mob is close, using attack / luck7 without jump results
    in a low damage melee hit, jump shotting guarantees full damage at any range." So the jump-shot is Combat's
    **default shot** (D4); a grounded shot is only a style share, and only with no mob inside 65 px.
@@ -416,18 +420,22 @@ game for its live gate: one live run at a time (stop rule 8). The plan manager d
    Claw Booster 1 (its length from Skill/410.img or measured; meowdb gives levels 9 and 20 only). "Soon all of this
    will be available in a config file (tracker branch pending)": the class profile of PLAN-tracker step 6 holds it;
    this plan reads it from there and keeps no copy.
-4. **The area for the tests:** your cluster on Ant Tunnel IV (nodes 477, 468, 16, 235, 231, 194, maybe 330 and 89 -
-   the picture in measurement 1), or all of the map (the default) from the start?
-5. **Similar or optimal.** When the where-next score finds a better route than your rotation, which wins?
-   Recommendation: EXP an hour decides *where and when*; *how* (the gestures, the jump-shots, the loot taps, the
-   potion lines) copies you.
-6. **A full inventory:** when a drop stays under us after several loot taps - keep farming without looting that kind,
-   or stop?
-7. **Out of stars:** stop the hunt (recommended), or switch to something else?
-8. **The EXP target:** step 6's 90 % of your EXP an hour (at a similar crowd) - right, higher, or lower?
+4. **The area for the tests - ANSWERED (the user, 2026-11-28): "ant tunnel clusters"** - the user's cluster on Ant
+   Tunnel IV (nodes 477, 468, 16, 235, 231, 194, 330, 89: measurement 1's picture), marked in platform mode.
+5. **Similar or optimal - ANSWERED (the user, 2026-11-28): agreed** - EXP an hour decides *where and when*; *how*
+   (the gestures, the jump-shots, the loot taps, the potion lines) copies the user.
+6. **A full inventory - ANSWERED (the user, 2026-11-28): "ignore inventory concerns for now, keep looting"** (D8, D12).
+7. **Out of stars - ANSWERED (the user, 2026-11-28): stop the hunt** (D11). Later: "stop the hunt in a safe spot" (D12).
+8. **The EXP target - ANSWERED (the user, 2026-11-28):** "EXP is very fickle and changing, especially when other
+   players are involved, lets wait on the number for the gate to have measurements." Every EXP row is reported (with
+   the players in view), not a gate; the user sets a line once steps 3-5 have measured it.
 9. **At the switch (step 7):** may brain v2 / v3 (the warrior's) be deleted, the warrior coming back later as a class
-   profile on this brain, or must they stay runnable?
-10. **The critical HP line** (rank 3, above any drawn line): 0.15 of max HP? Your lowest in the capture was 0.11.
+   profile on this brain, or must they stay runnable? **Open.**
+10. **The critical HP line - ANSWERED (the user, 2026-11-28): 0.28 of max HP.** **To confirm:** under 0.28 the press
+    is rank 3, so the drawn line (the user's presses: p10 0.13, p50 0.29, p90 0.47) only acts above 0.28 - about
+    half of the user's own HP presses came lower (that is where the "realistic" spread lives). Either 0.28 stands and
+    the drawn line is drawn from the user's presses above 0.28 (the bot drinks earlier and more evenly than the user),
+    or 0.28 is the *drinking* line's floor and the critical line sits lower (the user's lowest HP was 0.11).
 
 ## Footage asked of the user
 - **The reference:** 30 minutes of assassin farming on Ant Tunnel IV in your usual area, solo (no party), chat
@@ -437,30 +445,30 @@ game for its live gate: one live run at a time (stop rule 8). The plan manager d
 
 ## Session prompts (ready to paste; Opus; each ends with the `handoff` skill)
 ```text
-Brain, step 1 (the skeleton + the shot). Needs PLAN-tracker steps 5 and 6 with the additions of PLAN-brain.md
-("What the tracker must add first") and the user's answers 1, 3, 4. Read PLAN-brain.md - Words, measurements 1-2,
-D1-D4, D9-D11, step 1, the stop rules - docs/state_model.md, .claude/rules/brain.md, brain/v2/combat.py's doc
-(the game's rules for a swing), runtime/keys.py and runtime/hunt_v2.py, tools/brain/proto_play.py. Branch brain-build
-off tracker-build (a worktree if another session uses the main folder). Build maplebrain/brain/v4/ (situation.py,
-planner.py, combat.py with the shot only, motor.py), runtime/hunt_v4.py, `--brain v4 --profile assassin` for serve /
-run, platform marks on graph ids, our sent keys to the tracker and to keys.jsonl, the dead-man release, the potion
-scaffold; tools/brain/replay_brain.py, play_stats.py, scores.py, gestures.py. Tests first. Then the gate in its
-order: tests, open loop on 20261126_200826_2#0, the live 5 minutes with the user watching. Numbers into the plan
-under "Step 1"; a gate missed: stop.
+Brain, step 1 (the skeleton + the Potion goal). Needs PLAN-tracker steps 5 and 6 with the additions of PLAN-brain.md
+("What the tracker must add first"), the user's answers 1, 3, 4, 10 (and question 10's point confirmed). Read
+PLAN-brain.md - Words, measurement 1, D1-D3, D6, D9-D11, step 1, the stop rules - docs/state_model.md,
+.claude/rules/brain.md, runtime/keys.py and runtime/hunt_v2.py, tools/brain/proto_play.py. Branch brain-build off
+tracker-build (a worktree if another session uses the main folder). Build maplebrain/brain/v4/ (situation.py,
+planner.py, potion.py, motor.py), runtime/hunt_v4.py, `--brain v4 --profile assassin` for serve / run, platform marks
+on graph ids, our sent keys to the tracker and to keys.jsonl, the dead-man release; tools/brain/replay_brain.py,
+play_stats.py, scores.py, gestures.py. Tests first. Then the gate in its order: tests, open loop on
+20261126_200826_2#0 and the reference, the live 5 minutes (standing, not attacking) with the user watching. Numbers
+into the plan under "Step 1"; a gate missed: stop.
 ```
 ```text
-Brain, step 2 (combat movement and where next). Needs step 1, the kept replays of 20261126_202434_4#0 and the
-reference, the user's answers 2, 4, 5. Read PLAN-brain.md - measurement 3, D5, step 2, the stop rules - and
+Brain, step 2 (the shot). Needs step 1. Read PLAN-brain.md - measurement 2, D4, D9, step 2, the stop rules - and
+brain/v2/combat.py's doc (the game's rules for a swing). Branch brain-build. Build brain/v4/combat.py with the shot
+only (shoot, turn, DRY, the jump-shot chord, the punch zone). Tests first, then the open loop on 20261126_200826_2#0,
+then the live 10 minutes with the user watching. Numbers into the plan under "Step 2"; a gate missed: stop.
+```
+```text
+Brain, step 3 (combat movement and where next). Needs step 2, the kept replays of 20261126_202434_4#0 and the
+reference, the user's answers 2, 4, 5. Read PLAN-brain.md - measurement 3, D5, step 3, the stop rules - and
 tools/brain/proto_where.py (the reference rule), brain/travel.py, brain/moves.py, brain/v3/goals.py (HuntArea's
 leash), tests/test_v3_area.py (the sim). Branch brain-build. Fit lam and tau, and the way-across weights, on
 20261126_200826_2#0 only, then grade on the other captures. The shooting distance is drawn per approach (D5). Build the movement proposals in brain/v4/combat.py and brain/v4/where.py, the sim test, then
-the live 10 minutes. Numbers into the plan under "Step 2"; a gate missed: stop.
-```
-```text
-Brain, step 3 (potions). Read PLAN-brain.md - D6, step 3, the stop rules - and measurement 1's potion rows; the
-reference recording's presses (play_stats.py). Branch brain-build. Build brain/v4/potion.py (HP and MP, the drawn
-lines, the critical rank, the HUD-step wait), remove the scaffold, extend the style profile. Open loop, then the
-live 15 minutes. Numbers into the plan under "Step 3"; a gate missed: stop.
+the live 10 minutes. Numbers into the plan under "Step 3"; a gate missed: stop.
 ```
 ```text
 Brain, step 4 (buffs). Needs PLAN-tracker step 6's buff lengths from Skill/410.img. Read PLAN-brain.md - D7, step 4,
@@ -469,7 +477,7 @@ cast's step). The live 15 minutes. Numbers into the plan under "Step 4"; a gate 
 ```
 ```text
 Brain, step 5 (loot). Read PLAN-brain.md - D8, step 5, the stop rules - and track/drops.py's docstring (PLAN-tracker
-4a). Branch brain-build. Build brain/v4/loot.py (taps under us, detours in lulls, "cannot take"); check the live drop
+4a). Branch brain-build. Build brain/v4/loot.py (taps under us, detours in lulls; no inventory rule: answer 6); check the live drop
 tracker against its kept-replay rows first. The live 15 minutes. Numbers into the plan under "Step 5"; a gate missed:
 stop.
 ```
