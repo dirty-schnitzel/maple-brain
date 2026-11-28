@@ -4891,3 +4891,46 @@ Open items shortened to pointers (the plan holds them):
   attack. A track's taught HP rising > 3 points flags an id error (29 times, 21 at a fair switch: step 5); a death a
   living pose takes back can land on the wrong mob (Line 1 frames 5764-5776); 3 overlapped deaths may be one body
   under two ids (step 5's corpse-track row).
+
+
+## 2026-11-28 - tracker step 5 built, its gate missed; HANDOFF's replaced paragraphs (moved from HANDOFF.md)
+The step's numbers and the user's four decisions: PLAN-tracker.md "Step 5, 2026-11-28" (commit 6886b0d).
+
+## START HERE (2026-11-28): `PLAN-tracker.md` - steps 1-4b, 5a, 6, 6b, 7 DONE; next step 5 (events)
+
+| 4 | **PLAN-tracker.md's steps, one executor session each** (branch `tracker-build` off `dev`, after `tracker-plan` is merged into `dev`): 1 label sets by eye, 2 the graph and placement, 3 mobs in shadow, 4a drops, 4b other players and us, 5a the HP meter (added by the user 2026-11-26), 5 events, 6 the facts registry + profile + Skill.img, 7 the hotkey reader, 8 the stored tables, 9 the switch (the brain reads the new state, `world.py` goes). Steps 1, 2 and 7 could run beside each other, 4a beside 4b, 5 / 6 / 8 in pairs (the plan's table) - the user decides. Beside it, at any time: the viewer (PLAN-livemap.md Session 1: use `dev`). No engine session | Opus (effort per step: 1 medium, 2 high, 3 xhigh, 4a / 4b high, 5 xhigh, 6-8 medium, 9 high) | **Steps 1-4b, 5a, 6 and 7 DONE** (each in its plan section; the plan's top block sums them up). **Step 6b (the weapon and the swing, added by the user 2026-11-28; e14a191, the plan's "Step 6b, 2026-11-28"): BUILT** - the profile names its weapon (`Mithril Pole Arm` = 1442004 in Classic World: v83's 1442001 is "Iron Ball" here; `Meba` = 1472007, attackSpeed 3) -> `assets/mcw/weapons.json`; Reach and the registry take the attack speed from it; a running Booster from Skill.img; JenkinsJob's swing 0.90 s unchanged. Its check (casts by the MP step, which jitters ~0.3 s) missed the 17 ms gate; the means sit within ~10-20 ms of the rule, so **the user (2026-11-28): "close enough, lets go by the numbers" - 6b DONE**, the rule used as built (held Power Strike's ~40 ms early recast and Claw Booster's 1 tier observed vs 2 in the files: noted, not pursued). **Next: step 5** (events, xhigh; the multi-hit footage is DONE; its prompt carries the user's changes of 2026-11-28; it gives `track/measure.py` its `cast` / `mob_hit` / `mob_died` events), **then 8** (the stored tables, medium: needs 5). Step 5's session puts question 8 (EXP in the kill rule) to the user before it builds | `PLAN-tracker.md`, "Session prompts" |
+
+  placement (`track/graph.py`), the hotkey reader (`perception/slots.py` + `track/us.py`'s slots; pictures by
+  `tools/cwdata/export_slots.ps1` -> `assets build`), in the Perceiver's shadow the mobs (`track/mobs.py`, `kinds.py`,
+  `evidence.py`, `state.py`), spawn points (`spawns.py`), us and other players (`us.py`, `players.py`), the HP meter
+  (`perception/meters.py` -> FrameFacts v8 `meters` -> the mob record's `hp`, `hp_t`), and from the kept replay only
+  the drops (`drops.py`); the facts registry, the profiles and the measurers (`facts.py`, `../profile.py`,
+  `measure.py`; the weapon by name from `assets/mcw/weapons.json`); each graded by `tools/perc/track/replay_*.py`. **Found:** the HP meter shows only over a mob
+  we hit, 0.27-0.72 s after our `q`, 30 px over its pose frame's body box (one rule for every kind), its lost part red
+  fading to black in 2 s; mobs move at 2 x the v83 rule's speed (noted in `docs/game_rules.md` C1); the
+  fit makes false sightings from slivers of players at the screen's edge; the truth (`oracle.py`) swaps two
+  mobs of a kind at crossings (457 of the prototype's 1,022 "id changes"), so the plan's gates use a fair count.
+
+- **Step 6:** hits per kill (56 / 5) comes from a stand-in for step 5's events; the bank's farming label still counts
+  only the attack and the plain attack (`Keys().swing_keys`), not `w` / `e`.
+
+- **The bot speed in a worktree:** `tools/perf/bench.py` and pytest's `bot speed` line run the fit only where
+  `assets/scene` exists (not in git): in a worktree without it the tick is ~3.7 ms instead of ~14.5 ms (found by
+  step 7, 2026-11-24). Measure speed in the main folder or with `assets/scene` linked (proposed for CLAUDE.md
+  "Measuring"; not yet agreed by the user).
+
+- **Found by step 5a, for step 5:** a taught HP rising > 3 points flags an id error; a death a living pose takes back
+  can land on the wrong mob; overlapped deaths may be one body (PLAN-tracker "Step 5a, close"; HISTORY 2026-11-28).
+
+- **`tracker-build`** (2026-11-24, off `dev` at 8f00b8e): PLAN-tracker's steps; **the main folder is on it** (step 6b,
+  e14a191, pushed); `dev` merged in (steps 2, 7); a step beside another works in a worktree on
+  `tracker-build-<step>`, merged back. Deletable: `tracker-build-drops` + `.claude/worktrees/drops` (merged 11-25),
+  `.claude/worktrees/slots` (an empty leftover), `tracker-build-facts` + `.claude/worktrees/facts` (step 6, merged
+  11-28; its `runs` is a junction to the main folder's: remove the junction first, never by a recursive delete). The
+  main folder's untracked `profiles/yoav.toml` (a per-player draft, replaced in content by `JenkinsJob.toml` /
+  `Beeperz.toml`) and `PLAN-mouse-logger.md` are another session's: their owner decides.
+
+- **`PLAN-tracker.md` question 8** (EXP in the kill rule), put to the user by step 5's session (questions 1-7 are
+  answered and written into the plan).
+
+- **Its footage** ("Footage asked of the user"): welcome - a map with flying mobs, an Ant Tunnel map.
