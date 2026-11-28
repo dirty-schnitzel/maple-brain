@@ -1,6 +1,7 @@
 # PLAN-motor: the execution layer - humanized input
 
-**Status: PROPOSED 2026-11-28** by the utility-brain plan session (branch `utility-plan`, worktree
+**Status: APPROVED 2026-11-29 (the user: questions 1-3 "yes yes yes"; `motor-build` starts from the current
+`tracker-build`, rebased onto a33531f). Proposed 2026-11-28** by the utility-brain plan session (branch `utility-plan`, worktree
 `.claude/worktrees/utility-plan`, off `tracker-build` at 79e1d02). Nothing is built in `maplebrain/`. It is one of two
 plans written together: this one is the body (how keys are pressed), `PLAN-utility.md` is the brain (which keys, when).
 The measurements and prototypes are in `tools/brain/` (`keys_anatomy.py`, `keydriver_timing.py`,
@@ -244,6 +245,9 @@ buff casts are checked live inside PLAN-utility's steps (they need drops, damage
 6. One live run at a time; nothing presses keys while the user records or plays.
 
 ## Questions for the user
+**Answered 2026-11-29: all three "yes"** - the 7.5 ms grid, the clock as its own elevated process, the presses that do
+nothing kept at the user's rate.
+
 1. **The 7.5 ms report grid: should the bot's keys sit on it too?** Recommended: yes. It is what your keyboard does
    to your own presses, the period is read from your recordings into the style file, and 0 switches it off. It
    changes when a key is sent by at most 7.5 ms, never which keys or how long.

@@ -1,8 +1,10 @@
 # PLAN-utility: the brain - a two-tier utility AI for an assassin's farming loop
 
-**Status: PROPOSED 2026-11-28; 2026-11-29: the stronger-mob capture `20261127_235920_1#2` taken into account (the
+**Status: APPROVED 2026-11-29 (the user: "utility plan is the following plan after tracking, all ai and learning
+options are postponed until it is functional"); the answers: "Questions for the user" - question 2 (rest) stays open
+until the reference recording is analysed. Proposed 2026-11-28; 2026-11-29: the stronger-mob capture `20261127_235920_1#2` taken into account (the
 user: "slightly stronger mobs when compared to ant tunnel, about 2-3 hits" - measurement 6, B5, B6, step 2's gate)** by the utility-brain plan session (branch `utility-plan`, worktree
-`.claude/worktrees/utility-plan`, off `tracker-build` at 79e1d02). Nothing is built in `maplebrain/`. Written with
+`.claude/worktrees/utility-plan`, off `tracker-build` at 79e1d02; rebased onto a33531f 2026-11-29). Nothing is built in `maplebrain/`. Written with
 `PLAN-motor.md` (the execution layer: how keys are pressed); this file is the brain (which keys, when). The
 measurements and prototypes are in `tools/brain/`; their outputs are in `F:\dev\maple-corpus\work\utility-plan\`.
 **It is a fresh design, with `PLAN-brain.md` (branch `brain-plan`, PROPOSED 2026-11-27, never OK'd) as its reference**:
@@ -277,8 +279,11 @@ it).
   measured in step 4 from your picks; H5 of docs/game_rules.md gives a 32 px box); *sweep* to the nearest group of
   drops on our own floor; nothing on another node - you never went for one there.
 - **Gain** = the sum of the drops' worth; a drop's worth is stored in seconds (how long you will spend for it) and
-  turned into EXP by rho; fitted in step 4 so that taken / not taken matches yours (58 %), by distance and age, one
-  number a class (no class preference showed). **Time** = the walk + presses x 0.172 s (3.9 presses a drop).
+  turned into EXP by rho; fitted in step 4 so that taken / not taken matches yours by distance and age, one
+  number a class (no class preference showed). **The taken share is under the dial** (the user, 2026-11-29,
+  question 3: "dial also if possible start at 72% drops"): the worths are fitted to your 58 %, then scaled so that
+  likeness 1 takes **72 %** of our kills' drops (the starting point; the scale is a style-file number); L = 0 takes
+  none (drops earn no EXP). **Time** = the walk + presses x 0.172 s (3.9 presses a drop).
 - No urge: with mobs in the box a shot is worth more than a tap; when the platform is cleared the hop's time makes
   the drops on it the better option first. That order - shoot, loot, hop - is yours (measurement 3).
 - Drops last 130 s; a full inventory is not detected (the user, 2026-11-28: "ignore inventory concerns for now").
@@ -286,16 +291,20 @@ it).
 ### B8. Potion (background)
 - **HP:** at each episode a line is drawn from the user's HP shares at their presses (p10 0.13, p50 0.29, p90 0.47);
   under it the urge is positive and grows as HP falls; under the critical line it is urgent (the Motor plays the tap
-  at once, hand rules aside). After the press its HUD step is awaited (0.6 s); none: one more press after a varied gap.
+  at once, hand rules aside). **The critical line is 0.28** (the user, 2026-11-29, question 6: "0.28, but dial
+  also"): under 0.28 the potion always wins; the drawn line acts above it and moves with the dial (L = 1: your
+  distribution above 0.28; L = 0: narrowed toward 0.28). After the press its HUD step is awaited (0.6 s); none: one more press after a varied gap.
 - **MP:** the same with the MP distribution (p50 0.17), and urgent when MP is under one cast. Two keys: the first
   with a count left, at the user's ratio.
 - It never takes the body: the tap is an overlay placed in its window of the flight (PLAN-motor E4).
 
 ### B9. Buff (foreground, short)
 One option a buff of the class profile: a buff cast (the key tapped until the cast's HUD step, at most the user's
-count, PLAN-motor's gesture). Its urge appears at the buff's **recast moment**: its end (cast seen + its length) + a
-lag drawn from the user's own lags (22 and 61 s late on capture 1; all captures in step 5), scaled by the likeness
-dial - at L = 0 the recast comes in the first lull of the buff's last 5 s. A second buff whose moment is within the
+count, PLAN-motor's gesture). Its urge appears at the buff's **recast moment**, **on or before its end** (the user,
+2026-11-29, question 5: "Recast on or before expiration (humanized)" - not the late recasts of the captures, 22 and
+61 s after the end): a lead drawn per cast from a humanized spread (the style file's; first guess 0-10 s before the
+end), the cast falling into the first lull from that moment; the urge turns urgent at the end itself, so it is never
+late by more than the cast in hand. Not under the dial. A second buff whose moment is within the
 pairing window gets the same moment (you cast both within a second). Time = the cast's 1.1 s: with a mob in the box
 a shot is worth more, so the cast falls into a lull, as yours do.
 
@@ -308,8 +317,9 @@ a shot is worth more, so the cast falls into a lull, as yours do.
 - Any HP loss ends a rest at once; never a stop with the head above a platform at a ladder's top (rules/brain.md).
 
 ### B11. The likeness dial
-`--likeness L` (the style file's default 1.0). It multiplies kappa (the habits), the buffs' lag and Rest's urge, and
-narrows every drawn spread toward its EXP-best end (the potion lines toward the lower safe line, the shooting
+`--likeness L` (the style file's default 1.0; the user, 2026-11-29, question 4: yes). It multiplies kappa (the
+habits), loot's taken share (B7) and Rest's urge, and narrows every drawn spread toward its EXP-best end (the potion
+lines toward the critical 0.28, the shooting
 distance toward the box's far end, the anticipation gaps toward their fast end). L = 1: the user. L = 0: the best
 EXP an hour this design can make with the same hands. Step 6 runs both and reports EXP an hour and the likeness score
 for each: the trade the project's second goal asks about.
@@ -372,11 +382,11 @@ reference" as above. EXP an hour is reported beside the user's with the other pl
 
 | # | What | Gate | Effort |
 |---|---|---|---|
-| **1** | **The skeleton and the Potion goal.** `situation.py`, `value.py` (rho), `tiers.py` (tier 1: scores, commitment, yield points, background; tier 2's choice rule; the decision log), `style.py`, `potion.py`; `runtime/hunt_utility.py` reading the tracker's state; `--brain utility`, `--likeness`; platform marks on graph node ids (F9 / F10, `--area`); `tools/brain/replay_brain.py`, `scores.py` | **Tests:** a goal changes only past the margin, after its stay, at a yield point; an urgent urge skips the first two; a background goal fires beside the foreground one; the choice rule is the highest with humanizing off and follows exp(u) over 10,000 draws with it on; the potion lines drawn per episode; the HUD-step wait and the second press; the log's schema. **Open loop** (capture 1): the drawn HP and MP lines' p10 / p50 / p90 within 0.05 of the user's shares at their presses. **Live** (Ant Tunnel IV, standing on node 16, not attacking, 5 minutes): a HUD step after at least 75 % of HP presses (the user's own 15 of 20), HP never under 0.10 with a potion left, the HP share at our presses reported beside the user's, 0 keys down longer than 3 s, no death; the brain's ms p50 <= 0.5, p90 <= 1.5 | xhigh |
+| **1** | **The skeleton and the Potion goal.** `situation.py`, `value.py` (rho), `tiers.py` (tier 1: scores, commitment, yield points, background; tier 2's choice rule; the decision log), `style.py`, `potion.py`; `runtime/hunt_utility.py` reading the tracker's state; `--brain utility`, `--likeness`; platform marks on graph node ids (F9 / F10, `--area`); `tools/brain/replay_brain.py`, `scores.py` | **Tests:** a goal changes only past the margin, after its stay, at a yield point; an urgent urge skips the first two; a background goal fires beside the foreground one; the choice rule is the highest with humanizing off and follows exp(u) over 10,000 draws with it on; the potion lines drawn per episode; the HUD-step wait and the second press; the log's schema. **Open loop** (capture 1): the drawn MP line's p10 / p50 / p90 within 0.05 of the user's shares at their presses; the drawn HP line's within 0.05 of the user's HP presses above 0.28 (the critical line, question 6), and every user press under 0.28 one the critical rule makes too. **Live** (Ant Tunnel IV, standing on node 16, not attacking, 5 minutes): a HUD step after at least 75 % of HP presses (the user's own 15 of 20), HP never under 0.10 with a potion left, the HP share at our presses reported beside the user's, 0 keys down longer than 3 s, no death; the brain's ms p50 <= 0.5, p90 <= 1.5 | xhigh |
 | **2** | **Combat: the shot, on one platform** (B6's three shots and the approach; the side; the rhythm by anchors; the expectations of B12; `tests/arena.py`) | **Tests:** the box and the punch zone on both sides; no moving jump off the floor's end; nothing re-planned in the air; at most one turn a target. **Open loop** (fitted on capture 1, graded on capture 3 - and on capture 2 when its kept replay exists): the side = the user's on >= 83 % of casts with a mob in the box on capture 1 and >= 90 % on capture 3 (the keep-the-side rule: 83.7 % and 92.3 %); a shot is offered on the user's side at >= 90 % of their casts that had a mob in the box in front; the kind (moving, in place, ground, held) = the user's more often than the best single answer on each capture ("always moving": 65 % on capture 1, 80 % on capture 2, 39 % on capture 3); the drawn shooting distance's p10 / p50 / p90 on capture 3 within 30 px of the user's 131 / 214 / 344. **Arena:** the steady rhythm 0.705 +- 0.03 s; no cast with no seen mob in the box beyond the habit's share. **Live** (one platform of the cluster, 10 minutes): casts with their MP step >= 95 %; casts a mob reacted to >= 72 % (the user's 191 of 265); the steady rhythm within 0.03 s of the user's 0.705; 0 ground shots with a mob within 65 px; the kinds' shares and kills a minute reported beside the user's; no death | xhigh |
 | **3** | **Combat: where** (hop with its ways, wait, the area, off the area and the leash; `travel.py` / `moves.py` through the Motor) | **Open loop** (fitted on capture 1, graded on capture 2 and the reference): the first choice = the user's next node at least as often as the nearest-node rule on each, and on >= 50 %. **Arena** (Ant Tunnel IV's graph): no target off the area but a mob in the box; back on the area within the leash + the route + 15 s after forced drops; 0 `stuck`; changes of goal and of platform a minute <= 1.5 x the user's. **Live** (the cluster, 10 minutes): EXP an hour beside the user's 64,363; the visits' length and the share ended empty beside the user's (4.8 s; 36 of 51); shooting / moving shares beside the user's (48 % / 36-41 %); 0 `stuck`, 0 deaths | xhigh |
-| **4** | **Loot** (the live drop tracker first; `loot.py`; the drop worths fitted) | **Replay:** the live drop tracker's records = the kept-replay run's on capture 1 on >= 99.5 % of drop-frames. **Open loop** (graded on a capture not fitted on): the goal, Combat or Loot at 10 Hz, = the user's more often than "always Combat" by >= 3 points (79.9 % on capture 1; the naive rule: 77.7 %); >= 70 % of the user's loot runs overlap one of ours. **Live** (15 minutes): drops taken a minute and the taken share of our kills' drops within 0.7-1.3 x the user's (12.8; 58 %); loot's share of the time 8-16 %; 0 loot presses while a swing runs; presses a drop and EXP an hour reported beside step 3's | high |
-| **5** | **Buff and Rest** (`buff.py`, `rest.py`; the lags and the rests' lengths from all captures) | **Tests:** a rest ends within one tick of an HP loss; none starts with a mob in the box; never at a ladder's top. **Live** (20 minutes, likeness 1): every buff cast confirmed by its HUD step with taps inside the user's range; the lag after a buff's end inside the user's range; each buff's share of the time up reported; rests at the rate the user decides (question 2), each on a rope or with no mob in the box; EXP an hour reported beside step 4's | high |
+| **4** | **Loot** (the live drop tracker first; `loot.py`; the drop worths fitted) | **Replay:** the live drop tracker's records = the kept-replay run's on capture 1 on >= 99.5 % of drop-frames. **Open loop** (graded on a capture not fitted on): the goal, Combat or Loot at 10 Hz, = the user's more often than "always Combat" by >= 3 points (79.9 % on capture 1; the naive rule: 77.7 %); >= 70 % of the user's loot runs overlap one of ours. **Live** (15 minutes): the taken share of our kills' drops within 0.7-1.3 x 72 % at likeness 1 (question 3; the user's own 58 % and 12.8 drops a minute reported beside it); loot's share of the time 8-16 %; 0 loot presses while a swing runs; presses a drop and EXP an hour reported beside step 3's | high |
+| **5** | **Buff and Rest** (`buff.py`, `rest.py`; the lags and the rests' lengths from all captures) | **Tests:** a rest ends within one tick of an HP loss; none starts with a mob in the box; never at a ladder's top. **Live** (20 minutes, likeness 1): every buff cast confirmed by its HUD step with taps inside the user's range; every recast at or before its buff's end (question 5), the leads' spread reported; each buff's share of the time up reported; rests at the rate the user decides (question 2), each on a rope or with no mob in the box; EXP an hour reported beside step 4's | high |
 | **6** | **The long run, the calibration, the dial:** reaction delays fitted from the events (a mob into the box -> the cast, a drop landing near -> the first loot press, a platform cleared -> the first key toward the next, HP under the line -> the potion); tau, kappa and the constants refitted on all captures but one; the reference's 5-minute windows read for a drift | **Live, 60 minutes at likeness 1** (the user watches the start and the end): no stop but by potions or the user; 0 deaths; in each 5-minute window casts, jumps, loot presses and potions a minute, the time shares and the kinds' shares inside the band of the reference's windows (p10-p90) on >= 80 % of windows; the keys' likeness as PLAN-motor M2's gate; EXP an hour beside the user's. **Then 15 minutes at likeness 0:** EXP an hour and the likeness score, both runs in one table. Then the user's look: 2 minutes of the run beside 2 minutes of theirs | high |
 | **7** | **The switch:** `--brain utility` and `--motor new` the defaults; `world.py` and what only it needs, brain v2 / v3 and `runtime/keys.py` removed or kept as the user says (question 7); `tools/perc/replay/gate.py` and the bench re-based in that commit; CLAUDE.md's code map | pytest green; the bench not slower than the baseline; the user's live check: 5 minutes as step 6's first 5 | high |
 
@@ -411,6 +421,14 @@ live gate, one at a time. PLAN-motor M2 runs beside step 1.
 | Kept | the tracker's state read directly (step 9 replaced); potions as a goal with drawn lines; the Lie Detector and focus outside; class and style profiles; where next two platforms ahead; the legs held in the air; the drawn shooting distance; the area and the leash; open-loop checks; its stop rules; its answers 1-8 and 10 | | |
 
 ## Questions for the user
+**Answered 2026-11-29** (the user's words in quotes; what they change is written into B7-B11 and steps 1, 4, 5):
+1 "yes". 2 open: "will answer later after 30 mins ant iv footage analysis" (the reference recording; step 5 waits for
+it, steps 1-4 do not). 3 "dial also if possible start at 72% drops" (B7). 4 "yes" (B11). 5 "Recast on or before
+expiration (humanized)" (B9). 6 "0.28, but dial also": 0.28 is the critical line, the drawn line above it under the
+dial (B8); the other answers to PLAN-brain.md carried over. 7 "deleted": brain v2 / v3 and the old KeyDriver go at
+step 7. 8 "Yes": Keen Eyes 15 in `profiles/Beeperz.toml`. Build branches start from the current `tracker-build`.
+
+The questions as asked:
 1. **One foreground goal at a time, potions beside it: is that the hierarchy you meant?** Recommended: yes - it is
    what the footage shows, and it keeps the log to one named activity at a time.
 2. **Rest for the assassin.** Your assassin captures hold no pause of 2 s. Recommended: the spearman's pattern - a
