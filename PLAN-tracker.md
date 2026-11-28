@@ -2634,7 +2634,10 @@ casts by MP step, held casts, hits, deaths; (5) nothing of 5a's Part 2 (the mete
 swing is the rule from the profile's weapon (step 6b: `us.swing_s` / `us.stance_ms`; its check on the `swing`
 recording is a report, the user took the rule as close enough): the row "the swing length measured live within 0.03
 s of 0.85 / 0.87" is gone, the cast finder uses the rule's swing per skill - a held key may recast up to ~40 ms
-sooner (Power Strike, "Step 6b, 2026-11-28" finding 2), so confirm casts by the MP step, not by the swing alone; (7)
+sooner (Power Strike, "Step 6b, 2026-11-28" finding 2), so confirm casts by the MP step, not by the swing alone -
+the MP step says THAT a cast happened and which skill (its exact cost), never WHEN: it trails the press by 0.15-0.24
+s and jitters ~0.3 s, so a cast's time and its hit window start at the key-down (or the hold's rhythm), and the MP
+step only has to fall inside a window that wide; two casts in one HUD repaint = twice the cost, counted as two; (7)
 step 6b is DONE; the keys come from the profiles (`profiles/*.toml`) - JenkinsJob's plain attack was `c` until
 the user moved it to `space` on 2026-11-28 (the 30-minute capture: `c`; the multi-hit one presses no plain attack:
 w 380, q 173, e 83); Slash Blast's level 19 (the user) gives `w`'s MP cost.
