@@ -2554,8 +2554,8 @@ casts by MP step, held casts, hits, deaths; (5) nothing of 5a's Part 2 (the mete
 swing is the rule from the profile's weapon (step 6b, checked once on the `swing` recording): the row "the swing
 length measured live within 0.03 s of 0.85 / 0.87" is gone, the cast finder uses the rule's swing per skill; (7)
 needs step 6b DONE; the keys come from the profiles (`profiles/*.toml`) - JenkinsJob's plain attack was `c` until
-the user moved it to `space` on 2026-11-28 (every capture graded here is older: `c`); Slash Blast's level 19 (the
-user) gives `w`'s MP cost.
+the user moved it to `space` on 2026-11-28 (the 30-minute capture: `c`; the multi-hit one presses no plain attack:
+w 380, q 173, e 83); Slash Blast's level 19 (the user) gives `w`'s MP cost.
 The user's answers (2026-11-26),
 write them under step 5 first: question 8 = (a) - EXP is out of the live rule and is the offline grader on solo
 captures; solo only, parties later ("in party exp comes from all sources and it will be more complicated to
