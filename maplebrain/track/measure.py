@@ -1,6 +1,8 @@
 """The dynamic values measured live (PLAN-tracker.md design 9, step 6; docs/state_model.md section 6): our walk,
-climb and jump from our own motion, the swing length from the gaps between casts, what a potion gives from the
-HUD's steps, each mob kind's speed against the files', hits per kill. Every estimate goes into the facts registry
+climb and jump from our own motion, what a potion gives from the HUD's steps, each mob kind's speed against the
+files', hits per kill. NOT the swing length: since step 6b it is the rule's (the weapon's attack speed from the
+files, track/facts.py `us.swing_s` / `us.stance_ms`), checked once on a held-key recording
+(tools/perc/track/replay_swing.py); the gaps between casts are still kept here (`gaps`), for the tools only. Every estimate goes into the facts registry
 (track/facts.py `measured`: the rule's number stays beside it) once it has enough cases, and again when it moved by
 more than 1 % - each time a `fact` event. The reference: tools/model/self_measure.py and PLAN-tracker measurements
 4 and 6; graded on a capture by tools/perc/track/replay_facts.py.
@@ -14,10 +16,9 @@ PLAN-tracker step 9.
   climb    |dy| / dt over WINDOW_S on a rope with up or down held throughout; the plateau alike.
   jump     from a jump key-down while standing to the next stand at the take-off height (a level hop): the apex
            above the take-off (the median), the sideways speed (the plateau).
-  swing    a CAST = a skill key's key-down with no swing running, confirmed by the MP step of that skill's cost
-           (PLAN-tracker measurement 6); the swing length = the SWING_KTH shortest gap between two casts' key-downs
-           of the attack skill (a press during a swing does nothing: the next cast starts when the swing ends).
-           Step 5's `cast` events replace this module's own cast finder (`on_cast`).
+  casts    a CAST = a skill key's key-down with no swing running, confirmed by the MP step of that skill's cost
+           (PLAN-tracker measurement 6); `gaps` = the gaps between two casts' key-downs of the attack skill (not a
+           fact). Step 5's `cast` events replace this module's own cast finder (`on_cast`).
   potions  the largest step of HP (an `hp` item) or MP (`mp`) POTION_S after the item key's key-down; the value
            = the most frequent one.
 `MobSpeed.update(t, mobs)` per frame with the tracker's mob records: per kind the median speed over WINDOW_S of
@@ -34,14 +35,13 @@ STAND, ROPE = PLACES.index("stand"), PLACES.index("rope")
 WINDOW_S = 0.25                 # one speed sample (tools/model/self_measure.py: 15 frames at 60 a second)
 PLATEAU = 0.9                   # the plateau: samples at least this x their 90th percentile
 KEEP = 2000                     # samples kept per value (the newest: a value that changes is followed)
-MIN_N = {"walk": 20, "climb": 10, "jump": 5, "swing": 10, "potion": 3, "mob": 100, "hits": 5}
+MIN_N = {"walk": 20, "climb": 10, "jump": 5, "potion": 3, "mob": 100, "hits": 5}
 MOVED = 0.01                    # a new estimate is a fact when it differs from the last by more than this share
 MOVED_MOB = 0.03                # ... a mob kind's speed factor (its median wanders 1.98-2.02 on 30 windows)
 MOVED_HITS = 0.1                # ... hits per kill (a mean of small counts)
 CAST_STEP_S = 0.30              # the MP step shows at most this long after the cast's key-down (seen 0.04-0.26)
 BUSY = 0.995                    # x the rule's shortest swing stance (the prototype's BUSY: 0.84 of a stab's 0.844 s)
 SWING_GAP_MAX = 1.3             # a longer gap between two casts is a pause, not a swing
-SWING_KTH = 3                   # the shortest gaps are the swing: the third shortest (one wrong pair cannot set it)
 POTION_S = (0.25, 0.75)         # a potion's step after its key-down (seen 0.46-0.51 s)
 LEVEL_HOP = 3.0                 # px: landed at the take-off height
 HOP_MIN = 20.0                  # px: an apex under this is not a jump
@@ -84,12 +84,6 @@ class _Value:
         return None if e is None else round(e, self.nd)
 
 
-def _kth(k):
-    def est(v):
-        return float(np.sort(np.asarray(v, float))[min(k, len(v)) - 1]) if len(v) else None
-    return est
-
-
 def _median(v):
     return float(np.median(np.asarray(v, float))) if len(v) else None
 
@@ -114,8 +108,6 @@ class SelfMeasure:
         self.apex = V("us.jump_apex", "px", "the median apex of level hops (track/measure.py)", MIN_N["jump"], _median)
         self.jump_vx = V("us.jump_vx", "px/s", "the top plateau of level hops' sideways speed (track/measure.py)",
                          MIN_N["jump"])
-        self.swing = V("us.swing_s", "s", f"the {SWING_KTH}rd shortest gap between two casts' key-downs of the attack "
-                       "skill (track/measure.py)", MIN_N["swing"], _kth(SWING_KTH), 3)
         roles = profile.roles()
         self.jump_key = roles.get("jump")
         self.attack_key = roles.get("attack")
@@ -132,6 +124,7 @@ class SelfMeasure:
         rule = facts.get("us.swing_min_s")
         self.busy = BUSY * rule if rule else None       # a key-down this soon after an attack cast is inside its swing
         self._attack_t = None                           # the last attack cast's key-down
+        self.gaps = []                                  # (gap, sure) between two attack casts: for the tools, no fact
         self.swing_sure = []                            # the gaps between two casts of ONE key-down each
         self.casts = []                                 # (key-down t, key) of the casts found, for the tool
         self._run = None                                # walk: (t0, x0, node, key)
@@ -157,7 +150,7 @@ class SelfMeasure:
             if sure and last[1]:
                 self.swing_sure.append(t - last[0])
             if self.busy is not None or (sure and last[1]):
-                self.swing.add(t - last[0], t)
+                self.gaps.append(t - last[0])
 
     def _mp_step(self, t, d):
         """An MP step of exactly a skill's cost = a cast of it. Its key-down (the prototype's rule, proto_events.py
@@ -259,7 +252,7 @@ class SelfMeasure:
         self._prev = (t, p.x)
 
     def report(self) -> dict:
-        out = {v.name: (v.value(), v.n) for v in (self.walk, self.climb, self.apex, self.jump_vx, self.swing)}
+        out = {v.name: (v.value(), v.n) for v in (self.walk, self.climb, self.apex, self.jump_vx)}
         out.update({v.name: (v.value(), v.n) for v in self.potion.values()})
         return out
 

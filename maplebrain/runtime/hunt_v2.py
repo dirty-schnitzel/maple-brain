@@ -42,7 +42,7 @@ def hunt_v2(rig, rec, t0: float, until, area=None) -> str:
     exp = ExpMeter()
     first_mob = next(iter(sorted(rig.kit.mobs)), None)
     s0, m0 = brain.reach.vs(first_mob)
-    say(f"brain v2 (combat): weapon {cfg.combat.weapon} (attack speed {brain.reach.attack_speed}, swing "
+    say(f"brain v2 (combat): weapon {brain.reach.weapon} (attack speed {brain.reach.attack_speed}, swing "
         f"{brain.reach.swing_s:.2f} s), sure reach {s0.lo:.0f}..{s0.hi:.0f} px in front "
         f"(maybe {m0.lo:.0f}..{m0.hi:.0f}), attack {cfg.keys.attack} / plain {cfg.keys.basic_attack}")
     driver = KeyDriver(kb.send, kb.focused, hz, cfg.humanize).start()

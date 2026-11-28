@@ -165,10 +165,11 @@ def cmd_run(cap, character, fresh, tag):
     print(f"JUMP   apex {rep['us.jump_apex'][0]} px (the median of {rep['us.jump_apex'][1]} level hops: "
           f"{dist(sm.apex.v)}); sideways {rep['us.jump_vx'][0]} px/s (the plateau of {rep['us.jump_vx'][1]}: "
           f"{dist(sm.jump_vx.v)})")
-    sw = np.sort(np.array(sm.swing.v))
+    sw = np.sort(np.array(sm.gaps))
     n_cast = Counter(k for _, k in sm.casts)
-    print(f"SWING  {rep['us.swing_s'][0]} s = the 3rd shortest of {len(sw)} gaps <= 1.3 s between two '{sm.attack_key}' "
-          f"casts' key-downs; the shortest {np.round(sw[:8], 3).tolist()}; casts found {dict(n_cast)} (the plan's: "
+    print(f"SWING  the rule's {f['us.swing_s']} s (not measured since step 6b: replay_swing.py checks it); "
+          f"{len(sw)} gaps <= 1.3 s between two '{sm.attack_key}' "
+          f"casts' key-downs, the shortest {np.round(sw[:8], 3).tolist()}; casts found {dict(n_cast)} (the plan's: "
           f"q 500, e 78, w 10 - this module's cast finder is the stand-in for step 5's). In-swing presses left out by "
           f"the RULE's shortest stance x 0.995 = {sm.busy}; with nothing from the rule (two casts of one key-down "
           f"each): {len(sm.swing_sure)} gaps, the shortest {np.round(np.sort(sm.swing_sure)[:6], 3).tolist()}")

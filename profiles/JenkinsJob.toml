@@ -9,7 +9,7 @@ job = 130                               # Spearman (the client's job id: its ski
 speed = 100                             # the base value with the items only, no skills (the user, 2026-11-28)
 jump = 100
 tag = "../assets/self_tag_gray.npy"     # our own name tag's picture: perception finds US by it
-weapon = "poleArm"                      # assets/mcw/attacks.json's weapon type
+weapon = "Mithril Pole Arm"             # its name in Classic World (id 1442004, attackSpeed 8: assets/mcw/weapons.json)
 
 [[skill]]
 name = "Power Strike"

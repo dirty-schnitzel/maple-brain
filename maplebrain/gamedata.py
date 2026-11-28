@@ -14,7 +14,10 @@
     attacks.json                per weapon type (Character Afterimage): attack stance -> [ltx, lty, rbx, rby], the
                                 area a swing hits, relative to our feet, FACING LEFT (x < 0 = in front); brain-v2 reach.
                                 Also stance_ms (the body's attack stances, ms at speed 6), speeds (weapon type ->
-                                {attackSpeed: count}) and items (weapon id -> [type, attackSpeed]): swing lengths
+                                {attackSpeed: count}) and items (weapon id -> [type, attackSpeed]): swing lengths;
+                                stance_frames (each stance's frame delays: the swing rule works per frame)
+    weapons.json                every weapon by id: Classic World's name (String/Eqp.img), class, afterImage (its
+                                swing boxes' type), attackSpeed, attack - a profile names its weapon (profile.py)
     items/items.npz             what a drop shows (PLAN-loot.md): every DISTINCT item picture (info/iconRaw of every
                                 Etc / Use / Setup item and equip + the 16 meso frames), BGRA, packed (`load_items`)
     items/items.json            id -> name, kind, w, h, origin, `g` (its picture in items.npz), `same` (the picture
@@ -106,14 +109,56 @@ def build_swings(export: Path) -> dict:
         img = load_xml(p)
         stances |= {st for lvl in _int_keys(img) for st, v in img[lvl].items() if isinstance(v, dict) and "lt" in v}
     body = load_xml(body_p)
-    stance_ms = {st: sum(int(f.get("delay", 0)) for k, f in body[st].items() if k.isdigit() and isinstance(f, dict))
-                 for st in sorted(stances) if isinstance(body.get(st), dict)}
+    stance_frames = {st: [int(f.get("delay", 0)) for k, f in sorted(body[st].items(), key=lambda kv: int(kv[0]))
+                          if k.isdigit() and isinstance(f, dict)]
+                     for st in sorted(stances) if isinstance(body.get(st), dict)}
+    stance_ms = {st: sum(d) for st, d in stance_frames.items()}
     items, speeds = {}, {}
     for wid, w in json.loads(weap_p.read_text(encoding="utf-8-sig")).items():
         items[wid] = [w["afterImage"], int(w["attackSpeed"])]
         n = speeds.setdefault(w["afterImage"], {})
         n[str(w["attackSpeed"])] = n.get(str(w["attackSpeed"]), 0) + 1
-    return {"stance_ms": stance_ms, "speeds": speeds, "items": items}
+    return {"stance_ms": stance_ms, "stance_frames": stance_frames, "speeds": speeds, "items": items}
+
+
+# ------------------------------------------------------------------ weapons by name (PLAN-tracker.md step 6b)
+# The weapon's class = its id // 10000 (the client's convention; v83 HeavenClient Character/Inventory/Weapon.h). A
+# thrown or shot weapon has no swing box (its reach is the skill's); a Booster matches by the class's last two digits
+# (skills.json `weapon`: Claw Booster 47, Polearm Booster 44).
+WEAPON_CLASSES = {130: "sword1H", 131: "axe1H", 132: "mace1H", 133: "dagger", 137: "wand", 138: "staff",
+                  140: "sword2H", 141: "axe2H", 142: "mace2H", 143: "spear", 144: "polearm", 145: "bow",
+                  146: "crossbow", 147: "claw", 148: "knuckle", 149: "gun", 170: "cash"}
+RANGED = ("bow", "crossbow", "claw", "gun")
+
+
+def build_weapons(export: Path) -> dict:
+    """Character/weapons.json + String/Eqp.img.xml -> {"weapons": {id: {name (Classic World's own), class
+    (WEAPON_CLASSES), afterImage (attacks.json's weapon type: its swing boxes), attackSpeed (the tier, 2 fastest ..
+    9), attack (the plain attack's stance list number: 2 spear / polearm, 7 claw ...)}}, "unnamed": [ids]}. A
+    profile names its weapon; maplebrain/profile.py finds it here."""
+    export = Path(export)
+    weap_p, eqp_p = export / "Character" / "weapons.json", export / "String" / "Eqp.img.xml"
+    if not weap_p.exists() or not eqp_p.exists():
+        return {}
+    names = {}
+    for top in load_xml(eqp_p).values():                 # Eqp.img/<region>/<slot>/<id>/name
+        for sid, v in ((top or {}).get("Weapon") or {}).items():
+            if sid.isdigit() and isinstance(v, dict) and v.get("name"):
+                names[int(sid)] = v["name"]
+    out, unnamed = {}, []
+    for wid, w in json.loads(weap_p.read_text(encoding="utf-8-sig")).items():
+        i = int(wid)
+        if i not in names:
+            unnamed.append(i)
+        out[str(i)] = {"name": names.get(i), "class": WEAPON_CLASSES.get(i // 10000), "afterImage": w["afterImage"],
+                       "attackSpeed": int(w["attackSpeed"]), "attack": w.get("attack")}
+    return {"weapons": out, "unnamed": sorted(unnamed)}
+
+
+def load_weapons(root: Path | None = None) -> dict:
+    """{weapon id (text): its entry} from assets/mcw/weapons.json ({}: not built)."""
+    p = (Path(root) if root else ROOT) / "weapons.json"
+    return json.loads(p.read_text(encoding="utf-8"))["weapons"] if p.exists() else {}
 
 
 # ------------------------------------------------------------------ skills (PLAN-tracker.md step 6)
@@ -568,6 +613,14 @@ def build(export: Path = EXPORT, root: Path = ROOT, log=print) -> dict:
                                                                      if att["differs"] else ""))
     else:
         log("no Afterimage in the export (old export.ps1?): attacks.json not built - brain-v2 reach needs it")
+    wp = build_weapons(export)
+    if wp:
+        (new / "weapons.json").write_text(json.dumps(wp, indent=1, sort_keys=True, ensure_ascii=False),
+                                          encoding="utf-8")
+        man["weapons"] = {"weapons": len(wp["weapons"]), "unnamed": len(wp["unnamed"])}
+        log(f"weapons: {len(wp['weapons'])} ({len(wp['unnamed'])} without a name in String/Eqp.img)")
+    else:
+        log("no String/Eqp.img in the export (old export.ps1?): weapons.json not built - a profile's weapon needs it")
     if (export / "Item" / "items.json").exists():
         s = build_items(export, new / "items", log)
         man["items"] = {**{k: s[k] for k in ("ids", "linked", "pictures", "distinct", "cash", "searched")},

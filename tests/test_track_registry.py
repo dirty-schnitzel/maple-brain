@@ -133,14 +133,31 @@ def test_a_changed_jump_height_rebuilds_the_edges_on_the_worker():
     assert g.edges.cfg.walk_speed == 153.5 and g.edges.cfg.jump_height == 90.0
 
 
-def test_the_weapon_without_swing_boxes_is_said_so():
-    f = F.base()
-    F.add_profile(f, profile.load("Beeperz"))
-    assert f["us.weapon"] == "claw" and f["us.swing_s"] is None and "no weapon type" in f.fact("us.attack_speed").source
-    assert f["skill.Haste.numbers"]["indieSpeed"] == 10 and f["skill.Lucky Seven.numbers"]["mpCon"] == 16
+def test_the_weapon_from_its_name_and_a_thrown_weapon_has_no_swing_box():
     g = F.base()
     F.add_profile(g, profile.load("JenkinsJob"))
-    assert g["us.swing_s"] == 0.9 and g["us.swing_min_s"] == 0.8438 and g["us.attack_speed"] == 8
+    assert (g["us.weapon"], g["us.weapon_id"], g["us.weapon_class"], g["us.attack_speed"]) == \
+        ("Mithril Pole Arm", 1442004, "polearm", 8)
+    assert g["us.swing_s"] == 0.9 and g["us.swing_min_s"] == 0.8438 and g["us.reach"] == "attacks.json weapons.poleArm"
+    assert g["us.stance_ms"]["stabT1"] == [842, 870] and g["us.stance_ms"]["swingP1"] == [898, 900]
+    assert "weapons.json 1442004" in g.fact("us.attack_speed").source
+    f = F.base()
+    F.add_profile(f, profile.load("Beeperz"))
+    assert (f["us.weapon"], f["us.weapon_class"], f["us.attack_speed"], f["us.reach"]) == ("Meba", "claw", 3, None)
+    assert "throws or shoots" in f.fact("us.reach").source
+    assert f["us.stance_ms"]["swingO1"] == [648, 660]
+    assert f["skill.Haste.numbers"]["indieSpeed"] == 10 and f["skill.Lucky Seven.numbers"]["mpCon"] == 16
+
+
+def test_a_running_booster_is_a_fact_event():
+    f = F.base()
+    b = profile.load("Beeperz")
+    F.add_profile(f, b, t=1.0)
+    f.drain()
+    F.add_profile(f, b, t=2.0, active=("Claw Booster",))
+    ev = {e["name"]: (e["old"], e["new"]) for e in f.drain()}
+    assert ev["us.attack_speed"] == (3, 1) and ev["us.stance_ms"][1]["swingO1"] == [549, 570]
+    assert "Claw Booster lv 1 (-2, Skill.img)" in f.fact("us.attack_speed").source
 
 
 def test_the_hud_max_is_a_fact():
@@ -243,8 +260,9 @@ def test_swing_length_from_casts_and_a_press_inside_the_swing_is_no_cast():
             us.mp = [us.mp[0] + 3, 2400]                # recovery: not a cast
         sm.update(t, us, keys)
     assert len(sm.casts) == 40 and all(k == "q" for _, k in sm.casts)
-    assert f["us.swing_s"] == pytest.approx(0.87, abs=0.02)
-    assert f.fact("us.swing_s").rule == 0.9
+    assert min(sm.gaps) == pytest.approx(0.86, abs=0.02)
+    # step 6b: the swing is the rule's, never measured into the registry
+    assert f["us.swing_s"] == 0.9 and not f.fact("us.swing_s").source.startswith("measured")
 
 
 def test_a_potion_gives_its_most_frequent_step():

@@ -1981,6 +1981,71 @@ changed in the rebuild.
 - The gate needed the main folder's `runs\play` clips: `runs` in the worktree is a junction to the main folder's
   (not in git; the gate's cache files landed there, nothing else was written).
 
+### Step 6b, 2026-11-28: the weapon by name BUILT; the one check MISSED (the rule does not give the held-key rhythm; the Booster = 1 tier) - stopped, the user decides
+**Built** (branch `tracker-build`; tests green, each fails without its rule):
+- `tools/cwdata/export.ps1` exports `String/Eqp.img` and each weapon's `info/attack` (export: 80 s, 0 failed);
+  `gamedata.build_weapons` -> **`assets/mcw/weapons.json`** (223 weapons: Classic World's name, class = id // 10000,
+  afterImage, attackSpeed, attack; 1 without a name, 1392000); `attacks.json` gains `stance_frames` (each stance's
+  frame delays). `assets build`: maps and mobs "no changes" (no `assets scene` needed).
+- **The weapon by NAME** (`profile.py` `find_weapon`): JenkinsJob `"Mithril Pole Arm"` = **1442004** (polearm, poleArm,
+  attackSpeed 8); **v83's 1442001 is "Iron Ball" in Classic World** (also attackSpeed 8, reqLevel 15; 1442004 needs 30).
+  Beeperz `"Meba"` = 1472007 (claw, attackSpeed **3**, afterImage swordOL, attack 7). An unknown name is refused with the
+  nearest names; two weapons of one name are refused with both ids. The `weapon` TYPE field is gone.
+- `brain/reach.py`: `stance_ms` (THE RULE per frame, frame-exact or rounded up to 30 ms), the weapon type and
+  attackSpeed from the active profile (`resolve`; `usual_speed`'s guess deleted; another type with no
+  `--attack-speed` is refused); `config.Combat.weapon` / `attack_speed` = one run's override (None = the profile's).
+  JenkinsJob: poleArm, 8, `swing_s` 0.90 - as before (a test). `Reach.swing_s` keeps today's formula (longest stance
+  x (10 + tier) / 16) until the user decides below.
+- `profile.attack_speed_now(skills, active)`: the weapon's attackSpeed + a running Booster's `x` (a `buff` whose
+  skills.json `weapon` = the weapon's class number; Lucky Seven also names 47 but is no buff), held to 0..10.
+- The registry: `us.weapon` (the name), `us.weapon_id`, `us.weapon_class`, `us.weapon_type`, `us.attack_speed` (the
+  tier now, with its Booster in the source), `us.reach` (None for a claw / bow / crossbow / gun: the skill's reach),
+  `us.swing_s`, `us.swing_min_s`, **`us.stance_ms`** ({stance: [frame-exact, rounded]} at the tier now: a Booster's
+  cast is a `fact` event). `track/measure.py` no longer writes `us.swing_s` (its gaps stay in `gaps`, for the tools).
+- Tools: `tools/perc/track/replay_swing.py` (the check; numbers in `F:\dev\maple-corpus\work\track-plan\
+  step6b_swing.json`), `swing_sheet.py` (our pose at each cast). Kept replays (own folders): `work\20261128_201228_1#0\
+  s6b\` (2,968 frames), `work\20261128_201547_1#0\s6b\` (1,398 frames, `--self-tag` Beeperz; **the scene camera never
+  found The Murky Swamp II, 10003111: 1,398 of 1,398 frames without one** - the HUD and our tag read on every frame).
+
+**The check** (casts = MP steps of the skill's exact cost during the hold, a recovery tick in the same repaint
+allowed; JenkinsJob tier 8, Beeperz tier 3, with Claw Booster lv 1 the files say tier 1):
+
+| Hold | casts | gaps p10 / p50 / p90 s | mean over the hold | the rule ms [exact, rounded] | the median fits |
+|---|---|---|---|---|---|
+| q Power Strike, 13.07 s | 16 | 0.567 / **0.867** / 1.037 | **0.836** | stab 842 / 870, swing 898 / 900 | rounded **stab** only (3 ms) |
+| w Slash Blast, 11.49 s | 13 | 0.782 / **0.868** / 1.016 | **0.894** | the same | rounded **stab** only (2 ms) |
+| space = the plain attack (JenkinsJob), 9.65 s | - | NOT MEASURED: no MP, perception reads no pose of ours | | | |
+| space Lucky Seven, 9.32 s | 15 | 0.502 / **0.675** / 0.750 | **0.664** | 648 / 660 | rounded (15 ms) |
+| space Lucky Seven + Claw Booster (+ Haste), 8.00 s | 14 | 0.453 / **0.600** / 0.732 | **0.596** | tier 1: 549 / 570 | **NEITHER** (51 / 30 ms) |
+
+**Why it misses - three findings:**
+1. **One gap is not one swing to 17 ms.** The MP step is the server's answer, 0.15-0.24 s after the key-down and
+   jittering by ~0.3 s (gaps 0.45-1.12 s; pairs 0.468 / 0.465 after a late one). The median of 12-15 gaps moves by
+   ~50 ms; the gate's one frame cannot be met by any rule on these numbers. The mean over a whole hold ((last - first)
+   / (n - 1)) carries the jitter only at its two ends and is the steadier number - reported, not gated.
+2. **The held key's rhythm is not "the gap = the stance's length".** The pose sheets
+   (`work\20261128_201228_1#0\swing_sheet_q.png`, `swing_sheet_w.png`: our pose 0.1 / 0.3 / 0.5 / 0.7 s into each cast)
+   show **both skills mixing stabs and swings** (as MW says: 40 / 60). A mix at tier 8 lasts 876 ms on average
+   (frame-exact; 888 rounded). Slash Blast's mean 0.894 is near that (and near the swing's 898). Power Strike's
+   **0.836 is shorter than even its stab (842)**, and 16 casts in a 13.07 s hold allow at most 0.871 s a cast. So with
+   the key held, a new Power Strike starts before the old stance ends. How much earlier, and whether it depends on the
+   stance, these numbers cannot say.
+3. **Claw Booster lv 1 = 1 tier here, not the files' 2** ("by 2 stages"; meowdb: 2 at every level). Lucky Seven's mean
+   0.664 = tier 3 (648 / 660), with the Booster 0.596 = **tier 2** (599 / 600); tier 1 would be 549 / 570. 3 of the 4
+   readings (the median or the mean, exact or rounded) give 1 tier; the median frame-exact gives 2 only by calling the
+   unboosted hold tier 4 (699 ms), against the file's 3.
+
+**For the user to decide** (nothing of it is built):
+- (a) the gate's number: the mean over the hold instead of the median (then: Slash Blast and Lucky Seven fit both
+  variants, Power Strike fits neither as a mix of stances); or a recording that shows the cast itself (our pose)
+  instead of the server's MP step - perception has no pose reader of ours;
+- (b) Power Strike held: shorter than its stances - is this the game (a held skill re-casting early), or a known thing?
+  (a game question);
+- (c) the Booster: trust the file's 2 tiers or the footage's 1? A second recording (Claw Booster at a higher level, or
+  Polearm Booster when JenkinsJob has it) would settle whether the level matters;
+- (d) which variant `Reach.swing_s` and `us.swing_s` use once (a) is answered. Until then both stay today's formula
+  (the longest stance x (10 + tier) / 16); `us.stance_ms` carries both variants.
+
 ### Step 3b - spawn points as tracked things (added by the user, 2026-11-25; one executor session, measure then build)
 **The user, 2026-11-25:** "keeping track of the time since last spawn (on spawn point) is a valid tracking object. It
 would not be trying to add predictive abilities to the tracking behavior (my original rule), it is a part of

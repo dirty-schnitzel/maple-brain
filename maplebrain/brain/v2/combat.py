@@ -24,7 +24,7 @@ THE ATTACK LOGIC, END TO END (each step lives in the file named; keep this secti
 THE GAME'S RULES (measured live, runs/probe/sauna1, polearm; HANDOFF "attack per press", step 1)
     - an attack key-DOWN starts a swing if none is going on. A key-down during a swing is IGNORED (never queued). The
       swing ends Reach.swing_s after the key-down (the client's stance length x the weapon's attack speed; polearm
-      0.90 s, live 0.89-0.92; config Combat.attack_speed / --attack-speed for another weapon or a Booster).
+      0.90 s, live 0.89-0.92; the weapon and its attack speed are the profile's, --attack-speed for one run).
     - a held key swings again only through the keyboard's auto-repeat -> we never hold the attack key: we press.
     - any press length works (21 ms did). The hit lands ~0.5 s after the press; the death animation shows ~0.78 s
       after it (median, the user's kills: p10 0.62, p90 0.93) - mostly before the swing is over.

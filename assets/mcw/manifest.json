@@ -1,5 +1,5 @@
 {
- "built": "2026-11-28T14:27:50+00:00",
+ "built": "2026-11-28T18:37:50+00:00",
  "export": "C:\\Users\\Yoav\\dev\\cw-data\\export",
  "items": {
   "cash": 2688,
@@ -5600,5 +5600,9 @@
   "shared": 221,
   "skill_pictures": 300
  },
- "source": "Classic World client files, exported by tools/cwdata/export.ps1"
+ "source": "Classic World client files, exported by tools/cwdata/export.ps1",
+ "weapons": {
+  "unnamed": 1,
+  "weapons": 223
+ }
 }

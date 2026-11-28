@@ -13,8 +13,9 @@ Where the facts come from:
                           track/measure.py), the game's physics (Physics.img), the measured game rules the tracker
                           runs on (the mob speed factor 2.0, the drop's life, the bob, the fade-in ...)
   `add_profile(...)`      the character: keys -> skills / actions / items, each skill's level and its numbers at
-                          that level (assets/mcw/skills.json), the weapon type and its swing (attacks.json), our
-                          Speed / Jump = the base + the skills' bonuses
+                          that level (assets/mcw/skills.json), the weapon by its name (assets/mcw/weapons.json:
+                          id, class, attackSpeed; a running Booster's change) and its swing by the rule
+                          (attacks.json; step 6b: not measured live), our Speed / Jump = the base + the skills' bonuses
   `add_map(...)`          the map (bounds, spawn points, portals, town, the cloud flag) - the graph is built from the
                           same map.json
   track/kinds.kinds()     every mob kind of the map: speed (the files' x the measured factor), jump, fly, HP, level,
@@ -167,22 +168,29 @@ def _attacks(root) -> dict:
     return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
 
 
-def swing_rule(attacks: dict, weapon: str, attack_speed: int | None = None) -> tuple:
-    """(the rule's swing length in s, the attackSpeed used) for a weapon type: the longest swing stance's ms x
-    (10 + attackSpeed) / 16 (brain/reach.py); (None, None) for a type with no boxes (a thrown weapon)."""
+def swing_rule(attacks: dict, weapon: str, attack_speed: int) -> float | None:
+    """The rule's swing length in s for a weapon type at a tier: the longest plain stance's ms x (10 + attackSpeed) /
+    16 (brain/reach.py swing_s); None for a type attacks.json does not have."""
     from ..brain.reach import Reach
     if weapon not in (attacks.get("weapons") or {}):
-        return None, None
-    r = Reach(weapon, attacks=attacks, attack_speed=attack_speed)
-    return round(r.swing_s, 4), r.attack_speed
+        return None
+    return round(Reach(weapon, attacks=attacks, attack_speed=attack_speed).swing_s, 4)
 
 
 def swing_min_rule(attacks: dict, weapon: str, attack_speed: int) -> float:
     """The rule's SHORTEST swing stance of a weapon type (a polearm's stab: 750 ms x 18 / 16 = 0.844 s)."""
-    from ..brain.reach import FINISHERS
+    from ..brain.reach import plain_stances
     ms = attacks.get("stance_ms") or {}
-    names = [st for st in attacks["weapons"][weapon] if not st.endswith(FINISHERS) and not st.startswith("prone")]
-    return round(min(ms.get(st, 800) for st in names) * (10 + attack_speed) / 16 / 1000, 4)
+    return round(min(ms.get(st, 800) for st in plain_stances(attacks, weapon)) * (10 + attack_speed) / 16 / 1000, 4)
+
+
+def stance_rule(attacks: dict, weapon: str, tier: int) -> dict:
+    """{stance: [ms frame-exact, ms rounded up to 30]} of a weapon type's plain stances at a tier (brain/reach.py
+    stance_ms: the rule per frame, docs/game_rules.md F1)."""
+    from ..brain.reach import plain_stances, stance_ms
+    fr = attacks.get("stance_frames") or {}
+    return {st: [stance_ms(fr[st], tier), stance_ms(fr[st], tier, rounded=True)]
+            for st in plain_stances(attacks, weapon) if st in fr}
 
 
 def add_profile(f: Facts, prof, skills: dict | None = None, attacks: dict | None = None, t: float | None = None,
@@ -205,12 +213,22 @@ def add_profile(f: Facts, prof, skills: dict | None = None, attacks: dict | None
         f.put(name, v, "", src, t)
     for name in was - set(now):
         f.put(name, None, "", src + ": no longer in the file", t)
+    from ..gamedata import RANGED
+    wsrc = f"assets/mcw/weapons.json {prof.weapon_id} (found by its name, String/Eqp.img)"
     f.put("us.weapon", prof.weapon, "", src, t)
-    swing, aspd = swing_rule(attacks, prof.weapon)
-    f.put("us.attack_speed", aspd, "attackSpeed", f"attacks.json: the usual one of {prof.weapon}" if aspd is not None
-          else f"attacks.json has no weapon type {prof.weapon!r}", t)
-    f.put("us.reach", f"attacks.json weapons.{prof.weapon}" if aspd is not None else None, "boxes per stance",
-          "assets/mcw/attacks.json (Afterimage), read by brain/reach.py", t)
+    f.put("us.weapon_id", prof.weapon_id, "the client's item id", wsrc, t)
+    f.put("us.weapon_class", prof.weapon_class, "", wsrc + "; the class = id // 10000 (v83's Weapon.h)", t)
+    f.put("us.weapon_type", prof.weapon_type, "attacks.json weapon type", wsrc + " afterImage", t)
+    aspd, boost, unknown = prof.attack_speed_now(skills, active)
+    f.put("us.attack_speed", aspd, "attackSpeed tier", wsrc + f" attackSpeed {prof.attack_speed}"
+          + "".join(f" + {n} lv {lv} ({x:+d}, Skill.img)" for n, lv, x in boost)
+          + (f"; not added, level unknown: {', '.join(unknown)}" if unknown else ""), t)
+    typed = prof.weapon_type in (attacks.get("weapons") or {})
+    ranged = prof.weapon_class in RANGED
+    f.put("us.reach", f"attacks.json weapons.{prof.weapon_type}" if typed and not ranged else None,
+          "boxes per stance", "assets/mcw/attacks.json (Afterimage), read by brain/reach.py" if not ranged else
+          f"a {prof.weapon_class} throws or shoots: its reach is the skill's, not a swing box", t)
+    swing = swing_rule(attacks, prof.weapon_type, aspd) if typed else None
     f.put("us.job", prof.job, "the client's job id", src, t)
     if "us.level" not in f:
         f.put("us.level", None, "", "not read: perception's FrameFacts has no level (the HUD shows it)", t)
@@ -218,11 +236,13 @@ def add_profile(f: Facts, prof, skills: dict | None = None, attacks: dict | None
         if f"item.{i.key}.gives" not in f:
             f.put(f"item.{i.key}.gives", None, "points", "not measured yet (track/measure.py: the HUD step after "
                                                          "the key)", t)
-    f.put("us.swing_min_s", None if aspd is None else swing_min_rule(attacks, prof.weapon, aspd), "s",
+    f.put("us.swing_min_s", swing_min_rule(attacks, prof.weapon_type, aspd) if typed else None, "s",
           "the rule, the weapon's shortest stance: stance ms x (10 + attackSpeed) / 16 (brain/reach.py)", t)
-    if "us.swing_s" not in f or not f.fact("us.swing_s").source.startswith("measured"):
-        f.put("us.swing_s", swing, "s", "the rule: stance ms x (10 + attackSpeed) / 16 (brain/reach.py; not in v83: "
-              "game_rules.md F1)", t)
+    f.put("us.swing_s", swing, "s", "the rule: the longest stance's ms x (10 + attackSpeed) / 16 (brain/reach.py; "
+          "game_rules.md F1; not measured live - PLAN-tracker step 6b)", t)
+    f.put("us.stance_ms", stance_rule(attacks, prof.weapon_type, aspd) if typed else None,
+          "ms [frame-exact, rounded up to 30]", "the rule per frame at us.attack_speed (brain/reach.py stance_ms; "
+          "attacks.json stance_frames)", t)
     missing = prof.missing(skills)
     for s in prof.skills:
         d = prof.skill_data(s.name, skills)

@@ -7,7 +7,7 @@ job = 410                               # Assassin (its skills are Skill/000, 40
 speed = 100                             # the base value with the items only, no skills (the user, 2026-11-28)
 jump = 100
 tag = "Beeperz_tag.npy"                 # cut from the capture 20261126_200826_2#0 (tools/perc/track/meter_ranged.py tag)
-weapon = "claw"                         # a thrown weapon: not in assets/mcw/attacks.json (no swing box)
+weapon = "Meba"                         # its name in Classic World (the user, 2026-11-28; a claw, id 1472007, attackSpeed 3)
 
 [[skill]]
 name = "Lucky Seven"

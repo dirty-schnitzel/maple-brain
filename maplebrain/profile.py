@@ -7,7 +7,8 @@ profile; config.py itself keeps only the bot's own keys (F7-F12).
     [character]        name, job (the client's job id: 130 = Spearman, 410 = Assassin), speed, jump (the character's
                        BASE values with its items only, no skills: passive / active skills add on top from Skill.img,
                        `speed()` / `jump()` below), tag (our own name tag's picture, a path beside this file), weapon
-                       (attacks.json's weapon type)
+                       (the weapon's NAME as Classic World writes it, "Mithril Pole Arm": its id, class, swing boxes'
+                       type and attackSpeed come from assets/mcw/weapons.json - an unknown name is refused)
     [[skill]]          name, key (left out for a passive), level (a number, or "?" = not known yet), use (single /
                        area / mobility / buff; passive when it has no key), hold (a held key keeps casting)
     [[basic_action]]   name (attack = the plain attack, jump, loot ...), key
@@ -36,10 +37,32 @@ UNKNOWN = "?"
 SPEED_FIELDS = ("indieSpeed", "speed")
 JUMP_FIELDS = ("indieJump", "jump")
 SPEED_BY_ID = {1300001: "x"}
+TIERS = (0, 10)                         # the attack speed tier is held to this (meowdb section 4)
 
 
 class ProfileError(ValueError):
     pass
+
+
+def find_weapon(name: str, weapons: dict | None = None, where: str = "profile") -> tuple:
+    """(id, its weapons.json entry) of the weapon Classic World names `name`. Refused by name: unknown (the nearest
+    names given), two weapons of that name, or no weapons.json built."""
+    import difflib
+    if weapons is None:
+        from .gamedata import load_weapons
+        weapons = load_weapons()
+    if not weapons:
+        raise ProfileError(f"{where}: weapon {name!r}: assets/mcw/weapons.json is not built (tools/cwdata/export.ps1 "
+                           f"with String/Eqp.img, then `python -m maplebrain assets build`)")
+    hits = [(int(i), w) for i, w in weapons.items() if w.get("name") == name]
+    if len(hits) > 1:
+        raise ProfileError(f"{where}: weapon {name!r}: {len(hits)} weapons have that name "
+                           f"({', '.join(str(i) for i, _ in hits)}) - not one weapon")
+    if not hits:
+        near = difflib.get_close_matches(name, sorted({w["name"] for w in weapons.values() if w.get("name")}), 3)
+        raise ProfileError(f"{where}: weapon {name!r} is not a Classic World weapon name (assets/mcw/weapons.json)"
+                           + (f" - the nearest: {', '.join(repr(n) for n in near)}" if near else ""))
+    return hits[0]
 
 
 @dataclass(frozen=True)
@@ -71,11 +94,40 @@ class Profile:
     speed: int
     jump: int
     tag: str
-    weapon: str
+    weapon: str                         # its name, as in the file
     skills: tuple = ()
     basic_actions: tuple = ()
     items: tuple = ()
     path: Path | None = field(default=None, compare=False)
+    # the weapon as the client files have it (assets/mcw/weapons.json, found by the name)
+    weapon_id: int | None = None
+    weapon_class: str | None = None     # gamedata.WEAPON_CLASSES: polearm, claw ...
+    weapon_type: str | None = None      # its afterImage: attacks.json's swing boxes (poleArm; a claw's: swordOL)
+    attack_speed: int | None = None     # its attackSpeed, the tier with no Booster (2 fastest .. 9)
+
+    def attack_speed_now(self, skills: dict, active: tuple = ()) -> tuple:
+        """(the attack speed tier now, [(booster, level, its change)], [boosters running whose level is not known]):
+        the weapon's attackSpeed + the `x` of every Booster in `active` (the names of the buffs running): a `buff`
+        of this profile whose skills.json `weapon` is the weapon's class number (id // 10000 - 100: Claw Booster 47,
+        Polearm Booster 44; Lucky Seven also names 47, but it is no buff), from the files; held to 0..10."""
+        tier, parts, unknown = self.attack_speed, [], []
+        if tier is None:
+            return None, parts, unknown
+        cls = self.weapon_id // 10000 - 100
+        for s in self.skills:
+            if s.name not in active or s.use != "buff":
+                continue
+            d = self.skill_data(s.name, skills)
+            if d is None or d.get("weapon") != cls:
+                continue
+            if s.level is None:
+                unknown.append(s.name)
+                continue
+            x = (d["levels"].get(str(s.level)) or {}).get("x")
+            if x:
+                tier += int(x)
+                parts.append((s.name, s.level, int(x)))
+        return min(TIERS[1], max(TIERS[0], tier)), parts, unknown
 
     # ------------------------------------------------------------------ the roles config.Keys is filled from
     def roles(self) -> dict:
@@ -186,8 +238,9 @@ def _need(d: dict, k: str, where: str, kind=None):
     return v
 
 
-def parse(d: dict, path: Path | None = None) -> Profile:
-    """A profile from its parsed TOML. Refuses what it cannot read (a wrong `use`, one key bound twice), by name."""
+def parse(d: dict, path: Path | None = None, weapons: dict | None = None) -> Profile:
+    """A profile from its parsed TOML. Refuses what it cannot read (a wrong `use`, one key bound twice, a weapon name
+    the client files do not have), by name. `weapons`: assets/mcw/weapons.json's table (None: read)."""
     where = str(path or "profile")
     c = _need(d, "character", where, dict)
     skills, actions, items, keys = [], [], [], {}
@@ -220,9 +273,13 @@ def parse(d: dict, path: Path | None = None) -> Profile:
         name = _need(i, "name", where + " [[item]]", str)
         items.append(Item(None if name == UNKNOWN else name, bind(_need(i, "key", where, str), f"item {name!r}"),
                           _need(i, "use", where + f" item {name!r}", str)))
+    wname = _need(c, "weapon", where, str)
+    wid, w = find_weapon(wname, weapons, where)
     return Profile(_need(c, "name", where, str), _need(c, "job", where, int), _need(c, "speed", where, int),
-                   _need(c, "jump", where, int), _need(c, "tag", where, str), _need(c, "weapon", where, str),
-                   tuple(skills), tuple(actions), tuple(items), path)
+                   _need(c, "jump", where, int), _need(c, "tag", where, str), wname,
+                   tuple(skills), tuple(actions), tuple(items), path,
+                   weapon_id=wid, weapon_class=w.get("class"), weapon_type=w.get("afterImage"),
+                   attack_speed=int(w["attackSpeed"]))
 
 
 def path_of(name) -> Path:

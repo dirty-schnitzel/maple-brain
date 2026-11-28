@@ -1,5 +1,6 @@
 """maplebrain/profile.py (PLAN-tracker.md step 6, design 9): one TOML file per character; config.Keys' game keys
 come from the active one; a changed file is read again while running."""
+import dataclasses
 import os
 import re
 import shutil
@@ -103,7 +104,12 @@ def test_the_profiles_fields(tmp_path):
     real = profile.load("JenkinsJob")
     assert all(s.level is None or isinstance(s.level, int) for s in real.skills)    # the user's levels: any
     p = profile.load(_jenkins(tmp_path))
-    assert (p.name, p.job, p.speed, p.jump, p.weapon) == ("JenkinsJob", 130, 100, 100, "poleArm")
+    assert (p.name, p.job, p.speed, p.jump, p.weapon) == ("JenkinsJob", 130, 100, 100, "Mithril Pole Arm")
+    # the weapon by its Classic World name -> the id (v83's names give 1442001; CW's 1442001 is "Iron Ball")
+    assert (p.weapon_id, p.weapon_class, p.weapon_type, p.attack_speed) == (1442004, "polearm", "poleArm", 8)
+    b = profile.load("Beeperz")
+    assert (b.weapon, b.weapon_id, b.weapon_class, b.weapon_type, b.attack_speed) == \
+        ("Meba", 1472007, "claw", "swordOL", 3)
     assert [(s.name, s.key, s.level, s.use, s.hold) for s in p.skills[:3]] == \
         [("Power Strike", "q", 20, "single", True), ("Slash Blast", "w", None, "area", False),
          ("Rush", "e", 1, "mobility", False)]
@@ -134,7 +140,36 @@ def test_speed_and_jump_are_the_base_plus_the_skills_bonus_from_the_files(tmp_pa
     assert (v, parts, unknown) == (107, [("Polearm Mastery", 7, 7)], [])
 
 
-BASE = '[character]\nname = "X"\njob = 130\nspeed = 100\njump = 100\ntag = "x.npy"\nweapon = "poleArm"\n'
+def test_a_matching_booster_running_is_two_tiers_faster():
+    """The tier = the weapon's attackSpeed + a running Booster's `x` (Skill.img: -2 = "2 stages") when the Booster
+    is for this weapon's class; Lucky Seven names the claw too but is no buff."""
+    skills = load_skills()
+    b = profile.load("Beeperz")
+    assert b.attack_speed_now(skills) == (3, [], [])
+    assert b.attack_speed_now(skills, ("Claw Booster",)) == (1, [("Claw Booster", 1, -2)], [])
+    assert b.attack_speed_now(skills, ("Haste", "Lucky Seven"))[0] == 3
+    j = profile.load("JenkinsJob")
+    assert j.attack_speed_now(skills, ("Claw Booster",))[0] == 8            # not his: no such skill in his profile
+    jb = dataclasses.replace(j, skills=j.skills + (profile.Skill("Polearm Booster", "4", 1, "buff"),))
+    assert jb.attack_speed_now(skills, ("Polearm Booster",))[0] == 6
+    sb = dataclasses.replace(j, skills=j.skills + (profile.Skill("Spear Booster", "4", 1, "buff"),))
+    assert sb.attack_speed_now(skills, ("Spear Booster",))[0] == 8          # a spear's Booster on a polearm
+
+
+@pytest.mark.parametrize("name, says", [
+    ("poleArm", "not a Classic World weapon name"),                         # the old type field
+    ("Mithril Polearm", "the nearest: 'Mithril Pole Arm'"),
+])
+def test_a_wrong_weapon_name_is_refused_by_name(tmp_path, name, says):
+    p = tmp_path / "X.toml"
+    p.write_text(BASE.replace('"Mithril Pole Arm"', f'"{name}"'), encoding="utf-8")
+    with pytest.raises(ProfileError, match=says):
+        profile.load(p)
+    with pytest.raises(ProfileError, match="2 weapons have that name"):
+        profile.find_weapon("Twin", {"1": {"name": "Twin"}, "2": {"name": "Twin"}})
+
+
+BASE = '[character]\nname = "X"\njob = 130\nspeed = 100\njump = 100\ntag = "x.npy"\nweapon = "Mithril Pole Arm"\n'
 
 
 @pytest.mark.parametrize("more, says", [

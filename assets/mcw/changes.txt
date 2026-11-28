@@ -1,2 +1,2 @@
-assets/mcw rebuilt 2026-11-28T14:27:50+00:00 from C:\Users\Yoav\dev\cw-data\export: changes vs the previous build
-skills: first build
+assets/mcw rebuilt 2026-11-28T18:37:50+00:00 from C:\Users\Yoav\dev\cw-data\export: changes vs the previous build
+no changes

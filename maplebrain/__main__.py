@@ -15,6 +15,10 @@ CHARACTER_HELP = ("the character played: its profile profiles/NAME.toml gives th
                   "name tag perception finds us by (default: the environment variable MAPLE_CHARACTER, else "
                   "JenkinsJob)")
 KEY_HELP = " (default: the character's profile)"
+WEAPON_HELP = ("weapon type for the reach, this run only (poleArm, spear, ...; default: the profile's weapon's; another "
+               "type needs --attack-speed)")
+SPEED_HELP = ("the weapon's attackSpeed for this run, sets the swing length (default: the profile's weapon's, from "
+              "assets/mcw/weapons.json; a Booster takes 2 off)")
 VIDEO_HELP = ("every frame into a lossless video in the run folder (frames_0000.mkv ..., ~0.2-0.7 GB a minute) "
               "instead of frame files; with --frames-png the PNG files are written too")
 
@@ -32,9 +36,8 @@ def main(argv=None) -> int:
     r.add_argument("--hp-stop", type=float, default=0.45)
     r.add_argument("--map", type=int, default=None, help="Classic World map id (42 = Snail Hunting Ground III); "
                    "default: recognised from the minimap at the start")
-    r.add_argument("--weapon", default=Combat.weapon, help="weapon type for the reach (poleArm, spear, ...)")
-    r.add_argument("--attack-speed", type=int, default=None, help="the weapon's attackSpeed, sets the swing "
-                   "length (default: the usual one for the type in the client data; a Booster takes 2 off)")
+    r.add_argument("--weapon", default=Combat.weapon, help=WEAPON_HELP)
+    r.add_argument("--attack-speed", type=int, default=None, help=SPEED_HELP)
     r.add_argument("--no-focus", action="store_true", help="don't bring the game to front; wait for you to")
     r.add_argument("--frames-every", type=int, default=3, help="save every Nth frame (1 = all, for tracker tests)")
     r.add_argument("--frames-png", action="store_true", help="save the frames lossless (PNG, ~1.1 MB each) instead "
@@ -49,9 +52,8 @@ def main(argv=None) -> int:
     v.add_argument("--jump", default=None, help="the jump key" + KEY_HELP)
     v.add_argument("--hp-stop", type=float, default=0.45)
     v.add_argument("--map", type=int, default=None, help="fix the map; default: recognised from the minimap on every start")
-    v.add_argument("--weapon", default=Combat.weapon, help="weapon type for the reach (poleArm, spear, ...)")
-    v.add_argument("--attack-speed", type=int, default=None, help="the weapon's attackSpeed, sets the swing "
-                   "length (default: the usual one for the type in the client data; a Booster takes 2 off)")
+    v.add_argument("--weapon", default=Combat.weapon, help=WEAPON_HELP)
+    v.add_argument("--attack-speed", type=int, default=None, help=SPEED_HELP)
     v.add_argument("--start-key", default=Keys.start)
     v.add_argument("--stop-key", default=Keys.stop)
     v.add_argument("--frames", action="store_true", help="also save every 3rd frame (~50 MB per 10 min)")
@@ -172,8 +174,8 @@ def main(argv=None) -> int:
         cfg.combat.weapon, cfg.combat.attack_speed = a.weapon, a.attack_speed
         from .brain.reach import Reach
         try:
-            Reach(a.weapon)
-        except KeyError as e:
+            Reach(a.weapon, attack_speed=a.attack_speed)
+        except (KeyError, ValueError) as e:
             ap.error(str(e))
         if a.cmd == "run":
             return run(a.out, a.seconds, cfg, focus=not a.no_focus, frames_every=a.frames_every,
