@@ -2624,14 +2624,15 @@ w 11.49 s, space 9.65 s = the plain attack - the user moved it from c to space, 
 "Meba". Make each capture's kept replay first (dump.py; Beeperz's with its own tag, `--self-tag`; own folders).
 Build: (1) String/Eqp.img added to tools/cwdata/export.ps1 (DOTNET_ReadyToRun=0, WzMapleVersion.BMS), exported,
 `assets build` -> the item names in assets/mcw; (2) the profile's `[character] weapon` = the weapon's NAME
-(JenkinsJob "Mithril Pole Arm"; Beeperz the name the user gives, else "?") -> the id (Classic World's names; report
+(JenkinsJob "Mithril Pole Arm"; Beeperz "Meba") -> the id (Classic World's names; report
 it against v83's 1442001) -> type and attackSpeed from weapons.json; the type field goes; an unknown name is refused
 by name; (3) brain/reach.py and the registry take the attack speed from the profile (config.Combat.attack_speed and
 usual_speed's guess replaced; `--attack-speed` still overrides one run); a matching Booster running = 2 tiers faster
 (Skill.img); (4) measure.py no longer measures the swing as a source. Tests: JenkinsJob's swing and reach exactly as
 today (attackSpeed 8: the same numbers - each fails without its rule); a Booster's 2 tiers; a wrong weapon name refused.
-Then the ONE check, the `swing` recording: per held skill (q, w, c on JenkinsJob; space without / with Claw Booster,
-c on Beeperz) the casts (by the MP step; `c` by our pose if reliable, else "not measured"), the gaps' p10 / p50 / p90
+Then the ONE check, the `swing` recording: per held skill (q, w and space = the plain attack on JenkinsJob; space =
+Lucky Seven without / with Claw Booster on Beeperz) the casts (by the MP step; the plain attack costs no MP: by our
+pose if reliable, else "not measured"), the gaps' p10 / p50 / p90
 against the rule frame-exact and rounded up to 30 ms. Gate: each MP skill's median within 17 ms (one frame) of one of
 the two - name which, the same for every skill; the Booster's change = 2 tiers; neither fits: stop with the numbers.
 Write the result into docs/game_rules.md (the swing's length: observed) and under "Step 6b" in the plan; the whole
