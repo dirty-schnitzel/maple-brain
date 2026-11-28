@@ -572,6 +572,7 @@ in `tools/perc/track/` are the reference: port their rules and constants, do not
 | **5a** | **The HP meter** (added by the user 2026-11-26, BEFORE step 5; "Step 5a" below): `perception/` finds the HP meters Classic World draws over mobs WE hit and reads each one's green share; the mob tracker ties each meter to its track; the mob record gets `hp` | first, measured from the recordings only: the meter's picture, its place above the mob across mob sizes (against the sprite box and `mob.json`'s `head` point), when it appears after our hit and goes at the death, whether it ever shows on a mob we did not hit, several meters, two mobs close; a label set L9 by eye (100 meters: its mob, its fill %; 10 % twice, blind, >= 95 % agree); then: meters found on >= 99 % of L9's frames, tied to the right mob >= 99 %, the fill within 3 % of the eye's; 0 meters on a mob we did not hit (the kept replay against our hit windows); ms p50 <= 0.1, **more than 1 ms added a frame: stop and discuss** (the user) | 6, 8 |
 | **5** | **Events** (`track/events.py`; needs 3-4 and 5a): design 8, with the meter | 30-minute capture, from the kept replay and its keys: casts 500 / 78 / 10 (q / e / w) within 1 %; every HUD step has a cause; "by us" by chance <= 1 % (windows moved in time); a death's credit `ours` / `shared` / `theirs` / `unknown` against EXP on solo captures (the offline grader, question 8): an `ours` death with no whole EXP step <= 1 %, whole-EXP kills missed <= 2 %, a partial EXP step matched by a `shared` death (reported); L4 >= 95 %; the swing length measured live within 0.03 s of 0.85 / 0.87; corpse tracks: no second death or new mob from a dead body; overlaps: hits and deaths of two mobs overlapping, reported | 6 |
 | **6** | **Facts, the profile, Skill.img** (`track/facts.py`, `gamedata.py`, the profile file; `kinds.py` reads the registry): design 9 | every fact of state_model.md 5 is in the registry with its source; a profile edit is read without a restart and gives a `fact` event (a test); measured live on the 30-minute capture: walk 152-157 px/s, climb 121-127, the swing 0.85-0.87 s, potions +150 / +198, each kind's speed factor 1.95-2.05, hits per kill; a changed jump height rebuilds the edges on the worker (a test) | 5, 8 |
+| **6b** | **The weapon and the swing** (added by the user 2026-11-28, BEFORE step 5; "Step 6b" below): the profile names the weapon, the files give its attack speed, the swing = the rule; checked once on the user's held-key recording, then trusted | the weapon's name -> its id -> attackSpeed from Classic World's own files (JenkinsJob: 8); today's `Keys` and swing for JenkinsJob unchanged (a test); on the `swing` recording, each held skill's gaps between casts: the median within one frame (17 ms) of the rule frame-exact OR rounded up to 30 ms - which one, reported; the Booster = 2 tiers faster (Lucky Seven) | - |
 | **7** | **The hotkey reader** (`perception/slots.py`, FrameFacts `slots`, the picture pack built by `assets build`; tracked in `us`): design 7, measurement 8 | the self-test: 0 wrong apart from pictures that are identical under the label or digits; the 30-minute capture, every frame: all 8 keys exact on >= 99.99 % of frames, 79 of 79 steps both ways, 0 misreads; the 43 captures: an unreadable cell only in a map change's fade or under a window, each stretch listed; L7: 100 % of frames right where the bar is readable or a reading is held, never a wrong item (the user, 2026-11-24; was "100 of 100"); the new footage (`20261124_093410_1#0`): a skill on a key read, an amount 0 read, a tooltip over a slot "unreadable" or read right, never a wrong item (no window over the bar in it: skipped by the user; the covered-cell case is the 43 captures' fades and "something over the bar"); ms <= 0.02 a frame on average, <= 1 for a full read | 1, 2 (its speed line alone) |
 | **8** | **The stored tables** (`state.py`'s writer and reader; the recorder and the hunt write them; a converter from the kept replay) | the 30-minute capture: <= 60 MB an hour raw, <= 12 packed (prototype 48 / 9); written and read back equal; a file without a newer column still reads (a test); <= 0.05 ms a frame | 6 |
 | **9** | **The switch** (the brain reads the state through one adapter; `world.py`, its tests and the looks it alone needs go; `gate.py` and the bench re-based in that commit; the viewer of PLAN-livemap reads the state) | pytest green; the bench not slower than the baseline; **the user's live check:** a 3-minute hunt on Line 1 - kills counted by the events within 2 of the brain's ledger, no swing at a mob that is only remembered | - (the game) |
@@ -1556,6 +1557,30 @@ and their three tests gone); `replay_players.py` keeps try 4's grading (`unsure`
 as its piece's width), L1 us 95.05 % (the rope key rule). Left for step 9: a cheaper body CALL (the tags' index built on
 the GPU), if the frame needs it.
 
+### Step 6b - the weapon and the swing (added by the user, 2026-11-28; one executor session; BEFORE step 5)
+**The user, 2026-11-28:** the swing should come from the data, not be measured each time: "determine weapon attack
+speed from file: weapon ... + skills (like claw/polearm booster) I think these are the only 2 factors that affect
+attack speed"; "if it's just a one time sanity I can record myself pressing attack continuously and we won't have to
+recalculate each time ... let's just use the attack_speed + modifiers and trust the data (if it checks out of
+course)"; "let's go by weapon name under character then, easier than finding the number alone each time".
+- **The profile:** `[character] weapon = "Mithril Pole Arm"` (JenkinsJob; Beeperz's claw: its name from the user).
+  The reader looks the name up in Classic World's own item names (`String/Eqp.img`: not exported yet - add it to
+  `tools/cwdata/export.ps1`, export, `assets build`) -> the item id (v83's names give 1442001) -> its type and
+  `attackSpeed` from `Character/weapons.json` (1442001: 8, "Slow" = tiers 7-8, `docs/meowdb.md` 4). The weapon
+  TYPE field goes (it follows from the id).
+- **The swing = the rule** (`docs/game_rules.md`, the swing's length; MW "confirmed"): each frame of the skill's
+  stance lasts trunc(delay x (10 + tier) / 16), tier = attackSpeed - 2 while a matching Booster runs (Skill.img),
+  held to 0..10. `config.Combat.attack_speed` and `reach.usual_speed`'s guess are replaced by the profile's weapon;
+  the registry holds `us.weapon`, `us.attack_speed` with their sources. Nothing measures the swing live any more.
+- **Checked once** on the user's held-key recording (label `swing`, "Footage asked of the user" 6): a held attack key
+  casts back to back, so the gap between two casts IS the swing. For each held skill: the casts by their MP step
+  (`c` costs no MP: by our body's pose if that is reliable, else reported as not measured), the gaps' median and
+  spread against the rule **frame-exact** and **rounded up to 30 ms** (MW's "model": at tier 8 a stab 842 / 870 ms,
+  a swing 900; step 6's shortest MP-confirmed gaps 0.878-0.893 lean to the rounding). Lucky Seven with and without
+  Claw Booster: the Booster's 2 tiers.
+- **Why before step 5:** step 5's swing row ("the swing length measured live within 0.03 s of 0.85 / 0.87") becomes
+  "the rule, as checked by step 6b"; its cast finder uses the rule's swing per skill.
+
 ### Step 5a - the HP meter (added by the user, 2026-11-26; one executor session, measure then build; BEFORE step 5)
 **The user, 2026-11-26** (asked whether to pause for an HP reader): it is "more for brain decisions" - the brain may
 finish a wounded mob first or count the hits a tough mob still needs (Evil Eyes, Drakes, Perion; most Bubblings die
@@ -2524,7 +2549,9 @@ with no new key-down (step 5a try 2: space held 2.76 s = 2 casts) - the cast rul
 5a: one hit takes 0.2-0.96 of a mob's HP, too spread) - a mob first seen with a meter we did not cause is "unknown"
 before our first hit; (4) the assassin capture 20261126_200826_2#0 (kept replay with its own tag, step 5a try 2;
 space = Lucky Seven, c = the plain attack, shift jump, z loot, 1 / 2 buffs, Del / End / Home potions), REPORT only:
-casts by MP step, held casts, hits, deaths; (5) nothing of 5a's Part 2 (the meters at overlaps: dropped).
+casts by MP step, held casts, hits, deaths; (5) nothing of 5a's Part 2 (the meters at overlaps: dropped); (6) the
+swing is the rule from the profile's weapon (step 6b, checked once on the `swing` recording): the row "the swing
+length measured live within 0.03 s of 0.85 / 0.87" is gone, the cast finder uses the rule's swing per skill.
 The user's answers (2026-11-26),
 write them under step 5 first: question 8 = (a) - EXP is out of the live rule and is the offline grader on solo
 captures; solo only, parties later ("in party exp comes from all sources and it will be more complicated to
@@ -2583,6 +2610,27 @@ Commit and push on tracker-build-facts; the plan manager merges it into tracker-
 the handoff skill.
 ```
 ```text
+Tracker, step 6b (the weapon and the swing; added by the user 2026-11-28, before step 5). Fable, medium. Branch
+tracker-build (the main folder). Read PLAN-tracker.md - "Step 6b" (the user's words are the spec), its row, design 9,
+"Step 6, 2026-11-28" (reading 1), the stop rules - docs/game_rules.md "the swing's length", docs/meowdb.md section 4,
+.claude/rules/gamedata.md, maplebrain/profile.py, brain/reach.py, gamedata.py, track/facts.py, track/measure.py.
+Needs the user's `swing` recording ("Footage asked of the user" 6; the plan manager names its capture id).
+Build: (1) String/Eqp.img added to tools/cwdata/export.ps1 (DOTNET_ReadyToRun=0, WzMapleVersion.BMS), exported,
+`assets build` -> the item names in assets/mcw; (2) the profile's `[character] weapon` = the weapon's NAME
+(JenkinsJob "Mithril Pole Arm"; Beeperz the name the user gives, else "?") -> the id (Classic World's names; report
+it against v83's 1442001) -> type and attackSpeed from weapons.json; the type field goes; an unknown name is refused
+by name; (3) brain/reach.py and the registry take the attack speed from the profile (config.Combat.attack_speed and
+usual_speed's guess replaced; `--attack-speed` still overrides one run); a matching Booster running = 2 tiers faster
+(Skill.img); (4) measure.py no longer measures the swing as a source. Tests: JenkinsJob's swing and reach exactly as
+today (attackSpeed 8: the same numbers - each fails without its rule); a Booster's 2 tiers; a wrong weapon name refused.
+Then the ONE check, the `swing` recording: per held skill (q, w, c on JenkinsJob; space without / with Claw Booster,
+c on Beeperz) the casts (by the MP step; `c` by our pose if reliable, else "not measured"), the gaps' p10 / p50 / p90
+against the rule frame-exact and rounded up to 30 ms. Gate: each MP skill's median within 17 ms (one frame) of one of
+the two - name which, the same for every skill; the Booster's change = 2 tiers; neither fits: stop with the numbers.
+Write the result into docs/game_rules.md (the swing's length: observed) and under "Step 6b" in the plan; the whole
+pytest (config.py and the brain's reach change) + the bot speed line. End with the handoff skill.
+```
+```text
 Tracker, step 7 (the hotkey reader). Needs the user's quickslot footage and step 1's labels L7. Read
 PLAN-tracker.md - measurement 8, design 7, step 7, the stop rules - and tools/perc/track/proto_slots.py (the
 reference; its docstring says what the client draws). Branch tracker-build. Build perception/slots.py, the
@@ -2620,6 +2668,9 @@ ask the user for the 3-minute hunt on Line 1. Numbers into the plan; a gate miss
 5. **Multi-hit farming, for step 5 (the user offered it, 2026-11-27):** the spearman (JenkinsJob), 15-20 minutes of
    farming in one stay on a map where most mobs need 3+ hits, other players hitting the same mobs if possible (a
    death's credit: ours / shared / theirs); label `farming`. Step 5 waits for it.
+6. **Held attack keys, for step 6b (2026-11-28):** label `swing`, chat minimized, a safe place, MP kept up with
+   potions between the holds. JenkinsJob: hold `q` 15 s, `w` 15 s, `c` 15 s. Beeperz: hold `space` 15 s with no
+   Booster running, then `2` (Claw Booster) and `space` 15 s again, then `c` 15 s. Step 6b waits for it.
 
 ## Questions for the user
 **Answered 2026-11-24 (the user), questions 1-7; question 8 is postponed to step 5:**
