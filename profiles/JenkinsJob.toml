@@ -42,7 +42,7 @@ level = 3                               # the user, 2026-11-28
 
 [[basic_action]]
 name = "attack"                         # the plain swing, no MP
-key = "c"
+key = "space"                           # moved from c by the user, 2026-11-28 (recordings before it: c)
 
 [[basic_action]]
 name = "jump"

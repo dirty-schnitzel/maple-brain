@@ -26,13 +26,14 @@ def _default_character(monkeypatch):
 
 
 def test_jenkinsjobs_profile_gives_exactly_todays_keys():
-    """NO behaviour change: the keys config.Keys held before step 6 (q, c, shift, z, delete, end), now from the
-    default character's profile; the bot's own keys stay in config."""
+    """The keys config.Keys held before step 6 (q, c, shift, z, delete, end), now from the default character's
+    profile - but the plain attack: the user moved it from c to space (2026-11-28); the bot's own keys stay in
+    config; c stays a swing key for the older recordings."""
     k = Keys()
     assert (k.attack, k.basic_attack, k.jump, k.pickup, k.hp_potion, k.mp_potion) == \
-        ("q", "c", "shift", "z", "delete", "end")
+        ("q", "space", "shift", "z", "delete", "end")
     assert (k.start, k.stop, k.mark, k.mode, k.note) == ("f7", "f8", "f9", "f10", "f12")
-    assert k.swing_keys == ("q", "c", "space")
+    assert k.swing_keys == ("q", "space", "c")
     assert Config().keys == k
     assert profile.active().name == "JenkinsJob"
 
@@ -73,7 +74,7 @@ def test_the_command_line_picks_the_character(monkeypatch, capsys):
     monkeypatch.setitem(profile._active, "name", None)
     assert M.main(["run", "x"]) == 0 and seen["keys"].attack == "q"
     assert M.main(["run", "x", "--attack", "a", "--jump", "alt"]) == 0
-    assert (seen["keys"].attack, seen["keys"].jump, seen["keys"].basic_attack) == ("a", "alt", "c")
+    assert (seen["keys"].attack, seen["keys"].jump, seen["keys"].basic_attack) == ("a", "alt", "space")
     with pytest.raises(SystemExit):
         M.main(["run", "x", "--character", "Nobody"])
     assert "no profile" in capsys.readouterr().err

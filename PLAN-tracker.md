@@ -2615,7 +2615,7 @@ tracker-build (the main folder). Read PLAN-tracker.md - "Step 6b" (the user's wo
 "Step 6, 2026-11-28" (reading 1), the stop rules - docs/game_rules.md "the swing's length", docs/meowdb.md section 4,
 .claude/rules/gamedata.md, maplebrain/profile.py, brain/reach.py, gamedata.py, track/facts.py, track/measure.py.
 Needs the user's `swing` recording ("Footage asked of the user" 6): JenkinsJob `20261128_201228_1#0` (q held 13.07 s,
-w 11.49 s, space 9.65 s - the user's word on what space is - and `c` only tapped), Beeperz `20261128_201547_1#0`
+w 11.49 s, space 9.65 s = the plain attack - the user moved it from c to space, 2026-11-28 - and `c` only tapped), Beeperz `20261128_201547_1#0`
 (space 9.32 s with no Booster; Haste + Claw Booster at 11.35-12.27 s; space 8.00 s; no `c` hold). Beeperz's weapon:
 "Meba". Make each capture's kept replay first (dump.py; Beeperz's with its own tag, `--self-tag`; own folders).
 Build: (1) String/Eqp.img added to tools/cwdata/export.ps1 (DOTNET_ReadyToRun=0, WzMapleVersion.BMS), exported,
@@ -2679,7 +2679,7 @@ ask the user for the 3-minute hunt on Line 1. Numbers into the plan; a gate miss
    potions between the holds. JenkinsJob: hold `q` 15 s, `w` 15 s, `c` 15 s. Beeperz: hold `space` 15 s with no
    Booster running, then `2` (Claw Booster) and `space` 15 s again, then `c` 15 s. Step 6b waits for it.
    **DONE 2026-11-28, 0 frames dropped:** JenkinsJob `20261128_201228_1#0` (Swampy Land in a Deep Forest, 49 s): `q`
-   held 13.07 s, `w` 11.49 s, `space` 9.65 s (what space is on JenkinsJob: the user), `c` pressed 0.5 s only;
+   held 13.07 s, `w` 11.49 s, `space` 9.65 s (= the plain attack: the user moved it from c, 2026-11-28), `c` pressed 0.5 s only;
    Beeperz `20261128_201547_1#0` (The Murky Swamp II, 23 s): `space` held 9.32 s with no Booster, then `1` Haste and
    `2` Claw Booster (x 3) at 11.35-12.27 s, `space` held 8.00 s; no `c` hold. Beeperz's claw: **Meba** (the user;
    meowdb: "the only Very Fast (3) claw").

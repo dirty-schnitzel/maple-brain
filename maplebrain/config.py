@@ -47,12 +47,14 @@ class Keys:
     note: str = "f12"         # record: the marker key - "something made me change what I do here" (PLAN-data.md edit 9).
                               # Never sent and never acted on: its presses are in keys.jsonl like every key, the
                               # corpus lists them per map, the user writes one line each in RUN/notes.txt afterwards
-    old_attacks: tuple = ("space",)   # attack keys of older recordings: only the tools reading runs/ use these
+    old_attacks: tuple = ("space", "c")   # attack keys of older recordings: only the tools reading recordings use
+                                          # these (c = JenkinsJob's plain attack until the user moved it to space,
+                                          # 2026-11-28)
 
     @property
     def swing_keys(self) -> tuple:
-        """Every key that means a swing in a recording (tools/combat, tools/play)."""
-        return (self.attack, self.basic_attack, *self.old_attacks)
+        """Every key that means a swing in a recording (tools/combat, tools/play), each once."""
+        return tuple(dict.fromkeys((self.attack, self.basic_attack, *self.old_attacks)))
 
 
 @dataclass
