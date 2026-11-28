@@ -15,6 +15,9 @@ from .config import Combat, Keys, corpus_root
 # Combat.weapon (the polearm). Config stays on the polearm so the tests keep their reach. Restore: use
 # Combat.weapon in both --weapon defaults below and delete this block.
 TEMP_WEAPON = "swordOL"
+# TEMP (same branch, same day) - REMOVE BEFORE MERGE: run / serve drink an HP potion below 15 % HP instead of
+# Safety.hp_potion_at (50 %); config keeps 50 % for the tests. Restore: delete this line and its use in run / serve.
+TEMP_HP_POTION_AT = 0.15
 
 
 CHARACTER_HELP = ("the character played: its profile profiles/NAME.toml gives the game keys, the skills and the "
@@ -182,6 +185,7 @@ def main(argv=None) -> int:
         cfg.safety.hp_stop = a.hp_stop
         cfg.perception.map_id = a.map
         cfg.combat.weapon, cfg.combat.attack_speed = a.weapon, a.attack_speed
+        cfg.safety.hp_potion_at = TEMP_HP_POTION_AT     # TEMP - REMOVE BEFORE MERGE (the block at the top)
         from .brain.reach import Reach
         try:
             Reach(a.weapon, attack_speed=a.attack_speed)
