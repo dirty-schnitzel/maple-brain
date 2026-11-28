@@ -318,3 +318,7 @@ polearm: Studded Polearm 20); Booster from: Fighter (swords, axes), Page (swords
 polearm), Hunter, Crossbowman, Assassin, Bandit. Other skill times: Haste 570 / 510 / 420, Double Stab 720 / 660 /
 570, Lucky Seven 750 / 660 / 570, Double Shot and Arrow Blow on a bow 810 / 750 / 660, on a crossbow 870 / 840 /
 720, Savage Blow 840 / 780 / 660.
+
+**Claw Booster page** (`skills/assassin/claw-booster`, given by the user 2026-11-28): "skill animation time" by claw
+speed, without / with the Booster: Very Fast (3) 510 / 420 ms, Fast (4) 540 / 450, Fast (5) 570 / 510 - 2 tiers (the
+same numbers as Haste's above, so a short generic action, not Lucky Seven).

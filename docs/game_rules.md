@@ -506,7 +506,9 @@ servers of its family, not Classic World's.
     1 tier faster** (tier 3 -> 2: 648 / 660 -> 599 / 600 ms), not the 2 its Skill.img text and meowdb say. The MP
     step trails the press by 0.15-0.24 s and jitters by ~0.3 s, so one gap cannot decide frame-exact against rounded:
     not decided by the footage. **The user (2026-11-28): close enough - the rule from the files is used** (a Booster
-    = its Skill.img change; the swing = the longest stance x (10 + tier) / 16); not checked further. Weapon ids: Classic World names 1442004 "Mithril Pole Arm" (v83: 1442001, in CW "Iron Ball").
+    = its Skill.img change; the swing = the longest stance x (10 + tier) / 16); not checked further. meowdb's Lucky
+    Seven (docs/meowdb.md 4: 660 ms on a tier-3 claw, 570 with Booster = 2 tiers) against ours: 0.664 s without (fits),
+    0.596 s with (26 ms over its 570, 4 ms off tier 2's 600) - leans 1 tier, does not exclude 2 at 14 casts. Weapon ids: Classic World names 1442004 "Mithril Pole Arm" (v83: 1442001, in CW "Iron Ball").
 - Fields: `assets/mcw/attacks.json` `stance_ms`, `items` (weapon id -> type, `attackSpeed`); skill 1301002 Spear
   Booster `x` = -2.
 - Ours: `brain/reach.py:94` - **same** as MW (the per-frame truncation and the 30 ms display rounding aside);
