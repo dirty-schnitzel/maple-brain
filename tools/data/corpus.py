@@ -7,6 +7,7 @@ map with nobody looking at it - the one bank perception, the live map, tracking 
     python tools/data/corpus.py list [--stays]                                  what the corpus holds, what is covered
     python tools/data/corpus.py verify [--frames] [STAY ...]                    are the files what was filed?
     python tools/data/corpus.py lie [SESSION ...] [--again]                     the Lie Detector sections into lie/
+    python tools/data/corpus.py lie-add RUN [RUN ...] [--keep]                  serve's Lie Detector clips into lie/
     python tools/data/corpus.py char [--again]                                  the class and level of every stay
 
 The corpus is a folder (maplebrain/config.py CORPUS: F:\\dev\\maple-corpus for now, E: later; the environment variable
@@ -114,6 +115,11 @@ apart are one section. It is a COPY: the same frames stay in their stay under ma
                  its start
   sheet.jpg, preview.mp4   for people
 sessions/SESSION/lie.json says the session was looked through and which sections it gave (`lie --again` redoes it).
+**`serve` records every Lie Detector it sees** (the user, 2026-11-28: "record EVERY lie detector, even when not
+recording"): from its look that sees it until it has been gone a few seconds, into incoming/<date_time>_lie
+(runtime/record.py record_lie), then `lie-add` files it by itself: its sections as above (`stays` empty, the map
+from its minimap), sessions/SESSION/ with its session.json, log.txt and lie.json - no stay under maps/, the
+original removed once read back. Only the Lie Detector is kept.
 
 **A walk recorded since 2026-11-19 is cut while it is recorded** (the user: "cut at the timestamps to have only
 single-map frames inside ... no pass"). The game shows a black loading screen between two maps, always; `record`
@@ -1517,9 +1523,11 @@ def lie_find(order: list, vids: list, seen, hints: list | None = None) -> list:
     return out
 
 
-def file_lie(ses: str, k: int, a: int, b: int, order: list, vids: list, keys: list, say=print) -> dict:
+def file_lie(ses: str, k: int, a: int, b: int, order: list, vids: list, keys: list, say=print,
+             stays: list | None = None) -> dict:
     """One section into lie/ (module docstring): frames `a`..`b` of `order` with the Lie Detector on screen, and
-    LIE_PAD_S around them. Raises Problem; nothing half-made is left."""
+    LIE_PAD_S around them. `stays`: the stays it is a copy of (default: those of `vids`; `lie_add`: none). Raises
+    Problem; nothing half-made is left."""
     from maplebrain.runtime.video import VideoWriter
     ta, tb = order[a][2]["t"], order[b][2]["t"]
     lo, hi = a, b
@@ -1567,7 +1575,7 @@ def file_lie(ses: str, k: int, a: int, b: int, order: list, vids: list, keys: li
         if log.exists() and not log.read_text(encoding="utf-8", errors="replace").strip():
             log.unlink()
         files = sorted(dest.glob("*.mkv"))
-        stays = sorted({vids[s][0]["seg"] for s, _, _ in order[lo:hi + 1]})
+        stays = sorted({vids[s][0]["seg"] for s, _, _ in order[lo:hi + 1]}) if stays is None else stays
         info = {"v": 1, "id": f"{ses}@ld{k}", "session": ses, "k": k, "folder": name, "stays": stays,
                 "map": line["map"], "name": line["name"], "group": line["group"],
                 "t": [t0, t1], "seconds": round(t1 - t0, 2), "frames": [rows[0]["n"], rows[-1]["n"]],
@@ -1629,6 +1637,79 @@ def lie_sections(sessions: list = (), again: bool = False, seen=None, say=print)
                             f"the recorder saw the Lie Detector {len(hints)} time(s)")
             + f", {len(mine)} Lie Detector section(s)")
         made += mine
+    return made
+
+
+def lie_add(run: Path, keep: bool = False, say=print, seen=None) -> list:
+    """`serve`'s Lie Detector clip (runtime/record.py record_lie: CORPUS/incoming/<date_time>_lie) straight into
+    lie/ - no stay under maps/: only the Lie Detector is kept (the user, 2026-11-28). Its sections are made as
+    `lie` makes them (the frames it is on screen, LIE_PAD_S around them), named for the map its minimap shows;
+    sessions/SESSION/ gets the clip's session.json, log.txt and lie.json. The original leaves incoming/ once every
+    section was read back (`keep`: it stays). A clip without a Lie Detector in it stays where it is. -> the
+    sections made."""
+    with _Lock():
+        return _lie_add(Path(run).resolve(), keep, say, seen)
+
+
+def _lie_add(run: Path, keep: bool, say, seen) -> list:
+    from maplebrain.nav.identify import MapIdentifier
+    ses = run.name
+    if any(l["session"] == ses for l in load()) or (root() / "sessions" / ses).exists():
+        raise Problem(f"{ses} is in the corpus already")
+    say(f"{ses} (a Lie Detector clip):")
+    meta = check(run, False, say)
+    rows = fr.saved(run)
+    if not rows:
+        raise Problem(f"no saved frames in {run}")
+    facts = json.loads((run / "session.json").read_text(encoding="utf-8")) if (run / "session.json").exists() else {}
+    namer = Namer(run, rows, MapIdentifier.load(MCW))
+    m = _piece_map(namer, 0, len(rows) - 1)
+    namer.ident = None
+    v = fr.Video(run)
+    index = [r for r in map(json.loads, open(run / "frames.jsonl", encoding="utf-8")) if not r.get("drop")]
+    line = {"seg": ses, "began": began_at(run, facts, meta).isoformat(), "t": [0.0], "map": m,
+            "name": map_json(m).get("name") if m is not None else None, "group": group_of(m)}
+    order, vids = [(0, i, r) for i, r in enumerate(index[:len(v)])], [(line, v)]
+    if seen is None:
+        from maplebrain.perception.liedetector import LieDetector
+        seen = LieDetector.load(ROOT / "assets", background=False).seen
+    made = []
+    try:
+        found = lie_find(order, vids, seen)
+        if not found:
+            raise Problem(f"no Lie Detector in its {len(order)} frames (a false sighting?): it stays in {run}")
+        keys = _keys(run)
+        for k, (a, b) in enumerate(found, 1):
+            made.append(file_lie(ses, k, a, b, order, vids, keys, say, stays=[]))
+        note = root() / "sessions" / ses
+        note.mkdir(parents=True)
+        for p in ("session.json", "log.txt"):
+            if (run / p).exists():
+                shutil.copy2(run / p, note / p)
+        (note / "lie.json").write_text(json.dumps({"v": 1, "looked": datetime.now().isoformat(timespec="seconds"),
+                                                   "frames": len(order), "sections": [x["id"] for x in made],
+                                                   "by": "lie-add"}, indent=1), encoding="utf-8")
+    except BaseException:
+        for x in made:
+            _remove(root() / "lie" / x["folder"])
+        if (root() / "sessions" / ses).exists():
+            _remove(root() / "sessions" / ses)
+        raise
+    finally:
+        v.close()
+        for w in [fr._VIDEOS.pop(k) for k in list(fr._VIDEOS)]:     # (let go of the clip's files)
+            if w is not None:
+                w.close()
+    say(f"  {len(made)} Lie Detector section(s) into lie/, map {map_name(m)}")
+    if not keep and run.parent == (root() / "incoming").resolve():
+        _remove(run)
+        say("  the original in incoming/ is removed: its Lie Detector is in lie/, nothing else is kept")
+        log = root() / "work" / "filing" / f"{ses}.log"
+        if log.exists():
+            shutil.copy2(log, root() / "sessions" / ses / "filing.log")
+    else:
+        say(f"  the original stays as it is: {run}")
+    write_index()
     return made
 
 
@@ -1784,6 +1865,10 @@ def main(argv=None) -> int:
     li = sub.add_parser("lie", help="the Lie Detector sections of filed sessions into lie/ (add does it for new ones)")
     li.add_argument("sessions", nargs="*", help="session names (default: every one not looked through yet)")
     li.add_argument("--again", action="store_true", help="look through them again, replacing their sections")
+    la = sub.add_parser("lie-add", help="serve's Lie Detector clips straight into lie/ (no stay under maps/)")
+    la.add_argument("runs", type=Path, nargs="+")
+    la.add_argument("--keep", action="store_true", help="leave the original in incoming/")
+    la.add_argument("--brief", action="store_true", help="(as add's: serve's filing passes it)")
     ch = sub.add_parser("char", help="the class and level of the stays filed without them (after hud_glyphs.json grew)")
     ch.add_argument("--again", action="store_true", help="read every stay again")
     args = ap.parse_args(argv)
@@ -1803,6 +1888,15 @@ def main(argv=None) -> int:
             print(f"lie: {len(made)} section(s) made, {len(lie_dirs())} in the corpus")
             write_index()
             return 0
+        if args.cmd == "lie-add":
+            bad = 0
+            for run in args.runs:
+                try:
+                    lie_add(run, args.keep)
+                except Problem as e:
+                    bad += 1
+                    print(f"  NOT ADDED: {e}")
+            return 1 if bad else 0
         if args.cmd == "add":
             if not args.runs and not args.dev:
                 ap.error("add: a recording folder, or --dev MAP")

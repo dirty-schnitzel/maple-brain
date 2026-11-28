@@ -207,7 +207,7 @@ class LieScreen(FakeScreen):
 
     def grab(self):
         self.i += 1
-        if LieScreen.answered:
+        if self.answered:
             return self.none
         return self.lie if self.i >= 30 else self.frames[self.i % len(self.frames)]
 
@@ -257,8 +257,16 @@ def _serve(tmp_path, monkeypatch, script, focus_script=None, max_hunts=2, observ
     monkeypatch.setattr(runner, "chirp", lambda up: None)
     monkeypatch.setattr(runner.time, "sleep", lambda s: None)
     monkeypatch.setattr(runner, "ASSETS", FX)
+    monkeypatch.setenv("MAPLE_CORPUS", str(tmp_path / "corpus"))       # (never the real bank)
+    clips = []                                                         # serve's Lie Detector clips: who asked
+
+    def clip(rig, root, facts, say):
+        clips.append((Path(root), facts))
+        rig.screen.answered = True                                     # the user answers it while it records
+    monkeypatch.setattr(runner, "_lie_clip", clip)
     hk = runner.Hotkeys(list(keys), key_down=ScriptedKeys(script))
     code = runner.serve(tmp_path / "manual", Config(), hotkeys=hk, max_hunts=max_hunts, observe=observe)
+    _serve.clips = clips
     return code, holder["kb"], tmp_path / "manual"
 
 
@@ -468,7 +476,7 @@ def test_map_given_with_option_skips_recognition(tmp_path, monkeypatch, capsys):
     cfg.perception.map_id = 42
     script = lambda name, n: (name == START and 3 <= n <= 4) or (name == STOP and 20 <= n <= 21)  # noqa: E731
     hk = runner.Hotkeys([START, STOP], key_down=ScriptedKeys(script))
-    runner.serve(tmp_path / "manual", cfg, hotkeys=hk, max_hunts=1)
+    runner.serve(tmp_path / "manual", cfg, hotkeys=hk, max_hunts=1, lie_root=tmp_path / "incoming")
     assert loaded == [42] and "map fixed by --map: 42" in capsys.readouterr().out
 
 
@@ -482,24 +490,52 @@ class IdleLieScreen(FakeScreen):
         self.none = cv2.imread(str(FX / "lie_detector_none.jpg"))
 
     def grab(self):
-        return self.none if IdleLieScreen.answered else self.lie
+        return self.none if self.answered else self.lie
 
 
-def test_serve_watches_for_the_lie_detector_between_hunts(tmp_path, monkeypatch):
-    sirens = []
-
-    def fake_siren(still_there, max_s=120.0):
-        while still_there():
-            sirens.append(1)
-            if len(sirens) == 2:
-                IdleLieScreen.answered = True
-    monkeypatch.setattr(runner, "lie_alarm", fake_siren)
+def test_serve_records_a_lie_detector_met_between_hunts(tmp_path, monkeypatch):
+    """Between hunts the look stays as it was (every `every_s`); the one that sees it saves the frame and hands
+    over to the clip recorder (once: it returns when the window is gone), aimed at the corpus' incoming/."""
+    monkeypatch.setattr(runner, "lie_alarm", lambda *a, **k: pytest.fail("the clip sounds the siren, not serve"))
     IdleLieScreen.answered = False
     clock = iter(range(0, 10 ** 6))
     monkeypatch.setattr(runner.time, "perf_counter", lambda: next(clock) * 0.1)   # idle polls 0.1 s apart
     script = lambda name, n: (name == START and n >= 400) or (name == STOP and 5 <= n <= 6)  # noqa: E731
     _, _, out = _serve(tmp_path, monkeypatch, script, max_hunts=1, screen=IdleLieScreen)
-    assert len(sirens) == 2 and len(list(out.glob("lie_idle_*.png"))) == 1
+    ((root, facts),) = _serve.clips
+    assert root == tmp_path / "corpus" / "incoming" and facts["by"] == "serve" and facts["labels"] == ["lie"]
+    assert len(list(out.glob("lie_idle_*.png"))) == 1
+
+
+def test_serve_records_a_lie_detector_met_in_a_hunt_and_ends_the_hunt(tmp_path, monkeypatch, hunting):
+    script = lambda name, n: (name == START and 3 <= n <= 4) or (name == STOP and n >= 200)  # noqa: E731
+    code, kb, out = _serve(tmp_path, monkeypatch, script, max_hunts=1, screen=LieScreen)
+    (hunt,) = [p for p in out.iterdir() if p.is_dir()]
+    log = (hunt / "log.txt").read_text(encoding="utf-8")
+    assert "LIE DETECTOR on screen -> keys released -> recorded until its window is gone" in log
+    assert "STOPPED: lie detector" in log and len(_serve.clips) == 1
+    assert kb.events[-1] == ("release_all", None) and not kb.held
+
+
+def test_serve_observe_records_a_lie_detector_too(tmp_path, monkeypatch):
+    script = lambda name, n: (name == START and 3 <= n <= 4) or (name == STOP and n >= 600)  # noqa: E731
+    _, kb, out = _serve(tmp_path, monkeypatch, script, max_hunts=1, observe=True, screen=LieScreen)   # (looks 0.3 s apart)
+    (hunt,) = [p for p in out.iterdir() if p.is_dir()]
+    assert "LIE DETECTOR on screen -> recorded until" in (hunt / "log.txt").read_text(encoding="utf-8")
+    assert len(_serve.clips) == 1 and kb.events == []
+
+
+def test_a_lie_detector_that_cannot_be_recorded_still_sounds_the_siren(monkeypatch):
+    import maplebrain.runtime.record as record
+    sirens, said = [], []
+    monkeypatch.setattr(record, "record_lie", lambda *a, **k: (None, "only 2 GB free on the drive of X:"))
+    monkeypatch.setattr(runner, "lie_alarm", lambda still_there, max_s=120.0: sirens.append(1))
+    rig = SimpleNamespace(cfg=Config(), kb=None, screen=None, lie=None, hz=None)
+    runner._lie_clip(rig, Path("X:/incoming"), {}, said.append)
+    assert sirens == [1] and "NOT recorded: only 2 GB free" in said[0] and said[-1] == "lie detector window gone"
+    monkeypatch.setattr(record, "record_lie", lambda *a, **k: (Path("X:/incoming/c"), record.QUIT))
+    with pytest.raises(KeyboardInterrupt):                    # Ctrl+C while it recorded: serve quits
+        runner._lie_clip(rig, Path("X:/incoming"), {}, said.append)
 
 
 def test_load_map_not_in_assets_says_rebuild_and_never_goes_online(tmp_path, monkeypatch):

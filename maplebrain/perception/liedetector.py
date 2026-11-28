@@ -136,6 +136,15 @@ class LieDetector:
         s, _ = self.score(frame)
         return s >= self.min_score
 
+    def reset(self) -> None:
+        """Forget the last answer and look on the next `check` (a Lie Detector was just handled - it is gone):
+        the 'on screen' of a look from before must not stand for the frames after it (2026-11-28: an observe run
+        took it for a second Lie Detector and started another clip)."""
+        if self.pending is not None:
+            self.pending.result()
+            self.pending = None
+        self.next_t, self.last = -1e9, (False, 0.0, None)
+
     def use_gpu(self, device) -> None:
         """The hunt's looks on the GPU from now on (the Perceiver with the GPU detector); built once per device."""
         if self.gpu is None or self.gpu.dev != device:

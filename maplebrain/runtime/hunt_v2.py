@@ -21,7 +21,7 @@ from .keys import KeyDriver
 
 def hunt_v2(rig, rec, t0: float, until, area=None) -> str:
     """`area`: platform mode's marked platform ids (serve, F9): the brain hunts only on them (goal HuntArea)."""
-    from .runner import alarm, lie_alarm, refuse
+    from .runner import _on_lie, alarm, refuse
     cfg, kb, screen, hz = rig.cfg, rig.kb, rig.screen, rig.hz
 
     def say(msg):
@@ -70,9 +70,7 @@ def hunt_v2(rig, rec, t0: float, until, area=None) -> str:
                 s = me.update(t, obs.me_map, obs.map_pos, driver.want)
                 if obs.lie_detector:
                     driver.release_all()
-                    say("LIE DETECTOR on screen -> keys released, siren until its window is gone")
-                    lie_alarm(lambda: rig.lie.seen(screen.grab()))
-                    say("lie detector window gone")
+                    _on_lie(rig, say, "LIE DETECTOR on screen -> keys released")      # (serve: recorded too)
                     status = "STOPPED: lie detector"
                     break
                 stop = None
