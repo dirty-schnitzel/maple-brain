@@ -85,12 +85,10 @@ that led to it: HISTORY.md, the block of 2026-11-24).
   rule is 150 px/s - measure our own walk from the bank's feet tracks before changing it (route costs); meowdb's map
   capacity, 5 s spawn cooldown and 100 px block are checkable on the kept replay (most mobs alive at once, the time
   between two spawns on a point, a mob near a ready point) - when a job needs spawning.
-- **Step 6's reading 2:** hits per kill (56 of one hit, 5 of two) comes from a stand-in for step 5's events (reading 1,
-  the measured swing, is gone: step 6b made the swing the rule's). `w` / `e` are in JenkinsJob's profile now; the
-  bank's farming label still counts only the attack and the plain attack (`Keys().swing_keys`).
-- **Found by step 6b:** the scene camera never found The Murky Swamp II (10003111) on Beeperz's `swing` capture
-  (1,398 of 1,398 frames; the HUD and our tag read fine) - perception, not in the tracker's scope. Perception reads no
-  pose of ours, so a cast that costs no MP (the plain attack) cannot be timed.
+- **Step 6:** hits per kill (56 / 5) comes from a stand-in for step 5's events; the bank's farming label still counts
+  only the attack and the plain attack (`Keys().swing_keys`), not `w` / `e`.
+- **Found by step 6b:** the scene camera never found The Murky Swamp II (10003111; 1,398 of 1,398 frames, the HUD and
+  our tag fine); perception reads no pose of ours, so a cast with no MP cost (the plain attack) cannot be timed.
 - **Perception, found by the tracker plan (not in its scope):** the fit sights "mobs" in slivers of players at
   the screen's edge (PLAN-tracker.md measurement 2; the new tracker does not remember them); the play area's
   bottom two rows (y 698-699) are the HUD's edge and are not masked; our tag reader misses our tag when front
