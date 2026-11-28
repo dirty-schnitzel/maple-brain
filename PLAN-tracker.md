@@ -2614,7 +2614,10 @@ Tracker, step 6b (the weapon and the swing; added by the user 2026-11-28, before
 tracker-build (the main folder). Read PLAN-tracker.md - "Step 6b" (the user's words are the spec), its row, design 9,
 "Step 6, 2026-11-28" (reading 1), the stop rules - docs/game_rules.md "the swing's length", docs/meowdb.md section 4,
 .claude/rules/gamedata.md, maplebrain/profile.py, brain/reach.py, gamedata.py, track/facts.py, track/measure.py.
-Needs the user's `swing` recording ("Footage asked of the user" 6; the plan manager names its capture id).
+Needs the user's `swing` recording ("Footage asked of the user" 6): JenkinsJob `20261128_201228_1#0` (q held 13.07 s,
+w 11.49 s, space 9.65 s - the user's word on what space is - and `c` only tapped), Beeperz `20261128_201547_1#0`
+(space 9.32 s with no Booster; Haste + Claw Booster at 11.35-12.27 s; space 8.00 s; no `c` hold). Beeperz's weapon:
+"Meba". Make each capture's kept replay first (dump.py; Beeperz's with its own tag, `--self-tag`; own folders).
 Build: (1) String/Eqp.img added to tools/cwdata/export.ps1 (DOTNET_ReadyToRun=0, WzMapleVersion.BMS), exported,
 `assets build` -> the item names in assets/mcw; (2) the profile's `[character] weapon` = the weapon's NAME
 (JenkinsJob "Mithril Pole Arm"; Beeperz the name the user gives, else "?") -> the id (Classic World's names; report
@@ -2668,9 +2671,18 @@ ask the user for the 3-minute hunt on Line 1. Numbers into the plan; a gate miss
 5. **Multi-hit farming, for step 5 (the user offered it, 2026-11-27):** the spearman (JenkinsJob), 15-20 minutes of
    farming in one stay on a map where most mobs need 3+ hits, other players hitting the same mobs if possible (a
    death's credit: ours / shared / theirs); label `farming`. Step 5 waits for it.
+   **DONE 2026-11-28 (label `aoe`, 0 frames dropped):** the main capture `20261128_194822_4#0`, The Cave of Evil Eye I,
+   6.14 min in one stay, 173 attacks; beside it short stays of the same session on Ant Tunnel III / IV, Dark Cave,
+   Dangerous Steam, Deep Ant Tunnel II, Evil Eye I (`20261128_194234_1#0..5`, `20261128_194712_3#0`; 0.3-0.6 min
+   each), two hold-out stays (Deep Ant Tunnel I, Ant Tunnel Park, Evil Eye II: not for grading).
 6. **Held attack keys, for step 6b (2026-11-28):** label `swing`, chat minimized, a safe place, MP kept up with
    potions between the holds. JenkinsJob: hold `q` 15 s, `w` 15 s, `c` 15 s. Beeperz: hold `space` 15 s with no
    Booster running, then `2` (Claw Booster) and `space` 15 s again, then `c` 15 s. Step 6b waits for it.
+   **DONE 2026-11-28, 0 frames dropped:** JenkinsJob `20261128_201228_1#0` (Swampy Land in a Deep Forest, 49 s): `q`
+   held 13.07 s, `w` 11.49 s, `space` 9.65 s (what space is on JenkinsJob: the user), `c` pressed 0.5 s only;
+   Beeperz `20261128_201547_1#0` (The Murky Swamp II, 23 s): `space` held 9.32 s with no Booster, then `1` Haste and
+   `2` Claw Booster (x 3) at 11.35-12.27 s, `space` held 8.00 s; no `c` hold. Beeperz's claw: **Meba** (the user;
+   meowdb: "the only Very Fast (3) claw").
 
 ## Questions for the user
 **Answered 2026-11-24 (the user), questions 1-7; question 8 is postponed to step 5:**
