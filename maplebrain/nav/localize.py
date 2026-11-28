@@ -2,7 +2,8 @@
 
 The minimap window shows map.json's miniMap canvas 1:1 (one canvas px = 2**magnification map px); where the canvas
 sits on screen depends on the map (Perion (6, 72), East Rocky Mountain I (30, 72): narrow minimaps are centred),
-so it's found by template matching the canvas once. map = (canvas px + marker offset) * scale - (centerX, centerY);
+so it's found by template matching the canvas once, over its opaque pixels only (the game draws the map's backgrounds
+into the transparent part on some maps: find_canvas). map = (canvas px + marker offset) * scale - (centerX, centerY);
 the marker offset (our yellow dot is drawn ~7 minimap px above our feet) was fitted on 14444 recorded Perion
 positions: 95 % land within 12 px of a floor, the rest on ropes (x 470 / -275).
 
@@ -29,7 +30,8 @@ FRAME = 205                     # the frame row itself (~235, its rim 150-190): 
 EDGE = 50                       # a canvas' edge: this much darker than what's just outside it
 FRAME_X = 3                     # the frame row runs this many px past the inside of the window on each side
 MIN_OPAQUE = 200                # fewer opaque pixels than this can't place a canvas
-SCROLL_STEP = 6                 # canvas rows the window can scroll between two ticks (a fall: ~2)
+WINDOW_PAD = 4                  # px around the measured window that an unscrolled canvas is looked for in
+SCROLL_STEP = 6                # canvas rows the window can scroll between two ticks (a fall: ~2)
 
 
 @dataclass
@@ -96,6 +98,14 @@ def scroll_row(gray: np.ndarray, opaque: np.ndarray, view: np.ndarray, rows) -> 
     return best, at
 
 
+def _match(region: np.ndarray, canvas: np.ndarray, opaque: np.ndarray) -> np.ndarray:
+    """The canvas' correlation at every place in `region` (BGR), over its opaque pixels only (OpenCV's masked
+    TM_CCOEFF_NORMED); a place with nothing to compare (NaN / inf) scores -1."""
+    mask = np.ascontiguousarray(np.repeat(opaque[:, :, None].astype(np.uint8) * 255, 3, 2))
+    r = cv2.matchTemplate(region, np.ascontiguousarray(canvas), cv2.TM_CCOEFF_NORMED, mask=mask)
+    return np.nan_to_num(r, nan=-1.0, posinf=-1.0, neginf=-1.0)
+
+
 def _peak(v) -> float:
     """Parabola through three scores around a maximum -> the top's offset from the middle one (-0.5..0.5)."""
     if len(v) != 3:
@@ -133,9 +143,14 @@ class MinimapLocator:
         return cls.from_json(m, cfg, navmap)
 
     def find_canvas(self, frame) -> tuple | None:
-        """Screen (x, y) of the canvas' top-left corner, or None if it isn't clearly there (window closed/covered)."""
+        """Screen (x, y) of the canvas' top-left corner, or None if it isn't clearly there (window closed/covered).
+        Matched on the canvas' OPAQUE pixels only, as a scrolled window is: the game fills the transparent part with
+        whatever it draws there - black on most maps, the map's own backgrounds on some (The Murky Swamp I / II: 76 %
+        transparent, swamp trees behind; a match over every pixel scored 0.34-0.36 there and never found it). Bank
+        survey, 2026-11-29 (173 frames of every dev capture with an unscrolled window): wherever the match over every
+        pixel found the canvas, this one found the same place; right places score 0.51-0.93, wrong ones <= 0.30.
+        Searched around the measured window when there is one (the masked match costs ~5x: ~40 ms over SEARCH)."""
         x0, y0, x1, y1 = SEARCH
-        region = frame[y0:y1, x0:x1]
         h, w = self.canvas.shape[:2]
         win = find_window(frame)
         if win is not None:
@@ -143,9 +158,13 @@ class MinimapLocator:
             self.window = win                            # its real size: the UI mask (hud.minimap_rect)
         if self.view is not None:
             return self._find_scrolled(frame)
+        if win is not None and win.w >= w:               # the canvas sits centred in the window (Window's docstring)
+            x0, y0 = max(win.x - WINDOW_PAD, 0), max(win.y - WINDOW_PAD, 0)
+            x1, y1 = win.x + win.w + WINDOW_PAD, win.y + win.h + WINDOW_PAD
+        region = np.ascontiguousarray(frame[y0:y1, x0:x1])
         if region.shape[0] < h or region.shape[1] < w:
             return None
-        r = cv2.matchTemplate(region, self.canvas, cv2.TM_CCOEFF_NORMED)
+        r = _match(region, self.canvas, self.opaque)
         _, score, _, (lx, ly) = cv2.minMaxLoc(r)
         if score < self.cfg.canvas_score:
             return None
@@ -171,10 +190,8 @@ class MinimapLocator:
             return None
         self.row = row
         y0, x0 = max(v.y - 2, 0), max(x - 2, 0)
-        part = np.ascontiguousarray(self.canvas[row:row + v.h])
-        mask = np.ascontiguousarray(np.repeat(self.opaque[row:row + v.h, :, None].astype(np.uint8) * 255, 3, 2))
-        r = np.nan_to_num(cv2.matchTemplate(np.ascontiguousarray(frame[y0:v.y + v.h + 2, x0:x + w + 2]), part,
-                                            cv2.TM_CCOEFF_NORMED, mask=mask), nan=-1.0, posinf=-1.0, neginf=-1.0)
+        r = _match(np.ascontiguousarray(frame[y0:v.y + v.h + 2, x0:x + w + 2]), self.canvas[row:row + v.h],
+                   self.opaque[row:row + v.h])
         _, _, _, (lx, ly) = cv2.minMaxLoc(r)
         return x0 + lx + _peak(r[ly, lx - 1:lx + 2]), y0 + ly + _peak(r[ly - 1:ly + 2, lx]) - row
 

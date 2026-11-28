@@ -154,6 +154,21 @@ def test_the_ui_mask_takes_the_minimap_window_as_measured():
     assert w is not None and hud.minimap_rect(w)[2:] in ((229, 198), (230, 198))
 
 
+@pytest.mark.parametrize("name, map_id", [("murky_swamp_2", 10003111), ("perion_street_corner", 10004040)])
+def test_the_minimap_canvas_is_found_on_its_opaque_pixels(name, map_id):
+    """The Murky Swamp II (2026-11-29, `20261127_235920_1#2` frame 13138): the game draws the swamp's trees into the
+    canvas' transparent 76 %; matched over every pixel the canvas scored 0.35 (< canvas_score 0.4): never found, no
+    seed for the scene camera, 7.3 minutes blind. Perion Street Corner (`20261123_163711_1#2` frame 14) was found
+    before and must stay found. Both windows sit at (6, 72) with the canvas filling them."""
+    from maplebrain.nav.localize import MinimapLocator
+    corner = cv2.imread(str(FX / "minimap" / f"{name}.webp"))
+    frame = np.full((768, 1366, 3), 90, np.uint8)
+    frame[:corner.shape[0], :corner.shape[1]] = corner
+    loc = MinimapLocator.for_map(map_id, Path(__file__).parents[1] / "assets" / "mcw")
+    at = loc.find_canvas(frame)
+    assert at is not None and abs(at[0] - 6) <= 1 and abs(at[1] - 72) <= 1, at
+
+
 def test_the_gpu_tag_look_finds_what_the_cpu_look_finds():
     """Step 2.7b: selfpos.GpuTagLook (whole frame, on the GPU) + the CPU's near search at its best place = the CPU's
     whole-frame look: same place, score within 0.002 (perf fixture: 45 native frames, our tag on most)."""
