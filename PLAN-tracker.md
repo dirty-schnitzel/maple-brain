@@ -85,6 +85,11 @@ MISSED - stopped**: the MP-step gaps jitter ~0.3 s (a median cannot meet 17 ms);
 s, shorter than either stance (both skills mix stabs and swings, by eye); Claw Booster lv 1 = 1 tier, not 2.
 **Step 6b DONE (2026-11-28, the user: "we are close enough, lets go by the numbers"):** no second recording, no
 retry; the rule from the files is used as built (under "Step 6b, 2026-11-28", "The user's decision"). Next: step 5.
+**Step 5 (2026-11-28, "Step 5, 2026-11-28"): the events built (`track/events.py`) and run on the real tracker's tracks;
+the gate MISSED on 4 rows - stopped, the user decides.** Met: casts 503 / 78 / 10, "by us" by chance 0.43 %, corpse
+tracks 0 / 0, step 3's rows identical. Missed: one HUD step without a cause (MP -15, the prototype's too), `ours` with no
+whole EXP 1.05 % (<= 1), whole-EXP kills not `ours` 4.08 % (<= 2; the window rule alone already 2.08 %), L4 88.5 % (the
+prototype's own verdicts 82-87 %). Stop rule 7: the multi-hit footage contradicts Rush's and Slash Blast's meter windows.
 The model this tracker fills: `docs/state_model.md` (OK'd by the user 2026-11-23). Every number below was measured
 in this session on the kept replay (no GPU); the tools are in `tools/perc/track/` (branch `tracker-plan`).
 
@@ -2060,6 +2065,137 @@ for the test) was offered by the user and not taken. So: (a) no footage gate - t
 Power Strike's early recast: not pursued; (c) a Booster = the files' change (Skill.img `x`), as built; (d) `Reach.swing_s`
 and `us.swing_s` stay as built (the longest stance x (10 + tier) / 16), `us.stance_ms` keeps both variants. Nothing
 changes in the code. **Step 6b DONE.**
+
+### Step 5 - the user's answers and changes (2026-11-26 / 28; written before the build)
+**Question 8 (EXP in the kill rule) = (a)** (the user, 2026-11-26): EXP is OUT of the live rule; it stays only as the
+OFFLINE GRADER on solo captures. Solo only, parties later ("in party exp comes from all sources and it will be more
+complicated to track"). **A death's credit** is `ours` / `shared` / `theirs` / `unknown`, plus OUR SHARE of the HP the
+meter saw lost (the drops in our hit windows against those outside them) - not "our last hit": EXP is shared by damage
+(`docs/game_rules.md` G). `.claude/rules/perception.md`'s "Kills are counted by our last hit" is changed to match.
+**The user's changes of 2026-11-28 (they override step 5's row and its prompt where they differ):**
+1. **Multi-hit footage** joins the 30-minute capture: `20261128_194822_4#0` (The Cave of Evil Eye I, 6.1 min, most mobs
+   need 3+ hits; "enough" - the user). Its kept replay is made first (dump.py, the GPU, its own folder: stop rule 5); on
+   it: hits per kill, the meter as a hit's witness and a death's credit - its numbers beside the 30-minute capture's.
+2. **A held attack key casts again with no new key-down** (step 5a try 2: space held 2.76 s = 2 casts): the cast rule
+   counts holds, not only key-downs.
+3. **Dropped:** "a first reading lower than our own first hit leaves on that kind = hit by another before us" (one hit
+   takes 0.2-0.96 of a mob's HP: too spread). A mob first seen with a meter we did not cause is `unknown` before our
+   first hit.
+4. **The assassin** (`20261126_200826_2#0`, its kept replay with its own tag; space = Lucky Seven, c = the plain attack,
+   shift jump, z loot, 1 / 2 buffs, Del / End / Home potions): REPORT only - casts by the MP step, held casts, hits,
+   deaths.
+5. Nothing of step 5a's Part 2 (the meters at overlaps: dropped).
+6. **The swing is the rule from the profile's weapon** (step 6b: `us.swing_s` / `us.stance_ms`): the row "the swing
+   length measured live within 0.03 s of 0.85 / 0.87" is GONE. The cast finder uses the rule's swing per skill; a held
+   key may recast up to ~40 ms sooner (Power Strike, "Step 6b, 2026-11-28" finding 2), so a cast is confirmed by the MP
+   step, not by the swing alone. The MP step says THAT a cast happened and which skill (its exact cost), never WHEN (it
+   trails the press by 0.15-0.24 s and jitters ~0.3 s): a cast's time and its hit window start at the key-down (or the
+   hold's rhythm); the MP step only has to fall inside a window that wide. Two casts in one HUD repaint = twice the
+   cost, counted as two.
+7. Step 6b is DONE; the keys come from the profiles (`profiles/*.toml`). JenkinsJob's plain attack was `c` until the
+   user moved it to `space` (2026-11-28): the 30-minute capture presses `c`; the multi-hit one presses no plain attack
+   (w 380, q 173, e 83). Slash Blast's level 19 (the user) gives `w`'s MP cost (13; HP 15).
+**Step 5's gate, as it stands after these:** the 30-minute capture, from the kept replay and its keys - casts 500 / 78 /
+10 (q / e / w) within 1 %; every HUD step has a cause; "by us" by chance <= 1 % (windows moved in time); a death's
+credit against EXP on solo captures (the offline grader): an `ours` death with no whole EXP step <= 1 %, whole-EXP
+kills missed <= 2 %, a partial EXP step matched by a `shared` death (reported); L4 >= 95 %; corpse tracks: no second
+death or new mob from a dead body; overlaps: hits and deaths of two mobs overlapping, reported. The multi-hit capture:
+hits per kill, the meter as witness, the credit against EXP - beside it. The assassin: reported. Step 3's rows
+unchanged; pytest + the bot speed line.
+
+### Step 5, 2026-11-28: the events built and run on the real tracks; the gate MISSED on 4 rows - stopped, the user decides
+**Built** (branch `tracker-build`; nothing reads it): `maplebrain/track/events.py` (the module's docstring holds every
+rule), `config.Events` (every window and number, per skill NAME), `tests/test_track_events.py` (25; the five rules added
+while porting each fail with the rule patched out). Tools: `tools/perc/track/replay_events.py` (`cache`: the real
+tracker + us + the players + the spawn points + the drops over the kept replay, every frame's records kept; `run`: the
+events over it, graded; `l4`; `--meter-win` = a what-if); `proto_events.py --tracks TAG` (the prototype on the tracker's
+own tracks); `replay_mobs.run(hook=)`. Outputs: `F:\dev\maple-corpus\work\track-plan\step5\`. **The multi-hit capture's
+kept replay** (`work\20261128_194822_4#0\track\`, its first: 22,088 frames, a camera on every one, FrameFacts v8 with the
+meters). **Not wired into the Perceiver:** the events need our keys, which it gets in step 9 (as step 6's measurers);
+the replay runs them at 0.023 ms a frame (Python).
+**How it reads (the user's answers built in):** a cast = a key-down with no swing running (the rule's stances: q / w busy
+0.838 s; Rush its measured 0.43 s) confirmed by an MP step of the skill's exact cost (or two in one repaint, or the
+hold's next cast at the rule's rhythm - any skill key held); its time = the key-down. A hit by us = the meter appearing
+or falling, or a hit / die pose beginning, in our cast's window with the mob in reach (a new meter needs no reach);
+another's = outside every window; a death's credit from every blow (the meter's drops by owner, the last reading the
+killing blow's). Decided frame by frame, a hit / death / HUD cause 1 s after it happened.
+
+**The prototype first, re-run on the tracker's own tracks** (`proto_events.py --tracks t5a3`, the 30-minute capture):
+| | on the truth (measurement 6, re-run today: the same) | on the tracker's tracks |
+|---|---:|---:|
+| lives; deaths | 1,086; 579 | 933; 556 (23 fewer, all far from us, in no window of ours) |
+| casts q / e / w (cast presses) | 500 / 78 / 10 | the same (keys and HUD only) |
+| deaths the window calls ours; another's | 398; 181 | 398; 158 |
+| "by us" by chance | 2.3 of 547 | 1.3 of 548 |
+| hit poses: another / us / unknown | 170 / 77 / 10 | 180 / 78 / 30 (a mob's place at the cast not known: 44 against 25) |
+| whole-EXP kills the window misses (no EXP in the rule) | 8 | 8 (2.08 % of 384) |
+| L4 (by eye) against the prototype's own verdicts | 64 of 78 = 82.1 % | 68 of 78 = 87.2 % |
+**Differences of the port found and fixed (each a test):** the recovery tick and the MP potion are LEARNED live (the
+prototype knew +3 / +150; a rise a cast explains is never learned: +15 had made 7 casts "other"); a key-down on a rope
+stays a MAYBE (our place's rope disagreed with the prototype's on 2 casts at a rope's foot); the mob's place at a cast
+= the tracker's record (remembered while unseen, or its first sighting within 0.4 s after: a mob out from under our
+skill's effect) - the truth knew it on both sides of a gap (unknown blows 56 -> 19 on the multi-hit capture); our place
+held up to 1 s (a swing holds us still); a double MP step reaches one stance further back; corpse tracks (the tracker
+starts a track on a dying body: 4 on the 30-minute capture, 3 of them "died" again) - a new track on a dying body is
+no mob, its death no death; another's hit pose under 0.1 s with a living pose after it = pose noise (the prototype's
+0.1 s for others' hits). Bubbling's die1 delays come from mob.json (180 ms a frame; the prototype's seen 150 / 183).
+
+**The gate, the 30-minute capture** (`replay_events.py run 20261121_000219_2#0`):
+| Row | Gate | Measured | |
+|---|---|---|---|
+| casts q / e / w | 500 / 78 / 10 within 1 % | **503 / 78 / 10** (q: 493 key-downs, 7 server steps, 3 held) | met |
+| every HUD step has a cause | all | **1,619 of 1,620**: one MP step of -15 at 196.75 s (frame 11806), no key within 1 s - the prototype's "other -15" too | **MISSED (1)** |
+| "by us" by chance (windows moved +-3 / 5 / 7 s) | <= 1 % | **2.3 of 548 = 0.43 %** | met |
+| an `ours` death with no whole EXP step | <= 1 % | **4 of 380 = 1.05 %**: frame 3696 no EXP at all (another's blow in our window and reach; the prototype's one case); 7742, 68910, 98699 EXP 14 / 11 / 20 of 28 (another hit it first, unseen: no meter, one blow of ours) | **MISSED** |
+| whole-EXP kills not `ours` | <= 2 % | **16 of 392 = 4.08 %**: `theirs` 6 (the killing blow outside every window: 0.02-0.36 s after a cast, or 0.95-1.2 s), `unknown` 5 (a new meter 0.65-0.84 s after a Rush key-down: outside Rush's meter window 0.15-0.65; the reach behind us), `shared` 5 (another's blow on a mob whose EXP says we did all: a hit pose 2-3 s before ours, a meter falling while hidden 1.8 s) | **MISSED** |
+| a partial EXP step against a `shared` death | reported | 5 partial steps, 7 deaths: `shared` 4, `ours` 3 | - |
+| L4 (by eye) | >= 95 % | **69 of 78 = 88.5 %** (22 "?" not graded): no witness 3 (the tracker has no hit pose there: the prototype on its tracks alike), label other / events us 3, other / unknown 2, us / another 1 | **MISSED** |
+| corpse tracks | no second death or new mob | **0 / 0** (the rule above; without it 4 new mobs, 3 second deaths) | met |
+| overlaps (another track's body over the mob) | reported | hits: alone us 397 / another 244 / unknown 12, overlapped 38 / 59 / 11, not seen then 42 / 15 / 6; deaths: alone 338 / 124 / 1, overlapped 16 / 21 / 0, not seen 41 / 7 / 2 | - |
+| step 3's rows | unchanged | **110,082 of 110,082 frames equal** to t5a3's (the 4-minute: 15,211 of 15,211) | met |
+| pytest (whole: config.py changed), bot speed | green | **green (596)**; tick **22.2 ms** (p90 25.2; step 6b: 16.3). A/B (`bench.py`, the game running in front): 20.7 / 21.9 ms with this step's config.py, 20.9 without - the step does not move it (events.py is not in the Perceiver); the machine does | - |
+| hits per kill (Bubbling) | reported | Power Strike alone 1: 330, 2: 33, 3: 1; Slash Blast alone 1: 3 | - |
+| the meter as a hit's witness | reported | of our 477 blows the meter saw 72, a pose 467, both 62 (Bubblings die of one hit: 63 of 550 deaths had a meter) | - |
+The 4-minute twin: casts q 83 / e 14, 0 steps without a cause, chance 0.39 %, `ours` with no whole EXP 1 of 62 (frame 5572:
+no EXP at all, like 3696), whole-EXP kills not `ours` 3 of 64, corpse 0 / 0.
+
+**The multi-hit capture, beside it** (`20261128_194822_4#0`, The Cave of Evil Eye I, 6.1 min, Evil Eyes of 50 EXP):
+| | |
+|---|---|
+| casts w / q / e (key-downs 380 / 173 / 83) | 84 / 44 / 29; 0 HUD steps without a cause; chance 0.5 of 447 = 0.11 % |
+| deaths | 76: `ours` 59, `unknown` 10, `shared` 6, `theirs` 1; 69 with a meter |
+| against EXP | `ours` with no whole EXP step **0 of 59**; whole-EXP kills not `ours` **17 of 76 = 22.4 %** (`unknown` 10, `shared` 6, `theirs` 1); 6 EXP steps of 2-4 kills at once (Slash Blast) with some deaths not seen, 2 whose last die poses begin 0.3-0.45 s after the step |
+| hits per kill (Evil Eye; our kills with one skill alone) | Power Strike 1: 4, 2: 8, 3: 2; Slash Blast 1: 1, 2: 1, 3: 6 |
+| the meter as a hit's witness | of our 269 blows the meter saw 168, a pose 252, both 151; another's blows seen by the meter falling 11 |
+| corpse; overlaps | 0 / 0; hits alone us 120 / unknown 6 / another 5, overlapped 137 / 10 / 9 |
+**Stop rule 7 - fresh footage contradicts two measured windows** (step 5a's meter windows; the lags measured here, a
+witness with only that skill's cast in the 1.6 s before it): **Rush's new meter** 0.3-0.5 s on 30 of 34 but up to
+0.87 s (8 meters in no window: Rush's meter window is 0.15-0.65 s, from 17 clean Bubblings; the 30-minute capture shows
+the same at 0.65-0.84 s, on the same frame as Rush's hit pose, whose window runs to 0.90); **Slash Blast's meter
+falls** 0.3-0.7 s on 48 of 53, 0.8-1.1 s on 5 (its meter window 0.20-0.80 s rested on 2 cases). Not changed.
+**A what-if, NOT adopted** (`--meter-win "Rush=0.15,0.90;Slash Blast=0.20,1.00"`): the 30-minute capture `ours` with no
+whole EXP 4 of 385 (1.04 %), whole-EXP kills not `ours` 11 of 392 (2.81 %), chance 0.42 %; the multi-hit 0 % / 10 of 76
+(13.2 %); L4 unchanged 88.5 %. So the windows alone do not meet the gate.
+
+**The assassin, report only** (`20261126_200826_2#0`, Beeperz, Ant Tunnel IV, 7.6 min; Lucky Seven MP 16, the
+windows the defaults - none measured for it): Lucky Seven's 341 key-downs -> casts 279 (key 266, **held 9**, server 4);
+Haste 3; **Claw Booster 0** (its three -30 MP steps not confirmed: "other"); 11 MP steps without a cause (8 x -16, 3 x
+-30); chance **3.4 %** (the default windows and the 360 px throw box are wide); deaths 355: `theirs` 161, `ours` 150,
+`unknown` 30, `shared` 14 (a crowded map); `ours` with no whole EXP 15 of 150, whole-EXP kills not `ours` 41 of 176;
+hits per kill with Lucky Seven alone: Horny Mushroom 1: 88, 2: 15, 3: 2, Zombie Mushroom 1: 40, 2: 17, 3: 2, 4: 2;
+corpse: 2 second deaths, 1 new mob left (frames 1283, 20369).
+
+**For the user to decide** (nothing below is built):
+1. **The two meter windows** (stop rule 7): take Rush's 0.15-0.90 and Slash Blast's 0.20-1.00 from the multi-hit footage,
+   or keep step 5a's. Either way the credit rows miss (the what-if above).
+2. **The credit rows against EXP** with EXP out of the rule: the window rule alone already misses whole-EXP kills by
+   2.08 % on these tracks (the prototype's own number); counting every blow (the user's credit) adds another's / unknown
+   blows on mobs we killed alone (5 + 5). Options: (a) accept the rows as measured; (b) a blow of `unknown` (our window
+   fits, the reach does not) counts as ours in the credit; (c) another's lone hit pose (no meter fall) does not make a
+   death `shared`; (d) something else.
+3. **L4 88.5 %** against 95 %: the window + reach rule cannot separate these cases (the prototype's own verdicts reach
+   82-87 % on the same labels). Accept, or a design change (a second witness the plan has not measured).
+4. **The one MP step of -15** (30-minute capture, frame 11806, 196.75 s): no key near it - look by eye, or accept.
 
 ### Step 3b - spawn points as tracked things (added by the user, 2026-11-25; one executor session, measure then build)
 **The user, 2026-11-25:** "keeping track of the time since last spawn (on spawn point) is a valid tracking object. It

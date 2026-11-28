@@ -127,9 +127,11 @@ def out_path(cap, kept=None, tag=None) -> Path:
     return OUT / ("_".join([cap.replace("#", "_")] + ([kept] if kept else []) + ([tag] if tag else [])) + ".pkl")
 
 
-def run(cap, hints=False, sort=True, meters=None) -> dict:
+def run(cap, hints=False, sort=True, meters=None, hook=None) -> dict:
     """`meters`: {frame n: FrameFacts.meters} (replay_meters.py `read`: the real reader on the capture's frames) -
-    the tracker's hp (step 5a); None: no meters (every hp None)."""
+    the tracker's hp (step 5a); None: no meters (every hp None). `hook(r, f, ev, records, events, us)` after every
+    frame (step 5: replay_events.py `cache` keeps what the events read; `events` = us + the players + the mob tracker
+    + the spawn points', this frame)."""
     mp = Map(map_of(cap))
     trk = tracker(mp)
     us = pl = None
@@ -151,11 +153,11 @@ def run(cap, hints=False, sort=True, meters=None) -> dict:
             assert n == r["n"]
             f = Facts(r, hints, seen, meters.get(r["n"]) if meters is not None else None)
             ev = LazyBits(sh, wo)
-            tags = None
+            tags, oev = None, []
             if us is not None:
                 pf = PFacts(r)
-                us.update(pf)
-                pl.update(pf, ev, ours=us.box, n=r["n"])
+                oev = us.update(pf)
+                oev = oev + pl.update(pf, ev, ours=us.box, n=r["n"])
                 tags = sorted_boxes(us.box, pl.drawn, trk.cfg)
             dec0 = ev.dec
             a = time.perf_counter()
@@ -168,6 +170,8 @@ def run(cap, hints=False, sort=True, meters=None) -> dict:
             sp_ms.append(1000 * (time.perf_counter() - a))
             rows.append({"n": r["n"], "t": r["t"], "mobs": [row_of(m) for m in recs], "sp_ev": sev,
                          "sp_view": spawn_view(sp)})
+            if hook is not None:
+                hook(r, f, ev, recs, oev + mev + sev, us)
             if r["C"] is not None:
                 feet += [(m.id, m.kind, r["n"], r["t"], m.x, m.y, m.pose, m.facing) for m in recs if m.seen]
     return {"rows": rows, "feet": feet, "ms": np.array(ms), "asked": np.array(asked), "stats": trk.stats,

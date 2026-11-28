@@ -351,6 +351,47 @@ class Track:
 
 
 @dataclass
+class Events:
+    """The events (maplebrain/track/events.py; PLAN-tracker design 8, step 5). The numbers are measurement 6's
+    (tools/perc/track/proto_events.py, the 30-minute capture) and step 5a's (the HP meter); per SKILL NAME, never a key
+    (the keys are the profile's). A skill not named here takes the `*_default`."""
+    settle_s: float = 1.0           # a hit, a death or a HUD step is decided this long after it happened (every cast
+                                    # that can own it confirmed by its MP step by then: <= server_by after its key-down)
+    mp_shown: tuple = (0.0, 0.30)   # key-down -> the client's own MP step (seen 0.03-0.28 s, flat)
+    server_by: float = 0.75         # what caused it -> the server's value on the HUD, at the latest
+    potion_lag: tuple = (0.20, 0.75)    # an item's key-down -> its HUD step
+    land: dict = field(default_factory=lambda: {"Power Strike": (0.45, 0.72), "Slash Blast": (0.45, 0.95),
+                                                "Rush": (0.03, 0.90)})    # key-down -> a hit / die pose begins
+    land_default: tuple = (0.30, 0.95)
+    meter_win: dict = field(default_factory=lambda: {"Power Strike": (0.20, 0.80), "Slash Blast": (0.20, 0.80),
+                                                     "Rush": (0.15, 0.65)})   # key-down -> its HP meter appears or
+    meter_default: tuple = (0.20, 0.80)  # falls (step 5a: 144 new meters; the assassin's 0.365-0.641 s)
+    own_swing: dict = field(default_factory=lambda: {"Rush": (0.43, 0.45)})   # a skill with its own action (no
+                                    # weapon stance): (busy, swing) s measured (Rush: the next cast 0.45 s on)
+    busy_share: float = 0.995       # x the rule's shortest stance: a key-down this soon after a cast is inside it
+    hold_early_s: float = 0.05      # a held key may recast this much sooner than the rule's stance (Power Strike's
+                                    # 0.836 s against 0.842: step 6b finding 2)
+    same_blow_s: float = 0.25       # a hit pose that turns into the die pose within this = the killing blow itself
+    pose_noise_s: float = 0.1       # another's hit pose seen for under this, a living pose right after: pose noise
+                                    # (the prototype counted another's hit poses from 0.1 s; 32 such on the truth)
+    corpse_dx: float = 30.0         # a new track first seen within this sideways ...
+    corpse_dy: float = 20.0         # ... and up or down of a dying mob's place ...
+    corpse_s: float = 0.5           # ... from its die pose to its die1's end + this: the dead body read as a live pose
+    merge_s: float = 0.35           # another's reactions on one mob this close = one blow (its meter and its pose)
+    meter_fall: float = 0.03        # the green share falling by more than this = a hit (the fill within 3 points)
+    reach_pad: float = 25.0         # px on every side of a skill's box: the mob walks on until the hit lands
+    first_seen_s: float = 0.4       # a mob first seen this soon after a key-down (under our skill's effect before):
+                                    # its first sighting stands for its place at the key-down (the reach)
+    ranged_reach: tuple = (0.0, 360.0, -110.0, 60.0)   # a throw with no box (a claw): front px lo..hi, y lo..hi
+                                    # (the assassin's meters came at 0-354 px: step 5a try 2)
+    exp_die: tuple = (-0.33, 0.07)  # the EXP step - the die pose's begin (the offline grader, solo)
+    touch_s: float = 0.75           # a hurt: a mob's body was over ours within this before the HP step
+    touch_tol: float = 4.0          # px around the body boxes
+    recovery_share: float = 0.05    # an HP / MP rise no potion or cast explains, up to this share of the max =
+                                    # the recovery tick (HP +10, MP +3 every ~10 s on the 30-minute capture)
+
+
+@dataclass
 class Config:
     keys: Keys = field(default_factory=Keys)
     perception: Perception = field(default_factory=Perception)
@@ -358,4 +399,5 @@ class Config:
     humanize: Humanize = field(default_factory=Humanize)
     nav: Nav = field(default_factory=Nav)
     track: Track = field(default_factory=Track)
+    events: Events = field(default_factory=Events)
     combat: Combat = field(default_factory=Combat)

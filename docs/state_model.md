@@ -230,8 +230,8 @@ and the scoreboard; a reader never has to compare two frames to find one.
 | Event | Says | Known from |
 |---|---|---|
 | `mob_new` | id, how (faded in / came into view / uncovered / there at entry) | the tracker |
-| `mob_hit` | id, by us / another / unknown | the hit pose or the knockback begins; ours when it falls in our swing's landing window with the mob in that skill's reach |
-| `mob_died` | id, by us / another / unknown, seen or not | the die pose; unseen: its range came up empty. Ours as `mob_hit`, or an EXP step at that moment |
+| `mob_hit` | id, by us / another / unknown, the skill, its witnesses | the HP meter appearing or its green share falling, the hit pose beginning (PLAN-tracker step 5: `track/events.py`); ours when it falls in our cast's window (the key-down + the skill's landing / meter window) with the mob in that skill's reach; a new meter is always ours (only a mob we hit shows one); outside our windows: another's |
+| `mob_died` | id, the killing blow's owner (us / another / unknown), its CREDIT `ours` / `shared` / `theirs` / `unknown`, `share` = our share of the HP the meter saw lost | the tracker's death (the die pose under the fade rule) at the die pose's begin. The credit from every blow on it: the meter's drops each owned by its witness, the last reading the killing blow's (the user, 2026-11-26, question 8 = (a): EXP is out of the live rule, only the offline grader on solo captures) |
 | `mob_gone`, `mob_left` | id, how: vanished in view with no die pose / unseen / out of view for 4 s | memory |
 | `drop_new`, `drop_gone` | id, item, from which mob; how it went: we took it (our pickup key, in reach, at that moment), gone in view, found gone, 130 s old | the tracker + our keys |
 | `player_new`, `player_left` | id | the tracker |
@@ -241,7 +241,8 @@ and the scoreboard; a reader never has to compare two frames to find one.
 | `fact` | a dynamic value changed: name, old, new, source | section 6 |
 | `map`, `view_lost`, `view_found`, `lie_detector` | - | perception |
 Our keys (down / up) are their own stream beside the state, as recorded today (`keys.jsonl`): the state + the
-keys are one training example. **A kill = `mob_died` by us**; EXP is never a kill count (it is shared by damage).
+keys are one training example. **A kill = `mob_died` with credit `ours`** (`shared`: we and another damaged it, our
+`share` of it); EXP is never a kill count (it is shared by damage) - solo captures grade the credit against it offline.
 
 ---
 

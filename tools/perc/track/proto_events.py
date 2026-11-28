@@ -2,7 +2,10 @@
 rules - `cast`, `mob_hit`, `mob_died` (by us / another / unknown) and the HUD's `hp` / `mp` / `exp` steps with
 their causes. A prototype: nothing here is built into maplebrain/.
 
-    python tools/perc/track/proto_events.py [CAP] [--refresh] [--only 1,2,...]
+    python tools/perc/track/proto_events.py [CAP] [--refresh] [--only 1,2,...] [--tracks TAG]
+
+`--tracks TAG` (PLAN-tracker step 5): the mob lives are the REAL tracker's tracks (replay_mobs.py run --tag TAG, its
+seen track-frames) instead of the truth chains (`track_chains`); every rule below unchanged.
 
 CAP = a capture of the kept replay (default: the 30-minute Line 1 capture, cache.DESIGN). Inputs, no GPU:
   - the kept replay (dump.py), read one chunk file at a time and kept slim: per frame the clock, the camera, our
@@ -216,7 +219,44 @@ class Ev:
         return self.t - self.t_lo < 0.03
 
 
-def lives(cap) -> list:
+TRACKS = None                       # --tracks TAG: the lives are the REAL tracker's tracks (replay_mobs.py run --tag TAG)
+START = {"faded in": "fade-in", "came into view": "edge", "uncovered": "appeared", "there at entry": "run start"}
+END = {"died": "died", "left": "edge", "gone": "vanished"}
+
+
+def track_chains(cap, tag, fr) -> list:
+    """The real mob tracker's tracks (PLAN-tracker step 5: "re-run it on the tracker's own tracks") in the truth
+    chains' layout, so `lives` reads them alike: one confirmed track = one chain; its points = its SEEN track-frames
+    (replay_mobs.py's `feet`: the reading the tracker used), oracle's columns I, T, X, Y, POSE, FACE, SEEN (the
+    record's `vis`); start / end from its `born_how` and how it ended. A track never confirmed (tentative on every
+    row) is no mob and is left out."""
+    import replay_mobs
+    d = pickle.loads(replay_mobs.out_path(cap, None, tag).read_bytes())
+    idx = {int(n): i for i, n in enumerate(fr["n"])}
+    vis, conf, born = {}, set(), {}
+    for r in d["rows"]:
+        for m in r["mobs"]:
+            if m["state"] != "tentative":
+                conf.add(m["id"])
+            if m["src"] == "acq":
+                vis[(r["n"], m["id"])] = m["vis"]
+            born[m["id"]] = m["born_how"]
+    pts, kinds = {}, {}
+    for tid, kind, n, t, x, y, pose, facing in d["feet"]:
+        if tid not in conf or n not in idx:
+            continue
+        pts.setdefault(tid, []).append((idx[n], t, x, y, pose, "right" if facing > 0 else "left", 1.0, "",
+                                        vis.get((n, tid), 1.0), 0.0, 0, 0, 0))
+        kinds.setdefault(tid, Counter())[kind] += 1
+    out = []
+    for tid, p in sorted(pts.items()):
+        how = d["ended"].get(tid, (0, "run end"))[1]
+        out.append({"type": kinds[tid].most_common(1)[0][0], "parts": [{"pts": p}], "id": tid,
+                    "start": START.get(born.get(tid), born.get(tid)), "end": END.get(how.split(" ")[0].rstrip(":"), how)})
+    return out
+
+
+def lives(cap, fr=None) -> list:
     """The capture's mob lives with their events read off the pose stream (`Life.evs`, in time order).
     A truth chain is one life, except: a die run of DIE_MIN sightings or more in the MIDDLE of a chain ends a life
     there (the chain went on with another mob standing on the same spot); a shorter one is pose noise (one or two
@@ -227,7 +267,7 @@ def lives(cap) -> list:
           on the frame before in a living pose, else counted back from the first die frame change seen (DIE_CUM),
           else the first sighting with t_lo = the last living sighting."""
     out = []
-    for c in cache.chains(cap):
+    for c in (cache.chains(cap) if TRACKS is None else track_chains(cap, TRACKS, fr)):
         pts = [q for p in c["parts"] for q in p["pts"]]
         an = [anim_of(q[POSE]) for q in pts]
         n, cuts, noise, k = len(pts), [], 0, 0
@@ -699,7 +739,7 @@ class World:
         self.cap = cap
         self.fr = frames(cap, refresh)
         self.keys = load.keys(cap)
-        self.lives = lives(cap)
+        self.lives = lives(cap, self.fr)
         self.sk = skills()
         self.rc = Reaches(self.sk)
         self.t = self.fr["t"]
@@ -1355,7 +1395,10 @@ BLOCKS = {0: block0, 1: block1, 2: block2, 3: block3, 4: block4, 5: block5, 6: b
 
 
 def main():
-    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    global TRACKS
+    if "--tracks" in sys.argv:
+        TRACKS = sys.argv[sys.argv.index("--tracks") + 1]
+    args = [a for a in sys.argv[1:] if not a.startswith("--") and a != TRACKS]
     only = None
     if "--only" in sys.argv:
         only = {int(v) for v in sys.argv[sys.argv.index("--only") + 1].split(",")}
