@@ -104,8 +104,8 @@ that led to it: HISTORY.md, the block of 2026-11-24).
 - **The bank's farming label** still counts only the attack and the plain attack (`Keys().swing_keys`), not `w` / `e`.
 - **Perception, found by the tracker plan (not in its scope):** the fit sights "mobs" in slivers of players at the
   screen's edge; the play area's bottom two rows (y 698-699) are not masked; our tag reader misses our tag when front
-  scenery hides part of it; the mob finder's misses (PLAN-tracker "Step 3, 2026-11-24"); step 6b: the scene camera never
-  found The Murky Swamp II (10003111), and no pose of ours is read (a cast with no MP cost cannot be timed).
+  scenery hides part of it; the mob finder's misses (PLAN-tracker "Step 3, 2026-11-24"); step 6b: no pose of ours is
+  read (a cast with no MP cost cannot be timed).
 - **The bot speed** depends on the machine (18.9 ms a tick at step 5b's close, quiet; 22.2 at step 5's, the game in
   front); in a worktree without `assets/scene` the bench skips the fit (~3.7 ms, meaningless).
 - **When `tracker-build` merges into `dev`:** CLAUDE.md's code map gets `perception/slots.py` (the hotkey reader),
@@ -115,8 +115,9 @@ that led to it: HISTORY.md, the block of 2026-11-24).
   as "Rafiki"); find_tags stretches a box over dark scenery ("FunKneel", perception); a light pillar reads 120 px.
 - **`PLAN-moving-scenery.md` is not valid UTF-8** (the Read tool says so; the Edit tool refuses it): to be
   converted on the user's word.
-- **Wide maps:** F7 now recognises maps whose minimap scrolls sideways; whether the locator and perception work
-  on them is untested. To plan and execute (the user, 2026-11-22), with the other bot's minimap idea above.
+- **Wide maps:** F7 recognises sideways-scrolling minimaps, but their canvas is not found (HISTORY.md, "minimap canvas
+  on its opaque pixels"); locator + perception untested. To plan and execute (the user, 2026-11-22), idea above.
+- **Kept replays beside their recordings** (`maps\<map>\<stay>\replay\`): the user's idea, 2026-11-29, undecided; if wanted, after step 8.
 - **The scene camera waits ~1 s on every map entry**, and **after a 6.4 s hole in a recording it never came back**
   (`20261118_232410_1#11`: 22 s blind; REPORT-track-before.md, "What surprised me" 1-2). **PLAN-data.md:** no `refile`
   command for a walk cut in the wrong place; "ONE gate list" on the bank agreed as a future plan session.
@@ -129,8 +130,8 @@ that led to it: HISTORY.md, the block of 2026-11-24).
   `data`, `moving-scenery`, `tracker-plan`. `wt64` (detached at 64f9713, in another session's scratchpad) is not this
   layout's worktree - leave it to that session.
 - **`tracker-build`** (off `dev` at 8f00b8e): PLAN-tracker's steps; **the main folder is on it** (step 5b, 4ca4bbb + its
-  docs, pushed). Deletable: `tracker-build-drops` + `.claude/worktrees/drops`, `.claude/worktrees/slots` (an empty
-  leftover), `tracker-build-facts` + `.claude/worktrees/facts` (its `runs` is a junction to the main folder's: remove the
+  docs, pushed). Deletable: `minimap-mask` + its worktree (merged), `tracker-build-drops` + `.claude/worktrees/drops`,
+  `.claude/worktrees/slots` (an empty leftover), `tracker-build-facts` + `.claude/worktrees/facts` (its `runs` is a junction to the main folder's: remove the
   junction first, never by a recursive delete). `utility-plan` and `brain-plan`: other sessions' plans. The main
   folder's untracked `profiles/yoav.toml` and `PLAN-mouse-logger.md` are another session's: their owner decides.
 - `main` has not moved since 2026-11-09 (02a639a) and has no CLAUDE.md. Parked: `vnc-keys` (the VM attempt).

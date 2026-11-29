@@ -4958,3 +4958,16 @@ The row of the order table, the open item and the waiting item as they stood bef
 - **Step 5's changes (2026-11-28):** the multi-hit footage graded beside the 30-minute capture; a held key casts again
   (holds counted); "a low first reading = another hit first" dropped; the swing = the rule from the profile's weapon,
   the MP step confirms THAT a cast happened, never WHEN; two casts in one repaint = two; the assassin report only.
+
+## 2026-11-29 - the minimap canvas on its opaque pixels (moved from HANDOFF.md)
+- **Was open (step 6b):** the scene camera never found The Murky Swamp II (10003111; 1,398 of 1,398 frames).
+- **Cause:** the game draws some maps' backgrounds into the minimap canvas' transparent part (Murky Swamp I / II: 76 %
+  transparent); a match over every pixel scored 0.34-0.36, under `canvas_score` 0.4 - no canvas, no seed for the camera.
+- **Fix (a33531f, branch `minimap-mask`, fast-forwarded into `tracker-build` 2026-11-29):** `find_canvas` uses the masked
+  match the scrolled path already used, searched around the measured window. Bank A/B, 5 frames of every dev capture
+  (330): 293 at the same place (<= 0.5 px), 22 newly found (Murky Swamp I / II, Dark Cave, Forest West of Henesys), 0
+  lost; unscrolled find median 9.6 -> 4.4 ms. Still not found: sideways-scrolled windows (Kerning City Construction
+  Site, a 2026-11-16 Dark Cave capture) and frames with no window.
+- **Kept replays on a33531f** (`work\<cap>\mmask\`, Beeperz's tag): `20261127_235920_1#2` 26,244 frames, 0 without a
+  camera, 317 tracks started; `20261128_201547_1#0` 1,398 / 0 (was 1,398 / 1,398), 13 tracks (was 0);
+  `20261127_235920_1#1` (Murky Swamp I) 1,478 / 0, 39 tracks. The places and tracks themselves not checked by eye.
