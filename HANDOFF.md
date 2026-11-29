@@ -108,15 +108,15 @@ that led to it: HISTORY.md, the block of 2026-11-24).
   read (a cast with no MP cost cannot be timed).
 - **The bot speed** depends on the machine (18.9 ms a tick at step 5b's close, quiet; 22.2 at step 5's, the game in
   front); in a worktree without `assets/scene` the bench skips the fit (~3.7 ms, meaningless).
-- **When `tracker-build` merges into `dev`:** CLAUDE.md's code map gets `perception/slots.py` (the hotkey reader),
-  `perception/meters.py` (the HP meters) and a `track/` row (the new tracker: `graph.py`, `us.py`, `players.py`,
-  `mobs.py`, `drops.py`, `spawns.py`, `kinds.py`, `evidence.py`, `state.py`, `facts.py`, `measure.py`, `events.py`).
 - **Found by step 4b tries 3-4:** the body question (`ask_columns`) costs ~0.3 ms on any frame that asks one tag or more - a cheaper check must cut the call, not the tags (open, only if the brain's speed budget needs it - step 9 is gone, the user 2026-11-29); a name cut by a rail whose other piece is not in the tag list looks whole ("FreakyRafiki"
   as "Rafiki"); find_tags stretches a box over dark scenery ("FunKneel", perception); a light pillar reads 120 px.
 - **`PLAN-moving-scenery.md` is not valid UTF-8** (the Read tool says so; the Edit tool refuses it): to be
   converted on the user's word.
 - **Wide maps:** F7 recognises sideways-scrolling minimaps, but their canvas is not found (HISTORY.md, "minimap canvas
   on its opaque pixels"); locator + perception untested. To plan and execute (the user, 2026-11-22), idea above.
+- **A recording's logged mouse is 2 frames (33 ms) ahead of its picture** (found 2026-11-28 on the bank's two Lie
+  Detector sections: frames.jsonl's `cur` is read after the grab; `tools/perc/ld/cursor_delay.py`, numbers in its
+  docstring). To fix when more footage is in (the user); until then pair frame i with the `cur` of frame i - 2.
 - **Kept replays beside their recordings** (`maps\<map>\<stay>\replay\`): the user's idea, 2026-11-29, undecided; if wanted, after step 8.
 - **The scene camera waits ~1 s on every map entry**, and **after a 6.4 s hole in a recording it never came back**
   (`20261118_232410_1#11`: 22 s blind; REPORT-track-before.md, "What surprised me" 1-2). **PLAN-data.md:** no `refile`
