@@ -27,6 +27,14 @@ lives: the last section.
   each step's findings, records the user's answers, writes the step prompts and worktrees, re-checks a step's
   numbers, makes small doc fixes and merges on the user's word (claude_architecture.md section 3, "The plan
   manager"). Redoing a whole pillar: REWORKS.md first.
+- A planner delegates every measurement it expects to take 3 or more calls (a new script that will need
+  re-runs and fixes) to a subagent (Opus or Sonnet, medium): each of its own calls re-reads its whole context,
+  ~350K late in a session. A one-call check stays inline, and so does design reasoning. The brief: the
+  question, the data (capture, kept replay), what is already ruled out, and no expected answer. The report
+  asks for the method, the sample size and the spread (min, max, outliers) - not only the mean - and a "what
+  surprised me" section. The script and its output stay on disk (`tools/<area>/`, the corpus's `work\`)
+  so the planner can open them when a number decides something. Measurements that are already known to be
+  needed go out together, in parallel.
 - Discussing a plan session before it runs, Claude helps the user structure it: the goal in the user's words,
   the requirements (what it must output, how good, how fast), what is decided and what is left to the session,
   the user's game knowledge it needs, and what the user supplies first (footage, answers). Claude asks for a

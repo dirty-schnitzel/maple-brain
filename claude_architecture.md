@@ -101,6 +101,10 @@ for executor sessions whose gates Claude can check itself.
 - **The model is chosen when a session starts and not changed in it.** A switch re-sends the whole conversation
   uncached (one switch on 2026-11-16 happened at 349k tokens). Planning: Fable. Executing: Opus.
 - **Effort can change mid-session** on Opus 5.5 and Fable 5.2: their cache survives it.
+- **A planner's measurements go to subagents** (CLAUDE.md, "Working with the user"): every call re-reads the
+  whole context. The utility-plan session of 2026-11-28 re-read 11.1M tokens in 47 calls (context 70K -> 370K);
+  its jump-shot measurement alone was 11 calls at ~250K each. Delegating each measurement of 3+ calls was
+  estimated to save 15-45 % of that (about a third).
 - **A side question** that should not stay in the conversation: `/btw <question>`.
 - **A dead end:** `/rewind`, then "Summarize from here" - the rest of the conversation stays as it is.
 - **A natural break in a long session:** `/compact <what to keep>`. CLAUDE.md and HANDOFF.md are put back from
