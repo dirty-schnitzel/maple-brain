@@ -30,6 +30,13 @@ ROOT = Path(__file__).resolve().parents[2] / "assets" / "mcw"
 FINISHERS = ("F",)                   # stances ending in F (swingPF, stabTF): skill finishers, not a plain swing
 SWING_LAND_S = 0.45                  # press -> the hit lands (the tracker shows it ~0.6 s after the press, farming)
 
+# [no-merge] TEMP (branch lie-record, 2026-11-29): a claw throwing stars, which attacks.json does not have (it files
+# claws under swordOL = the swing without stars). v83 client (HeavenClient CharStats.cpp:52, :248 and
+# CharLook.cpp:487-493): a ranged attack's box is (-400, -50, -5, 50) facing left = 5..400 px in front, +-50 px of
+# our feet (Keen Eyes level 0 adds nothing), and a claw throws in stance swingO1 or swingO2 (800 ms each at speed
+# factor 1). Not checked against Classic World footage: Reach.check() logs the live hits against it.
+RANGED = {"claw": {"swingO1": [-400, -50, -5, 50], "swingO2": [-400, -50, -5, 50]}}
+
 
 @dataclass
 class Box:
@@ -113,12 +120,12 @@ class Reach:
         self.root = Path(root)
         att = attacks if attacks is not None else json.loads((self.root / "attacks.json").read_text(encoding="utf-8"))
         weapon, attack_speed = resolve(weapon, attack_speed)
-        weapons = att["weapons"]
+        weapons = {**att["weapons"], **RANGED}          # [no-merge] TEMP: + the claw (RANGED above)
         if weapon not in weapons:
             raise KeyError(f"weapon type {weapon!r} not in attacks.json ({', '.join(sorted(weapons))})")
         self.weapon = weapon
         self.stances = _stances(weapons[weapon])
-        names = plain_stances(att, weapon)
+        names = plain_stances({"weapons": weapons}, weapon)     # [no-merge] TEMP: `att` on dev (RANGED above)
         self.attack_speed = attack_speed
         stance_ms = att.get("stance_ms") or {}
         self.swing_s = max(stance_ms.get(st, 800) for st in names) * (10 + self.attack_speed) / 16 / 1000

@@ -70,15 +70,18 @@ def test_the_command_line_picks_the_character(monkeypatch, capsys):
     import maplebrain.runtime.runner as R
     monkeypatch.setattr(R, "run", fake_run)
     monkeypatch.setattr("maplebrain.procperf.prefer_performance", lambda: "")
-    with pytest.raises(SystemExit):                     # a claw: brain v2 has no ranged reach (brain/reach.py)
-        M.main(["run", "x", "--character", "Beeperz"])
-    assert "is a claw" in capsys.readouterr().err
+    # [no-merge] TEMP (branch lie-record): run / serve default to the claw and its attack speed (__main__.py's TEMP
+    # block), so the refusal of a profile's claw cannot be reached from the command line here. dev's check, to restore:
+    #     with pytest.raises(SystemExit):                 # a claw: brain v2 has no ranged reach (brain/reach.py)
+    #         M.main(["run", "x", "--character", "Beeperz"])
+    #     assert "is a claw" in capsys.readouterr().err
     assert M.main(["run", "x", "--character", "Beeperz", "--weapon", "poleArm", "--attack-speed", "6"]) == 0
     assert seen["keys"].attack == "space"
     monkeypatch.setitem(profile._active, "name", None)
     assert M.main(["run", "x"]) == 0 and seen["keys"].attack == "q"
     assert M.main(["run", "x", "--attack", "a", "--jump", "alt"]) == 0
-    assert (seen["keys"].attack, seen["keys"].jump, seen["keys"].basic_attack) == ("a", "alt", "space")
+    # [no-merge] TEMP (branch lie-record): the plain attack is "q" (TEMP_BASIC_ATTACK); dev: the profile's "space"
+    assert (seen["keys"].attack, seen["keys"].jump, seen["keys"].basic_attack) == ("a", "alt", "q")
     with pytest.raises(SystemExit):
         M.main(["run", "x", "--character", "Nobody"])
     assert "no profile" in capsys.readouterr().err
