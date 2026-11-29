@@ -139,6 +139,39 @@ def test_a_new_max_needs_two_reads_and_a_covered_hud_keeps_the_last():
     assert seen == [(700, 783), (700, 783), (700, 783), (700, 783), (700, 783), (650, 800)]
 
 
+def test_one_misread_hud_max_makes_no_fact_event():
+    """Review 2026-11-29: the registry took each frame's raw max, so one misread MP 185 -> 165 gave two false
+    'level-up' events. It takes the accepted pair now (`_pair`); a max read twice is one event."""
+    from maplebrain.perception.perceiver import Perceiver
+    from maplebrain.track import facts as F
+    p = Perceiver.__new__(Perceiver)
+    p.new_max, last, f, ev = {}, None, F.base(), []
+    for t, r in enumerate([(120, 185), (120, 165), (120, 185), (130, 190), (130, 190)]):
+        last = p._pair(r, "mp", last)
+        F.hud(f, None, last, float(t))
+        ev += [(e["old"], e["new"]) for e in f.drain()]
+    assert ev == [(185, 190)]
+
+
+class _Boom:
+    def update(self, f):
+        raise IndexError("an odd frame")
+
+
+def test_an_error_in_the_shadow_trackers_never_ends_the_hunt(capsys):
+    """Review 2026-11-29: nothing reads the shadow trackers, so an error there switches them off (said once)
+    instead of raising out of observe()."""
+    from types import SimpleNamespace
+    from maplebrain.perception.perceiver import Perceiver
+    p = Perceiver.__new__(Perceiver)
+    p.mob_tracker, p.us, p.mob_events, p.shadow_error = object(), _Boom(), ["old"], None
+    p._shadow(SimpleNamespace(t=12.5))
+    assert p.mob_tracker is None and p.mob_events == [] and "IndexError: an odd frame" in p.shadow_error
+    assert "the tracker's shadow stopped" in capsys.readouterr().err
+    p._shadow(SimpleNamespace(t=13.0))                  # off from here on: no second message
+    assert capsys.readouterr().err == ""
+
+
 def test_the_ui_mask_takes_the_minimap_window_as_measured():
     """The minimap window's size differs per map (Line 1 <Area 1> 277x152, Transfer Area 175x201; UI_RECTS assumed
     215x195): measured by the locator (find_window = its inside), the frame adds 5 px right and 14 px below."""

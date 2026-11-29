@@ -114,10 +114,10 @@ def main(argv=None) -> int:
     s.add_argument("maps", type=int, nargs="*", help="scene: these map ids (default: every map with mob spawns)")
     s.add_argument("--export", type=Path, default=None, help="the export folder (default: export.ps1's)")
     a = ap.parse_args(argv)
-    if getattr(a, "character", None):               # before any Config(): its game keys come from this profile
-        from .profile import ProfileError, set_active
-        try:
-            set_active(a.character)
+    if a.cmd in ("run", "serve", "goto", "watch", "record"):   # before any Config(): its game keys come from
+        from .profile import ProfileError, load, set_active   # this profile (--character, MAPLE_CHARACTER, else
+        try:                                                  # JenkinsJob): one that does not read is named here
+            set_active(a.character) if getattr(a, "character", None) else load()
         except ProfileError as e:
             ap.error(str(e))
     if a.cmd in ("run", "serve", "goto", "watch", "record"):   # beside the game: a background process, else on the slow cores
@@ -147,6 +147,8 @@ def main(argv=None) -> int:
         from .runtime.goto import goto
         cfg = Config()
         cfg.keys.jump = a.jump or cfg.keys.jump
+        if miss := cfg.keys.unbound(("jump", "hp_potion")):
+            ap.error(miss)
         validate(cfg.keys.jump)
         cfg.safety.hp_stop, cfg.perception.map_id = a.hp_stop, a.map
         to = (int(a.to[0]), a.to[1] if len(a.to) > 1 else None) if a.to else None
@@ -167,6 +169,8 @@ def main(argv=None) -> int:
         cfg = Config()
         cfg.keys.attack, cfg.keys.jump = a.attack or cfg.keys.attack, a.jump or cfg.keys.jump
         cfg.keys.basic_attack = a.basic_attack or cfg.keys.basic_attack
+        if miss := cfg.keys.unbound(("attack", "basic_attack", "jump", "hp_potion", "mp_potion")):   # the hunt's
+            ap.error(miss)
         for k in (cfg.keys.attack, cfg.keys.basic_attack, cfg.keys.jump):
             validate(k)
         cfg.safety.hp_stop = a.hp_stop

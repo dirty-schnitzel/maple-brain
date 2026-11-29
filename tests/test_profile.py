@@ -70,7 +70,10 @@ def test_the_command_line_picks_the_character(monkeypatch, capsys):
     import maplebrain.runtime.runner as R
     monkeypatch.setattr(R, "run", fake_run)
     monkeypatch.setattr("maplebrain.procperf.prefer_performance", lambda: "")
-    assert M.main(["run", "x", "--character", "Beeperz"]) == 0
+    with pytest.raises(SystemExit):                     # a claw: brain v2 has no ranged reach (brain/reach.py)
+        M.main(["run", "x", "--character", "Beeperz"])
+    assert "is a claw" in capsys.readouterr().err
+    assert M.main(["run", "x", "--character", "Beeperz", "--weapon", "poleArm", "--attack-speed", "6"]) == 0
     assert seen["keys"].attack == "space"
     monkeypatch.setitem(profile._active, "name", None)
     assert M.main(["run", "x"]) == 0 and seen["keys"].attack == "q"
@@ -190,8 +193,42 @@ def test_a_role_the_profile_lacks_is_named(tmp_path, monkeypatch):
     p = tmp_path / "X.toml"
     p.write_text(BASE, encoding="utf-8")
     monkeypatch.setitem(profile._active, "name", str(p))
-    with pytest.raises(ProfileError, match="nothing is bound for `attack`"):
-        Keys()
+    k = Keys()                                          # no role bound: Config() still builds (record needs none)
+    assert k.attack is None and k.swing_keys == ("space", "c")
+    assert "nothing is bound for `attack`, `basic_attack`" in k.unbound()
+    assert k.unbound(()) is None
+
+
+def _main_error(capsys, argv) -> str:
+    from maplebrain import __main__ as M
+    with pytest.raises(SystemExit) as e:
+        M.main(argv)
+    assert e.value.code == 2                            # argparse's error, not a traceback
+    return capsys.readouterr().err
+
+
+def test_a_command_checks_only_the_roles_it_uses(tmp_path, monkeypatch, capsys):
+    """Review 2026-11-29: a profile without an MP item made every Config() raise, `record` (which presses nothing)
+    too. Now the hunt names what it lacks, by argparse; `record` starts."""
+    from maplebrain import __main__ as M
+    monkeypatch.setattr("maplebrain.procperf.prefer_performance", lambda: "")
+    text = (ROOT / "profiles" / "JenkinsJob.toml").read_text(encoding="utf-8")
+    text = text.replace("../assets/", (ROOT / "assets").as_posix() + "/")
+    no_mp = re.sub(r'\[\[item\]\]\nname = "Lemon"\nkey = "end"\nuse = "mp"\n', "", text)
+    assert no_mp != text
+    p = tmp_path / "NoMp.toml"
+    p.write_text(no_mp, encoding="utf-8")
+    assert "nothing is bound for `mp_potion`" in _main_error(capsys, ["run", "x", "--character", str(p)])
+    import maplebrain.runtime.record as R
+    seen = {}
+    monkeypatch.setattr(R, "record", lambda out, cfg, **kw: seen.setdefault("mp", cfg.keys.mp_potion) or 0)
+    assert M.main(["record", str(tmp_path), "--character", str(p)]) == 0 and seen == {"mp": None}
+
+
+def test_a_bad_maple_character_is_an_argparse_error(monkeypatch, capsys):
+    monkeypatch.setenv("MAPLE_CHARACTER", "Nobody")
+    for cmd in (["run", "x"], ["record"], ["goto", "x"], ["watch"]):
+        assert "no profile" in _main_error(capsys, cmd)
 
 
 def _touch(p: Path, text: str):
@@ -230,6 +267,34 @@ def test_a_profile_edit_is_read_without_a_restart_and_gives_fact_events(tmp_path
     assert w.poll(13.0) is None and w.error and w.profile is prof
     _touch(p, new)
     assert w.poll(14.5) is None and w.error is None                     # reads again, nothing new
+
+
+@pytest.mark.parametrize("save, says", [
+    (lambda p, t: p.write_text(t.replace("[[skill]]", "[skill]", 1).split("[[skill]]")[0], encoding="utf-8"),
+     "not a list of tables"),                                           # `[skill]` typed for `[[skill]]`
+    (lambda p, t: p.write_bytes(t.replace("Lemon", "Limón").encode("cp1252")), "UnicodeDecodeError"),
+    (None, "PermissionError"),                                          # the editor holds the file
+])
+def test_a_profile_edit_that_does_not_read_never_ends_the_hunt(tmp_path, monkeypatch, save, says):
+    """Review 2026-11-29: the Watcher caught only ProfileError - a held file, a non-UTF-8 save or `[skill]` for
+    `[[skill]]` raised out of Perceiver.observe. Each keeps the last good profile and is named in `error`."""
+    p = _jenkins(tmp_path)
+    good = profile.load(p)
+    w = Watcher(good, every_s=1.0)
+    text = p.read_text(encoding="utf-8")
+    if save is None:
+        _touch(p, text + "\n")
+        real = Path.read_text
+        monkeypatch.setattr(Path, "read_text", lambda self, *a, **k: (_ for _ in ()).throw(
+            PermissionError(13, "held by another process")) if self == p else real(self, *a, **k))
+    else:
+        save(p, text)
+        st = p.stat()
+        os.utime(p, ns=(st.st_atime_ns, st.st_mtime_ns + 5_000_000_000))
+    assert w.poll(10.0) is None and w.profile is good and says in w.error
+    if save is not None:
+        with pytest.raises(ProfileError):                               # load() itself names it as a ProfileError
+            profile.load(p)
 
 
 def test_a_recording_keeps_the_profile(tmp_path):

@@ -21,7 +21,7 @@ Where the facts come from:
   track/kinds.kinds()     every mob kind of the map: speed (the files' x the measured factor), jump, fly, HP, level,
                           EXP, touch damage, the knockback threshold, the body box, the animation lengths, its
                           look-alike poses
-  `hud(facts, f, t)`      HP / MP max as the HUD shows them
+  `hud(facts, hp, mp, t)` HP / MP max as the HUD shows them
 Nothing reads the registry but the tracker's kinds until PLAN-tracker step 9 (the brain still reads config).
 """
 import dataclasses
@@ -294,9 +294,11 @@ def add_kind(f: Facts, k, info: dict, t: float | None = None) -> None:
           "computed from the kind's pictures (track/kinds.py: one picture, two feet points)", t)
 
 
-def hud(f: Facts, frame, t: float | None = None) -> None:
-    """HP / MP max as the HUD shows them (perception/facts.FrameFacts): a level-up is a `fact` event."""
-    for name, v in (("us.hp_max", frame.hp), ("us.mp_max", frame.mp)):
+def hud(f: Facts, hp, mp, t: float | None = None) -> None:
+    """HP / MP max as the HUD shows them: a level-up is a `fact` event. `hp`, `mp`: the Perceiver's accepted
+    [cur, max] (hp_pair / mp_pair: a new max only when read twice in a row), never one frame's raw reading - one
+    misread would make two false events."""
+    for name, v in (("us.hp_max", hp), ("us.mp_max", mp)):
         if v is not None and f.get(name) != v[1]:
             f.put(name, v[1], "points", "the HUD", t)
 

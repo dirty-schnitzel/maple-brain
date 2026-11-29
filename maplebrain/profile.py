@@ -253,7 +253,13 @@ def parse(d: dict, path: Path | None = None, weapons: dict | None = None) -> Pro
         keys[key] = what
         return key
 
-    for s in d.get("skill") or []:
+    def tables(k):                                      # `[skill]` typed for `[[skill]]`: a table, not a list of them
+        v = d.get(k) or []
+        if not isinstance(v, list) or not all(isinstance(x, dict) for x in v):
+            raise ProfileError(f"{where}: `{k}` is not a list of tables - write each one as [[{k}]]")
+        return v
+
+    for s in tables("skill"):
         name = _need(s, "name", where + " [[skill]]", str)
         w = f"skill {name!r}"
         key = s.get("key") or None
@@ -266,10 +272,10 @@ def parse(d: dict, path: Path | None = None, weapons: dict | None = None) -> Pro
             raise ProfileError(f"{where}: {w}: `level` = {lv!r} is not a level or \"?\"")
         skills.append(Skill(name, bind(key, w) if key else None, None if lv == UNKNOWN else lv, use,
                             bool(s.get("hold", False))))
-    for b in d.get("basic_action") or []:
+    for b in tables("basic_action"):
         name = _need(b, "name", where + " [[basic_action]]", str)
         actions.append(BasicAction(name, bind(_need(b, "key", where, str), f"action {name!r}")))
-    for i in d.get("item") or []:
+    for i in tables("item"):
         name = _need(i, "name", where + " [[item]]", str)
         items.append(Item(None if name == UNKNOWN else name, bind(_need(i, "key", where, str), f"item {name!r}"),
                           _need(i, "use", where + f" item {name!r}", str)))
@@ -294,7 +300,11 @@ def load(name=None) -> Profile:
         have = sorted(x.stem for x in PROFILES.glob("*.toml"))
         raise ProfileError(f"no profile {p} - the characters with one: {', '.join(have) or 'none'}")
     try:
-        return parse(tomllib.loads(p.read_text(encoding="utf-8")), p)
+        text = p.read_text(encoding="utf-8")
+    except (OSError, UnicodeDecodeError) as e:      # held by the editor, saved in another encoding
+        raise ProfileError(f"{p}: {type(e).__name__}: {e}") from None
+    try:
+        return parse(tomllib.loads(text), p)
     except tomllib.TOMLDecodeError as e:
         raise ProfileError(f"{p}: {e}") from None
 
@@ -351,9 +361,9 @@ class Watcher:
         self._stamp = stamp
         try:
             new = load(self.profile.path)
-        except ProfileError as e:
-            self.error = str(e)
-            return None
+        except (ValueError, OSError, TypeError, KeyError, AttributeError) as e:   # ProfileError, and whatever else
+            self.error = f"{type(e).__name__}: {e}"                                # a mistyped file can raise: an
+            return None                                                            # edit never ends a hunt
         self.error = None
         if new == self.profile:
             return None

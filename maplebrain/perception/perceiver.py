@@ -161,7 +161,8 @@ class Perceiver:
         # covers name us / players by it
         self.mob_tracker = self.evidence = self.us = self.players = self.spawns = self.registry = None
         self.profile_watch = None
-        self.mob_events = []                            # its events of this frame (+ us and the players')
+        self.shadow_error = None                        # the error that switched the shadow off (`_shadow`)
+        self.mob_events = []                           # its events of this frame (+ us and the players')
         if self.world is not None and cfg.track.shadow and kit.graph is not None:
             from ..track.evidence import Gpu
             from ..track.kinds import kinds
@@ -271,7 +272,7 @@ class Perceiver:
         them) + the hotkey reader (FrameFacts `slots`, all 8 keys) -> (hp, mp, exp points, {key: filled} or None,
         {key: [kind, id, amount] or None}). Only this reader touches `hud_text` and `slot_reader`."""
         hp, mp, pts = self.hud_text.read(frame)
-        keys = (self.cfg.keys.hp_potion, self.cfg.keys.mp_potion)
+        keys = [k for k in (self.cfg.keys.hp_potion, self.cfg.keys.mp_potion) if k]   # None: the profile has none
         slots = None if hud.in_quickslots(cursor) else {k: hud.slot_filled(frame, k) for k in keys}
         exact = {}
         if self.slot_reader is not None and frame.shape[:2] == (768, 1366):
@@ -432,10 +433,23 @@ class Perceiver:
         fit's own tensors (the GPU evidence) -> `us`, `players.records`, `mob_tracker.records`, `mob_events`; then the
         spawn points (track/spawns.py, step 3b: `spawns.points`, its `spawn_seen` events). Parts `us_players`, `track`
         and `spawns`. Our keys are not known here (Us without them: no facing, no walk-stuck rule) -
-        PLAN-tracker step 9 hands them in. Nothing reads any of it before step 9."""
+        PLAN-tracker step 9 hands them in. Nothing reads any of it before step 9: so an error in it never ends a
+        hunt - it is printed once, kept in `shadow_error`, and the shadow is off for the rest of the run."""
         if self.mob_tracker is None:
             return
-        ui = [self.minimap or hud.UI_RECTS[0]] + list(hud.UI_RECTS[1:])
+        try:
+            self._shadow_frame(f)
+        except Exception as e:                          # noqa: BLE001 - shadow code must not stop the live hunt
+            import sys
+            import traceback
+            self.shadow_error = f"t {f.t:.2f}: {type(e).__name__}: {e}"
+            print(f"the tracker's shadow stopped ({self.shadow_error}); the hunt goes on without it", file=sys.stderr)
+            traceback.print_exc(file=sys.stderr)
+            self.mob_tracker = None
+            self.mob_events = []
+
+    def _shadow_frame(self, f):
+        ui =[self.minimap or hud.UI_RECTS[0]] + list(hud.UI_RECTS[1:])
         ev = self.us.update(f)
         self.players.begin(f, self.evidence, ours=self.us.box, ui=ui)   # its body question rides in the mob
         self._mark("us_players")                                       # tracker's evidence transfer (step 4b try 2)
@@ -460,9 +474,9 @@ class Perceiver:
         if new is not None:                             # events (step 6; the brain's keys stay as started: step 9)
             from ..track import facts as registry
             registry.add_profile(self.registry, new, t=f.t)
-        if f.hp is not None or f.mp is not None:
+        if f.hp is not None or f.mp is not None:        # the accepted [cur/max] (`_pair`: a new max read twice)
             from ..track.facts import hud as hud_facts
-            hud_facts(self.registry, f, f.t)
+            hud_facts(self.registry, self.hp_pair, self.mp_pair, f.t)
         if self.registry._events:
             self.mob_events = self.mob_events + self.registry.drain()
 

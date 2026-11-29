@@ -346,7 +346,7 @@ class Graph:
 
     # ---------------------------------------------------------------- queries
     def _slots(self, x, y):
-        """n things -> (the surfaces' y over their x (n, K1), feet y - that y (n, K1), the rows (n, 4 K1 + 2)).
+        """n things -> (the surfaces' y over their x (n, K1), feet y - that y (n, K1), the rows (n, 5 K1 + 2)).
         x - (x0 - 1) truncated is the row for every x on the map (off it: rows 0 / W + 1, clipped, empty)."""
         xr = x - self._roff
         ri = xr.astype(np.intp)

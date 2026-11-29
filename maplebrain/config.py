@@ -15,17 +15,15 @@ def corpus_root() -> Path:
 
 
 def _game_key(role: str):
-    """A game key's default: what the ACTIVE character's profile binds to that role (maplebrain/profile.py)."""
-    def get() -> str:
-        from .profile import ProfileError, active
-        p = active()
-        try:
-            return p.roles()[role]
-        except KeyError:
-            raise ProfileError(f"{p.path or p.name}: nothing is bound for `{role}` (Profile.roles(): attack = the "
-                               f"first `single` skill, the basic actions attack / jump / loot, the first hp / mp "
-                               f"item)") from None
+    """A game key's default: what the ACTIVE character's profile binds to that role (maplebrain/profile.py); None
+    when it binds nothing there - a command checks the roles it uses (`Keys.unbound`)."""
+    def get() -> str | None:
+        from .profile import active
+        return active().roles().get(role)
     return field(default_factory=get)
+
+
+ROLES = ("attack", "basic_attack", "jump", "pickup", "hp_potion", "mp_potion")
 
 
 @dataclass
@@ -54,7 +52,17 @@ class Keys:
     @property
     def swing_keys(self) -> tuple:
         """Every key that means a swing in a recording (tools/combat, tools/play), each once."""
-        return tuple(dict.fromkeys((self.attack, self.basic_attack, *self.old_attacks)))
+        return tuple(k for k in dict.fromkeys((self.attack, self.basic_attack, *self.old_attacks)) if k)
+
+    def unbound(self, roles=ROLES) -> str | None:
+        """None when every one of `roles` has a key, else what to tell the user (Profile.roles() names the rule)."""
+        miss = [r for r in roles if not getattr(self, r)]
+        if not miss:
+            return None
+        from .profile import active
+        p = active()
+        return (f"{p.path or p.name}: nothing is bound for {', '.join(f'`{r}`' for r in miss)} (Profile.roles(): "
+                f"attack = the first `single` skill, the basic actions attack / jump / loot, the first hp / mp item)")
 
 
 @dataclass

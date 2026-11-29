@@ -88,11 +88,17 @@ def plain_stances(attacks: dict, weapon: str) -> list:
 
 def resolve(weapon: str | None, attack_speed: int | None) -> tuple:
     """(weapon type, attackSpeed): what is given, the rest from the active character's profile (its weapon). A type
-    other than the profile's weapon's with no attack speed given is refused: no guess."""
+    other than the profile's weapon's with no attack speed given is refused: no guess. So is a thrown or shot weapon
+    (gamedata.RANGED): its afterImage names a swing box (a claw's is swordOL) its attacks never use - their reach is
+    the skill's (track/events.py), which brain v2 does not have."""
     if weapon is not None and attack_speed is not None:
         return weapon, attack_speed
+    from ..gamedata import RANGED
     from ..profile import active
     p = active()
+    if weapon is None and p.weapon_class in RANGED:
+        raise ValueError(f"{p.name}'s weapon {p.weapon!r} is a {p.weapon_class}: brain v2 knows only melee reach "
+                         f"(a ranged attack's reach is its skill's) - a melee test needs --weapon and --attack-speed")
     if weapon is None or weapon == p.weapon_type:
         return p.weapon_type, p.attack_speed if attack_speed is None else attack_speed
     raise ValueError(f"weapon type {weapon!r} is not the weapon of {p.name}'s profile ({p.weapon!r}: "

@@ -162,9 +162,9 @@ def test_a_running_booster_is_a_fact_event():
 
 def test_the_hud_max_is_a_fact():
     f = F.base()
-    F.hud(f, SimpleNamespace(hp=(300, 812), mp=(50, 240)), 1.0)
+    F.hud(f, (300, 812), (50, 240), 1.0)
     assert f["us.hp_max"] == 812 and f.drain() == []
-    F.hud(f, SimpleNamespace(hp=(300, 840), mp=None), 2.0)
+    F.hud(f, (300, 840), None, 2.0)
     assert [(e["name"], e["old"], e["new"]) for e in f.drain()] == [("us.hp_max", 812, 840)]
 
 
