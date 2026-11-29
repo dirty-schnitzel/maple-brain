@@ -130,7 +130,7 @@ that led to it: HISTORY.md, the block of 2026-11-24).
   `data`, `moving-scenery`, `tracker-plan`. `wt64` (detached at 64f9713, in another session's scratchpad) is not this
   layout's worktree - leave it to that session.
 - **`tracker-build`** (off `dev` at 8f00b8e): PLAN-tracker's steps; **the main folder is on it** (step 5b, 4ca4bbb + its
-  docs, pushed). Deletable: `minimap-mask` + its worktree (merged), `tracker-build-drops` + `.claude/worktrees/drops`,
+  docs, pushed). Deletable: `tracker-build-drops` + `.claude/worktrees/drops`,
   `.claude/worktrees/slots` (an empty leftover), `tracker-build-facts` + `.claude/worktrees/facts` (its `runs` is a junction to the main folder's: remove the
   junction first, never by a recursive delete). `utility-plan` and `brain-plan`: other sessions' plans. The main
   folder's untracked `profiles/yoav.toml` and `PLAN-mouse-logger.md` are another session's: their owner decides.
