@@ -4934,3 +4934,27 @@ The step's numbers and the user's four decisions: PLAN-tracker.md "Step 5, 2026-
   answered and written into the plan).
 
 - **Its footage** ("Footage asked of the user"): welcome - a map with flying mobs, an Ant Tunnel map.
+
+## 2026-11-29 - tracker step 5b, the assassin's events (moved from HANDOFF.md)
+The row of the order table, the open item and the waiting item as they stood before step 5b (the user accepted step 5 on 2026-11-29: the widened windows taken, the credit rows, L4 88.5 % and the MP -15 step accepted - PLAN-tracker "Step 5, 2026-11-28", "The user's decision"):
+
+| 4 | **PLAN-tracker.md's steps, one executor session each** (branch `tracker-build`): 1 label sets, 2 the graph and placement, 3 mobs in shadow, 3b spawn points, 4a drops, 4b other players and us, 5a the HP meter, 5 events, 6 the facts registry + profile + Skill.img, 6b the weapon and the swing, 7 the hotkey reader, 8 the stored tables, ~~9 the switch~~ (replaced by PLAN-utility, row 4a). Beside it, at any time: the viewer (PLAN-livemap.md Session 1: use `dev`). No engine session | Opus (effort per step: 5 xhigh, 8 medium, 9 high) | **Steps 1-4b, 5, 5a, 6, 6b, 7 DONE. Step 5 ACCEPTED as built by the user 2026-11-29** (multi-hit included: "all I wanted was to get the aoe basics down"; the plan, "Step 5, 2026-11-28", "The user's decision"). **Next: step 5b, the assassin's events** (Opus, high; Lucky Seven's windows and box measured, the buffs as casts, Rush / Slash Blast's widened windows, a report of steps 3 / 4a / 4b / 7 on the assassin; prompt in the plan; PLAN-utility step 3 needs it), step 8 beside it or later. Step 5's numbers: met casts 503 / 78 / 10 (q / e / w; 500 / 78 / 10 asked), "by us" by chance 0.43 %, corpse tracks 0 / 0, step 3's rows identical (110,082 of 110,082 frames). Missed: one HUD step without a cause (MP -15, frame 11806: the prototype's too), an `ours` death with no whole EXP step 1.05 % (<= 1), whole-EXP kills not `ours` 4.08 % (<= 2; the prototype's window rule alone already 2.08 % on these tracks), L4 88.5 % (>= 95; the prototype's own verdicts 82-87 %). **Stop rule 7:** the multi-hit footage contradicts Rush's meter window (0.15-0.65 s; meters up to 0.87 s) and Slash Blast's (0.20-0.80; falls to 1.1 s); a what-if with both widened still misses (2.81 %). Step 8 (the stored tables, medium) is not needed by PLAN-utility | `PLAN-tracker.md`, "Session prompts" (step 5b) |
+
+- **Found by step 5 (2026-11-28, the plan's "Step 5, 2026-11-28"):** the tracker starts a track on a dying body (4 on
+  the 30-minute capture; events.py's corpse rule handles it, the tracker does not); Slash Blast kills 2-4 Evil Eyes in
+  one EXP step, some of their die poses 0.3-0.45 s after it; Claw Booster's three casts on the assassin capture are not
+  confirmed by their -30 MP step (a buff's own timing, not measured); the profile's `hold = false` for Slash Blast while
+  step 6b's held `w` recast 13 times (the cast rule counts holds for every skill key); Bubbling's die1 delays are the
+  file's 180 ms where the prototype saw 150 / 183.
+
+- **The bot speed** depends on the machine: 22.2 ms a tick at step 5's close with the game running in front (A/B 20.7
+  / 21.9 with the step, 20.9 without); in a worktree without `assets/scene` the bench skips the fit (~3.7 ms, meaningless).
+
+- **PLAN-tracker step 5's four decisions** (the plan, "Step 5, 2026-11-28", "For the user to decide"): 1 the two meter
+  windows (stop rule 7: take Rush 0.15-0.90 / Slash Blast 0.20-1.00 from the multi-hit footage, or keep step 5a's);
+  2 the credit rows against EXP (accept as measured, or `unknown` blows count as ours, or another's lone hit pose does
+  not make a death `shared`, or else); 3 L4 88.5 % (accept, or a second witness to measure); 4 the one MP -15 step.
+
+- **Step 5's changes (2026-11-28):** the multi-hit footage graded beside the 30-minute capture; a held key casts again
+  (holds counted); "a low first reading = another hit first" dropped; the swing = the rule from the profile's weapon,
+  the MP step confirms THAT a cast happened, never WHEN; two casts in one repaint = two; the assassin report only.

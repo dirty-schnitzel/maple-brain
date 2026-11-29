@@ -92,8 +92,14 @@ whole EXP 1.05 % (<= 1), whole-EXP kills not `ours` 4.08 % (<= 2; the window rul
 prototype's own verdicts 82-87 %). Stop rule 7: the multi-hit footage contradicts Rush's and Slash Blast's meter windows.
 **Step 5 ACCEPTED as built (the user, 2026-11-29)**, the multi-hit capture included ("all I wanted was to get the aoe
 basics down ... when doing a proper multi hit build I will record more footage"); the two widened meter windows go into
-step 5b. **Next: step 5b, the assassin's events** (added by the user 2026-11-29; PLAN-utility step 3 needs it). Step 9
-is replaced by PLAN-utility (APPROVED 2026-11-29, branch `utility-plan`), its step 7 the switch.
+step 5b. Step 9 is replaced by PLAN-utility (APPROVED 2026-11-29, branch `utility-plan`), its step 7 the switch.
+**Step 5b (2026-11-29, "Step 5b, 2026-11-29"; 4ca4bbb on `tracker-build`): Lucky Seven measured, the assassin's events
+built; every gate row MET.** Lucky Seven's hit / die poses lie on the star's flight line (0.353 s + 1.305 ms a px, 0.473
++ 1.400, +-0.12 s; the meter flat 0.215-0.80 s), its box 0-430 px in front at the key-down; Haste and Claw Booster
+confirmed (3 + 5, 3 + 5: the -30 had been read as two Hastes; the Booster's faster swing for its 100 s); every HUD step
+caused (0 / 0 "other"); chance 0.97 % / 0.88 %; corpse 0 / 0 (the check made exact - step 5's loose count listed 3
+pairs, each two mobs by eye); the warrior 503 / 78 / 10, chance 0.27 %, step 3's rows identical. Next: PLAN-motor M1 /
+PLAN-utility (HANDOFF row 4a); step 8 beside or later.
 The model this tracker fills: `docs/state_model.md` (OK'd by the user 2026-11-23). Every number below was measured
 in this session on the kept replay (no GPU); the tools are in `tools/perc/track/` (branch `tracker-plan`).
 
@@ -2222,6 +2228,158 @@ without a cause, no window or box measured for Lucky Seven's star.
   casts; Rush 0.15-0.90 s and Slash Blast 0.20-1.00 s (the user, above).
 - **Report only, no gate** (every gate so far was graded on the warrior): steps 3, 4a, 4b and 7's label-free numbers on
   the assassin captures beside the warrior's - anything far off listed with a picture.
+
+### Step 5b, 2026-11-29: Lucky Seven measured, the assassin's events built; every gate row MET
+**Footage:** capture 1 = `20261126_200826_2#0` (its kept replay with its own tag), capture 2 = `20261126_202434_4#0`
+(Ant Tunnel IV, 6.5 min): **its kept replay made first** (`work\20261126_202434_4#0\track\`, `dump.py --self-tag` with
+capture 1's Beeperz picture, 23,537 frames, 62 without a camera, 606 s; PLAN-utility uses it too) and its step-5 cache
+(`replay_events.py cache`). The user's 30-minute assassin reference is not in the bank yet: not used.
+
+**Measured first, nothing changed** (`tools/perc/track/replay_ranged.py` - `scatter` / `flight` / `measure`; outputs
+`F:\dev\maple-corpus\work\track-plan\step5b\`; on step 5's events and the real tracker's records). The delay = a witness
+minus the latest Lucky Seven key-down before it; dx = the mob's feet in front of ours at that key-down (the facing
+belief). The picture `step5b\sheets\<cap>_scatter.png` shows it plainly: the hit and die poses lie on LINES against dx;
+the meter does not.
+| | capture 1 | capture 2 | pooled (built) |
+|---|---|---|---|
+| hit pose begins | 0.357 s + 1.282 ms a px (n 39) | 0.340 + 1.380 (n 22) | **0.353 s + 1.305 ms a px** (766 px/s), n 61; residuals -0.11..+0.09 s |
+| die pose begins (a one-shot kill has no hit pose) | 0.479 + 1.430 (n 126) | 0.464 + 1.379 (n 118) | **0.473 s + 1.400 ms a px** (714 px/s), n 244; residuals -0.09..+0.09 |
+| around the lines (dy -60..90, dx up to 455) | 0.04 s bins: nothing between 0.12 and 0.20 s off the line on either side | the same | the band **+-0.12 s** |
+| a new meter appears | 0.215-0.799 s (n 32), no trend (-0.08 ms a px) | 0.25-0.79 (n 23) | **0.215-0.799 s**, -0.003 ms a px: the server's answer, before the star lands far out |
+| a meter falls | 0.34-0.82 s (n 5) | - | 0.20-0.85 s (the meter's window) |
+| the box at the key-down (the pairs on the lines + the meters') | facing left n 133, right 69 | left 75, right 88 | dx 5 / p1 24-31 / p50 137-146 / p99 407-423 / max 534 (one); dy p1 -55..-10, p99 55-80, max 72-90 (one -143) |
+| step 5's verdicts on the pairs on the lines | hit: another 4 of 39; die: another 10 of 126 | die: another 9 of 118 | ours called another: beyond 385 px (the default 360 + 25) or later than 0.95 s |
+| one-shot kills (one blow, no meter) | 201 of 355 deaths (ours 134) | 195 of 249 (ours 135) | - |
+| held casts | holds of 1.73 s and 2.76 s (+ one of 0.93 s with no MP step: no cast) | no hold over 0.6 s | - |
+PLAN-utility's measurement 1 ("0.42 s + 0.57 ms a px", the first reaction of any kind) mixes the meter (flat, ~0.55 s)
+with the poses; the poses alone fly at ~720-770 px/s.
+
+**The buffs and the MP steps step 5 left "other"** (capture 1: 3 x -30, 8 x -16; capture 2: 5 x -30, 6 x -16, 1 x -13):
+1. **Claw Booster's -30 was read as two Hastes of 15** (the cast rule took the first reading only) and never confirmed:
+   every -30 step (3 + 5). Its HP -30 came in the same repaint (7 times) or **0.38 s before its MP step** (capture 1,
+   frames 19412 / 19435): read as a hurt.
+2. **The Booster runs the attack's swing faster** (Skill.img: attack speed -2 for 100 s at level 1; the rule then gives
+   549 ms, not 648): capture 1's frames 5489, 13826, 20087, 25166 (a key-down step 5 held inside a 0.645 s swing) and
+   12606, 12646, 24385 (held casts at the boosted rhythm); capture 2's 15189, 16797, 18380, 21126, 22081. The 1.73 s hold
+   of capture 1 (Booster running) shows it: 4 casts, at most 0.578 s each.
+3. **A key pressed inside a swing and still down at its end casts then** (the game's hold): capture 1 frame 16461, a
+   press 0.637 s after a cast (Booster over), let go 0.12 s later; also at 3.39 s.
+4. **A held cast's MP step may come as late as a server step** (0.53 s): with the boosted swing alone the 2.76 s hold's
+   chain stopped at that step (3 steps left in the first build).
+5. **A buff's own action** (Skill.img `action` alert2, 3 x 200 ms; the client export, now `assets/mcw/attacks.json`
+   `action_frames`) is paced by the swing rule at the WEAPON's attack speed (486 ms): every buff case fits it, and with
+   the Booster running a press 0.472 s after Haste did NOT cast (the boosted rule would end alert2 at 0.411 s) - so the
+   Booster speeds the attacks only. (v83 HeavenClient paces a skill's action by the attack speed: `Char::attack(action)`.)
+6. One Lucky Seven step came 0.46 s after its key-down with no server value between (capture 2, frame 14602: just after a
+   Booster); one was the cost shown back and taken again with a +3 tick in the same repaint (-13, frame 17440).
+Haste: 3 + 5 casts, its step 0.14-0.25 s after the key-down; Claw Booster 3 + 5, 0.06-0.46 s.
+
+**Built** (branch `tracker-build`; `maplebrain/track/events.py` - its docstring holds every rule - `config.Events`,
+`maplebrain/gamedata.py` + `assets/mcw/attacks.json`):
+- **Lucky Seven's windows and box** (config `flight`, `flight_tol`, `reach`, per skill name): its hit / die pose window =
+  the line at the mob's distance + -0.12..+0.12 s; its meter window 0.20-0.85 s; its box the measured one, front 0-430
+  px, dy -60..90, **with no reach_pad** (the box is where the mob stood AT THE KEY-DOWN: its walk until the hit is in
+  the measurement). The default `ranged_reach` stays for other throws.
+- **The buffs as casts:** an MP step's readings tried in order until one is confirmed (one cast of exactly a cost, cost +
+  a tick, two in one repaint); a cast's HP cost in another repaint than its MP step (between its key-down and
+  server_by, once); a buff's swing from its own action (`skill_rules`: attacks.json `action_frames`, the rule at the
+  weapon's tier); **a Booster** (a buff of the weapon's class) sets every weapon-stance swing to the boosted tier from its
+  cast for its Skill.img time.
+- **The hold:** a key down when the last cast's swing ended (held since before it, or pressed inside it) casts at
+  max(its key-down, the swing's end); its step up to server_by after. A lone key-down whose step came late with no server
+  value between ("late"); a cost taken again with a tick in one repaint.
+- **A meter fall the meter takes back within 0.5 s is a misread** (config `meter_misread_s`; a meter never rises): no
+  witness, no damage in the credit. Found on capture 1 by the chance check: mob 502's meter read 0.91 -> 0.28 .. 0.11 on
+  4 frames -> 0.91 (something over the bar), 4 "falls" judged another's.
+- **Rush's meter window 0.15-0.90 s, Slash Blast's 0.20-1.00 s** (the user, 2026-11-29).
+- Tests: `tests/test_track_events.py` +10 (35); each fails with its rule reverted (11 reverts, in memory). Tools:
+  `replay_ranged.py` (new); `replay_events.py` - the chance check uses events.py's own box and window (`where`,
+  `window`), its rows by witness kind; **the corpse check made exact** (below); `sheet CAP corpse`; capture 2 added.
+**In what order** (no constant was moved to meet a number): the first run of the built rules gave chance 1.64 % / 1.17 %;
+the cases a moved window caught showed the misread meter (4 of capture 1's 6 another's falls) and boxes padded twice -
+both rules above come from those cases; then 1.05 % / 0.96 %; the cast fixes (3-6 above) moved casts, giving 0.97 % / 0.88 %.
+
+**The gate:**
+| Row | Gate | capture 1 | capture 2 | |
+|---|---|---|---|---|
+| every HUD step has a cause | all | **373 + 37 + 199 of 373 + 37 + 199** (MP + HP + EXP; step 5: 11 MP "other", 23 + 3 HP hurt for the Booster's cost) | **314 + 34 + 175 of the same** (step 5: 12 "other") | met |
+| "by us" by chance (windows moved +-3 / 5 / 7 s) | <= 1 % | **2.7 of 275 = 0.97 %** (step 5: 3.37 %) | **2.0 of 226 = 0.88 %** (step 5: 2.98 %) | met (capture 1 by a thin margin) |
+| every Haste / Claw Booster cast confirmed | all | Haste **3**, Claw Booster **3** (step 5: 0) - every -15 / -30 MP and -30 HP step is its cast | Haste **5**, Claw Booster **5** | met |
+| corpse tracks: a second death or a new mob | 0 / 0 | **0 / 0** | **0 / 0** | met |
+| the credit against EXP (a crowded map) | reported | deaths 355: ours 173, theirs 142, unknown 28, shared 12; `ours` with no whole EXP 20 of 173 (11.6 %; step 5 15 of 150); whole-EXP kills not `ours` 23 of 176 (13.1 %; step 5 41 of 176) | deaths 249: ours 159, theirs 73, shared 11, unknown 6; 17 of 159 (10.7 %); 18 of 160 (11.3 %) | - |
+| the 30-minute warrior capture | casts 503 / 78 / 10; chance, corpse no worse than step 5 | **503 / 78 / 10**; chance **0.27 %** (0.43); corpse **0 / 0**; the one MP -15 "other" (frame 11806, accepted) | 4-minute: 83 / 14, chance 0.39 %, 0 / 0 | met |
+| step 3's rows | unchanged | the 30-minute **110,082 of 110,082** frames equal to t5a3's; the 4-minute **15,211 of 15,211** | | met |
+| pytest (whole: config.py changed), bot speed | green | **green (612)**; tick **18.9 ms** (p90 20.3; step 5: 22.2 with the game in front) - events.py is not in the Perceiver: not moved | | met |
+**The corpse check, made exact:** step 5's check counted a track whose LAST place was near a death's place, born after
+the death. On these captures it listed 3 pairs, and the sheets (`step5b\sheets\<cap>_corpse.png`) show each is TWO mobs:
+capture 1 frame 1283 (two Horny Mushrooms came into view on one frame, one already dying; the other is hit and stands
+again), frame 20369 (a mob walking in from 109 px away, killed by another at the same spot 0.87 s later), capture 2
+frame 2410 (two mobs 4-9 px apart, both seen on the same frames; the second dies 0.6 s later with its own die
+animation). The check now asks what it was meant to: a track BORN on the dying body (its first sighting there) and
+never seen on one frame together with it. events.py itself was not changed for these (its own corpse rule already uses
+the first sighting). On the warrior's captures both counts are 0 / 0.
+Beside it: the multi-hit capture - casts w 84 / q 44 / e 29 (as step 5), 0 HUD steps without a cause, chance 0.00 %
+(0.11), whole-EXP kills not `ours` 9 of 76 (11.8 %; step 5 17 of 76, the what-if 10 of 76) - 14 meter misreads there;
+the 30-minute capture's whole-EXP kills not `ours` 10 of 392 (2.55 %; step 5 4.08 %, the what-if 2.81 %), `ours` with no
+whole EXP 4 of 386 (1.04 %), L4 unchanged 69 of 78 (88.5 %). events.py 0.022-0.028 ms a frame (Python, the replay).
+
+**Found on the way (not built):**
+- **Claw Booster's time:** Skill.img's 100 s is used; the user rebuffed after 67-161 s, so the footage cannot confirm it
+  (no HUD step is left without a cause with 100 s).
+- **The buff's action:** 486 ms fits every case, but the cases bracket it only to 0.472-0.539 s (a fixed ~0.5 s would
+  fit too).
+- **A 0.93 s hold with no MP step** (capture 1, 216.14 s): no cast (on a rope or ladder, by the time; not looked at).
+- The `ours` deaths with no whole EXP step (~11 %) are a crowded map's: another's damage unseen (no meter, one blow of
+  ours). Not gated (the prompt).
+
+**Report, no gate (part 3): steps 3, 4a, 4b, 7 on the assassin captures beside the warrior's** (A1 / A2 = the two
+assassin captures, W30 / W4 = the warrior's; run by a helper agent from the kept replays, no GPU, nothing in the repo
+changed; every tool's printout, run file and sheet in `F:\dev\maple-corpus\work\track-plan\step5b\report\`; three numbers
+re-checked in its logs; the warrior's columns re-run with today's code equal step 4a's drops, step 4b's W4 and step 7's
+report):
+| step | number | A1 | A2 | W30 |
+|---|---|---|---|---|
+| 3 | found (against the hindsight truth) | **96.68 %** | **97.50 %** | 98.87 % |
+| 3 | ... of the misses: a track of the OTHER kind on the mob (points) | 2.56 | 2.01 | 0 (one kind) |
+| 3 | id kept across a cover (fair) | **91.35 % of 832** | **86.55 % of 446** | 94.71 % of 1,910 |
+| 3 | one id for life, not beside another of its kind | 89.17 % | 90.75 % | 93.39 % |
+| 3 | extra ids a minute, all / not beside | 54.7 / 7.9 | 23.4 / 7.0 | 22.2 / 2.8 |
+| 3 | the track changed mob; next to its set; death noticed p90; ghosts | 3; 99.75 %; 0 s; 0 | 2; 99.77 %; 0 s; 0 | 5; 99.87 %; 0 s; 0 |
+| 4a | drops (a minute); two items / over 131 s; hops without our key | 235 (31.0); 0 / 0; 0 | 179 (27.4); 0 / 0; 0 | 491 (16.0); 0 / 0; 0 |
+| 4a | "gone" then seen again; pairs of one item within 3 px | **3**; **8** | 0; 2 | 0; 3 |
+| 4a | exactly one death | **83.8 %** | **88.6 %** | 92.3 % |
+| 4a | "we took it" (a press within 0.75 s / the hop seen) | 97 (97 / 95) | 57 (57 / 54) | 191 (191 / 189) |
+| 4a | a potion +1 on the bar with its "we took it" | **11 of 13** | 6 of 6 | 12 of 12 |
+| 4b | player tracks a minute; back under a new id (2 s cover) | 12.9; 5.1 % | 12.2; 6.2 % | 11.5; 9.6 % |
+| 4b | a player's tag found inside its life | **54.8 %** | **44.2 %** | 68.8 % |
+| 4b | our feet known (own tag + the tag list) | **94.99 %** | **94.41 %** | 97.04 % |
+| 4b | us against SelfState (same place) | **91.51 %** | **89.91 %** | 95.70 % |
+| 7 | all 8 keys exact | 27,343 of 27,343 | 23,537 of 23,537 | 110,081 of 110,082 |
+| 7 | the bar's steps both ways (HUD rise with its -1 / back); misreads | 41 / 41; 0 | 37 / 37; 0 | 79 / 79; 0 |
+**Far off, with their sheets** (`...\step5b\report\sheets\`):
+1. **Step 3: Ant Tunnel IV has two look-alike kinds** (Horny Mushroom, Zombie Mushroom): a remembered track of one kind
+   is taken by a sighting of the other and its kind vote flips seconds later (A2 track 307: a Zombie under the minimap
+   window, back on a Horny, its vote flips 6 s on; the real Zombie becomes track 321 - `s3_track307_crosskind_A2.png`,
+   looked at here too). It is 2.56 of A1's 3.32 missed points (found ~99.2 % without it), 22 of 72 / 19 of 60 lost cover
+   gaps. Second: UI over the play area - mobs walk behind the quick-slot bar and under the large minimap window (15 of
+   A2's 60 lost gaps; `s3_cover_lost_A1/A2.png`, `s3_found_otherkind_A2.png`, `s3_clear_switch_A1.png`).
+2. **Step 4a: crowded kill spots** - several deaths fit a drop 15.3 % / 10.8 % (W30 2.4 %; `s4a_several_deaths_A1.png`);
+   meso piles of multi-kills: 8 pairs on A1, 4 of 6 looked at are two real drops; 3 "gone then seen again" on A1 - a new
+   meso of the same item flying in over a lying one (step 4a's accepted mechanism; `s4a_false_gone_A1.png`).
+3. **Step 4a: 2 of A1's potion pickups end "found gone"** (the bar's +1 confirms them): our key down 0.09-0.12 s before
+   the last sighting with our feet 2-3 px away, the hop drawn behind our body - the same pattern on 9 / 3 / 5 drops (A1 /
+   A2 / W30; `s4a_pickup_as_found_gone_A1.png`). Also: replay_drops.py keeps only the keys q / w / e / z and a melee box
+   (its "other way" row is 0 for the assassin: not fixed).
+4. **Step 4b: a player's tag found 54.8 % / 44.2 %** - tags merged with a pet's, mesos or effects over them, tags over
+   ours; 1,040 of A2's unsighted frames in the message log's corner (`s4b_player_unsighted_A1.png`).
+5. **Step 4b: our feet known 94.99 % / 94.41 %** (W4 95.18 %) - ladder rails over our tag (A1's longest stretches), drops
+   on it, a player standing on our place (`s4b_us_unknown_A1/A2.png`). **Us against SelfState 91.5 / 89.9 %**: the play
+   style - the same differences per change of place, but the jump-shooter changes place 2.1-2.4 x as often (in the air
+   39-45 % of frames against 12 %); 88-91 % of the differences within 0.5 s of a take-off or landing (step 4b's accepted
+   difference).
+Not far off: all of step 7; step 3's ghosts, next to its set, death noticed, the track changed mob; step 4a's two-item
+and over-131 s rows and the hops without our key; step 4b's 2 s cover. Not computed: the labelled rows (no labels on
+the assassin captures), step 3's feet / spawn rows (not asked), the ms (other jobs ran).
 
 ### Step 3b - spawn points as tracked things (added by the user, 2026-11-25; one executor session, measure then build)
 **The user, 2026-11-25:** "keeping track of the time since last spawn (on spawn point) is a valid tracking object. It
