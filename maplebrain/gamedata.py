@@ -16,6 +16,7 @@
                                 Also stance_ms (the body's attack stances, ms at speed 6), speeds (weapon type ->
                                 {attackSpeed: count}) and items (weapon id -> [type, attackSpeed]): swing lengths;
                                 stance_frames (each stance's frame delays: the swing rule works per frame)
+                                and action_frames (every other body action's: a skill's own action, alert2 ...)
     weapons.json                every weapon by id: Classic World's name (String/Eqp.img), class, afterImage (its
                                 swing boxes' type), attackSpeed, attack - a profile names its weapon (profile.py)
     items/items.npz             what a drop shows (PLAN-loot.md): every DISTINCT item picture (info/iconRaw of every
@@ -113,12 +114,19 @@ def build_swings(export: Path) -> dict:
                           if k.isdigit() and isinstance(f, dict)]
                      for st in sorted(stances) if isinstance(body.get(st), dict)}
     stance_ms = {st: sum(d) for st, d in stance_frames.items()}
+    # every other body action's frame delays (a skill's own action: Skill.img `action`, e.g. a buff's alert2; the swing
+    # rule applies to it too - v83 HeavenClient Char::attack(action) sets `attacking`, so the attack speed paces it)
+    action_frames = {a: [int(f.get("delay", 0)) for k, f in sorted(((k, f) for k, f in v.items() if k.isdigit()),
+                                                                   key=lambda kv: int(kv[0])) if isinstance(f, dict)]
+                     for a, v in sorted(body.items()) if isinstance(v, dict) and a not in stance_frames}
+    action_frames = {a: d for a, d in action_frames.items() if d and all(d)}
     items, speeds = {}, {}
     for wid, w in json.loads(weap_p.read_text(encoding="utf-8-sig")).items():
         items[wid] = [w["afterImage"], int(w["attackSpeed"])]
         n = speeds.setdefault(w["afterImage"], {})
         n[str(w["attackSpeed"])] = n.get(str(w["attackSpeed"]), 0) + 1
-    return {"stance_ms": stance_ms, "stance_frames": stance_frames, "speeds": speeds, "items": items}
+    return {"stance_ms": stance_ms, "stance_frames": stance_frames, "action_frames": action_frames, "speeds": speeds,
+            "items": items}
 
 
 # ------------------------------------------------------------------ weapons by name (PLAN-tracker.md step 6b)

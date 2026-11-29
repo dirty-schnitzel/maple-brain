@@ -5,7 +5,7 @@ with the HP meters, step 5a) and the other trackers' events (us, the players, th
     python tools/perc/track/replay_events.py cache CAP [CAP ...] [--jobs N]   the trackers over the kept replay -> a cache
     python tools/perc/track/replay_events.py run CAP [--character NAME]       events.py over the cache: the gate's numbers
     python tools/perc/track/replay_events.py l4                               L4 (by eye): the verdicts against the labels
-    python tools/perc/track/replay_events.py sheet CAP WHAT                   picture sheets: corpse, overlap
+    python tools/perc/track/replay_events.py sheet CAP corpse                 the loose corpse count's cases, a picture
 
 `cache` runs replay_mobs.run (the tracker, us, the players, the spawn points; the meters: the real reader's
 (replay_meters.py `read`) on an old kept replay, FrameFacts.meters on a new one) + track/drops.py, and keeps per frame
@@ -22,7 +22,8 @@ OUT/<cap>_events.pkl and prints:
              when it equals the sum of their kinds' EXP (any subset); an `ours` death with no whole EXP step (<= 1 %),
              whole-EXP kills not `ours` (<= 2 %), partial steps against `shared` deaths (reported)
   hits       hits per kill by kind and skill (track/measure.Hits fed by the events), the meter as a hit's witness
-  corpse     a dead body read as a live pose: a second death or a new mob at a death's place within its die1 + 1 s
+  corpse     a dead body read as a live pose: a track born on a dying body (never on one frame with it) that dies
+             again or is a new mob; step 5's loose count beside it (step 5b: its cases were two mobs, the sheet)
   overlap    hits and deaths while another track's body box overlaps the mob's (design 1), by verdict
 """
 import argparse
@@ -45,7 +46,7 @@ import load  # noqa: E402
 from maplebrain.config import corpus_root  # noqa: E402
 
 OUT = corpus_root() / "work" / "track-plan" / "step5"
-CHAR = {"20261126_200826_2#0": "Beeperz"}          # the rest: JenkinsJob
+CHAR = {"20261126_200826_2#0": "Beeperz", "20261126_202434_4#0": "Beeperz"}   # the rest: JenkinsJob
 REC = ("id", "kind", "confirmed", "state", "x", "y", "seen", "pose", "facing", "hp", "hp_t", "vis", "life")
 
 
@@ -173,9 +174,9 @@ def run(cap, character=None, verbose=True):
     res = {"cap": cap, "events": out, "casts": ev.all_casts, "presses": ev.casts.presses, "rules": ev.rules,
            "witnesses": ev.witnesses, "stats": dict(ev.stats), "ms": ms, "hits": hits.report(), "map": mp.id,
            "frames_n": len(d["frames"]), "t": [d["frames"][0][1], d["frames"][-1][1]], "rows_same": d["rows_same_t5a3"]}
-    path(cap, "events" + ("_whatif" if WHAT_IF else "")).write_bytes(pickle.dumps(res, protocol=pickle.HIGHEST_PROTOCOL))
     if verbose:
-        report(cap, res, ev, pos, me_all, mp)
+        report(cap, res, ev, pos, me_all, mp)   # (adds the chance, the grade, the corpse lists to res)
+    path(cap, "events" + ("_whatif" if WHAT_IF else "")).write_bytes(pickle.dumps(res, protocol=pickle.HIGHEST_PROTOCOL))
     return res
 
 
@@ -240,6 +241,7 @@ def chance(res, ev, pos, me_all):
         pass
     cs = res["casts"]
     caught = []
+    kinds = Counter()
     for shift in (-7.0, -5.0, -3.0, 3.0, 5.0, 7.0):
         n = 0
         for r, _ in W:
@@ -251,9 +253,6 @@ def chance(res, ev, pos, me_all):
                 ct = c.t + shift
                 if ct > r.t or ct < r.t_lo - 1.5:
                     continue
-                lo, hi = (ev.rules[c.key].mwin if r.kind in ("mnew", "mfall") else ev.rules[c.key].land)
-                if not (r.t_lo <= c.t_hi + shift + hi and r.t >= ct + lo):
-                    continue
                 i = int(np.searchsorted(T, ct))
                 if i >= len(T):
                     continue
@@ -263,17 +262,20 @@ def chance(res, ev, pos, me_all):
                     continue
                 if me is None:
                     continue
-                b = ev.reach_box(c.key, P[j][6])
-                lo_, hi_, ylo, yhi = (ev.cfg.ranged_reach if b is None else (b.lo, b.hi, b.ylo, b.yhi))
-                pad = ev.cfg.reach_pad
-                dx, dy = (P[j][1] - me[0]) * (c.facing or 1), P[j][2] - me[1]
-                if lo_ - pad <= dx <= hi_ + pad and ylo - pad <= dy <= yhi + pad:
+                # the judge's own box and window (events.py where / window: a throw's window follows the distance)
+                rr, dist = ev.where(c.key, P[j][6], P[j][1] - me[0], P[j][2] - me[1], c.facing)
+                if rr != "front":
+                    continue
+                lo, hi = ev.window(c.key, r.kind, dist)
+                if r.t_lo <= c.t_hi + shift + hi and r.t >= ct + lo:
                     n += 1
+                    kinds[r.kind] += 1
                     break
         caught.append(n)
     print(f"\n-- CHANCE (windows moved in time): of the {len(W)} witnesses judged 'another', {caught} fall in a moved "
           f"window with the mob in reach -> about {np.mean(caught):.1f} of the {us_n} 'by us' witnesses are chance "
-          f"= {np.mean(caught) / max(1, us_n):.2%}")
+          f"= {np.mean(caught) / max(1, us_n):.2%}; caught by witness kind (6 shifts): {table(kinds)}; 'another' by kind: "
+          f"{table(Counter(r.kind for r, _ in W))}")
     res["chance"] = (caught, us_n)
 
 
@@ -381,11 +383,21 @@ def meter_witness(res):
 
 
 def corpse(res, pos):
-    """A dead body read as a live pose: another death, or a new mob, at a death's place within its die1 + 1 s."""
+    """A dead body read as a live pose (step 5's check, made exact in step 5b): a track BORN ON a dying mob's body - its
+    first sighting within 30 / 20 px of the place the dying mob was last seen, from 0.1 s before its die pose began to
+    1.6 s after, and never seen on one frame together with the dying track (two bodies on one frame are two mobs) - that
+    dies again within 1.6 s (a second death) or is a new mob (not faded in). The LOOSE count (step 5's: the second
+    track's last place near the death, born after it; no two-bodies test) is printed beside it, every case listed: the
+    sheet (`sheet CAP corpse`) shows them."""
     E = res["events"]
     deaths = [e for e in E if e["ev"] == "mob_died"]
     born = [e for e in E if e["ev"] == "mob_new"]
-    second, new = [], []
+    second, new, loose2, loosen = [], [], [], []
+
+    def on_body(d, q, x, y):
+        seen_d = {round(p[0], 4) for p in pos.get(d["id"]) or [] if p[3]}
+        return (abs(q[0][1] - x) <= 30 and abs(q[0][2] - y) <= 20 and d["t"] - 0.1 <= q[0][0] <= d["t"] + 1.6 and
+                not any(round(p[0], 4) in seen_d for p in q))
     for d in deaths:
         P = pos.get(d["id"]) or []
         last = [p for p in P if p[3]]
@@ -396,17 +408,86 @@ def corpse(res, pos):
             if d2["id"] != d["id"] and 0 < d2["t"] - d["t"] <= 1.6:
                 q = [p for p in pos.get(d2["id"]) or [] if p[3]]
                 if q and abs(q[-1][1] - x) <= 30 and abs(q[-1][2] - y) <= 20 and q[0][0] >= d["t"] - 0.1:
+                    loose2.append((d, d2))
+                if q and on_body(d, q, x, y):
                     second.append((d, d2))
         for b in born:
             if b["id"] != d["id"] and 0 < b["t"] - d["t"] <= 1.6 and b.get("how") != "faded in":
                 q = [p for p in pos.get(b["id"]) or [] if p[3]]
                 if q and abs(q[0][1] - x) <= 30 and abs(q[0][2] - y) <= 20:
+                    loosen.append((d, b))
+                if q and on_body(d, q, x, y):
                     new.append((d, b))
-    print(f"\n-- CORPSE TRACKS: a second death at a death's place (its track born after the death) {len(second)}"
+    print(f"\n-- CORPSE TRACKS (born on a dying body, never on one frame with it): a second death {len(second)}"
           + "".join(f"; frame {a.get('n')} id {a['id']} -> {b['id']}" for a, b in second[:8]) +
-          f"; a new mob there (not faded in) {len(new)}" + "".join(f"; frame {a.get('n')} id {a['id']} -> {b['id']} ({b.get('how')})" for a, b in new[:8]))
+          f"; a new mob (not faded in) {len(new)}" + "".join(f"; frame {a.get('n')} id {a['id']} -> {b['id']} ({b.get('how')})" for a, b in new[:8]))
+    print(f"   the loose count (step 5's): second deaths {len(loose2)}"
+          + "".join(f"; frame {a.get('n')} id {a['id']} -> {b['id']}" for a, b in loose2[:8]) +
+          f"; new mobs {len(loosen)}" + "".join(f"; frame {a.get('n')} id {a['id']} -> {b['id']}" for a, b in loosen[:8]))
     res["corpse"] = (len(second), len(new), [(a.get("n"), a["id"], b["id"]) for a, b in second],
                      [(a.get("n"), a["id"], b["id"], b.get("how")) for a, b in new])
+    res["corpse_loose"] = ([(a.get("n"), a["id"], b["id"], a["t"]) for a, b in loose2],
+                           [(a.get("n"), a["id"], b["id"], a["t"]) for a, b in loosen])
+
+
+def sheet_corpse(cap):
+    """OUT/sheets/<cap>_corpse.png: every pair the loose corpse count lists, one row each - crops at the dying track's
+    die pose, the other track's first sighting, +0.3 s and +0.6 s after it; the dying one boxed red, the other green."""
+    import cv2
+    res = pickle.loads(path(cap, "events").read_bytes())
+    pairs = {(a, b): t for n, a, b, t in res["corpse_loose"][0] + res["corpse_loose"][1]}
+    if not pairs:
+        print("no pairs")
+        return
+    d = pickle.loads(path(cap, "frames").read_bytes())
+    T = np.array([f[1] for f in d["frames"]])
+    where = {}                                   # (id, n) -> (x, y, pose)
+    for f in d["frames"]:
+        for v in f[7]:
+            r = dict(zip(REC, v))
+            if r["id"] in {i for ab in pairs for i in ab} and r["seen"]:
+                where[(r["id"], f[0])] = (r["x"], r["y"], r["pose"])
+    first = {}
+    for (i, n), v in sorted(where.items(), key=lambda kv: kv[0][1]):
+        first.setdefault(i, n)
+    want = {}
+    for (a, b), t in pairs.items():
+        nb = first.get(b)
+        tb = T[[f[0] for f in d["frames"]].index(nb)] if nb is not None else t
+        ns = [d["frames"][min(len(T) - 1, int(np.searchsorted(T, tt)))][0] for tt in (t, tb, tb + 0.3, tb + 0.6)]
+        want[(a, b)] = ns
+    rows_by_n = {r["n"]: r for r in dump.rows(cap) if any(r["n"] in ns for ns in want.values())}
+    cl = load.clip(cap)
+    W, H = 260, 200
+    out = []
+    for (a, b), ns in want.items():
+        tiles = []
+        for k, n in enumerate(ns):
+            r = rows_by_n.get(n)
+            img = cl.read(r["frame"]) if r else None
+            t = np.zeros((H, W, 3), np.uint8)
+            C = r["C"] if r else None
+            ref = where.get((a, n)) or where.get((b, n)) or where.get((a, first.get(a))) or (0, 0, "")
+            if img is not None and C is not None:
+                cx, cy = int(ref[0] - C[0]), int(ref[1] - C[1]) - 40
+                x0, y0 = cx - W // 2, cy - H // 2
+                a0, a1, b0, b1 = max(0, x0), min(img.shape[1], x0 + W), max(0, y0), min(700, y0 + H)
+                if a1 > a0 and b1 > b0:
+                    t[b0 - y0:b1 - y0, a0 - x0:a1 - x0] = img[b0:b1, a0:a1]
+                for i, col in ((a, (0, 0, 255)), (b, (0, 255, 0))):
+                    p = where.get((i, n))
+                    if p:
+                        px, py = int(p[0] - C[0]) - x0, int(p[1] - C[1]) - y0
+                        cv2.rectangle(t, (px - 28, py - 60), (px + 28, py + 3), col, 1)
+                        cv2.putText(t, f"{i} {p[2]}", (px - 28, py + 16), 0, 0.38, col, 1)
+            lab = ("the die pose", "2nd's first sighting", "+0.3 s", "+0.6 s")[k]
+            cv2.putText(t, f"{lab}  frame {n}", (4, 14), 0, 0.42, (255, 255, 255), 1)
+            tiles.append(t)
+        out.append(np.hstack(tiles))
+    p = OUT.parent / "step5b" / "sheets" / f"{cap.replace('#', '_')}_corpse.png"
+    p.parent.mkdir(parents=True, exist_ok=True)
+    cv2.imwrite(str(p), np.vstack(out))
+    print(p)
 
 
 def overlap(res, pos, ev):
@@ -510,6 +591,8 @@ def main():
             run(c, a.character)
     elif a.cmd == "l4":
         cmd_l4()
+    elif a.cmd == "sheet" and len(a.caps) == 2 and a.caps[1] == "corpse":
+        sheet_corpse(a.caps[0])
 
 
 if __name__ == "__main__":

@@ -371,3 +371,105 @@ def test_a_mob_remembered_at_the_key_down_is_in_reach(made):
     w.press("q", 0.6)
     w.run(3.0, mp_at=[(0.75, -12)])
     assert [e["by"] for e in w.of("mob_hit")] == ["us"]
+
+
+# ------------------------------------------------------------------ the assassin (PLAN-tracker step 5b)
+@pytest.fixture(scope="module")
+def made_b():
+    """Beeperz: space Lucky Seven MP 16 (the claw's stances 648 / 649 ms at attack speed 3), 1 Haste MP 15, 2 Claw
+    Booster MP 30 HP 30 (both alert2: 3 x 200 ms -> 486 at 3); the Booster: attack speed -2 for 100 s."""
+    p = profile.load("Beeperz")
+    sk = load_skills()
+    f = registry.base(Config())
+    registry.add_profile(f, p, sk)
+    return p, sk, f.get("us.stance_ms")
+
+
+def test_a_booster_s_cost_is_its_cast_not_two_casts_of_a_skill_of_half_its_cost(made_b):
+    w = World(new(made_b))
+    w.press("2", 0.6)
+    w.run(2.0, mp_at=[(0.8, -30)], hp_at=[(0.8, -30)])
+    assert [c["skill"] for c in w.of("cast")] == ["Claw Booster"]
+    assert [e["cause"] for e in w.of("mp")] == ["cast 2"] and [e["cause"] for e in w.of("hp")] == ["cast 2"]
+
+
+def test_a_buff_s_hp_cost_painted_before_its_mp_step_is_the_cast_s(made_b):
+    w = World(new(made_b))
+    w.press("2", 0.6)
+    w.run(2.0, hp_at=[(0.68, -30)], mp_at=[(1.05, -30)])      # the HP 0.08 s after the key-down, the MP 0.45 s
+    assert [c["how"] for c in w.of("cast")] == ["server"]
+    assert [e["cause"] for e in w.of("hp")] == ["cast 2"]
+
+
+def test_a_key_pressed_inside_the_swing_and_held_past_its_end_casts_at_the_end(made_b):
+    w = World(new(made_b))
+    w.press("space", 0.6)
+    w.press("space", 1.237, up=0.12)                # 0.637 s on: inside the rule's 0.648, let go after its end
+    w.run(3.0, mp_at=[(0.75, -16), (1.40, -16)])
+    c = w.of("cast")
+    assert [x["how"] for x in c] == ["key", "held"]
+    assert c[1]["t"] == pytest.approx(0.6 + sum(w.ev.rules["space"].swing) / 2, abs=1e-3)
+
+
+def test_a_held_cast_s_step_may_come_as_late_as_a_server_step(made_b):
+    w = World(new(made_b))
+    w.press("space", 0.6, up=None)
+    w.run(4.0, mp_at=[(0.75, -16), (1.78, -16)])    # the held cast at ~1.25 s, its step 0.53 s later
+    assert [x["how"] for x in w.of("cast")] == ["key", "held"]
+
+
+def test_claw_booster_shortens_the_attack_swing_for_its_time_not_the_buffs_action(made_b):
+    w = World(new(made_b))
+    w.press("2", 0.3)
+    w.run(1.0, mp_at=[(0.5, -30)], hp_at=[(0.5, -30)])
+    assert w.ev.rules["space"].swing[0] == pytest.approx(0.549, abs=1e-3)     # attack speed 3 - 2: the rule's 549 ms
+    assert w.ev.rules["1"].swing[0] == pytest.approx(0.486, abs=1e-3)         # alert2 stays at the weapon's 3
+    w.press("space", 1.0)
+    w.press("space", 1.58, up=0.01)                 # 0.58 s on: past the boosted 0.549, inside the unboosted 0.648
+    w.run(2.5, mp_at=[(1.15, -16), (1.75, -16)])
+    assert [x["skill"] for x in w.of("cast")] == ["Claw Booster", "Lucky Seven", "Lucky Seven"]
+    w.run(100.5)                                    # its 100 s (Skill.img, level 1) over
+    assert w.ev.rules["space"].swing[0] == pytest.approx(0.648, abs=1e-3)
+
+
+def test_lucky_seven_s_pose_window_follows_the_star_s_flight(made_b):
+    """A hit pose 0.353 s + 1.305 ms a px after the key-down: in time for a mob 300 px in front, not for one 60 px."""
+    for x, by in ((800.0, "us"), (560.0, "another")):
+        w = World(new(made_b))
+        w.mobs = hit_mob(1.0 + 0.353 + 0.3915, x=x)
+        w.press("space", 1.0)
+        w.run(4.0, mp_at=[(1.15, -16)])
+        assert [e["by"] for e in w.of("mob_hit")] == [by], x
+
+
+def test_the_throw_s_measured_box_has_no_pad(made_b):
+    """430 px in front at the key-down is its far edge (measured there: the walk is in it) - 445 px is out."""
+    w = World(new(made_b))
+    w.mobs = hit_mob(1.0 + 0.353 + 1.305e-3 * 445, x=945.0)
+    w.press("space", 1.0)
+    w.run(4.0, mp_at=[(1.15, -16)])
+    assert [e["by"] for e in w.of("mob_hit")] == ["another"]
+
+
+def test_a_lone_key_down_whose_step_comes_late_is_a_cast(made_b):
+    w = World(new(made_b))
+    w.press("space", 0.6)
+    w.run(2.0, mp_at=[(1.06, -16)])                 # 0.46 s after, no server value between
+    assert [x["how"] for x in w.of("cast")] == ["late"]
+
+
+def test_a_cost_shown_back_then_taken_again_with_a_tick_in_the_same_repaint(made):
+    w = World(new(made))
+    w.press("q", 0.6)
+    w.run(3.0, mp_at=[(0.3, 3), (0.75, -12), (0.85, 12), (1.10, -9)])     # a +3 tick learned; -12 + 3 in one repaint
+    assert len(w.of("cast")) == 1
+    assert w.of("mp")[-1]["cause"] == "cast q subtracted again by the server +3 in the same repaint"
+
+
+def test_a_meter_fall_taken_back_at_once_is_a_misread(made):
+    """0.9 -> 0.3 for 4 frames -> 0.9: a meter never rises - no blow of another's (step 5b: something over the bar)."""
+    w = World(new(made))
+    w.mobs = lambda t: [mob(1, 560.0, 300.0, hp=0.3 if 2.0 <= t < 2.07 else 0.9, hp_t=t)]
+    w.run(4.0)
+    assert [e["by"] for e in w.of("mob_hit")] == ["unknown"]      # the first reading: a meter we did not see caused
+    assert w.ev.stats["meter fall taken back: a misread"] >= 1

@@ -353,8 +353,9 @@ class Track:
 @dataclass
 class Events:
     """The events (maplebrain/track/events.py; PLAN-tracker design 8, step 5). The numbers are measurement 6's
-    (tools/perc/track/proto_events.py, the 30-minute capture) and step 5a's (the HP meter); per SKILL NAME, never a key
-    (the keys are the profile's). A skill not named here takes the `*_default`."""
+    (tools/perc/track/proto_events.py, the 30-minute capture), step 5a's (the HP meter) and step 5b's (the assassin:
+    Lucky Seven's flight and box, tools/perc/track/replay_ranged.py; the warrior's meter windows widened); per SKILL
+    NAME, never a key (the keys are the profile's). A skill not named here takes the `*_default`."""
     settle_s: float = 1.0           # a hit, a death or a HUD step is decided this long after it happened (every cast
                                     # that can own it confirmed by its MP step by then: <= server_by after its key-down)
     mp_shown: tuple = (0.0, 0.30)   # key-down -> the client's own MP step (seen 0.03-0.28 s, flat)
@@ -363,9 +364,20 @@ class Events:
     land: dict = field(default_factory=lambda: {"Power Strike": (0.45, 0.72), "Slash Blast": (0.45, 0.95),
                                                 "Rush": (0.03, 0.90)})    # key-down -> a hit / die pose begins
     land_default: tuple = (0.30, 0.95)
-    meter_win: dict = field(default_factory=lambda: {"Power Strike": (0.20, 0.80), "Slash Blast": (0.20, 0.80),
-                                                     "Rush": (0.15, 0.65)})   # key-down -> its HP meter appears or
-    meter_default: tuple = (0.20, 0.80)  # falls (step 5a: 144 new meters; the assassin's 0.365-0.641 s)
+    meter_win: dict = field(default_factory=lambda: {"Power Strike": (0.20, 0.80), "Slash Blast": (0.20, 1.00),
+                                                     "Rush": (0.15, 0.90), "Lucky Seven": (0.20, 0.85)})
+                                    # key-down -> its HP meter appears or falls (step 5a: 144 new meters; Rush and Slash
+                                    # Blast widened from the multi-hit capture - step 5's stop rule 7, the user 2026-11-29;
+                                    # Lucky Seven step 5b: new 0.215-0.80 s on 55, falls 0.34-0.82 on 5, no distance trend)
+    meter_default: tuple = (0.20, 0.80)
+    flight: dict = field(default_factory=lambda: {"Lucky Seven": {"hit": (0.353, 0.001305), "die": (0.473, 0.001400)}})
+                                    # a throw: key-down -> its hit / die pose begins = a + b x dx (s, s a px; dx = the
+                                    # mob's feet in front of ours at the key-down: the star's flight, ~720-770 px/s;
+                                    # step 5b, both assassin captures pooled: hit 61, die 244 on the lines)
+    flight_tol: tuple = (-0.12, 0.12)   # around the flight line (the residuals: -0.11..+0.09, nothing just outside)
+    reach: dict = field(default_factory=lambda: {"Lucky Seven": (0.0, 430.0, -60.0, 90.0)})
+                                    # a throw's box: the mob's feet at the key-down, front px lo..hi, dy lo..hi (step 5b:
+                                    # dx 5-423 p0-p99, dy -55..90 on 365 witnesses on the lines; Keen Eyes 15 + 200)
     own_swing: dict = field(default_factory=lambda: {"Rush": (0.43, 0.45)})   # a skill with its own action (no
                                     # weapon stance): (busy, swing) s measured (Rush: the next cast 0.45 s on)
     busy_share: float = 0.995       # x the rule's shortest stance: a key-down this soon after a cast is inside it
@@ -379,11 +391,14 @@ class Events:
     corpse_s: float = 0.5           # ... from its die pose to its die1's end + this: the dead body read as a live pose
     merge_s: float = 0.35           # another's reactions on one mob this close = one blow (its meter and its pose)
     meter_fall: float = 0.03        # the green share falling by more than this = a hit (the fill within 3 points)
-    reach_pad: float = 25.0         # px on every side of a skill's box: the mob walks on until the hit lands
+    meter_misread_s: float = 0.5    # a fall the meter takes back (a rise to its level before) within this = a misread,
+                                    # no hit (a meter never rises: step 5b, 0.91 -> 0.28 .. 0.11 on 4 frames -> 0.91)
+    reach_pad: float = 25.0         # px on every side of a skill's box: the mob walks on until the hit lands (not
+                                    # around a `reach` box: measured at the key-down, the walk is in it)
     first_seen_s: float = 0.4       # a mob first seen this soon after a key-down (under our skill's effect before):
                                     # its first sighting stands for its place at the key-down (the reach)
-    ranged_reach: tuple = (0.0, 360.0, -110.0, 60.0)   # a throw with no box (a claw): front px lo..hi, y lo..hi
-                                    # (the assassin's meters came at 0-354 px: step 5a try 2)
+    ranged_reach: tuple = (0.0, 360.0, -110.0, 60.0)   # a throw with no box (a claw) and none in `reach`: front px
+                                    # lo..hi, y lo..hi (the assassin's meters came at 0-354 px: step 5a try 2)
     exp_die: tuple = (-0.33, 0.07)  # the EXP step - the die pose's begin (the offline grader, solo)
     touch_s: float = 0.75           # a hurt: a mob's body was over ours within this before the HP step
     touch_tol: float = 4.0          # px around the body boxes
