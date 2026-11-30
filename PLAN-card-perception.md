@@ -182,6 +182,55 @@ card-matched comparison on one capture (its loss and ms), and check the mirrored
 here. Then rewrite this plan with measured gates, stop rules and one executor prompt a step; status PROPOSED. Build
 nothing in maplebrain/. Ask the user the open questions."
 
+**The MJPEG prototype (Fable, max; before the planner above, on the MS2109 the user has now):**
+```
+Read PLAN-card-perception.md (the layout and "Ideas to measure" 1-4), PLAN-second-pc.md (P1, stop rule 1) and
+.claude/rules/perception.md. Your job: find out, by prototype and numbers, whether today's perception design runs on
+the user's MS2109 (USB 345F:2109) through its 1080p MJPEG stream - and which comparison makes it work. Build nothing
+in maplebrain/: prototypes in tools/hw/, outputs in F:\dev\maple-corpus\work\card-mjpeg\ (its own folder).
+
+The design under test (agreed with the user 2026-11-30): the method stays - scene model -> the expected frame ->
+subtraction -> the unexplained blobs -> the fit tries every kind / pose / facing of the map's mobs -> the best
+explanation wins -> the trackers unchanged. Only the comparison changes, mostly on brightness, colour as a coarse
+check, edges counted per 8x8 block. Two comparisons to grade against each other:
+  A. FILTER BOTH SIDES (idea 4): the frame and the expected scene + candidate sprites through the same filter
+     (range / black-point calibration, then a blur - Gaussian or 2x2..8x8 averages); never sharpening.
+  B. RE-COMPRESS (idea 2): the expected frame + candidates JPEG-encoded with the quantization tables of the frame
+     that came in, on its 8x8 grid, then compared.
+Plus the bands (idea 1) as an optional mask: graded with and without.
+
+1. The mirror setup (the user supplies it; ask for it first): this PC's graphics output -> HDMI -> the MS2109,
+   Windows duplicating the display. Check before anything: the desktop is 1920x1080 on the card's side, the game's
+   client area is 1366x768 native and 1:1 in the card's frame (find its offset), the graphics settings as the rules.
+   Changing the desktop must not break the log's "1366x768 native (no resize)": if it does, stop and ask.
+2. The card measured (P1 for this card): frames a second actually delivered at 1920x1080 MJPEG (and YUY2 at its 10),
+   over 10 minutes: gaps p50 / p99 / max, repeats; whether the MJPEG quantization tables change frame to frame
+   (read them from the raw packets - ffmpeg -c:v copy or dshow raw); the decode cost per frame (CPU, nvjpeg).
+   Stop rule 1 of PLAN-second-pc applies: report it, the user decides whether to go on.
+3. The pairs: the user plays a few minutes on a map the bank holds (Ant Tunnel IV, the assassin; nothing is sent to
+   the game) while dxcam and the card grab the same moments. Pair each card frame with its dxcam frame by content
+   (the card is late by its delay: measure it, it is P4's first number). Keep the pairs.
+4. The residual: on the pairs, the card's frame against the exact frame passed through A and through B - per pixel
+   brightness / colour error, p50 / p99 / max, flat areas vs edges; how much of B's residual is the card's encoder
+   against ours.
+5. Background subtraction: on pairs with nothing new (or the scene model's own expected frame), the share of pixels
+   falsely "not background" under A and B, against today's on the exact frame. On pairs with mobs, how far the
+   unexplained blob spreads past the exact one.
+6. The fit and what the tracker needs (the decisive table), A vs B vs the exact frame, on the same pairs, graded
+   against the exact run (and by-eye labels where the exact run is unsure): mobs found / false; feet error in px
+   (the graph's stand tolerance is 3 px: p50 / p90 / max); kind right on the look-alikes (Horny / Zombie Mushroom);
+   die / hit pose and its time at the card's real frame rate; facing; the HP meter's green share; the evidence
+   ("the scene shows here") agreement per pixel and per block. Then the other readers, short: HUD numbers, hotkey
+   slots, our tag and players' tags, drops, the minimap dot, the Lie Detector's window if one is on the bank's frames.
+7. Cost: ms a tick for A and B on 60 a second of simulated footage (never judge speed on the card's rate).
+
+Then write in PLAN-card-perception.md, "Findings": the numbers of 2-7, A against B, the bands' effect, and one line
+per reader - holds / degraded (by how much) / broken. End with a recommendation in one paragraph: the MS2109 as a
+backend (with A or B), or a test card only (wait for the MS2130 / a 4:4:4 card), and what that changes in the steps.
+Rules: measure before you conclude, no workaround for a missed number (it is a finding), one GPU job at a time while
+a speed number is measured, ask the user game questions directly. Report in plain technical English.
+```
+
 **An executor (Opus), per step, after the user's OK:** written by the planner (or the plan manager) when the plan is
 approved.
 
