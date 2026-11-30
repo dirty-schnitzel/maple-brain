@@ -139,6 +139,23 @@ before it is built; per-backend values in config, the host's unchanged.
 6. No workaround for a missed number: it is a finding, written down as it is (as PLAN-second-pc rule 6).
 7. A new kept replay goes into its own folder, never over one a plan's numbers were measured on.
 
+## Ideas to measure (the user, 2026-11-30)
+1. **The bands.** Perception looks only in bands over the platforms that hold mobs: from each platform up to the
+   tallest mob's height + a jump's height (from the map's graph and the camera; flying mobs, ropes and the Lie
+   Detector window are outside it and need their own rule). For every backend, host included: fewer pixels a tick,
+   no false mobs in far scenery. It does not reduce a card's loss inside the band.
+2. **The MS2109 kept in play with a band detector.** The user's bet: the mobs' sprites, compressed or not, matched on
+   brightness inside the bands with a looser tolerance, are found through MJPEG ("come on it's a snail"). The fuller
+   form: the whole expected frame re-compressed with the quantization tables each MJPEG frame carries, compared on
+   the same 8x8 grid. What the tracker needs beyond "found" decides it: the feet within ~3 px (graph `stand_tol`), the
+   kind of look-alikes, the die / hit pose and its timing at the card's real frame rate, the HP meter's green share
+   (colour, squeezed hardest by JPEG), the cover / gone evidence (block-coarse).
+3. **The mirror test** (before step 1, on any card): this PC's display duplicated into the card over HDMI; the same
+   moments grabbed by dxcam (exact) and by the card. Measures: the card's real frames a second at 1080p MJPEG and YUY2;
+   whether the MJPEG tables change frame to frame; the residual of the exact frame re-compressed with the card's own
+   tables against what it delivered (brightness, colour); then idea 2's band search graded on the pairs - mobs found,
+   feet error px, poses right, meters read. Decides whether the MS2109 is a backend or only a test card.
+
 ## Not in this plan
 - A live hunt through the card: it needs the Leonardo sender, which PLAN-second-pc leaves to the amended PLAN-motor.
 - The good card beyond step 4's source + the exact backend + one grading run (no separate backend for it).
