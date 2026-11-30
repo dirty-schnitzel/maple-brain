@@ -3,7 +3,10 @@
 **What it is for (the user, 2026-11-30):** perception made modular - "1 perception when running on host, 1 for
 running with low quality card and possible a third one with a good quality card, while keeping tracking and all the
 rest intact." The card is the HDMI capture card of PLAN-second-pc.md (the challenge server on a second PC; this PC
-sees it only through the card). The user's card is probably an MS2130 (P1 of PLAN-second-pc confirms).
+sees it only through the card). **The user's card today is an MS2109** (USB id `345F:2109`, read 2026-11-30; its
+modes by ffmpeg: 1920x1080 as MJPEG up to 60 a second, uncompressed YUY2 only up to 10 a second at 1080p): MJPEG
+only at a usable rate = PLAN-second-pc's stop rule 1. This plan's "cheap card" is the MS2130 (1080p60 YUY2,
+uncompressed) or better; the MS2109 is not planned for (its losses change with every frame: no `card()` can undo them).
 
 **This file is a layout, not yet a plan by the rules of CLAUDE.md:** its steps, gates and stop rules are drafted from
 reading the code; no prototype has run. The planner session (Fable, max; prompt at the end) measures first, then
