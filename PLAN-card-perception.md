@@ -155,6 +155,12 @@ before it is built; per-backend values in config, the host's unchanged.
    whether the MJPEG tables change frame to frame; the residual of the exact frame re-compressed with the card's own
    tables against what it delivered (brightness, colour); then idea 2's band search graded on the pairs - mobs found,
    feet error px, poses right, meters read. Decides whether the MS2109 is a backend or only a test card.
+4. **Filter both sides instead of copying the encoder** (the user, 2026-11-30): the frame AND the expected scene with
+   the candidate sprites go through the same filter, then the usual subtraction and fit. Black point / range = a fixed
+   per-card calibration; a blur (Gaussian, or 2x2-8x8 averages) removes what JPEG / 4:2:2 damaged on both sides alike,
+   with no knowledge of the card's tables (fits the MS2109 and the MS2130); edge / normalized-correlation matching
+   for the kind and pose. Never sharpening (it grows the artifacts). The mirror test grades it against idea 2's
+   re-compression on the same pairs; the simpler wins if its numbers hold.
 
 ## Not in this plan
 - A live hunt through the card: it needs the Leonardo sender, which PLAN-second-pc leaves to the amended PLAN-motor.
