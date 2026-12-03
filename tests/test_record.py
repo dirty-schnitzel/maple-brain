@@ -218,3 +218,121 @@ def test_a_recording_outside_a_corpus_is_not_filed_by_itself(tmp_path):
     said = []
     assert record.file_later(tmp_path / "elsewhere" / "20261119_101500_1", said.append) is None
     assert "not filed by itself" in said[0]
+
+
+# ---------------------------------------------------------------- serve: F5 starts a recording, F6 ends it
+from test_runner import hunting  # noqa: E402,F401 - the fixture: a clean map + a stand-in Perceiver
+import maplebrain.runtime.hunt_v2 as hunt_v2  # noqa: E402
+
+REC, REC_END = Config().keys.rec_start, Config().keys.rec_stop
+
+
+def _serve_taping(tmp_path, monkeypatch, presses, quit_at=120, focus_script=None, free=500.0, screen=None,
+                  quit_in_hunt=None, video=None):
+    """serve with scripted hotkeys (`presses`: {key: [its poll numbers it is down at]}; the start key's poll
+    `quit_at` = Ctrl+C between hunts, the stop key's poll `quit_in_hunt` = Ctrl+C in a hunt), a fake video and
+    filing -> (the keyboard, the recordings' folder, what serve said)."""
+    holder, said, beeps, filed = {}, [], [], []
+
+    def make_kb(hwnd, *_):
+        holder["kb"] = FakeKeyboard(hwnd, focus_script)
+        return holder["kb"]
+
+    def script(name, n):
+        if (name == START and n >= quit_at) or (name == STOP and quit_in_hunt and n >= quit_in_hunt):
+            raise KeyboardInterrupt
+        return n in presses.get(name, ())
+
+    monkeypatch.setattr(runner, "find_window", lambda: 1)
+    monkeypatch.setattr(runner, "Keyboard", make_kb)
+    monkeypatch.setattr(runner, "Screen", screen or FakeScreen)
+    monkeypatch.setattr(runner, "alarm", lambda: None)
+    monkeypatch.setattr(runner, "chirp", lambda up: None)
+    monkeypatch.setattr(runner.time, "sleep", lambda s: None)
+    monkeypatch.setattr(hunt_v2.time, "sleep", lambda s: None)
+    monkeypatch.setattr(runner, "ASSETS", FX)
+    monkeypatch.setattr(record, "VideoWriter", video or FakeVideo)
+    monkeypatch.setattr(record, "blip", beeps.append)
+    monkeypatch.setattr(record, "free_gb", lambda path: free)
+    monkeypatch.setattr(record, "file_later", lambda out, say=print: filed.append(Path(out)))
+    FakeVideo.last = None
+    hk = runner.Hotkeys([START, STOP, REC, REC_END], key_down=ScriptedKeys(script))
+    orig = print
+    monkeypatch.setattr("builtins.print", lambda *a, **k: (said.append(" ".join(map(str, a))), orig(*a, **k)))
+    code = runner.serve(tmp_path / "manual", Config(), hotkeys=hk, max_hunts=5, rec_root=tmp_path / "incoming")
+    assert code == 0
+    return holder["kb"], tmp_path / "incoming", SimpleNamespace(said=said, beeps=beeps, filed=filed)
+
+
+from types import SimpleNamespace  # noqa: E402
+
+
+def test_serve_f5_records_through_a_hunt_until_f6_and_files_it(tmp_path, monkeypatch, hunting):
+    """F5 between hunts -> every frame the idle loop grabs; F7 -> the hunt's own frames go on into the same
+    recording; F8 ends the hunt, not the recording; F6 ends it: closed, its hunts in session.json, filed."""
+    import json
+    presses = {REC: [4], START: [10], STOP: [30], REC_END: [60]}
+    kb, inc, s = _serve_taping(tmp_path, monkeypatch, presses)
+    (rec,) = list(inc.iterdir())
+    v = FakeVideo.last
+    assert v.out == rec and v.closed and v.note == {"by": "serve", "pieces": True}
+    assert [n for n, *_ in v.frames] == list(range(len(v.frames))) and len(v.frames) > 40
+    assert all(b[1] > a[1] for a, b in zip(v.frames, v.frames[1:]))
+    facts = json.loads((rec / "session.json").read_text(encoding="utf-8"))
+    (h,) = facts["hunts"]
+    assert facts["by"] == "serve" and h["n"] == 1 and h["bot"] is True and 0 <= h["t"][0] < h["t"][1]
+    ticks = [json.loads(x) for x in open(next((tmp_path / "manual").glob("*_1")) / "ticks.jsonl", encoding="utf-8")]
+    after = sum(t > h["t"][1] for _, t, *_ in v.frames)
+    assert len(ticks) >= 15 and after >= 10                              # the hunt ran as ever; idle again after it
+    assert len(v.frames) - len(ticks) - after >= 4                       # ... and idle before it (F5 came first)
+    log = (rec / "log.txt").read_text(encoding="utf-8")
+    assert f"stopped by {REC_END.upper()}" in log and "hunt #1 runs (the bot plays)" in log and "hunt #1 ended" in log
+    assert f"frames: {len(v.frames)} grabbed" in log
+    import re
+    assert not re.search(r"map recognised: (\d+)|\bmap (\d+) ", log)     # (frames.map_of: this is no one-map hunt)
+    assert s.filed == [rec] and s.beeps == [True, False]
+    assert (rec / "keys.jsonl").exists()
+
+
+def test_serve_f5_in_a_hunt_and_serve_quitting_ends_and_files_the_recording(tmp_path, monkeypatch, hunting):
+    import json
+    presses = {START: [5], REC: [15]}        # F5 at a tick of the hunt; never F6 / F8: Ctrl+C at a later tick
+    calls = []
+
+    class Counting(FakeScreen):
+        def calibrate(self):
+            calls.append(1)
+            return super().calibrate()
+
+    kb, inc, s = _serve_taping(tmp_path, monkeypatch, presses, screen=Counting, quit_in_hunt=30)
+    (rec,) = list(inc.iterdir())
+    assert len(calls) == 1                                               # F7's only: none under the running hunt
+    (h,) = json.loads((rec / "session.json").read_text(encoding="utf-8"))["hunts"]
+    assert h["t"][0] == 0.0 or h["t"][0] < 0.5                           # the hunt was running when it began
+    assert FakeVideo.last.closed and s.filed == [rec] and any("serve quit" in x for x in s.said)
+
+
+def test_serve_f6_without_a_recording_and_f5_twice_are_said(tmp_path, monkeypatch):
+    kb, inc, s = _serve_taping(tmp_path, monkeypatch, {REC_END: [3], REC: [6, 9]}, quit_at=20)
+    assert any(f"{REC_END.upper()} ignored: no recording is running" in x for x in s.said)
+    assert any(f"{REC.upper()} ignored: a recording is running" in x for x in s.said)
+    assert len(list(inc.iterdir())) == 1 and kb.events == [("release_all", None)]
+
+
+def test_no_serve_recording_unfocused_or_on_a_full_drive(tmp_path, monkeypatch):
+    kb, inc, s = _serve_taping(tmp_path, monkeypatch, {REC: [4]}, quit_at=20, focus_script=lambda n: False)
+    assert any("ignored: the game isn't the focused window" in x for x in s.said) and not inc.exists()
+    kb, inc, s = _serve_taping(tmp_path, monkeypatch, {REC: [4]}, quit_at=20, free=3.0)
+    assert any("recording not started: only 3 GB free" in x for x in s.said) and s.beeps == [False]
+    assert not list(inc.iterdir()) and FakeVideo.last is None
+
+
+def test_a_failing_video_ends_the_recording_not_the_hunt(tmp_path, monkeypatch, hunting):
+    class Broken(FakeVideo):
+        def put(self, *a, **k):
+            raise OSError("the pipe is gone")
+
+    presses = {START: [5], REC: [15], STOP: [40]}
+    kb, inc, s = _serve_taping(tmp_path, monkeypatch, presses, quit_at=80, video=Broken)
+    assert any("aborted: OSError: the pipe is gone" in x for x in s.said) and s.filed == []
+    assert any(f"hunt #1 ended: stopped by {STOP.upper()}" in x for x in s.said)

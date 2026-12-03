@@ -42,6 +42,8 @@ class Keys:
     stop: str = "f8"          # serve: stops it
     mark: str = "f9"          # serve, platform mode, no hunt running: marks / unmarks the platform we stand on
     mode: str = "f10"         # serve, no hunt running: next mode (auto -> platform -> auto; path mode later)
+    rec_start: str = "f5"     # serve: starts a recording of every frame + the keys, in a hunt or between hunts
+    rec_stop: str = "f6"      # serve: ends it; it is then filed into the corpus (runtime/record.py Tape)
     note: str = "f12"         # record: the marker key - "something made me change what I do here" (PLAN-data.md edit 9).
                               # Never sent and never acted on: its presses are in keys.jsonl like every key, the
                               # corpus lists them per map, the user writes one line each in RUN/notes.txt afterwards

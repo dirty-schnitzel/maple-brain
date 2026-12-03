@@ -4,7 +4,9 @@ Two ways to drive it:
   * run   - one timed hunt (3 s countdown, game brought to front, stops at the time limit)
   * serve - stays loaded and idle; F7 starts a hunt, F8 stops it (keys released), as often as you like.
             Between hunts F10 = next mode (auto / platform), F9 = mark / unmark the platform we stand on (platform
-            mode: the hunt stays on the marked platforms; runtime/marks.py)
+            mode: the hunt stays on the marked platforms; runtime/marks.py). At any moment, in a hunt or not,
+            F5 starts a recording of every frame + the keys and F6 ends it: it is filed into the corpus
+            (runtime/record.py Tape)
 
 Safety that does not depend on the brain:
   * keys are only sent while the game has focus; a frame grabbed while focus was leaving is discarded
@@ -19,6 +21,7 @@ Safety that does not depend on the brain:
 """
 import ctypes
 import json
+import threading
 import time
 import traceback
 import winsound
@@ -51,6 +54,15 @@ def chirp(up: bool):
     """Short confirmation that a hotkey was taken: rising = started, falling = stopped."""
     for f in ((700, 1100) if up else (1100, 700)):
         winsound.Beep(f, 90)
+
+
+def blip(on: bool):
+    """serve's recording keys taken: two short high notes = recording, one lower = ended / not started. On its own
+    thread: it may come in the middle of a hunt, whose tick never waits for a sound."""
+    def play():
+        for f, ms in (((1600, 60), (1600, 60)) if on else ((900, 160),)):
+            winsound.Beep(f, ms)
+    threading.Thread(target=play, name="blip", daemon=True).start()
 
 
 def lie_alarm(still_there, max_s: float = 120.0):
@@ -103,6 +115,8 @@ class Rig:
     ident: object = None            # nav.identify.MapIdentifier: no --map -> the map is recognised on every start
     maps: dict = None               # map id -> (kit, locator), loaded once per process
     drops: object = None            # perception.drops.DropFinder: built once per process with the first clean map
+    tap: object = None              # serve: tap(frame, t) takes every frame a hunt grabs, for the recording its
+                                    # F5 / F6 keys start and end (runtime/record.py Tape.frame); None: `run`
 
 
 def _map_name(map_id: int) -> str:
@@ -296,6 +310,7 @@ def _hunt(rig: Rig, rec: Recorder, t0: float, until, observe: bool = False, area
     keylog = KeyLogger(rec.out / "keys.jsonl", t0, focused=kb.focused).start()   # same clock as ticks (obs.t)
     say(f"recording your keys -> keys.jsonl" + (f" - FAILED: {keylog.error}" if keylog.error else ""))
     status, start, frames_n = "ok", time.perf_counter(), 0
+    tap = getattr(rig, "tap", None)
     try:
         while (reason := until()) is None:
             try:
@@ -309,6 +324,8 @@ def _hunt(rig: Rig, rec: Recorder, t0: float, until, observe: bool = False, area
                 window.guard(screen)                 # aimed before and after: the frame is the whole game picture
                 frames_n += 1
                 tg = time.perf_counter()
+                if tap is not None:
+                    tap(frame, tg)
                 obs = perceiver.observe(frame, time.perf_counter() - t0, screen.cursor())
                 tp = time.perf_counter()
                 if obs.lie_detector:
@@ -441,12 +458,16 @@ def _mark_here(rig: Rig, marks: Marks, say, out_root: Path):
 
 def serve(out_root: Path, cfg: Config, frames: int = 0,
           hotkeys: Hotkeys | None = None, poll_s: float = 0.03, max_hunts: int | None = None,
-          observe: bool = False, frames_png: bool = False, video: bool = False) -> int:
+          observe: bool = False, frames_png: bool = False, video: bool = False,
+          rec_root: Path | None = None) -> int:
     """Stay loaded: cfg.keys.start starts a hunt, cfg.keys.stop stops it; Ctrl+C in the console quits. Each hunt is
     recorded in its own folder under `out_root` (log + ticks; every `frames`-th frame, 0 = none; True = 3). `frames_png`:
     lossless frames. `video`: every frame of a hunt into its lossless video (runtime/video.py; --video). `max_hunts`:
     for tests.
-    `observe`: the start key starts a recording only - the player plays, the bot never touches a key."""
+    `observe`: the start key starts a recording only - the player plays, the bot never touches a key.
+    **cfg.keys.rec_start / rec_stop (F5 / F6)** start and end a recording of every frame + the keys at any moment,
+    in a hunt or between hunts (the user, 2026-12-03): into `rec_root` (default: the corpus' incoming/), filed
+    into the corpus when it ends (runtime/record.py Tape). Nothing runs for it until F5."""
     out_root = Path(out_root)
     out_root.mkdir(parents=True, exist_ok=True)
     t0 = time.perf_counter()
@@ -458,10 +479,27 @@ def serve(out_root: Path, cfg: Config, frames: int = 0,
     if rig is None:
         return 1
     start_key, stop_key, mark_key, mode_key = cfg.keys.start, cfg.keys.stop, cfg.keys.mark, cfg.keys.mode
-    hk = hotkeys or Hotkeys([start_key, stop_key, mark_key, mode_key])
+    rec_key, rec_end = cfg.keys.rec_start, cfg.keys.rec_stop
+    hk = hotkeys or Hotkeys([start_key, stop_key, mark_key, mode_key, rec_key, rec_end])
     what = "start recording (observe: the bot presses no keys, yours are recorded)" if observe else "start hunting"
     say(f"ready: {start_key.upper()} = {what}, {stop_key.upper()} = stop, Ctrl+C here = quit "
         "(the Lie Detector is watched between hunts too)")
+    from . import session
+    from ..config import corpus_root
+    from .record import Tape
+    rec_root = Path(rec_root) if rec_root is not None else corpus_root() / "incoming"
+    tape = Tape(rec_root, cfg, rig.kb, rig.screen, say,
+                session.facts(cfg, "serve", ASSETS, (), {"kind": getattr(rig.screen, "kind", None),
+                                                         "note": getattr(rig.screen, "note", None)}))
+    rig.tap = tape.frame
+    say(f"{rec_key.upper()} = record every frame + the keys (in a hunt or not), {rec_end.upper()} = end it and "
+        f"file it into the corpus; recordings -> {rec_root}")
+
+    def tape_keys(in_hunt: bool):
+        if hk.pressed(rec_key):
+            tape.start(calibrate=not in_hunt)
+        if hk.pressed(rec_end) and not tape.stop(f"stopped by {rec_end.upper()}"):
+            say(f"{rec_end.upper()} ignored: no recording is running")
     marks = Marks()
     if not observe:
         say(f"mode: {marks.mode} - {mode_key.upper()} = next mode (auto / platform), {mark_key.upper()} = mark / "
@@ -470,6 +508,7 @@ def serve(out_root: Path, cfg: Config, frames: int = 0,
     aim = window.Aim(rig.screen, say)                    # between hunts: is the capture still on the window?
 
     def until():
+        tape_keys(True)
         if hk.pressed(stop_key):
             return f"stopped by {stop_key.upper()}"
         for k in (mark_key, mode_key):
@@ -485,20 +524,35 @@ def serve(out_root: Path, cfg: Config, frames: int = 0,
                 chirp(marks.mode == "platform")
             if not observe and hk.pressed(mark_key):
                 _mark_here(rig, marks, say, out_root)
+            tape_keys(False)
             if not hk.pressed(start_key):
+                taped = None
+                if tape.on:                      # recording between hunts: every frame, as `record` grabs them
+                    try:
+                        if not rig.kb.focused():
+                            raise FocusLost()
+                        window.guard(rig.screen)
+                        taped = rig.screen.grab()
+                        if not rig.kb.focused():
+                            raise FocusLost()
+                        window.guard(rig.screen)         # aimed before and after: the whole game picture
+                        tape.frame(taped)
+                    except FocusLost:                    # not focused / the window moved: no frame, a gap
+                        taped = None
                 # idle between hunts: still watch for the Lie Detector (session 9: one came up seconds after a
                 # hunt ended and nothing was looking). Only looks - no key is sent.
                 if time.perf_counter() >= next_look:
                     next_look = time.perf_counter() + rig.lie.every_s
-                    frame = rig.screen.grab() if aim.ok() else None      # window moved: re-aimed once it rests
-                    if frame is not None and aim.ok() and rig.lie.seen(frame):
+                    frame = taped if taped is not None else rig.screen.grab() if aim.ok() else None   # window
+                    if frame is not None and aim.ok() and rig.lie.seen(frame):   # moved: re-aimed once it rests
                         n_lie += 1
                         import cv2
                         cv2.imwrite(str(out_root / f"lie_idle_{datetime.now():%H%M%S}_{n_lie}.png"), frame)
                         say("LIE DETECTOR on screen (idle, between hunts) -> siren until its window is gone")
                         lie_alarm(lambda: rig.lie.seen(rig.screen.grab()))
                         say("lie detector window gone")
-                time.sleep(poll_s)
+                if taped is None:                        # (a recording's grab waits for the next frame itself)
+                    time.sleep(poll_s)
                 continue
             if not rig.kb.focused():
                 say(f"{start_key.upper()} ignored: the game isn't the focused window")
@@ -525,10 +579,13 @@ def serve(out_root: Path, cfg: Config, frames: int = 0,
             if area:
                 rec.log.write(f"marked platforms {','.join(map(str, sorted(area)))}\n")             # livemap
             chirp(True)
+            tape.hunt_began(hunts, out, bot=not observe)
+            status = "aborted"
             try:
                 status = _hunt(rig, rec, time.perf_counter(), until, observe, area=area)
             finally:
                 rec.close()
+                tape.hunt_ended(status)
             chirp(False)
             say(f"hunt #{hunts} ended: {status} - {start_key.upper()} to start again")
     except KeyboardInterrupt:
@@ -536,6 +593,7 @@ def serve(out_root: Path, cfg: Config, frames: int = 0,
     finally:
         if not observe:
             rig.kb.release_all()
+        tape.close()                                     # a running recording ends here and is filed
         rig.screen.close()
     return 0
 

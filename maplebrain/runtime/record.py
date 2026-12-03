@@ -28,6 +28,11 @@ Only while the game window is focused, at its native 1366x768 and where the capt
 otherwise the recording pauses (said in the log, a gap in the times) - another window's picture never gets in.
 The Lie Detector is looked for once a second on its own thread (the siren, as `watch`), between recordings too; a
 frame of it is saved. The loop itself only grabs and queues: it never waits for the encoder, the disk or a look.
+
+**`serve` records too** (`Tape`, the user 2026-12-03): Keys.rec_start (F5) starts and Keys.rec_stop (F6) ends a
+recording at any moment of a normal serve - in a hunt, between hunts, over several. The same folder, files and
+filing; the frames are the ones serve's own loops grab (a hunt's ticks, every frame between hunts), the keys are
+the player's and the bot's (keys.jsonl marks the bot's "inj"), and session.json lists the hunts that ran in it.
 """
 import shutil
 import subprocess
@@ -37,18 +42,20 @@ import time
 import traceback
 from datetime import datetime
 from pathlib import Path
+from types import SimpleNamespace
 
 from ..capture import H, W, Screen, find_window
 from ..config import Config
 from ..humanize import Humanizer
 from ..keyboard import FocusLost, Keyboard, foreground_title
 from . import session, window
-from .runner import ASSETS, Hotkeys, _picture, chirp, lie_alarm
+from .runner import ASSETS, Hotkeys, _picture, blip, chirp, lie_alarm
 from .video import DARK_RUN, VideoWriter, is_dark
 
 MIN_FREE_GB = 30            # no recording starts on a drive with less room than this (an hour is 20-40 GB)
 STOP_FREE_GB = 5            # ... and a running one ends before the drive is full
 QUIT = "stopped by Ctrl+C"
+PAUSE_S = 0.5               # Tape: no frame for this long = a pause (focus lost, a map loading), not a frame gap
 
 
 def free_gb(path: Path) -> float:
@@ -161,6 +168,26 @@ def _gaps(dt: list) -> str:
             f"max {1000 * s[-1]:.1f} ms; {late} over 25 ms (a frame and a half)")
 
 
+def _numbers(say, status: str, cfg: Config, out: Path, keylog, vw, n: int, active: float, dt: list,
+             loads: int) -> None:
+    """A closed recording's last log lines: why it ended, its keys, frames, frame gaps, video, loading screens."""
+    marks = 0
+    try:
+        import json
+        with open(out / "keys.jsonl", encoding="utf-8") as f:
+            marks = sum(1 for k in map(json.loads, f) if k.get("down") and k.get("key") == cfg.keys.note)
+    except (OSError, ValueError):
+        pass
+    say(status)
+    say(f"keys: {keylog.n} recorded, hook lag max {keylog.lag_max} ms; marks ({cfg.keys.note.upper()}): {marks}"
+        + (f", error: {keylog.error}" if keylog.error else ""))
+    say(f"frames: {n} grabbed in {active:.1f} s of recording = {n / max(active, 1e-6):.1f} a second; "
+        f"{vw.written} in the video, {vw.dropped} dropped")
+    say(_gaps(dt))
+    say(vw.summary(active))
+    say(f"loading screens: {loads} (the video starts a new file at each: {loads + 1} piece(s))")
+
+
 def record_one(out: Path, cfg: Config, kb, screen, lie, hz, until, where: str = "", facts: dict | None = None,
                mouse=None) -> str:
     """One recording into `out` until `until()` gives a reason. Returns the status (the reason / why it was
@@ -233,25 +260,201 @@ def record_one(out: Path, cfg: Config, kb, screen, lie, hz, until, where: str = 
         keylog.stop()
         watch.close()
         vw.close()
-    marks = 0
-    try:
-        import json
-        with open(out / "keys.jsonl", encoding="utf-8") as f:
-            marks = sum(1 for k in map(json.loads, f) if k.get("down") and k.get("key") == cfg.keys.note)
-    except (OSError, ValueError):
-        pass
-    say(status)
-    say(f"keys: {keylog.n} recorded, hook lag max {keylog.lag_max} ms; marks ({cfg.keys.note.upper()}): {marks}"
-        + (f", error: {keylog.error}" if keylog.error else ""))
-    say(f"frames: {n} grabbed in {active:.1f} s of recording = {n / max(active, 1e-6):.1f} a second; "
-        f"{vw.written} in the video, {vw.dropped} dropped")
-    say(_gaps(dt))
-    say(vw.summary(active))
-    say(f"loading screens: {loads} (the video starts a new file at each: {loads + 1} piece(s))")
+    _numbers(say, status, cfg, out, keylog, vw, n, active, dt, loads)
     if watch.seen:
         say(f"lie detector seen {watch.seen} time(s)")
     log.close()
     return status
+
+
+class Tape:
+    """`serve`'s own recording (the user, 2026-12-03: "F5 - starts recording, F6 - stops recording, then recording
+    is filed into corpus"): `start` / `stop` at any moment of a normal serve, a short sound at each. It has no loop
+    of its own: serve's loops hand it every frame they grab (`frame`: a hunt's ticks, an observe run's, every frame
+    between hunts), so one recording runs through hunts and the time between them; where nothing is grabbed (the
+    game not focused, a map loading at the start key, a siren) the times have a gap. The folder is `record`'s
+    (ROOT/<date_time>_<k>: the video cut at loading screens, frames.jsonl with the mouse, keys.jsonl - the bot's
+    keys marked "inj" -, session.json, log.txt) and is filed the same way when it stops.
+
+    `frame` and `stop` never wait: a hunt's tick calls them. The encoder is closed, the numbers written and the
+    filing started on a thread (`close` waits for it: serve quits). Nothing here may end a hunt: whatever fails
+    ends the recording and is said. The hunts that ran meanwhile are listed in session.json (`hunts`: number,
+    folder, `bot` = the bot played, t = [from, to] on the recording's clock) - the corpus labels a stay the bot
+    played in "bot" (tools/data/corpus.py bot_played), never "farming": that word is the player's own play."""
+
+    def __init__(self, root: Path, cfg: Config, kb, screen, say, facts: dict | None = None, file: bool = True,
+                 beep=None, mouse=None):
+        self.root, self.cfg, self.kb, self.screen, self.say = Path(root), cfg, kb, screen, say
+        self.facts, self.file = facts, file
+        self.beep, self.mouse = beep or blip, mouse or session.buttons
+        self.on, self.done = False, 0
+        self._r = None                   # the recording running now
+        self._hunt = None                # the hunt running now, recording or not (serve says: hunt_began / _ended)
+        self._closing = []               # threads closing earlier recordings
+
+    # ------------------------------------------------------------------ the two hotkeys
+    def start(self, calibrate: bool = False) -> bool:
+        """The start key. `calibrate`: no hunt is running, so the game picture is measured first (as `record` does
+        at its start key; a hunt measured it at its own start and its capture must not be re-made under it)."""
+        key, end = self.cfg.keys.rec_start.upper(), self.cfg.keys.rec_stop.upper()
+        if self.on:
+            self.say(f"{key} ignored: a recording is running ({end} ends it)")
+            return False
+        if not self.kb.focused():
+            self.say(f"{key} ignored: the game isn't the focused window")
+            return False
+        r = None
+        try:
+            self.root.mkdir(parents=True, exist_ok=True)
+            cols = self.screen.calibrate() if calibrate else getattr(self.screen, "cols", None)
+            why, room = _native(self.screen), free_gb(self.root)
+            if why is None and room < MIN_FREE_GB:
+                why = f"only {room:.0f} GB free on the drive of {self.root} (a recording needs {MIN_FREE_GB}+)"
+            if why is not None:
+                self.beep(False)
+                self.say(f"recording not started: {why}")
+                return False
+            out = self.root / f"{datetime.now():%Y%m%d_%H%M%S}_{self.done + 1}"
+            out.mkdir(parents=True, exist_ok=True)
+            where = _picture(self.screen, cols) if cols is not None else ""
+            r = SimpleNamespace(out=out, k=self.done + 1, n=0, active=0.0, dt=[], last=None, black=0, loads=0,
+                                pauses=0, next_room=0.0, hunts=[], vw=None, keylog=None,
+                                log=open(out / "log.txt", "w", buffering=1, encoding="utf-8"))
+            r.t0, epoch = time.perf_counter(), time.time()   # the same moment on both clocks
+            session.write(out, self.facts, epoch, capture={"picture": where})
+            from .keylog import KeyLogger
+            r.vw = VideoWriter(out, note={"by": "serve", "pieces": True})
+            r.keylog = KeyLogger(out / "keys.jsonl", r.t0, focused=self.kb.focused).start()
+        except Exception as e:                               # noqa: BLE001 - no recording, and serve goes on
+            self.beep(False)
+            self.say(f"recording not started: {type(e).__name__}: {e}")
+            if r is not None:
+                self._abandon(r)
+            return False
+        self.done, self._r, self.on = r.k, r, True
+        self.say(f"recording #{r.k} started -> {out} ({end} ends it and files it)")
+        self._log(r, f"recording -> {out} ({where}); {room:.0f} GB free on the drive; by serve: the frames its "
+                     "loops grab (a hunt's ticks, every frame between hunts)")
+        self._log(r, "recording the keys -> keys.jsonl (the bot's are marked inj)"
+                  + (f" - FAILED: {r.keylog.error}" if r.keylog.error else ""))
+        self._note_hunt()
+        self.beep(True)
+        return True
+
+    def stop(self, why: str, wait: bool = False) -> bool:
+        """End the recording (False: none runs). Returns at once - the encoder is closed and the recording filed
+        on a thread - unless `wait`."""
+        r = self._r
+        if r is None:
+            return False
+        self._r, self.on = None, False
+        t = round(time.perf_counter() - r.t0, 2)
+        for h in r.hunts:
+            if h["t"][1] is None:                            # (the hunt goes on; the recording saw it until here)
+                h["t"][1] = t
+        self.beep(False)
+        self.say(f"recording #{r.k} ended: {why} -> {r.out}")
+        th = threading.Thread(target=self._finish, args=(r, why), name="tape-close", daemon=True)
+        th.start()
+        self._closing = [x for x in self._closing if x.is_alive()] + [th]
+        if wait:
+            th.join()
+        return True
+
+    def close(self) -> None:
+        """serve quits: the running recording ends, every closing one is waited for (its filing runs on by itself)."""
+        self.stop("serve quit")
+        for th in self._closing:
+            th.join()
+
+    # ------------------------------------------------------------------ what serve's loops tell it
+    def frame(self, frame, now: float | None = None) -> None:
+        """A frame serve just grabbed (the whole game picture: focused and aimed before and after the grab)."""
+        r = self._r
+        if r is None:
+            return
+        try:
+            now = time.perf_counter() if now is None else now
+            dark = is_dark(frame)
+            r.black = r.black + 1 if dark else 0
+            cut = r.black == DARK_RUN                        # a loading screen: the next map's files begin here
+            r.loads += cut
+            r.vw.put(frame, r.n, now - r.t0, self.screen.cursor(), buttons=self.mouse(), cut=cut, dark=dark)
+            r.n += 1
+            if r.last is not None:
+                gap = now - r.last
+                if gap < PAUSE_S:
+                    r.dt.append(gap)
+                    r.active += gap
+                else:
+                    r.pauses += 1
+            r.last = now
+            if r.vw.error:
+                self.stop(f"aborted: {r.vw.error}")
+            elif now >= r.next_room:                         # (a cheap look every 10 s: never fill the drive)
+                r.next_room = now + 10.0
+                if free_gb(r.out) < STOP_FREE_GB:
+                    self.stop(f"stopped: under {STOP_FREE_GB} GB free on the drive")
+        except Exception as e:                               # noqa: BLE001 - the recording ends, the hunt goes on
+            self.stop(f"aborted: {type(e).__name__}: {e}")
+
+    def hunt_began(self, n: int, out: Path, bot: bool) -> None:
+        self._hunt = {"n": n, "out": str(out), "bot": bool(bot)}
+        self._note_hunt()
+
+    def hunt_ended(self, status: str = "") -> None:
+        r, self._hunt = self._r, None
+        if r is not None and r.hunts and r.hunts[-1]["t"][1] is None:
+            r.hunts[-1]["t"][1] = round(time.perf_counter() - r.t0, 2)
+            self._log(r, f"hunt #{r.hunts[-1]['n']} ended: {status}")
+
+    # ------------------------------------------------------------------ inside
+    def _log(self, r, msg: str) -> None:
+        try:
+            r.log.write(f"{time.perf_counter() - r.t0:7.2f}s {msg}\n")
+        except (OSError, ValueError):
+            pass
+
+    def _note_hunt(self) -> None:
+        r, h = self._r, self._hunt
+        if r is None or h is None:
+            return
+        r.hunts.append({**h, "t": [round(time.perf_counter() - r.t0, 2), None]})
+        self._log(r, f"hunt #{h['n']} runs ({'the bot plays' if h['bot'] else 'observe: the player plays'}): "
+                     f"{h['out']}")
+
+    def _abandon(self, r) -> None:
+        for close in (getattr(r.keylog, "stop", None), getattr(r.vw, "close", None), r.log.close):
+            try:
+                if close is not None:
+                    close()
+            except Exception:                                # noqa: BLE001
+                pass
+
+    def _finish(self, r, status: str) -> None:
+        """On its own thread: the key hook off, the video closed, the numbers, session.json's hunts, the filing."""
+        name = f"recording #{r.k}"
+        try:
+            r.keylog.stop()
+            r.vw.close()
+            _numbers(lambda m: self._log(r, m), status, self.cfg, r.out, r.keylog, r.vw, r.n, r.active, r.dt,
+                     r.loads)
+            self._log(r, f"pauses (no frame for {PAUSE_S:g} s or more: focus lost, a map loading, a siren): "
+                         f"{r.pauses}; hunts: {len(r.hunts)}, the bot played in {sum(h['bot'] for h in r.hunts)}")
+            import json
+            path = r.out / "session.json"
+            d = json.loads(path.read_text(encoding="utf-8"))
+            d["hunts"] = r.hunts
+            path.write_text(json.dumps(d, indent=1), encoding="utf-8")
+            r.log.close()
+            bad = (f"{status}" if status.startswith("aborted") else "no frame in it" if not r.vw.written else None)
+            if self.file and bad is None:
+                file_later(r.out, lambda m: self.say(f"{name}: {m}"))
+            else:
+                self.say(f"{name} not filed{': ' + bad if bad else ''} (python tools/data/corpus.py add {r.out})")
+        except Exception as e:                               # noqa: BLE001 - said; serve goes on
+            self.say(f"{name}: closing it FAILED ({type(e).__name__}: {e}) - it stays in {r.out}")
+            self._abandon(r)
 
 
 def record(out_root: Path, cfg: Config, hotkeys: Hotkeys | None = None, poll_s: float = 0.03,
