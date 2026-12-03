@@ -511,7 +511,7 @@ def test_attack_presses_are_counted_with_the_recordings_own_keys(tmp_path):
     from maplebrain.config import Keys
     (tmp_path / "keys.jsonl").write_text("".join(
         json.dumps({"t": t, "key": k, "down": True}) + "\n"
-        for t, k in [(0.1, "a"), (0.2, Keys.attack), (0.3, "f11"), (0.4, "a")]))
+        for t, k in [(0.1, "a"), (0.2, Keys().attack), (0.3, "f11"), (0.4, "a")]))
     assert corpus.presses(tmp_path, {"attack": "a", "basic_attack": "b", "note": "f11"}) == ([0.1, 0.4], [0.3])
     assert corpus.presses(tmp_path) == ([0.2], [])           # (without them: today's keys)
 

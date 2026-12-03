@@ -1,0 +1,74 @@
+# Beeperz - the assassin. One file per character (maplebrain/profile.py says what each field means; PLAN-tracker.md
+# design 9). The keys: the user, 2026-11-26 (PLAN-tracker.md "Step 5a", answer 4, and try 2's `c`).
+
+[character]
+name = "Beeperz"
+job = 410                               # Assassin (its skills are Skill/000, 400 and 410)
+speed = 100                             # the base value with the items only, no skills (the user, 2026-11-28)
+jump = 100
+tag = "Beeperz_tag.npy"                 # cut from the capture 20261126_200826_2#0 (tools/perc/track/meter_ranged.py tag)
+weapon = "Meba"                         # its name in Classic World (the user, 2026-11-28; a claw, id 1472007, attackSpeed 3)
+
+[[skill]]
+name = "Lucky Seven"
+key = "space"
+level = 20                              # 16 MP a cast, seen on 285 of 286 casts
+use = "single"
+hold = true                             # a held key casts again with no key-down (seen: step 5a, try 2)
+
+[[skill]]
+name = "Haste"
+key = "1"
+level = 1                               # -15 MP seen
+use = "buff"
+hold = false
+
+[[skill]]
+name = "Claw Booster"
+key = "2"
+level = 1                               # -30 HP -30 MP seen: level 1 in the client files
+use = "buff"
+hold = false
+
+[[skill]]
+name = "Claw Mastery"                   # passives: levels not known
+level = "?"
+
+[[skill]]
+name = "Keen Eyes"                      # the stars' range
+level = 15                               # the user, 2026-11-29 (PLAN-utility question 8: a cast reached 401 px)
+
+[[skill]]
+name = "Critical Throw"
+level = "?"
+
+[[skill]]
+name = "Nimble Body"
+level = "?"
+
+[[basic_action]]
+name = "attack"                         # the plain throw: a star, no MP
+key = "c"
+
+[[basic_action]]
+name = "jump"
+key = "shift"
+
+[[basic_action]]
+name = "loot"
+key = "z"
+
+[[item]]
+name = "?"                              # an HP potion (+160 HP seen)
+key = "delete"
+use = "hp"
+
+[[item]]
+name = "?"                              # an MP potion (+150 MP seen)
+key = "end"
+use = "mp"
+
+[[item]]
+name = "?"                              # an MP potion (+200 MP seen)
+key = "home"
+use = "mp"

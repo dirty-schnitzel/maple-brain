@@ -146,9 +146,10 @@ Targets are proposals; "today" is `world.py` on the 13 sound captures (REPORT-tr
 | `seen`, `vis`, `cover` | found on this frame; the share of its body's pixels seen; what hides the rest or all of it: none, scenery, player, us, mob, drop, effect, ui, cloud, edge, out of view, blind | the fit's per-pixel verdicts against the known boxes and masks | 100 labelled covered mobs: the cover's kind -> >= 90 % |
 | `unseen_s` | seconds since it was last seen | the tracker | - |
 | `can_lo`, `can_hi` | while not seen: the x range of its node where it can be now | memory (section 3) | truth: when it is seen again, it is inside -> >= 99 % |
-| `born_t`, `born_how` | first seen; how: faded in (a spawn seen), came into view, uncovered, there at entry | the tracker | 50 labelled births -> >= 95 % |
+| `born_t`, `born_how`, `first_pose` | first seen; how it came into sight: faded in (a spawn seen), came into view, uncovered, there at entry; the pose it was first seen in (a die pose: first seen dying - its own field, the user 2026-11-24) | the tracker | 50 labelled births -> >= 95 % |
 | `hits`, `last_hit_t`, `last_hit_by` | hits seen on it; the last one's time and whose: us / another player / unknown | events | 100 labelled hits -> >= 95 % |
 | `seen_share` | the share of its life it was seen | the tracker | - |
+| `hp`, `hp_t` | its HP meter's green share 0..1 as last read, and when; kept while the track lives (memory: no HP guessed, no healing modelled); None = never read. The user, 2026-11-26: "The only thing we would be tracking from it is current hp %, by looking at how much of the hp meter is full (green)"; "Only mobs that have been hit by us will display the hp meter"; "if I already hit a mob and the meter appeared - any further damage by other players will show up on MY meter" (the meter shows the mob's absolute HP) | perception/meters.py finds the meter in a band above each mob the fit saw (its box 30 px over the pose frame's body box, centred on it) and reads the green; the tracker ties it to the one track whose sighting it names, its fill read - another mob overlapping it, seen or not, does not block (perception's place rule decides; a remembered or hidden one that could be under it is counted for the events: PLAN-tracker step 5a, close); a meter naming two sightings teaches nothing | L9, 100 frames by eye: found >= 99 %, the right mob >= 99 %, the fill within 3 % |
 
 **Every drop**
 | Field | Meaning, unit | Source | Measured by -> target |
@@ -166,6 +167,23 @@ Targets are proposals; "today" is `world.py` on the 13 sound captures (REPORT-tr
 | `x`, `y`, `place`, `node`, `from_node`, `off`, `vx`, `vy` | as us | its name tag + the rule | labels: the node -> >= 95 % of standing players |
 | `seen`, `cover`, `unseen_s` | as a mob | the tracker | - |
 Not perceived, so not fields: a player's facing, what it does, its party.
+
+**Clean sightings teach first, crowded ones may teach too** (the user, 2026-11-26, on the sheet of pet tracks holding
+their owners' name tags: "players and pets should be classified when not obstructed"; relaxed 2026-11-27: "Lets relax
+this rule, it is best if possible to classify something when it is alone, but not mandatory"). What a thing IS - a
+player's or a pet's class, a body's height, a name's width, a mob's kind, a death, a mob's HP - is best learned from
+sightings where it is seen alone and whole. A sighting that overlaps another thing (name tags touching, bodies over
+each other) may teach too when its own evidence names one thing (the HP meter's box), and a clean sighting's reading is
+preferred over a crowded one's. For players and pets (built under the strict rule, kept as built) (PLAN-tracker step 4b, try 3): a track whose name's width
+is sure continues only on a box of that width; a box where two names run together is split by the widths known; the
+class, the body's height and the name's width learn only from tags standing alone (no other tag within 12 px on its
+rows, no other character's body in its column). Mobs' overlaps (swapped ids, a death read on the wrong mob) are
+checked in PLAN-tracker step 5.
+
+**Ropes are grabbed by pressing up or down** (the user, 2026-11-26). We are on a rope only after a grab with up or
+down down; staying on it needs no key; a jump or a fall past a rope without the key is not on it, whatever the speed.
+While our keys are not handed to the tracker (live, until PLAN-tracker step 9) and for other players (no keys known),
+the placement rule alone decides.
 
 ---
 
@@ -187,6 +205,19 @@ No timers on what can be seen. The rules, by why a thing is not seen:
 4. **Players**: kept through a cover of up to 1 s (OK'd 2026-11-23: "players move a lot"); out of view = gone
    (`player_left`).
 5. **Blind frames** (no camera): everything stays as it was, `cover = blind`; no thing begins or ends.
+6. **Spawn points** (PLAN-tracker step 3b; `track/spawns.py`, `state.SpawnPoint`). The user, 2026-11-25: "keeping
+   track of the time since last spawn (on spawn point) is a valid tracking object. It would not be trying to add
+   predictive abilities to the tracking behavior (my original rule), it is a part of tracking's memory (which is OK)
+   ... We are just tracking this, it doesn't have to be a part of the AI model, it is part of the overall data we
+   collect." Each point of the map (map.json, not hidden: `index`, `kind`, `x`, `y`, `sy` = spriteY - where a flyer
+   appears -, `node`, `mob_time`) is a record with: `last_spawn_t` (the last spawn SEEN there: its mob's first
+   sighting; None = none this stay), `last_mob` (that mob's id), `spawns` (seen this stay), `in_view` (the point on
+   screen, not under the UI or a box the trackers hold). A spawn seen = a mob born `faded in` (its opacity rising:
+   the fade-in is 0.82 s on Classic World) traced back to the one point of its kind that could have put it where it
+   was first seen in the time it has existed (its kind's speed, or one hop up; two such points: none; event
+   `spawn_seen`: point, mob id). Measured:
+   98.0 % of 597 faded-in mobs on the 13 sound captures. No respawn rule, no timer, no guess about spawns not seen.
+   Spawns come in rounds every ~7.1 s (`docs/game_rules.md` E2) - not tracked or predicted here.
 Each thing's history is in its own fields (section 2: `born_t`, `born_how`, `hits`, `last_hit_*`, `seen_share`,
 `unseen_s`, and `x`, `y` = where it was last seen). How it left is in its last event.
 
@@ -199,8 +230,8 @@ and the scoreboard; a reader never has to compare two frames to find one.
 | Event | Says | Known from |
 |---|---|---|
 | `mob_new` | id, how (faded in / came into view / uncovered / there at entry) | the tracker |
-| `mob_hit` | id, by us / another / unknown | the hit pose or the knockback begins; ours when it falls in our swing's landing window with the mob in that skill's reach |
-| `mob_died` | id, by us / another / unknown, seen or not | the die pose; unseen: its range came up empty. Ours as `mob_hit`, or an EXP step at that moment |
+| `mob_hit` | id, by us / another / unknown, the skill, its witnesses | the HP meter appearing or its green share falling, the hit pose beginning (PLAN-tracker step 5: `track/events.py`); ours when it falls in our cast's window (the key-down + the skill's landing / meter window) with the mob in that skill's reach; a new meter is always ours (only a mob we hit shows one); outside our windows: another's |
+| `mob_died` | id, the killing blow's owner (us / another / unknown), its CREDIT `ours` / `shared` / `theirs` / `unknown`, `share` = our share of the HP the meter saw lost | the tracker's death (the die pose under the fade rule) at the die pose's begin. The credit from every blow on it: the meter's drops each owned by its witness, the last reading the killing blow's (the user, 2026-11-26, question 8 = (a): EXP is out of the live rule, only the offline grader on solo captures) |
 | `mob_gone`, `mob_left` | id, how: vanished in view with no die pose / unseen / out of view for 4 s | memory |
 | `drop_new`, `drop_gone` | id, item, from which mob; how it went: we took it (our pickup key, in reach, at that moment), gone in view, found gone, 130 s old | the tracker + our keys |
 | `player_new`, `player_left` | id | the tracker |
@@ -210,7 +241,8 @@ and the scoreboard; a reader never has to compare two frames to find one.
 | `fact` | a dynamic value changed: name, old, new, source | section 6 |
 | `map`, `view_lost`, `view_found`, `lie_detector` | - | perception |
 Our keys (down / up) are their own stream beside the state, as recorded today (`keys.jsonl`): the state + the
-keys are one training example. **A kill = `mob_died` by us**; EXP is never a kill count (it is shared by damage).
+keys are one training example. **A kill = `mob_died` with credit `ours`** (`shared`: we and another damaged it, our
+`share` of it); EXP is never a kill count (it is shared by damage) - solo captures grade the credit against it offline.
 
 ---
 

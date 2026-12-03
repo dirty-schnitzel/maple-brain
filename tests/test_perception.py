@@ -139,6 +139,39 @@ def test_a_new_max_needs_two_reads_and_a_covered_hud_keeps_the_last():
     assert seen == [(700, 783), (700, 783), (700, 783), (700, 783), (700, 783), (650, 800)]
 
 
+def test_one_misread_hud_max_makes_no_fact_event():
+    """Review 2026-11-29: the registry took each frame's raw max, so one misread MP 185 -> 165 gave two false
+    'level-up' events. It takes the accepted pair now (`_pair`); a max read twice is one event."""
+    from maplebrain.perception.perceiver import Perceiver
+    from maplebrain.track import facts as F
+    p = Perceiver.__new__(Perceiver)
+    p.new_max, last, f, ev = {}, None, F.base(), []
+    for t, r in enumerate([(120, 185), (120, 165), (120, 185), (130, 190), (130, 190)]):
+        last = p._pair(r, "mp", last)
+        F.hud(f, None, last, float(t))
+        ev += [(e["old"], e["new"]) for e in f.drain()]
+    assert ev == [(185, 190)]
+
+
+class _Boom:
+    def update(self, f):
+        raise IndexError("an odd frame")
+
+
+def test_an_error_in_the_shadow_trackers_never_ends_the_hunt(capsys):
+    """Review 2026-11-29: nothing reads the shadow trackers, so an error there switches them off (said once)
+    instead of raising out of observe()."""
+    from types import SimpleNamespace
+    from maplebrain.perception.perceiver import Perceiver
+    p = Perceiver.__new__(Perceiver)
+    p.mob_tracker, p.us, p.mob_events, p.shadow_error = object(), _Boom(), ["old"], None
+    p._shadow(SimpleNamespace(t=12.5))
+    assert p.mob_tracker is None and p.mob_events == [] and "IndexError: an odd frame" in p.shadow_error
+    assert "the tracker's shadow stopped" in capsys.readouterr().err
+    p._shadow(SimpleNamespace(t=13.0))                  # off from here on: no second message
+    assert capsys.readouterr().err == ""
+
+
 def test_the_ui_mask_takes_the_minimap_window_as_measured():
     """The minimap window's size differs per map (Line 1 <Area 1> 277x152, Transfer Area 175x201; UI_RECTS assumed
     215x195): measured by the locator (find_window = its inside), the frame adds 5 px right and 14 px below."""
@@ -152,6 +185,21 @@ def test_the_ui_mask_takes_the_minimap_window_as_measured():
         p.name for p in (Path(__file__).parent / "fixtures" / "perf_ant4").glob("*.webp"))[0]))
     w = find_window(f)                                                # Ant Tunnel IV
     assert w is not None and hud.minimap_rect(w)[2:] in ((229, 198), (230, 198))
+
+
+@pytest.mark.parametrize("name, map_id", [("murky_swamp_2", 10003111), ("perion_street_corner", 10004040)])
+def test_the_minimap_canvas_is_found_on_its_opaque_pixels(name, map_id):
+    """The Murky Swamp II (2026-11-29, `20261127_235920_1#2` frame 13138): the game draws the swamp's trees into the
+    canvas' transparent 76 %; matched over every pixel the canvas scored 0.35 (< canvas_score 0.4): never found, no
+    seed for the scene camera, 7.3 minutes blind. Perion Street Corner (`20261123_163711_1#2` frame 14) was found
+    before and must stay found. Both windows sit at (6, 72) with the canvas filling them."""
+    from maplebrain.nav.localize import MinimapLocator
+    corner = cv2.imread(str(FX / "minimap" / f"{name}.webp"))
+    frame = np.full((768, 1366, 3), 90, np.uint8)
+    frame[:corner.shape[0], :corner.shape[1]] = corner
+    loc = MinimapLocator.for_map(map_id, Path(__file__).parents[1] / "assets" / "mcw")
+    at = loc.find_canvas(frame)
+    assert at is not None and abs(at[0] - 6) <= 1 and abs(at[1] - 72) <= 1, at
 
 
 def test_the_gpu_tag_look_finds_what_the_cpu_look_finds():

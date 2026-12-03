@@ -266,3 +266,92 @@ def test_real_assets_come_from_the_client():
     m = mapj(MCW, 42)
     assert m["name"] == "Snail Hunting Ground III" and len(m["mobs"]) == 42
     assert all(p["portalName"] for p in m["portals"])
+
+
+# ------------------------------------------------------------------ skills (PLAN-tracker.md step 6)
+SKILL_XML = """<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<imgdir name="130.img">
+ <imgdir name="skill">
+  <imgdir name="1301005">
+   <canvas name="icon" width="32" height="32"><vector name="origin" x="0" y="32"/></canvas>
+   <int name="weapon" value="43"/>
+   <imgdir name="action"><string name="0" value="rushT"/><string name="1" value="rushO"/></imgdir>
+   <imgdir name="common"><string name="mobCount" value="6"/></imgdir>
+   <imgdir name="level">
+    <imgdir name="1"><string name="hs" value="h1"/><int name="mpCon" value="35"/><string name="damage" value="60"/>
+     <vector name="lt" x="-200" y="-50"/><vector name="rb" x="0" y="0"/></imgdir>
+    <imgdir name="2"><string name="hs" value="h2"/><int name="mpCon" value="34"/><string name="damage" value="61"/></imgdir>
+   </imgdir>
+  </imgdir>
+  <imgdir name="1300001">
+   <int name="psd" value="1"/>
+   <imgdir name="info"><int name="type" value="50"/></imgdir>
+   <imgdir name="level"><imgdir name="1"><string name="hs" value="h1"/><int name="x" value="1"/></imgdir></imgdir>
+  </imgdir>
+ </imgdir>
+</imgdir>"""
+SKILL_STRINGS = """<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<imgdir name="Skill.img">
+ <imgdir name="1301005"><string name="name" value="Rush"/><string name="desc" value="Rushes."/>
+  <string name="h1" value="MP -35"/><string name="h2" value="MP -34"/></imgdir>
+ <imgdir name="1300001"><string name="name" value="Polearm Mastery"/><string name="h1" value="Speed +1"/></imgdir>
+</imgdir>"""
+
+
+def test_skills_are_built_from_the_client_files(tmp_path):
+    from maplebrain.gamedata import build_skills
+    (tmp_path / "Skill").mkdir()
+    (tmp_path / "String").mkdir()
+    (tmp_path / "Skill" / "130.img.xml").write_text(SKILL_XML, encoding="utf-8")
+    (tmp_path / "Skill" / "200.img.xml").write_text('<imgdir name="200.img"><imgdir name="level"/></imgdir>',
+                                                    encoding="utf-8")
+    (tmp_path / "String" / "Skill.img.xml").write_text(SKILL_STRINGS, encoding="utf-8")
+    sk = build_skills(tmp_path)
+    assert sk["skipped"] == ["200"] and set(sk["skills"]) == {"1301005", "1300001"}
+    rush = sk["skills"]["1301005"]
+    assert (rush["id"], rush["job"], rush["name"], rush["master"], rush["passive"]) == (1301005, 130, "Rush", 2, False)
+    assert rush["levels"]["1"] == {"mpCon": 35, "damage": 60, "lt": [-200, -50], "rb": [0, 0], "h": "MP -35"}
+    assert rush["levels"]["2"]["mpCon"] == 34 and rush["common"] == {"mobCount": 6}
+    assert rush["action"] == ["rushT", "rushO"] and rush["weapon"] == 43 and "icon" not in rush
+    assert sk["skills"]["1300001"]["passive"] is True and sk["skills"]["1300001"]["levels"]["1"]["x"] == 1
+
+
+# ------------------------------------------------------------------ weapons by name (PLAN-tracker.md step 6b)
+def test_weapons_are_built_with_their_classic_world_names(tmp_path):
+    from maplebrain.gamedata import build_weapons
+    (tmp_path / "Character").mkdir()
+    (tmp_path / "String").mkdir()
+    (tmp_path / "Character" / "weapons.json").write_text(
+        '{"01442004": {"afterImage": "poleArm", "attackSpeed": 8, "attack": 2},'
+        ' "01472007": {"afterImage": "swordOL", "attackSpeed": 3, "attack": 7},'
+        ' "01392000": {"afterImage": "swordOS", "attackSpeed": 6}}', encoding="utf-8-sig")
+    (tmp_path / "String" / "Eqp.img.xml").write_text(
+        '<imgdir name="Eqp.img"><imgdir name="ClassicWorld"><imgdir name="Weapon">'
+        '<imgdir name="1442004"><string name="name" value="Mithril Pole Arm"/></imgdir>'
+        '<imgdir name="1472007"><string name="name" value="Meba"/></imgdir></imgdir>'
+        '<imgdir name="Cap"><imgdir name="1002000"><string name="name" value="Hat"/></imgdir></imgdir>'
+        '</imgdir></imgdir>', encoding="utf-8")
+    w = build_weapons(tmp_path)
+    assert w["weapons"]["1442004"] == {"name": "Mithril Pole Arm", "class": "polearm", "afterImage": "poleArm",
+                                       "attackSpeed": 8, "attack": 2}
+    assert w["weapons"]["1472007"]["class"] == "claw" and w["weapons"]["1472007"]["afterImage"] == "swordOL"
+    assert w["unnamed"] == [1392000] and w["weapons"]["1392000"]["class"] is None
+
+
+def test_real_weapons_name_the_profiles_weapons():
+    from maplebrain.gamedata import load_weapons
+    w = load_weapons()
+    assert (w["1442004"]["name"], w["1442004"]["attackSpeed"]) == ("Mithril Pole Arm", 8)
+    assert w["1442001"]["name"] == "Iron Ball"            # v83 calls 1442001 the Mithril Pole Arm; Classic World not
+    assert (w["1472007"]["name"], w["1472007"]["attackSpeed"]) == ("Meba", 3)
+
+
+def test_real_skills_hold_what_the_profiles_need():
+    from maplebrain.gamedata import load_manifest, load_skills
+    sk = load_skills()
+    assert load_manifest()["skills"]["jobs"] == [0, 100, 130, 300, 400, 410]
+    assert sk["1001001"]["name"] == "Power Strike" and sk["1001001"]["levels"]["20"]["mpCon"] == 12
+    assert sk["1300001"]["levels"]["20"]["x"] == 20                     # Polearm Mastery: Speed +1 a level
+    haste = sk["4101001"]
+    assert haste["name"] == "Haste" and (haste["levels"]["1"]["indieSpeed"], haste["levels"]["1"]["time"]) == (10, 100)
+    assert sk["4101000"]["name"] == "Claw Booster" and sk["1000000"]["levels"]["3"]["y"] == 24

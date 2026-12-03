@@ -14,11 +14,18 @@
     attacks.json                per weapon type (Character Afterimage): attack stance -> [ltx, lty, rbx, rby], the
                                 area a swing hits, relative to our feet, FACING LEFT (x < 0 = in front); brain-v2 reach.
                                 Also stance_ms (the body's attack stances, ms at speed 6), speeds (weapon type ->
-                                {attackSpeed: count}) and items (weapon id -> [type, attackSpeed]): swing lengths
+                                {attackSpeed: count}) and items (weapon id -> [type, attackSpeed]): swing lengths;
+                                stance_frames (each stance's frame delays: the swing rule works per frame)
+                                and action_frames (every other body action's: a skill's own action, alert2 ...)
+    weapons.json                every weapon by id: Classic World's name (String/Eqp.img), class, afterImage (its
+                                swing boxes' type), attackSpeed, attack - a profile names its weapon (profile.py)
     items/items.npz             what a drop shows (PLAN-loot.md): every DISTINCT item picture (info/iconRaw of every
                                 Etc / Use / Setup item and equip + the 16 meso frames), BGRA, packed (`load_items`)
     items/items.json            id -> name, kind, w, h, origin, `g` (its picture in items.npz), `same` (the picture
                                 class's id: the meso's if a meso frame shows it, else the lowest id), `weak`, `link`
+    slots/pack.npz, pack.json   the hotkey reader's pictures (perception/slots.py, PLAN-tracker step 7): the
+                                quickslot bar, its key labels and digits, every item / skill / action picture as a
+                                cell shows it, with their ids, names and specs (the export's Slots\\)
 Ids are the client's without the zero padding (map 000000042 -> 42, mob 0000002 -> 2). map.json's field names
 (footholds / ladderRopes / mobs / miniMap ...) are the ones the bot has always read (the layout of the maplestory.io
 copy this replaced on 2026-11-03).
@@ -103,14 +110,130 @@ def build_swings(export: Path) -> dict:
         img = load_xml(p)
         stances |= {st for lvl in _int_keys(img) for st, v in img[lvl].items() if isinstance(v, dict) and "lt" in v}
     body = load_xml(body_p)
-    stance_ms = {st: sum(int(f.get("delay", 0)) for k, f in body[st].items() if k.isdigit() and isinstance(f, dict))
-                 for st in sorted(stances) if isinstance(body.get(st), dict)}
+    stance_frames = {st: [int(f.get("delay", 0)) for k, f in sorted(body[st].items(), key=lambda kv: int(kv[0]))
+                          if k.isdigit() and isinstance(f, dict)]
+                     for st in sorted(stances) if isinstance(body.get(st), dict)}
+    stance_ms = {st: sum(d) for st, d in stance_frames.items()}
+    # every other body action's frame delays (a skill's own action: Skill.img `action`, e.g. a buff's alert2; the swing
+    # rule applies to it too - v83 HeavenClient Char::attack(action) sets `attacking`, so the attack speed paces it)
+    action_frames = {a: [int(f.get("delay", 0)) for k, f in sorted(((k, f) for k, f in v.items() if k.isdigit()),
+                                                                   key=lambda kv: int(kv[0])) if isinstance(f, dict)]
+                     for a, v in sorted(body.items()) if isinstance(v, dict) and a not in stance_frames}
+    action_frames = {a: d for a, d in action_frames.items() if d and all(d)}
     items, speeds = {}, {}
     for wid, w in json.loads(weap_p.read_text(encoding="utf-8-sig")).items():
         items[wid] = [w["afterImage"], int(w["attackSpeed"])]
         n = speeds.setdefault(w["afterImage"], {})
         n[str(w["attackSpeed"])] = n.get(str(w["attackSpeed"]), 0) + 1
-    return {"stance_ms": stance_ms, "speeds": speeds, "items": items}
+    return {"stance_ms": stance_ms, "stance_frames": stance_frames, "action_frames": action_frames, "speeds": speeds,
+            "items": items}
+
+
+# ------------------------------------------------------------------ weapons by name (PLAN-tracker.md step 6b)
+# The weapon's class = its id // 10000 (the client's convention; v83 HeavenClient Character/Inventory/Weapon.h). A
+# thrown or shot weapon has no swing box (its reach is the skill's); a Booster matches by the class's last two digits
+# (skills.json `weapon`: Claw Booster 47, Polearm Booster 44).
+WEAPON_CLASSES = {130: "sword1H", 131: "axe1H", 132: "mace1H", 133: "dagger", 137: "wand", 138: "staff",
+                  140: "sword2H", 141: "axe2H", 142: "mace2H", 143: "spear", 144: "polearm", 145: "bow",
+                  146: "crossbow", 147: "claw", 148: "knuckle", 149: "gun", 170: "cash"}
+RANGED = ("bow", "crossbow", "claw", "gun")
+
+
+def build_weapons(export: Path) -> dict:
+    """Character/weapons.json + String/Eqp.img.xml -> {"weapons": {id: {name (Classic World's own), class
+    (WEAPON_CLASSES), afterImage (attacks.json's weapon type: its swing boxes), attackSpeed (the tier, 2 fastest ..
+    9), attack (the plain attack's stance list number: 2 spear / polearm, 7 claw ...)}}, "unnamed": [ids]}. A
+    profile names its weapon; maplebrain/profile.py finds it here."""
+    export = Path(export)
+    weap_p, eqp_p = export / "Character" / "weapons.json", export / "String" / "Eqp.img.xml"
+    if not weap_p.exists() or not eqp_p.exists():
+        return {}
+    names = {}
+    for top in load_xml(eqp_p).values():                 # Eqp.img/<region>/<slot>/<id>/name
+        for sid, v in ((top or {}).get("Weapon") or {}).items():
+            if sid.isdigit() and isinstance(v, dict) and v.get("name"):
+                names[int(sid)] = v["name"]
+    out, unnamed = {}, []
+    for wid, w in json.loads(weap_p.read_text(encoding="utf-8-sig")).items():
+        i = int(wid)
+        if i not in names:
+            unnamed.append(i)
+        out[str(i)] = {"name": names.get(i), "class": WEAPON_CLASSES.get(i // 10000), "afterImage": w["afterImage"],
+                       "attackSpeed": int(w["attackSpeed"]), "attack": w.get("attack")}
+    return {"weapons": out, "unnamed": sorted(unnamed)}
+
+
+def load_weapons(root: Path | None = None) -> dict:
+    """{weapon id (text): its entry} from assets/mcw/weapons.json ({}: not built)."""
+    p = (Path(root) if root else ROOT) / "weapons.json"
+    return json.loads(p.read_text(encoding="utf-8"))["weapons"] if p.exists() else {}
+
+
+# ------------------------------------------------------------------ skills (PLAN-tracker.md step 6)
+SKILL_PICTURES = ("icon", "iconMouseOver", "iconDisabled", "effect", "hit", "ball", "affected", "mob", "special",
+                  "tile", "prepare", "keydown", "keydownend", "finish", "screen", "CharLevel")
+
+
+def _plain(v):
+    """A level's value as a number where the client wrote one as text ("6" -> 6); a box stays [x, y]."""
+    if isinstance(v, str) and v.lstrip("-").isdigit():
+        return int(v)
+    return v
+
+
+def build_skills(export: Path) -> dict:
+    """Skill/<job>.img.xml + String/Skill.img.xml -> {skill id: {id, job, name, desc, master (its top level),
+    passive (`psd`, or the info type 50 of a mastery), type (info/type: 1 melee, 2 ranged, 10 buff, 50 passive ...),
+    weapon / weapon2 (the client's weapon class it needs), action (the body stances it plays), req {skill id:
+    level}, common (values every level shares), levels {level: its numbers as the client names them - mpCon, hpCon,
+    damage, mobCount, attackCount, range, lt / rb (its box, facing left), time (a buff's seconds), cooltime, x, y,
+    z, indieSpeed, indieJump ... + `h`, the client's own line for that level}}}. Pictures and effects are left out.
+    A job file without skills (200.img: a table of summons) is skipped and named in `skipped`."""
+    export = Path(export)
+    sp = export / "String" / "Skill.img.xml"
+    names = load_xml(sp) if sp.exists() else {}
+    out, skipped = {}, []
+    for p in sorted((export / "Skill").glob("*.img.xml")):
+        job = p.name.split(".")[0]
+        img = load_xml(p)
+        if not isinstance(img.get("skill"), dict) or not job.isdigit():
+            skipped.append(job)
+            continue
+        for sid, s in sorted(img["skill"].items()):
+            if not (sid.isdigit() and isinstance(s, dict)):
+                continue
+            st = names.get(sid) or {}
+            levels = {}
+            for lv in _int_keys(s.get("level") or {}):
+                row = {k: _plain(v) for k, v in s["level"][lv].items() if k != "hs" and v is not None}
+                h = st.get(s["level"][lv].get("hs") or f"h{lv}")
+                if h:
+                    row["h"] = h
+                levels[lv] = row
+            info = s.get("info") if isinstance(s.get("info"), dict) else {}
+            e = {"id": int(sid), "job": int(job), "name": st.get("name"), "desc": st.get("desc"),
+                 "master": s.get("masterLevel") or (max(map(int, levels)) if levels else 0),
+                 "passive": bool(s.get("psd")) or info.get("type") == 50, "type": info.get("type"), "levels": levels}
+            for k in ("weapon", "weapon2"):
+                if s.get(k) is not None:
+                    e[k] = s[k]
+            if isinstance(s.get("action"), dict):
+                e["action"] = [s["action"][k] for k in _int_keys(s["action"])]
+            if isinstance(s.get("req"), dict):
+                e["req"] = {k: v for k, v in s["req"].items() if k.isdigit()}
+            if isinstance(s.get("common"), dict):
+                e["common"] = {k: _plain(v) for k, v in s["common"].items() if not isinstance(v, dict)}
+            for k in ("finalAttack", "areaAttack", "condition"):
+                if info.get(k) is not None:
+                    e[k] = info[k]
+            out[str(int(sid))] = e
+    return {"skills": out, "skipped": skipped}
+
+
+def load_skills(root: Path | None = None) -> dict:
+    """{skill id (text): its entry} from assets/mcw/skills.json ({}: not built)."""
+    p = (Path(root) if root else ROOT) / "skills.json"
+    return json.loads(p.read_text(encoding="utf-8"))["skills"] if p.exists() else {}
 
 
 # ------------------------------------------------------------------ maps
@@ -498,12 +621,36 @@ def build(export: Path = EXPORT, root: Path = ROOT, log=print) -> dict:
                                                                      if att["differs"] else ""))
     else:
         log("no Afterimage in the export (old export.ps1?): attacks.json not built - brain-v2 reach needs it")
+    wp = build_weapons(export)
+    if wp:
+        (new / "weapons.json").write_text(json.dumps(wp, indent=1, sort_keys=True, ensure_ascii=False),
+                                          encoding="utf-8")
+        man["weapons"] = {"weapons": len(wp["weapons"]), "unnamed": len(wp["unnamed"])}
+        log(f"weapons: {len(wp['weapons'])} ({len(wp['unnamed'])} without a name in String/Eqp.img)")
+    else:
+        log("no String/Eqp.img in the export (old export.ps1?): weapons.json not built - a profile's weapon needs it")
     if (export / "Item" / "items.json").exists():
         s = build_items(export, new / "items", log)
         man["items"] = {**{k: s[k] for k in ("ids", "linked", "pictures", "distinct", "cash", "searched")},
                         "weak": len(s["weak"])}
     else:
         log("no Item in the export (old export.ps1?): items not built - drops (PLAN-loot.md) need them")
+    if (export / "Skill").exists():
+        sk = build_skills(export)
+        (new / "skills.json").write_text(json.dumps(sk, indent=1, sort_keys=True, ensure_ascii=False),
+                                         encoding="utf-8")
+        jobs = sorted({s["job"] for s in sk["skills"].values()})
+        man["skills"] = {"skills": len(sk["skills"]), "jobs": jobs, "skipped": sk["skipped"]}
+        log(f"skills: {len(sk['skills'])} of jobs {jobs}" + (f"; no skills in Skill/{', '.join(sk['skipped'])}.img"
+                                                           if sk["skipped"] else ""))
+    else:
+        log("no Skill in the export: skills.json not built - the profile's skills (PLAN-tracker step 6) need it")
+    if (export / "Slots" / "item" / "items.json").exists():
+        from .perception.slots import build_pack
+        man["slots"] = build_pack(export / "Slots", new / "slots", log)
+    else:
+        log("no Slots in the export (old export.ps1?): the hotkey reader's pack not built (tools/cwdata/"
+            "export_slots.ps1)")
     (new / "manifest.json").write_text(json.dumps(man, indent=1, sort_keys=True), encoding="utf-8")
     report = changes(root, new)
     head = f"assets/mcw rebuilt {man['built']} from {export}: changes vs the previous build"
@@ -566,7 +713,41 @@ def changes(old: Path, new: Path) -> list[str]:
             if what:
                 out.append(f"{kind[:-1]} {i} {jb.get('name') or ''}: {'; '.join(what)}")
     out += _item_changes(old, new)
+    out += _slot_changes(old, new)
+    out += _skill_changes(old, new)
     return out or ["no changes"]
+
+
+def _skill_changes(old: Path, new: Path) -> list[str]:
+    """Skills added / removed, and per changed skill which of its parts differ (a level's numbers: the levels)."""
+    have = [(r / "skills.json").exists() for r in (old, new)]
+    if not any(have):
+        return []
+    if not all(have):
+        return ["skills: " + ("first build" if have[1] else "removed")]
+    a, b = (json.loads((r / "skills.json").read_text(encoding="utf-8"))["skills"] for r in (old, new))
+    out = [f"skills {label}: {' '.join(sorted(ids, key=int))}"
+           for label, ids in (("added", set(b) - set(a)), ("removed", set(a) - set(b))) if ids]
+    for i in sorted(set(a) & set(b), key=int):
+        what = [k for k in sorted(set(a[i]) | set(b[i])) if a[i].get(k) != b[i].get(k)]
+        if what:
+            out.append(f"skill {i} {b[i].get('name') or ''}: {', '.join(what)}")
+    return out
+
+
+def _slot_changes(old: Path, new: Path) -> list[str]:
+    """One line: the hotkey reader's pack (slots/) - its pictures, labels, digits or members changed."""
+    have = [(r / "slots" / "pack.npz").exists() for r in (old, new)]
+    if not any(have):
+        return []
+    if not all(have):
+        return ["slots: " + ("first build" if have[1] else "removed")]
+    za, zb = (np.load(r / "slots" / "pack.npz") for r in (old, new))
+    ja, jb = (json.loads((r / "slots" / "pack.json").read_text(encoding="utf-8")) for r in (old, new))
+    what = [k for k in ("panels", "digit", "digit_w", "label", "content")
+            if za[k].shape != zb[k].shape or not np.array_equal(za[k], zb[k])]
+    what += [k for k in ("labels", "members") if ja.get(k) != jb.get(k)]
+    return [f"slots: {', '.join(what)} changed ({ja['counts']} -> {jb['counts']})"] if what else []
 
 
 def _item_changes(old: Path, new: Path) -> list[str]:

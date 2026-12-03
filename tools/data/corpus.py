@@ -747,7 +747,8 @@ def presses(run: Path, own: dict | None = None) -> tuple:
     from maplebrain.config import Keys
     own = own or {}
     attack, marks = [], []
-    keys = {own.get("attack") or Keys.attack, own.get("basic_attack") or Keys.basic_attack}
+    keys = ({own.get("attack") or Keys().attack, own.get("basic_attack") or Keys().basic_attack} if own
+            else set(Keys().swing_keys))   # no keys of its own: every key that has meant a swing (c until 2026-11-28)
     note = own.get("note") or Keys.note
     if (run / "keys.jsonl").exists():
         for l in open(run / "keys.jsonl", encoding="utf-8"):

@@ -2,7 +2,7 @@
 
 | Path | What |
 |---|---|
-| `self_tag.npy`, `self_tag_gray.npy` | our own name tag (JenkinsJob), cropped from live frames |
+| `self_tag.npy`, `self_tag_gray.npy` | our own name tag (JenkinsJob), cropped from live frames. Which picture perception looks for is the character's profile's `tag` (`profiles/<character>.toml`): JenkinsJob's points here, another character's lies beside its profile |
 | `mcw/` | MapleStory **Classic World** game data: maps and mob sprites, built from the game's client files (below) |
 
 ## `mcw/`: Classic World maps and mobs - from the game's own client files
@@ -29,6 +29,18 @@ mcw/items/items.npz         what a DROP shows (PLAN-loot.md): every distinct ite
                             09000000-3), BGRA packed: pix, start, hw, org, item (class id), f (meso frame), delay,
                             n_feat / kept (the vote's features / usable ones), weak, cash (every id showing it is a
                             cash-shop item: never drops, not searched). Read with gamedata.load_items()
+mcw/slots/pack.npz, .json   the hotkey reader's pictures (maplebrain/perception/slots.py, PLAN-tracker step 7): the
+                            quickslot bar's two panels, its 71 key labels ("0" and "O" share one), the amount digits,
+                            every item's info/icon (WITH its shadow), every skill's icon / disabled / mouse-over and
+                            the key-binding actions ("JUMP" ...) as a cell shows them: 5,059 distinct pictures; the
+                            json: per picture its ids, names, the item's spec (hp, mp ...). From the export's Slots\
+                            (tools/cwdata/export_slots.ps1, called by export.ps1)
+mcw/skills.json             every skill of the exported job files (Skill/000, 100, 130, 300, 400, 410; 200.img holds
+                            no skills): id, job, name, desc, master (its top level), passive, type, weapon, action,
+                            req, common, and per level its numbers as the client names them (mpCon, hpCon, damage,
+                            mobCount, range, lt / rb, time, cooltime, x, y, indieSpeed, indieJump ...) + `h`, the
+                            client's own line for that level. Read with gamedata.load_skills(); the character's
+                            profile names a skill and its level, the numbers come from here (PLAN-tracker step 6)
 mcw/items/items.json        id -> name, kind, w, h, o (file origin), g (its picture), same (+ same_f): the picture
                             class's id = the meso's if a meso frame shows it, else the lowest id; weak; link (the item
                             whose picture a UOL borrows: 257 scroll-family items); mesos: frames [{g, w, h, o, delay}]

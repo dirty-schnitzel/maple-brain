@@ -88,9 +88,11 @@ A hunt writes `<out>\<date_time>_<n>\`: log.txt, ticks.jsonl, frames. Analysis t
 ## Code map (`maplebrain/`)
 | Where | What |
 |---|---|
-| `config.py` | every threshold, timing and key: `Keys`, `Combat`, `Perception`, `Nav`, `Humanize`, `CORPUS` |
+| `config.py` | every threshold and timing, the bot's own hotkeys: `Keys`, `Combat`, `Perception`, `Nav`, `Humanize`, `CORPUS` |
+| `profile.py`, `../profiles/` | the character: its game keys, skills and levels, weapon type, own name tag's picture (one TOML file each) |
 | `capture.py`, `keyboard.py`, `humanize.py`, `runtime/window.py` | the screen grab (dxcam, mss fallback), SendInput + the focus guard, randomised timing, the game window |
-| `scene.py`, `perception/` | the scene model + scene camera; `perceiver.py` frame -> Observation; `vote.py` + `fit.py` the mobs; `world.py` the tracker; `drops.py` (in shadow); `facts.py` FrameFacts; `selfpos.py`, `tags.py`, `hud.py`, `liedetector.py`; `../cover.py` |
+| `scene.py`, `perception/` | the scene model + scene camera; `perceiver.py` frame -> Observation; `vote.py` + `fit.py` the mobs; `world.py` the tracker; `drops.py` (in shadow); `facts.py` FrameFacts; `selfpos.py`, `tags.py`, `hud.py`, `liedetector.py`; `slots.py` the hotkey reader; `meters.py` the mobs' HP meters; `../cover.py` |
+| `track/` | the new tracker (PLAN-tracker.md; in the Perceiver's shadow, nothing reads it yet): `graph.py` the map's graph + placement; `us.py`, `players.py`, `mobs.py`, `drops.py`, `spawns.py`; `kinds.py`, `evidence.py`, `state.py`; `facts.py` the facts registry, `measure.py`; `events.py` the events (not wired yet) |
 | `nav/` | `navmap.py` platforms / ropes / routes; `identify.py` which map; `localize.py` the minimap window + our place; `selfstate.py`; `sim.py` |
 | `brain/` | `brain_v2.py` wires the parts in `v2/` (reflexes, ledger, scene, breaks, targeting, combat, trips); `v3/` (model, planner, goals, tasks); `reach.py`, `moves.py`, `travel.py` |
 | `runtime/` | `runner.py` (run / serve / watch), `hunt_v2.py` (the hunt loop), `keys.py` KeyDriver, `record.py` + `video.py` + `session.py` (the recorder), `recorder.py`, `keylog.py`, `marks.py`, `exp_meter.py`, `goto.py` |
@@ -117,7 +119,10 @@ A hunt writes `<out>\<date_time>_<n>\`: log.txt, ticks.jsonl, frames. Analysis t
 - Line endings are mixed (CRLF and LF, sometimes inside one file; HISTORY.md is CRLF): never `sed -i`. Use the
   Edit tool or Python on bytes, and check `git diff --numstat` after a bulk edit. No string-patch scripts on code.
 - Windows' default encoding is cp1252: always `encoding="utf-8"`.
-- Every game key and hotkey lives once, in `Keys` (config.py); thresholds and timings live in config too.
+- Every GAME key lives once, in the character's profile (`profiles/<character>.toml`: which key holds which skill,
+  action or item; `maplebrain/profile.py`; the character is `--character NAME`, JenkinsJob by default). `Keys`
+  (config.py) is filled from it and keeps only the bot's own hotkeys (F7-F12): never name a game key in code.
+  Thresholds and timings live in config.
 - A file edited and restored within the same second leaves a stale .pyc: delete `__pycache__` after such tricks.
 - Tests import helpers from each other by module name (`from test_brain_v2 import ...`), not relatively. Don't
   put `tools/` first on sys.path.

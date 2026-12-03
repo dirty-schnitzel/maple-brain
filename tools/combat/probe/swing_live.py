@@ -197,7 +197,7 @@ def main():
         th = threading.Thread(target=p.capture, daemon=True)
         th.start()
         time.sleep(0.5)
-        p.run(Keys.attack)
+        p.run(Keys().attack)
     except Abort as e:
         print("ABORTED:", e)
     finally:
@@ -209,7 +209,7 @@ def main():
     dur = p.times[-1] - p.times[0] if n > 1 else 0
     np.savez(out / "crops.npz", t=np.array(p.times), jpg=np.array(p.crops, dtype=object))
     (out / "events.json").write_text(json.dumps(p.events, indent=0))
-    (out / "meta.json").write_text(json.dumps({"box": p.box, "attack": Keys.attack, "frames": n,
+    (out / "meta.json").write_text(json.dumps({"box": p.box, "attack": Keys().attack, "frames": n,
                                                "fps": round(n / dur, 1) if dur else None, "capture": screen.kind}))
     print(f"done: {n} frames, {n / dur if dur else 0:.1f} fps -> {out}")
     return 0

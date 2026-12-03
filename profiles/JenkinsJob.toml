@@ -1,0 +1,78 @@
+# JenkinsJob - the spearman. One file per character (maplebrain/profile.py says what each field means; PLAN-tracker.md
+# design 9). Edit it while the bot runs: the file is read again and every changed value is a `fact` event.
+# No numbers of skills or items here: a skill's numbers per level come from the client files (assets/mcw/skills.json),
+# what a potion gives is measured. "?" = not known yet.
+
+[character]
+name = "JenkinsJob"
+job = 130                               # Spearman (the client's job id: its skills are Skill/000, 100 and 130)
+speed = 100                             # the base value with the items only, no skills (the user, 2026-11-28)
+jump = 100
+tag = "../assets/self_tag_gray.npy"     # our own name tag's picture: perception finds US by it
+weapon = "Mithril Pole Arm"             # its name in Classic World (id 1442004, attackSpeed 8: assets/mcw/weapons.json)
+
+[[skill]]
+name = "Power Strike"
+key = "q"
+level = 20                              # 12 MP a cast, seen on 505 of 512 casts
+use = "single"
+hold = true                             # the game swings on while the key is the last one down
+
+[[skill]]
+name = "Slash Blast"
+key = "w"
+level = 19                              # the user, 2026-11-28 (-13 MP -15 HP seen: 18 or 19 in the client files)
+use = "area"
+hold = false
+
+[[skill]]
+name = "Rush"
+key = "e"
+level = 1                               # -35 MP seen
+use = "mobility"
+hold = false
+
+[[skill]]
+name = "Polearm Mastery"                # a passive: adds Speed (+1 a level in the client files)
+level = 3                               # the user, 2026-11-28 (the walk 153.5 px/s = Speed ~102.3: 2 or 3)
+
+[[skill]]
+name = "Improved HP Recovery"           # a passive: HP items give more (measured x 1.24 = level 3 in the client files)
+level = 3                               # the user, 2026-11-28
+
+[[basic_action]]
+name = "attack"                         # the plain swing, no MP
+key = "space"                           # moved from c by the user, 2026-11-28 (recordings before it: c)
+
+[[basic_action]]
+name = "jump"
+key = "shift"
+
+[[basic_action]]
+name = "loot"
+key = "z"
+
+[[item]]
+name = "Meat"
+key = "delete"
+use = "hp"
+
+[[item]]
+name = "Lemon"
+key = "end"
+use = "mp"
+
+[[item]]
+name = "Red Potion"
+key = "pagedown"
+use = "hp"
+
+[[item]]
+name = "Pet Food"
+key = "insert"
+use = "pet"
+
+[[item]]
+name = "The Green Relaxer"
+key = "pageup"
+use = "chair"

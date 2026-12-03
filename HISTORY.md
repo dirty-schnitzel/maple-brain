@@ -4674,3 +4674,300 @@ What the next sessions build on, the game_rules bullet in full:
   and the client-file field it reads (sections A-K, three tables). **Open = its table 3, 21 questions**, among
   them: how a mob with aggro moves and attacks is in no source; the walk range `rx0`/`rx1` is read by no source;
   Classic World's skill list is not v83's; which skills are on `w` / `e`.
+
+## 2026-11-24 - tracker-build's branches (moved from HANDOFF.md)
+  `tracker-build-graph` (step 2) is merged into `dev` (0e68464), not yet into `tracker-build`: merge `dev` in there
+  (PLAN-tracker.md changed on both: keep both sides). Worktree `.claude/worktrees/graph` (links `assets/scene` to
+  the main folder's; its local `dev` is behind `origin/dev` - pull it) can be removed.
+  `tracker-build-slots` (step 7) is merged into `tracker-build` (df8b20c) and can be deleted; worktree
+  `.claude/worktrees/slots` can be removed.
+
+## 2026-11-24 - the tracker plan's prototype numbers, moving scenery, the truth's check (moved from HANDOFF.md)
+  The plan: every part has a prototype that ran from the kept replay (`tools/perc/track/proto_*.py`, branch
+  `tracker-plan`; outputs in `F:\dev\maple-corpus\work\track-plan\`). Mobs, 13 captures: found 98.7 % (today
+  96.3), the id kept across a cover 93.4 % (78.5), 1,022 id changes (2,232) - by keeping the places an unseen
+  mob can be and dropping those that show the scenery, 4 s at most when nothing can be checked. Drops 746, none
+  lost and found again; every HP / MP / EXP step explained; the 8 hotkeys read exactly on every frame; other
+  players by name tag.
+- **`PLAN-moving-scenery.md` (steps 1-5 DONE 2026-11-23, merged into `dev`; steps 6-7 wait for footage):** the
+  forest maps sound, moving backs drawn in and followed, Perion's clouds undone; 82 of the 95 refused maps hunt.
+  Each step's numbers under its heading there; tools `tools/perc/scenery/` (its README).
+  (The kept replay:) The truth checked by eye on 60 cases: gaps 21 right / 0 wrong / 19 can't
+  tell (mostly off screen), ends 15 / 3 / 2; its chains are kept on disk (`cache.py`).
+
+## 2026-11-25 - tracker step 3 and the slope fix's start (moved from HANDOFF.md)
+From the order table's row 4 (PLAN-tracker), replaced by the slope fix's result:
+**Step 3 DONE 2026-11-25, accepted by the user on try 2's numbers** (no try 3; carry-overs: the steep-slope step rule -> its own small session now (the user: "lets fix the slopes"), L2's re-grade -> step 4b, the whole frame's +0.3 ms -> step 9: the plan's "The user's decision") (f97dd4e, 48cbcb5; the plan's "Step 3, try 2"): the user's answers built (5 px on slopes, flyers never stand, `edge` first, `first_pose` apart; 29 L1 bounce mobs relabelled, L2's second covers `also` in the bank's files); MET: the 13 captures' rows, the feet (jolts 550 <= 556), the live path (shadow = replay 100 %, GPU = bitmaps 100 %, new kept replay `track_s3`), `gate.py` SAME; MISSED: L1 97.57 % (99), L2 13 of 16 (90 %), L3 19 of 22 (95 %), the tracker's p50 1.04 ms (1.0) and the frame +0.97 ms (+0.3). **Next: the slope fix (main folder), step 4a beside it** (worktree `.claude/worktrees/drops`, branch `tracker-build-drops`, links `.venv` / `runs` / `assets/scene`), **then 4b**; 5 / 6 / 8 follow the plan's table
+From Branches: `tracker-build` ... **the main folder is on it** (at 48cbcb5, pushed) ... No worktree is registered now.
+
+## 2026-11-25 - tracker step 4b (moved from HANDOFF.md)
+From HANDOFF.md:
+## START HERE (2026-11-25): `PLAN-tracker.md` is APPROVED - steps 1, 2, 3 and 7 DONE; the slope fix DONE (L1 98.98 %, accepted); 4a running, 4b next
+From HANDOFF.md:
+**step 2 DONE 2026-11-24, gate met, merged into `dev` (0e68464)**: `maplebrain/track/graph.py`; its rebuild stays a worker thread (the user: "keep same thread"). **Step 1 DONE** on `tracker-build` (try 3, 86f6ff3: its plan section). **Step 7 DONE 2026-11-24, gate met** (L7's gate reworded by the user), merged into `tracker-build` (df8b20c): `perception/slots.py`, FrameFacts v7 `slots`, `track/us.py` (the plan's "Step 7"). **Step 3 DONE 2026-11-25, accepted by the user on try 2's numbers** (carry-overs: L2's re-grade -> step 4b, the whole frame's +0.3 ms -> step 9: the plan's "The user's decision"). **The slope fix (3's carry-over 1) DONE 2026-11-25, accepted by the user at L1 98.98 %** (71cc992; the plan's "Step 3, the slope fix"): the step = 1 px + the foothold's own rise, rounded up to a whole pixel; case 124 relabelled `stand`; every row met (hops 0.47 % / 0.175 %, the 13 captures' rows and jolts 550 unchanged) except **L1 775 of 783 = 98.98 % (99 %: missed by one case)** - cases 155 and 184 are not slope steps (a 6 px step for 1 px, 4 for 3 on near-flat ground). **Step 4a runs beside it** (worktree `.claude/worktrees/drops`, branch `tracker-build-drops`, its own session), **then 4b**; 5 / 6 / 8 follow the plan's table
+From HANDOFF.md:
+  bottom two rows (y 698-699) are the HUD's edge and are not masked; our own tag is in the tag list on 1,179
+  frames of the 30-minute capture where `FrameFacts.tag` is empty.
+From HANDOFF.md:
+- **When `tracker-build` merges into `dev`:** CLAUDE.md's code map gets `perception/slots.py` (the hotkey reader)
+  and a `track/` row (the new tracker: `graph.py`, `us.py`, `mobs.py`, `kinds.py`, `evidence.py`, `state.py`).
+- **The tag list is not only players** (step 3, try 2): our own tag (merged with a mob's) and mobs' own name tags
+  are in it, and the mob tracker takes each as a player's box (L2 57, 61) - step 4b's tag sorter parts them.
+From HANDOFF.md:
+- `moving-scenery`: steps 1-5, merged into `dev` 2026-11-23 (9085f5b); nothing on it is missing from `dev`.
+- `tracker-plan` (2026-11-24): the plan session's tools - `tools/model/` (Part 1) and the prototypes in
+  `tools/perc/track/` (Part 2); **merged into `dev` 2026-11-24 on the user's word** (8f00b8e), can be deleted.
+
+From HANDOFF.md:
+  71cc992, the slope fix, pushed). `dev` is merged into it (steps 2 and 7 are in); a step that runs beside another
+  works in its own worktree on `tracker-build-<step>` and is merged back. Registered: `.claude/worktrees/drops` on
+  `tracker-build-drops` (step 4a, off ff01379 - it does not have the slope fix yet).
+From HANDOFF.md ("What the next sessions build on", compressed there):
+- **The kept replay + the "before" numbers (`REPORT-track-before.md`, branch `tracker`).** Today's Perceiver,
+  unchanged, over every frame of 23 captures (204,131 frames, 2.5 GB) in `F:\dev\maple-corpus\work\SESSION#K\track\`:
+  per frame the camera, us, the fit's mobs, today's tracks and looks, drops, patches and the two bitmaps - a
+  prototype runs from it with no GPU (`tools/perc/track/dump.py`, `load.ticks`). Perception is **sound on 13
+  captures** (caves, dungeons, both Line 1); not sound on the 9 forest captures (PLAN-moving-scenery.md's step 1
+  makes them sound) nor on Cave of Evil Eye III (camera lost). Today's tracker's numbers on the 13 stand beside
+  the prototype's in PLAN-tracker.md. The truth's chains are kept on disk (`cache.py`). **Two scene builds in
+  it:** re-made on the full build = the 9 forest captures + Ant Tunnel I; the other 8 stay as they are. A new
+  kept replay of any capture may be made on today's build, into its own folder, never over the old one (the user,
+  2026-11-24: the "no re-make" of 11-23 meant the `--frames-png` recordings under `runs\`; PLAN-tracker stop rule 5).
+
+## 2026-11-26 - tracker step 4b try 2 (moved from HANDOFF.md)
+From HANDOFF.md:
+**Step 4b built and STOPPED 2026-11-25** (afcf13d, the plan's "Step 4b, 2026-11-25"): `track/players.py` (the tag list sorted, players followed by the tag's width, two tags side by side split, pets sorted out), `track/us.py` (our feet and place + every SelfState stuck case as a test), the mob tracker's covers from the sorted tags; the port exact (1,095 of 1,095 tracks). Met: the 2 s cover (29), the stuck cases, L2 on the 16 (93.8 %: step 3's carry-over 2). Missed: L5, L1 us, SelfState, our feet known, the ms - **the user decides** (Waiting on the user).
+From HANDOFF.md:
+  reference; their numbers are its measurements. **Built so far** (`tracker-build`): the graph and placement (`track/graph.py`, step 2), the
+  hotkey reader (`perception/slots.py` + `track/us.py`'s slots, step 7: every key's item / skill and amount, exact
+  or "unreadable" - a fade, the cursor, a window - never a wrong item; ~0.016 ms a frame, the bot speed unchanged);
+  its pictures come from `tools/cwdata/export_slots.ps1` (called by `export.ps1`) -> `assets build` ->
+  `assets/mcw/slots`; the mob tracker in shadow (step 3: `track/mobs.py`, `kinds.py`, `evidence.py`, `state.py`; the
+  Perceiver runs it beside world.py, nothing reads it; `tools/perc/track/replay_mobs.py` grades it from a kept
+  replay); us and the other players in shadow (step 4b, stopped: `track/us.py`, `players.py`; the mob tracker's covers
+  read their sorted tags; `tools/perc/track/replay_players.py`); the drops (step 4a: `track/drops.py`, graded from the
+  kept replay by `tools/perc/track/replay_drops.py`; not called live yet). **Found:** mobs move at 2 x the v83 rule's speed (noted in `docs/game_rules.md` C1); the
+From HANDOFF.md:
+- **Found by step 4b (PLAN-tracker.md "Step 4b"):** a name tag with a medal is 19-22 px tall (ours 17), so "feet =
+  the tag's top - 1" puts such a player 2-5 px over the floor; the graph's rope rule takes a fall or a jump past a rope
+  as `rope` (no motion test); ~20 L1 "us" cases are jump frames labelled stand from one frame (strips were made only
+  near ropes); live, every extra GPU round trip costs ~0.4 ms (the transfer back waits on this driver).
+From HANDOFF.md:
+- **Found by step 4a:** the 2026-11-18 captures had the pet "Snail" out (it loots near us); a pickup hop is taken from
+  ONE sighting 12+ px over the drop, so an item flying past can end a drop that stays (1 of 746, accepted).
+
+From HANDOFF.md:
+- **`perception/perceiver.py`'s line endings** were rewritten by step 3's try 1 (85547b9: 468 / 444 lines in `git
+  diff --numstat`, 24 real): harmless, noise in its diffs.
+
+From HANDOFF.md:
+- **The chat was open** in the 2026-11-18/19 exploration captures (mobs behind it seen through it or lost).
+
+From HANDOFF.md:
+- **PLAN-data's camera stop rule (2026-11-21):** counted from the first fix after a portal to the exit fade (the
+  ~1 s blind start and the fade do not count) - OK'd as read in REPORT-track-before.md section 3.
+
+From HANDOFF.md:
+  step 3b, pushed). `dev` is merged into it
+From HANDOFF.md:
+- **Step 4b's five questions** (PLAN-tracker.md "Step 4b", "For the user"): L5 (the prototype's own rules: 85.1 % found,
+  node 89.3 %) - accept or change rules; L1 us 83.5 % - relabel ~20 jump cases on strips + a motion test in the rope
+  rule; SelfState 95.81 %, our feet known 97.04 %, the live 0.7 ms - accept or what.
+From HANDOFF.md:
+- **Its footage** ("Footage asked of the user"): welcome: a map with flying mobs, an Ant Tunnel map. Step 3's new
+  kept replay of `20261120_235747_1#0` is made (`work\20261120_235747_1#0\track_s3\`, f97dd4e; stop rule 5); the
+  buff ask is dropped (the warrior has none).
+
+## 2026-11-26 - tracker step 4b try 2 (moved from HANDOFF.md)
+From HANDOFF.md:
+**Step 4b, try 2 STOPPED 2026-11-26** (3c437ef, the plan's "Step 4b, try 2"): the user's answers built - "not yet known" under 6 sightings, feet from the tag's top (a 21 px medal tag: its bottom), pets by the 75th percentile of a track's body heights against 50 px (measured first), L1J (18 "us" jump labels stand -> air on strips), a rope motion test, the body question in the mob tracker's one GPU transfer. Met: step 3's rows and the hops gate unchanged, one transfer a frame. Missed: L5 (found 92.8 %), the cover (33), L1 us 84.62 % (93.41 % without the motion test), the ms (0.7) - **the user decides** (Waiting on the user). SelfState 95.81 % and our feet known 97.04 % accepted (try 1).
+- **Step 4b, try 2's four questions** (PLAN-tracker.md "Step 4b, try 2", "For the user"): pets (75th percentile, a
+  share, or first the association: an owner's track taking its pet's box) and the cover with them; L1 us (drop the rope
+  motion test: 93.41 %, this frame's step: 92.86 %, keep: 84.62 %); the ms (accept ~0.8, or a cheaper body question).
+
+## 2026-11-26 - tracker step 4b try 3 (moved from HANDOFF.md)
+**Step 4b, try 3 STOPPED 2026-11-26** (d8f4248, the plan's "Step 4b, try 3"): the user's answers built - design 1 "clean sightings teach, crowded ones only follow" (a track with a sure width continues only on its own width; names run together split by the widths known; width, body height and class learn only from tags standing alone), a rope grabbed only with up / down down (our keys known; live: the plain rule), the rope speed test gone (players too: no difference on L5), a settled track not asked the body question. Met: pet / player 2.52 %, the node 96.5 %, step 3's rows (L2 16 of 16), the hops gate. Missed: players found 85.4 % (95.8 % if `unsure` were "not yet known"), non-players 2.04 %, the cover 34; L1 us 95.05 % (accepted at the key rule); the ms live 0.6 - **the user decides** (Waiting on the user). SelfState 95.70 %, our feet known 97.04 %.
+- **Step 4b, try 3's five questions** (PLAN-tracker.md "Step 4b, try 3", "For the user"): `unsure` (under 5 alone body readings) as "not yet known" (95.8 % found) or a miss (85.4 %); non-players 2.04 % (a light pillar, medal tags); the cover 34; the ms line (us_players p50 0.6 live); "FreakyRafiki" (a name cut by scenery learned as a narrower width).
+
+## 2026-11-26 - tracker steps 3b, 4a and 4b try 4 (moved from HANDOFF.md)
+
+**Step 4b, try 4 STOPPED 2026-11-26** (a46b6d8, the plan's "Step 4b, try 4"): the user's answers to try 3 built - `unsure` graded as "not yet known" (try 3 then meets players found, 95.8 %), the cover as a rate (try 3 9.6 %, try 4 5.8 %: met), non-players (2.04 %) and "FreakyRafiki" accepted; the cheaper body check A (asked every 4th frame) + B (an early settle from 8 readings) MISSES players found (92.8 %; A alone 93.5, B alone 91.5) and saves little live (us_players mean 0.40 -> 0.37 ms, p90 0.8 both: the question costs per call, not per tag). Met: non-players 1.55 %, pet / player 4.49 %, the node 96.6 %, L1 us 95.05 %, step 3's rows, the hops gate - **the user decides** (Waiting on the user).
+
+**Step 3b DONE 2026-11-26** (the plan's "Step 3b, try 3" and its answers): the mob tracker takes the fade's direction (a die pose at >= 0.99 = a death, under it fallen = a death, rising / flat = the live mob keeping its feet, on a remembered track held one sighting; a faint birth is "faded in" only while its opacity rises) - 0 fading-in splits, one id 92.33 %, extra ids 994, jolts 524, every step-3 row met; `track/spawns.py` + `state.SpawnPoint` in shadow: 585 of 594 faded-in mobs traced to one point (98.5 %), sheet 29 of 30, live rows = replay rows (15,211 of 15,211), 0.045 ms live. **Step 4a DONE 2026-11-25, accepted by the user as it is, merged into `tracker-build`** (the plan's "Step 4a, 2026-11-25"): `track/drops.py` (proto_drops ported; "we took it" = the pickup key DOWN in the window; from_mob from the mob tracker's deaths), the port exact (746 of 746); 746 drops, L6 97.4 %, exactly one death 88.5 %, ms p50 0.197; accepted misses: 35 pickup hops without our key down (the pet "Snail" on the 2026-11-18 captures) and 1 false "gone" (a passing flight read as a pickup hop). Not in the live frame yet (no key events there).
+
+- **Step 4b, try 4's three questions** (PLAN-tracker.md "Step 4b, try 4", "For the user"): the body check - try 3's sampling (95.8 % found, us_players live mean 0.40-0.46 ms), A alone (93.5 %, -0.04 ms) or A + B (92.8 %); the ms line (us + players live p50 0.2-0.5, p90 0.8, p99 1.0); the delay with A (a class known p50 0.65 s later).
+
+## 2026-11-26 - tracker step 5a handoff (moved from HANDOFF.md)
+From "The order from here":
+| **P0.1-5** | **The plan's steps 1-5, one executor session each:** 1 the pictures right (the forest maps sound), 2-3 moving backs drawn and followed (40 maps hunt), 4-5 Perion's clouds followed and undone (42 maps hunt). Steps 4-5 need the user's Perion recording | Opus (high) | **steps 1-5 DONE 2026-11-23**, the numbers each missed gate fell short on ACCEPTED by the user (PLAN-moving-scenery.md's status); merged into `dev` 2026-11-23 (9085f5b). Steps 6-7 wait for footage | `PLAN-moving-scenery.md`, "Session prompts" |
+
+From "Decided by the user":
+- **Game rules (2026-11-25): our footage > meowdb's Classic World guides > v83 code** ("replace cosmic game
+  rules with meowdb when possible, observed data still beats server rules"). Done in `docs/game_rules.md`
+  (source MW; a replaced rule kept, marked) + `docs/meowdb.md` (what the guides say, checked against ours).
+  meowdb's swing formula is ours, `(10 + attackSpeed) / 16`; its 7.56 s respawn round lost to our measured ~7.1 s.
+
+From "Open items":
+- **Found by step 4b (PLAN-tracker.md "Step 4b, try 2"):** a pet's name tag is often taken by its owner's track (10 of
+  13 L5 pets called players: the boxes merge and part - fixed by try 3's design 1); a spear attack stance reads 10-22 px between the legs; try 1's
+  "the GPU transfer waits ~0.4 ms" was wrong - the GPU is idle there (a sync costs 0.03 ms), the cost is Python and
+  torch calls (`ask_columns` 0.37 ms for one tag).
+
+## 2026-11-27 - tracker step 5a, try 1's state and questions (moved from HANDOFF.md)
+Replaced by step 5a try 2 (PLAN-tracker "Step 5a, try 2"). From the order table's status cell:
+**Step 5a built in shadow, its gate MISSED on 3 rows** (b3d7bc2; the plan's "Step 5a, 2026-11-26"): met - the fill 83 of 83 within 3 points, 0 meters on a mob we did not hit, step 3's rows identical, L9's second look 100 %; missed - found on 94.1 % of L9's frames (meters hidden behind another meter or digits), tied 45 of 110 (0 wrong: the overlap guard and unread fills leave the rest; perception's one candidate alone 110 of 110), the reader's ms p50 0.101 (the frame +0.00). **The user answers the plan's 3 questions there; then step 5 (events, xhigh, with the meter) and 6 (facts + profile + Skill.img, medium) beside each other**
+
+From "Waiting on the user" (answered 2026-11-27: found and the ms accepted, the tie "trust the candidate"):
+- **Step 5a's 3 questions** (PLAN-tracker "Step 5a, 2026-11-26", "For the user to decide"): accept found 94.1 % or
+  place a meter with no white end at its mob's expected box; the tie - the overlap guard as built (45 of 110 taught, 0
+  wrong) or perception's one candidate among seen mobs (110 of 110); accept the reader's ms p50 0.101 or a speed pass.
+
+From "Open items" (checked 2026-11-27 by step 5a try 2: 27,343 frames over 455.69 s, 0 dropped):
+- **The user's `record --label assassin --label farming` (2026-11-26, from 20:07)** ran while step 5a's CPU jobs (8
+  decoders, ~20:20-20:35) did: check that recording's dropped frames when it is filed (`corpus-check`).
+
+## 2026-11-27 - tracker step 5a try 2 and its decision (moved from HANDOFF.md)
+From the order table's step 4 row (replaced by step 5a's close, e9776a5):
+**Step 5a:** try 1 (b3d7bc2) missed 3 rows - the user accepted found 94.1 % and the ms 0.101 and chose "trust the candidate" for the tie; **try 2 (02b473f, the plan's "Step 5a, try 2") built it and MISSED: L9's meters with a read fill tied 61 of 83 (73.5 %, >= 99 % asked), 0 wrong** - the 22 left are refused by the guard against unseen tracks (in 17 no hidden mob there carries a meter; in 5 one does, drawn at its own place; the candidate right on all 22); step 3's rows identical, bot speed 17.1 ms; the assassin report beside it. **The user picks (a) drop the guard / (b) refuse only where more meters than seen mobs (78 of 83) / (c) keep (61 of 83); (a) or (b) = try 3, an executor (Opus, medium) whose prompt the plan manager writes.
+
+From "Waiting on the user" (the user answered (a), design 1 relaxed, 2026-11-27):
+- **Step 5a's tie** (PLAN-tracker "Step 5a, try 2"; sheets `meter\sheet_guard_t5a2_0..1.png`): (a) drop the guard - the
+  candidate decides (L9 83 of 83; risk: a hidden mob of one kind and pose within 3 px behind the seen one), (b) refuse
+  only where more meters than seen mobs (78 of 83), (c) keep try 2 (61 of 83, never wrong). Claude's reading: (a).
+- **The fade-in measured on Classic World: 0.82 s** (v83 E3: 0.32 s; PLAN-tracker "Step 3b, try 2") - into
+  `docs/game_rules.md` E3 as observed? (not asked yet)
+- **`PLAN-tracker.md` (APPROVED 2026-11-24): question 8** (EXP in the kill rule), put to the user by step 5's
+  session. Questions 1-7 answered and written into the plan: observed data beats server rules, no pets, players'
+  cover 2 s, no buffs / cooldowns for the warrior, HP x 1.24 = the warrior's passive; the empty-place rule 40 %.
+- The "explained" reading of PLAN-data's stop rule (REPORT-track-before.md section 3), to confirm or change:
+  map places the scene model misses on more than half of the frames that show them (what moves over the
+  scenery does not count). PLAN-moving-scenery.md assumes it.
+(The last three stay open in HANDOFF.md, shortened.)
+
+From "Branches (2026-11-26)" (rewritten shorter, nothing dropped):
+- `dev` holds everything: `rules`, `claude-arch`, `tracker` and `data` are merged into it (2026-11-21, on the
+  user's word) and can be deleted. One worktree is registered that is not this layout's: `wt64`, detached at
+  64f9713, in another session's scratchpad - leave it to that session.
+- `moving-scenery` and `tracker-plan`: merged into `dev` (2026-11-23 / 11-24), nothing missing; can be deleted.
+- **`tracker-build`** (2026-11-24, off `dev` at 8f00b8e): PLAN-tracker's steps; **the main folder is on it** (at
+  step 5a try 2, 02b473f, pushed). `dev` is merged into it (steps 2 and 7 are in); a step that runs beside another
+  works in its own worktree on `tracker-build-<step>` and is merged back. `tracker-build-drops` (step 4a) is merged into it (2026-11-25) and can be
+  deleted with its worktree `.claude/worktrees/drops`. `.claude/worktrees/slots`: an empty leftover, deletable.
+
+## 2026-11-28 - tracker step 6 built (moved from HANDOFF.md)
+Next: step 5 (events, xhigh, with the meter; its prompt carries the user's changes of 2026-11-28 - it waits for the user's multi-hit footage, the plan's "Footage asked of the user" 5) and 6 (facts + the per-character profile, its form in design 9, + Skill.img, medium) beside each other** (each in its own worktree on `tracker-build-<step>`), **then 8**
+- **`w` and `e` are skills the code does not know** (not in `Keys`); the bank's farming label counts only
+  `q` / `c` until they are. Seen in the footage: q Power Strike, w Slash Blast, e Rush (PLAN-tracker.md
+  measurement 6); the profile file of its step 6 is where they will live.
+- **Polearm Mastery's level** (adds JenkinsJob's speed; PLAN-tracker design 9) - for step 6.
+
+## 2026-11-28 - tracker step 6b: the old status row and waiting items (moved from HANDOFF.md)
+The order table's row 4, status, before step 6b:
+**Steps 1, 2, 3 (+ the slope fix: L1 98.98 %, accepted) and 7 DONE** (their plan sections; 2 is in `dev`). **Steps 3b, 4a, 4b DONE** (their plan sections; 4b: the plan's "Step 4b, close", 743c600 - A and B undone, try 3's sampling: players found 95.8 %, the cover 9.6 %, pet / player 2.87 %, the node 96.5 %, step 3's rows and the hops gate equal, the ms live p50 0.5 / p90 0.8 against the user's line 0.5 / 1.0; accepted: non-players 2.13 %, "FreakyRafiki", L1 us 95.05 %; a cheaper body call left for step 9). **Step 5a:** tries 1-2 and the user's answers: the plan. **The close (e9776a5, the plan's "Step 5a, close"): the guard against unseen tracks dropped (the user's (a), design 1 relaxed) - L9's read meters tied 83 of 83, 0 wrong; step 3's rows identical; bot speed 15.9 ms; STOPPED on a wrong tie outside L9** (Cave 7 frame 35601: the fit missed a Zombie Mushroom behind an Evil Eye, and the Zombie's meter was taught to the Evil Eye; over the 13 captures at most 36 of 15,809 readings carry an unseen track's fill; a track's HP rose 29 times, try 2 5). Part 2 (report only): the meters decide 50 of 994 fair id errors (11 against the tracker, ~8 right by eye) and 1 of 187 overlapped deaths. **Step 5a DONE (2026-11-28, the user: "keep" - (a) as built; the meters at overlaps dropped completely). Step 6 BUILT (2026-11-28, 804f341 on `tracker-build-facts`, the plan's "Step 6, 2026-11-28"): every row MET - walk 153.5 px/s, climb 123.8, the swing 0.862 s, potions +198 / +150, Bubbling x 2.02, `gate.py` SAME, tick 15.1 ms; two readings for the user (below); merged into `tracker-build` on the user's word. Next: step 5 (events, xhigh, with the meter; its prompt carries the user's changes of 2026-11-28 - it waits for the user's multi-hit footage, the plan's "Footage asked of the user" 5; it gives `track/measure.py` its `cast` / `mob_hit` / `mob_died` events in place of step 6's stand-ins)**, **then 8** (the stored tables, medium: needs 5). Step 5's session puts question 8 (EXP in the kill rule) to the user before it builds
+
+Open items:
+- **Step 6's two readings, for the user (PLAN-tracker "Step 6, 2026-11-28"):** the swing 0.862 s rests on the rule's stab length for "a press inside the swing" (0.878 with nothing from the rule); hits per kill (56 of one hit, 5 of two) comes from a stand-in for step 5's events. `w` / `e` are in JenkinsJob's profile now; the bank's farming label
+  still counts only the attack and the plain attack (`Keys().swing_keys`).
+
+Branches:
+- **`tracker-build`** (2026-11-24, off `dev` at 8f00b8e): PLAN-tracker's steps; **the main folder is on it** (step 5a
+  close, e9776a5, pushed); `dev` merged in (steps 2, 7); a step beside another works in a worktree on
+  `tracker-build-<step>`, merged back. Deletable: `tracker-build-drops` + `.claude/worktrees/drops` (merged 11-25),
+  `.claude/worktrees/slots` (an empty leftover). **`tracker-build-facts`** (`.claude/worktrees/facts`, pushed): step 6, NOT merged yet; its `runs` is a junction to the main folder's (remove the junction first, never by a recursive delete). The main folder's untracked `profiles/yoav.toml` (a per-player draft) is replaced in content by `profiles/JenkinsJob.toml` / `Beeperz.toml`: its owner decides.
+
+Waiting on the user (both done by 2026-11-28: the footage filed, step 6 merged, JenkinsJob's levels given):
+- **The multi-hit footage for step 5** (PLAN-tracker "Footage asked of the user" 5): the spearman, 15-20 min farming
+  where most mobs need 3+ hits, other players on the mobs if possible. Step 5 waits for it.
+- **Step 6: the word to merge `tracker-build-facts` into `tracker-build`**, and the unknown levels (edit `profiles/JenkinsJob.toml`): Polearm Mastery (the measured walk says 2 or 3), Improved HP Recovery (x 1.24 = level 3 in the files), Slash Blast (18 or 19); Beeperz's passives.
+
+Open items shortened to pointers (the plan holds them):
+- **The mob finder's misses, found by tracker step 3 (not in its scope, stop rule 4; cases in PLAN-tracker.md
+  "Step 3, 2026-11-24" and "Step 3, try 2"):** 46 L1-labelled mobs no track saw (the labellers added them, the fit
+  missed them); 5 L2 mobs in plain view the fit missed (cases 24, 29, 34, 36, 71); 6 mobs with the fit's feet 9-35 px
+  off the surface (L1 cases 24, 29, 34, 35, 42, 158: Evil Eye `jump_0` / `hit1_0`, Zombie Mushroom).
+- **Found by step 5a (try 2's assassin capture `20261126_200826_2#0`, the close), for steps 5-6:** perception finds US by
+  the warrior's own-tag picture (`assets/self_tag_gray.npy`): another character needs its own (`meter_ranged.py tag`,
+  `dump.py --self-tag`; step 6's profile); a HELD attack key casts again with no key-down (step 5); its `c` = the basic
+  attack. A track's taught HP rising > 3 points flags an id error (29 times, 21 at a fair switch: step 5); a death a
+  living pose takes back can land on the wrong mob (Line 1 frames 5764-5776); 3 overlapped deaths may be one body
+  under two ids (step 5's corpse-track row).
+
+
+## 2026-11-28 - tracker step 5 built, its gate missed; HANDOFF's replaced paragraphs (moved from HANDOFF.md)
+The step's numbers and the user's four decisions: PLAN-tracker.md "Step 5, 2026-11-28" (commit 6886b0d).
+
+## START HERE (2026-11-28): `PLAN-tracker.md` - steps 1-4b, 5a, 6, 6b, 7 DONE; next step 5 (events)
+
+| 4 | **PLAN-tracker.md's steps, one executor session each** (branch `tracker-build` off `dev`, after `tracker-plan` is merged into `dev`): 1 label sets by eye, 2 the graph and placement, 3 mobs in shadow, 4a drops, 4b other players and us, 5a the HP meter (added by the user 2026-11-26), 5 events, 6 the facts registry + profile + Skill.img, 7 the hotkey reader, 8 the stored tables, 9 the switch (the brain reads the new state, `world.py` goes). Steps 1, 2 and 7 could run beside each other, 4a beside 4b, 5 / 6 / 8 in pairs (the plan's table) - the user decides. Beside it, at any time: the viewer (PLAN-livemap.md Session 1: use `dev`). No engine session | Opus (effort per step: 1 medium, 2 high, 3 xhigh, 4a / 4b high, 5 xhigh, 6-8 medium, 9 high) | **Steps 1-4b, 5a, 6 and 7 DONE** (each in its plan section; the plan's top block sums them up). **Step 6b (the weapon and the swing, added by the user 2026-11-28; e14a191, the plan's "Step 6b, 2026-11-28"): BUILT** - the profile names its weapon (`Mithril Pole Arm` = 1442004 in Classic World: v83's 1442001 is "Iron Ball" here; `Meba` = 1472007, attackSpeed 3) -> `assets/mcw/weapons.json`; Reach and the registry take the attack speed from it; a running Booster from Skill.img; JenkinsJob's swing 0.90 s unchanged. Its check (casts by the MP step, which jitters ~0.3 s) missed the 17 ms gate; the means sit within ~10-20 ms of the rule, so **the user (2026-11-28): "close enough, lets go by the numbers" - 6b DONE**, the rule used as built (held Power Strike's ~40 ms early recast and Claw Booster's 1 tier observed vs 2 in the files: noted, not pursued). **Next: step 5** (events, xhigh; the multi-hit footage is DONE; its prompt carries the user's changes of 2026-11-28; it gives `track/measure.py` its `cast` / `mob_hit` / `mob_died` events), **then 8** (the stored tables, medium: needs 5). Step 5's session puts question 8 (EXP in the kill rule) to the user before it builds | `PLAN-tracker.md`, "Session prompts" |
+
+  placement (`track/graph.py`), the hotkey reader (`perception/slots.py` + `track/us.py`'s slots; pictures by
+  `tools/cwdata/export_slots.ps1` -> `assets build`), in the Perceiver's shadow the mobs (`track/mobs.py`, `kinds.py`,
+  `evidence.py`, `state.py`), spawn points (`spawns.py`), us and other players (`us.py`, `players.py`), the HP meter
+  (`perception/meters.py` -> FrameFacts v8 `meters` -> the mob record's `hp`, `hp_t`), and from the kept replay only
+  the drops (`drops.py`); the facts registry, the profiles and the measurers (`facts.py`, `../profile.py`,
+  `measure.py`; the weapon by name from `assets/mcw/weapons.json`); each graded by `tools/perc/track/replay_*.py`. **Found:** the HP meter shows only over a mob
+  we hit, 0.27-0.72 s after our `q`, 30 px over its pose frame's body box (one rule for every kind), its lost part red
+  fading to black in 2 s; mobs move at 2 x the v83 rule's speed (noted in `docs/game_rules.md` C1); the
+  fit makes false sightings from slivers of players at the screen's edge; the truth (`oracle.py`) swaps two
+  mobs of a kind at crossings (457 of the prototype's 1,022 "id changes"), so the plan's gates use a fair count.
+
+- **Step 6:** hits per kill (56 / 5) comes from a stand-in for step 5's events; the bank's farming label still counts
+  only the attack and the plain attack (`Keys().swing_keys`), not `w` / `e`.
+
+- **The bot speed in a worktree:** `tools/perf/bench.py` and pytest's `bot speed` line run the fit only where
+  `assets/scene` exists (not in git): in a worktree without it the tick is ~3.7 ms instead of ~14.5 ms (found by
+  step 7, 2026-11-24). Measure speed in the main folder or with `assets/scene` linked (proposed for CLAUDE.md
+  "Measuring"; not yet agreed by the user).
+
+- **Found by step 5a, for step 5:** a taught HP rising > 3 points flags an id error; a death a living pose takes back
+  can land on the wrong mob; overlapped deaths may be one body (PLAN-tracker "Step 5a, close"; HISTORY 2026-11-28).
+
+- **`tracker-build`** (2026-11-24, off `dev` at 8f00b8e): PLAN-tracker's steps; **the main folder is on it** (step 6b,
+  e14a191, pushed); `dev` merged in (steps 2, 7); a step beside another works in a worktree on
+  `tracker-build-<step>`, merged back. Deletable: `tracker-build-drops` + `.claude/worktrees/drops` (merged 11-25),
+  `.claude/worktrees/slots` (an empty leftover), `tracker-build-facts` + `.claude/worktrees/facts` (step 6, merged
+  11-28; its `runs` is a junction to the main folder's: remove the junction first, never by a recursive delete). The
+  main folder's untracked `profiles/yoav.toml` (a per-player draft, replaced in content by `JenkinsJob.toml` /
+  `Beeperz.toml`) and `PLAN-mouse-logger.md` are another session's: their owner decides.
+
+- **`PLAN-tracker.md` question 8** (EXP in the kill rule), put to the user by step 5's session (questions 1-7 are
+  answered and written into the plan).
+
+- **Its footage** ("Footage asked of the user"): welcome - a map with flying mobs, an Ant Tunnel map.
+
+## 2026-11-29 - tracker step 5b, the assassin's events (moved from HANDOFF.md)
+The row of the order table, the open item and the waiting item as they stood before step 5b (the user accepted step 5 on 2026-11-29: the widened windows taken, the credit rows, L4 88.5 % and the MP -15 step accepted - PLAN-tracker "Step 5, 2026-11-28", "The user's decision"):
+
+| 4 | **PLAN-tracker.md's steps, one executor session each** (branch `tracker-build`): 1 label sets, 2 the graph and placement, 3 mobs in shadow, 3b spawn points, 4a drops, 4b other players and us, 5a the HP meter, 5 events, 6 the facts registry + profile + Skill.img, 6b the weapon and the swing, 7 the hotkey reader, 8 the stored tables, ~~9 the switch~~ (replaced by PLAN-utility, row 4a). Beside it, at any time: the viewer (PLAN-livemap.md Session 1: use `dev`). No engine session | Opus (effort per step: 5 xhigh, 8 medium, 9 high) | **Steps 1-4b, 5, 5a, 6, 6b, 7 DONE. Step 5 ACCEPTED as built by the user 2026-11-29** (multi-hit included: "all I wanted was to get the aoe basics down"; the plan, "Step 5, 2026-11-28", "The user's decision"). **Next: step 5b, the assassin's events** (Opus, high; Lucky Seven's windows and box measured, the buffs as casts, Rush / Slash Blast's widened windows, a report of steps 3 / 4a / 4b / 7 on the assassin; prompt in the plan; PLAN-utility step 3 needs it), step 8 beside it or later. Step 5's numbers: met casts 503 / 78 / 10 (q / e / w; 500 / 78 / 10 asked), "by us" by chance 0.43 %, corpse tracks 0 / 0, step 3's rows identical (110,082 of 110,082 frames). Missed: one HUD step without a cause (MP -15, frame 11806: the prototype's too), an `ours` death with no whole EXP step 1.05 % (<= 1), whole-EXP kills not `ours` 4.08 % (<= 2; the prototype's window rule alone already 2.08 % on these tracks), L4 88.5 % (>= 95; the prototype's own verdicts 82-87 %). **Stop rule 7:** the multi-hit footage contradicts Rush's meter window (0.15-0.65 s; meters up to 0.87 s) and Slash Blast's (0.20-0.80; falls to 1.1 s); a what-if with both widened still misses (2.81 %). Step 8 (the stored tables, medium) is not needed by PLAN-utility | `PLAN-tracker.md`, "Session prompts" (step 5b) |
+
+- **Found by step 5 (2026-11-28, the plan's "Step 5, 2026-11-28"):** the tracker starts a track on a dying body (4 on
+  the 30-minute capture; events.py's corpse rule handles it, the tracker does not); Slash Blast kills 2-4 Evil Eyes in
+  one EXP step, some of their die poses 0.3-0.45 s after it; Claw Booster's three casts on the assassin capture are not
+  confirmed by their -30 MP step (a buff's own timing, not measured); the profile's `hold = false` for Slash Blast while
+  step 6b's held `w` recast 13 times (the cast rule counts holds for every skill key); Bubbling's die1 delays are the
+  file's 180 ms where the prototype saw 150 / 183.
+
+- **The bot speed** depends on the machine: 22.2 ms a tick at step 5's close with the game running in front (A/B 20.7
+  / 21.9 with the step, 20.9 without); in a worktree without `assets/scene` the bench skips the fit (~3.7 ms, meaningless).
+
+- **PLAN-tracker step 5's four decisions** (the plan, "Step 5, 2026-11-28", "For the user to decide"): 1 the two meter
+  windows (stop rule 7: take Rush 0.15-0.90 / Slash Blast 0.20-1.00 from the multi-hit footage, or keep step 5a's);
+  2 the credit rows against EXP (accept as measured, or `unknown` blows count as ours, or another's lone hit pose does
+  not make a death `shared`, or else); 3 L4 88.5 % (accept, or a second witness to measure); 4 the one MP -15 step.
+
+- **Step 5's changes (2026-11-28):** the multi-hit footage graded beside the 30-minute capture; a held key casts again
+  (holds counted); "a low first reading = another hit first" dropped; the swing = the rule from the profile's weapon,
+  the MP step confirms THAT a cast happened, never WHEN; two casts in one repaint = two; the assassin report only.
+
+## 2026-11-29 - the minimap canvas on its opaque pixels (moved from HANDOFF.md)
+- **Was open (step 6b):** the scene camera never found The Murky Swamp II (10003111; 1,398 of 1,398 frames).
+- **Cause:** the game draws some maps' backgrounds into the minimap canvas' transparent part (Murky Swamp I / II: 76 %
+  transparent); a match over every pixel scored 0.34-0.36, under `canvas_score` 0.4 - no canvas, no seed for the camera.
+- **Fix (a33531f, branch `minimap-mask`, fast-forwarded into `tracker-build` 2026-11-29):** `find_canvas` uses the masked
+  match the scrolled path already used, searched around the measured window. Bank A/B, 5 frames of every dev capture
+  (330): 293 at the same place (<= 0.5 px), 22 newly found (Murky Swamp I / II, Dark Cave, Forest West of Henesys), 0
+  lost; unscrolled find median 9.6 -> 4.4 ms. Still not found: sideways-scrolled windows (Kerning City Construction
+  Site, a 2026-11-16 Dark Cave capture) and frames with no window.
+- **Kept replays on a33531f** (`work\<cap>\mmask\`, Beeperz's tag): `20261127_235920_1#2` 26,244 frames, 0 without a
+  camera, 317 tracks started; `20261128_201547_1#0` 1,398 / 0 (was 1,398 / 1,398), 13 tracks (was 0);
+  `20261127_235920_1#1` (Murky Swamp I) 1,478 / 0, 39 tracks. The places and tracks themselves not checked by eye.

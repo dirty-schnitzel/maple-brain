@@ -1,0 +1,1568 @@
+{
+ "unnamed": [
+  1392000
+ ],
+ "weapons": {
+  "1302000": {
+   "afterImage": "swordOL",
+   "attack": 1,
+   "attackSpeed": 4,
+   "class": "sword1H",
+   "name": "Sword"
+  },
+  "1302001": {
+   "afterImage": "swordOS",
+   "attack": 1,
+   "attackSpeed": 4,
+   "class": "sword1H",
+   "name": "Long Sword"
+  },
+  "1302002": {
+   "afterImage": "swordOL",
+   "attack": 1,
+   "attackSpeed": 4,
+   "class": "sword1H",
+   "name": "Sabre"
+  },
+  "1302003": {
+   "afterImage": "swordOL",
+   "attack": 1,
+   "attackSpeed": 5,
+   "class": "sword1H",
+   "name": "Saw"
+  },
+  "1302004": {
+   "afterImage": "swordOL",
+   "attack": 1,
+   "attackSpeed": 4,
+   "class": "sword1H",
+   "name": "Viking Sword"
+  },
+  "1302005": {
+   "afterImage": "swordOL",
+   "attack": 1,
+   "attackSpeed": 4,
+   "class": "sword1H",
+   "name": "Machete"
+  },
+  "1302006": {
+   "afterImage": "swordOL",
+   "attack": 1,
+   "attackSpeed": 4,
+   "class": "sword1H",
+   "name": "Eloon"
+  },
+  "1302007": {
+   "afterImage": "swordOS",
+   "attack": 1,
+   "attackSpeed": 4,
+   "class": "sword1H",
+   "name": "Sky Blue Umbrella"
+  },
+  "1302008": {
+   "afterImage": "swordOS",
+   "attack": 1,
+   "attackSpeed": 4,
+   "class": "sword1H",
+   "name": "Gladius"
+  },
+  "1302009": {
+   "afterImage": "swordOS",
+   "attack": 1,
+   "attackSpeed": 4,
+   "class": "sword1H",
+   "name": "Old Gladius"
+  },
+  "1302010": {
+   "afterImage": "swordOL",
+   "attack": 1,
+   "attackSpeed": 5,
+   "class": "sword1H",
+   "name": "Cutlus"
+  },
+  "1302011": {
+   "afterImage": "swordOL",
+   "attack": 1,
+   "attackSpeed": 4,
+   "class": "sword1H",
+   "name": "Red Whip"
+  },
+  "1302012": {
+   "afterImage": "swordOS",
+   "attack": 1,
+   "attackSpeed": 5,
+   "class": "sword1H",
+   "name": "Traus"
+  },
+  "1302013": {
+   "afterImage": "swordOS",
+   "attack": 1,
+   "attackSpeed": 4,
+   "class": "sword1H",
+   "name": "Yellow Umbrella"
+  },
+  "1302014": {
+   "afterImage": "swordOS",
+   "attack": 1,
+   "attackSpeed": 4,
+   "class": "sword1H",
+   "name": "Hero's Gladius"
+  },
+  "1302015": {
+   "afterImage": "swordOS",
+   "attack": 1,
+   "attackSpeed": 5,
+   "class": "sword1H",
+   "name": "Jeweled Katar"
+  },
+  "1302016": {
+   "afterImage": "swordOS",
+   "attack": 1,
+   "attackSpeed": 4,
+   "class": "sword1H",
+   "name": "Beginner's Long Sword"
+  },
+  "1302017": {
+   "afterImage": "swordOL",
+   "attack": 1,
+   "attackSpeed": 4,
+   "class": "sword1H",
+   "name": "Neocora"
+  },
+  "1302018": {
+   "afterImage": "swordOL",
+   "attack": 1,
+   "attackSpeed": 4,
+   "class": "sword1H",
+   "name": "Red Katana"
+  },
+  "1302019": {
+   "afterImage": "swordOL",
+   "attack": 1,
+   "attackSpeed": 4,
+   "class": "sword1H",
+   "name": "Pumpkin Basket"
+  },
+  "1302020": {
+   "afterImage": "swordOL",
+   "attack": 1,
+   "attackSpeed": 4,
+   "class": "sword1H",
+   "name": "Bamboo Sword"
+  },
+  "1302021": {
+   "afterImage": "swordOL",
+   "attack": 1,
+   "attackSpeed": 4,
+   "class": "sword1H",
+   "name": "Newspaper Sword"
+  },
+  "1302022": {
+   "afterImage": "swordOL",
+   "attack": 1,
+   "attackSpeed": 4,
+   "class": "sword1H",
+   "name": "Beige Umbrella"
+  },
+  "1302023": {
+   "afterImage": "swordOL",
+   "attack": 1,
+   "attackSpeed": 4,
+   "class": "sword1H",
+   "name": "Green Umbrella"
+  },
+  "1302024": {
+   "afterImage": "swordOL",
+   "attack": 1,
+   "attackSpeed": 4,
+   "class": "sword1H",
+   "name": "Light Purple Umbrella"
+  },
+  "1302025": {
+   "afterImage": "swordOL",
+   "attack": 1,
+   "attackSpeed": 4,
+   "class": "sword1H",
+   "name": "Red Umbrella"
+  },
+  "1302026": {
+   "afterImage": "swordOL",
+   "attack": 1,
+   "attackSpeed": 4,
+   "class": "sword1H",
+   "name": "Black Umbrella"
+  },
+  "1312000": {
+   "afterImage": "swordOL",
+   "attack": 1,
+   "attackSpeed": 4,
+   "class": "axe1H",
+   "name": "Hand Axe"
+  },
+  "1312001": {
+   "afterImage": "swordOL",
+   "attack": 1,
+   "attackSpeed": 4,
+   "class": "axe1H",
+   "name": "Double Axe"
+  },
+  "1312002": {
+   "afterImage": "swordOL",
+   "attack": 1,
+   "attackSpeed": 4,
+   "class": "axe1H",
+   "name": "Battle Axe"
+  },
+  "1312003": {
+   "afterImage": "swordOL",
+   "attack": 1,
+   "attackSpeed": 4,
+   "class": "axe1H",
+   "name": "Scythe"
+  },
+  "1312004": {
+   "afterImage": "swordOL",
+   "attack": 1,
+   "attackSpeed": 5,
+   "class": "axe1H",
+   "name": "Mithril Axe"
+  },
+  "1312005": {
+   "afterImage": "swordOL",
+   "attack": 1,
+   "attackSpeed": 4,
+   "class": "axe1H",
+   "name": "Fireman's Axe"
+  },
+  "1312006": {
+   "afterImage": "swordOL",
+   "attack": 1,
+   "attackSpeed": 5,
+   "class": "axe1H",
+   "name": "Dankke"
+  },
+  "1312007": {
+   "afterImage": "swordOL",
+   "attack": 1,
+   "attackSpeed": 4,
+   "class": "axe1H",
+   "name": "Blue Counter"
+  },
+  "1312008": {
+   "afterImage": "swordOL",
+   "attack": 1,
+   "attackSpeed": 5,
+   "class": "axe1H",
+   "name": "Buck"
+  },
+  "1312009": {
+   "afterImage": "swordOL",
+   "attack": 1,
+   "attackSpeed": 4,
+   "class": "axe1H",
+   "name": "Hawkhead"
+  },
+  "1312010": {
+   "afterImage": "swordOL",
+   "attack": 1,
+   "attackSpeed": 4,
+   "class": "axe1H",
+   "name": "Mikhail"
+  },
+  "1312011": {
+   "afterImage": "swordOL",
+   "attack": 1,
+   "attackSpeed": 4,
+   "class": "axe1H",
+   "name": "Green Paint Brush"
+  },
+  "1312012": {
+   "afterImage": "swordOL",
+   "attack": 1,
+   "attackSpeed": 4,
+   "class": "axe1H",
+   "name": "Black Paint Brush"
+  },
+  "1322000": {
+   "afterImage": "mace",
+   "attack": 1,
+   "attackSpeed": 5,
+   "class": "mace1H",
+   "name": "Wooden Club"
+  },
+  "1322001": {
+   "afterImage": "mace",
+   "attack": 1,
+   "attackSpeed": 5,
+   "class": "mace1H",
+   "name": "Steel Pipe"
+  },
+  "1322002": {
+   "afterImage": "mace",
+   "attack": 1,
+   "attackSpeed": 5,
+   "class": "mace1H",
+   "name": "Leather Purse"
+  },
+  "1322003": {
+   "afterImage": "mace",
+   "attack": 1,
+   "attackSpeed": 5,
+   "class": "mace1H",
+   "name": "Mace"
+  },
+  "1322004": {
+   "afterImage": "mace",
+   "attack": 1,
+   "attackSpeed": 4,
+   "class": "mace1H",
+   "name": "Red Brick"
+  },
+  "1322005": {
+   "afterImage": "mace",
+   "attack": 1,
+   "attackSpeed": 4,
+   "class": "mace1H",
+   "name": "Hammer"
+  },
+  "1322006": {
+   "afterImage": "mace",
+   "attack": 1,
+   "attackSpeed": 5,
+   "class": "mace1H",
+   "name": "Square Shovel"
+  },
+  "1322007": {
+   "afterImage": "mace",
+   "attack": 1,
+   "attackSpeed": 5,
+   "class": "mace1H",
+   "name": "Hard Briefcase"
+  },
+  "1322008": {
+   "afterImage": "mace",
+   "attack": 1,
+   "attackSpeed": 5,
+   "class": "mace1H",
+   "name": "Iron Mace"
+  },
+  "1322009": {
+   "afterImage": "mace",
+   "attack": 1,
+   "attackSpeed": 5,
+   "class": "mace1H",
+   "name": "Pointed Shovel"
+  },
+  "1322010": {
+   "afterImage": "mace",
+   "attack": 1,
+   "attackSpeed": 5,
+   "class": "mace1H",
+   "name": "Plunger"
+  },
+  "1322011": {
+   "afterImage": "mace",
+   "attack": 1,
+   "attackSpeed": 4,
+   "class": "mace1H",
+   "name": "Fusion Mace"
+  },
+  "1322012": {
+   "afterImage": "mace",
+   "attack": 1,
+   "attackSpeed": 4,
+   "class": "mace1H",
+   "name": "Lollipop"
+  },
+  "1322013": {
+   "afterImage": "mace",
+   "attack": 1,
+   "attackSpeed": 5,
+   "class": "mace1H",
+   "name": "War Hammer"
+  },
+  "1322014": {
+   "afterImage": "mace",
+   "attack": 1,
+   "attackSpeed": 4,
+   "class": "mace1H",
+   "name": "Pig Illustrated"
+  },
+  "1322015": {
+   "afterImage": "mace",
+   "attack": 1,
+   "attackSpeed": 5,
+   "class": "mace1H",
+   "name": "Heavy Hammer"
+  },
+  "1322016": {
+   "afterImage": "mace",
+   "attack": 1,
+   "attackSpeed": 5,
+   "class": "mace1H",
+   "name": "Jacker"
+  },
+  "1322017": {
+   "afterImage": "mace",
+   "attack": 1,
+   "attackSpeed": 5,
+   "class": "mace1H",
+   "name": "Knuckle Mace"
+  },
+  "1322018": {
+   "afterImage": "mace",
+   "attack": 1,
+   "attackSpeed": 5,
+   "class": "mace1H",
+   "name": "Blue Flowery Tube"
+  },
+  "1322019": {
+   "afterImage": "mace",
+   "attack": 1,
+   "attackSpeed": 5,
+   "class": "mace1H",
+   "name": "Red Flowery Tube"
+  },
+  "1322020": {
+   "afterImage": "mace",
+   "attack": 1,
+   "attackSpeed": 5,
+   "class": "mace1H",
+   "name": "Purple Tube"
+  },
+  "1322021": {
+   "afterImage": "mace",
+   "attack": 1,
+   "attackSpeed": 5,
+   "class": "mace1H",
+   "name": "Black Tube"
+  },
+  "1322022": {
+   "afterImage": "mace",
+   "attack": 1,
+   "attackSpeed": 5,
+   "class": "mace1H",
+   "name": "Emergency Rescue Tube"
+  },
+  "1322023": {
+   "afterImage": "mace",
+   "attack": 1,
+   "attackSpeed": 5,
+   "class": "mace1H",
+   "name": "Colorful Tube"
+  },
+  "1322024": {
+   "afterImage": "mace",
+   "attack": 1,
+   "attackSpeed": 5,
+   "class": "mace1H",
+   "name": "Tamus"
+  },
+  "1322025": {
+   "afterImage": "mace",
+   "attack": 1,
+   "attackSpeed": 5,
+   "class": "mace1H",
+   "name": "The Judgement"
+  },
+  "1322026": {
+   "afterImage": "mace",
+   "attack": 1,
+   "attackSpeed": 4,
+   "class": "mace1H",
+   "name": "Frying Pan"
+  },
+  "1322999": {
+   "afterImage": "mace",
+   "attack": 1,
+   "attackSpeed": 2,
+   "class": "mace1H",
+   "name": "Wizet Secret Agent Suitcase"
+  },
+  "1332000": {
+   "afterImage": "swordOS",
+   "attack": 1,
+   "attackSpeed": 4,
+   "class": "dagger",
+   "name": "Razor"
+  },
+  "1332001": {
+   "afterImage": "swordOS",
+   "attack": 1,
+   "attackSpeed": 3,
+   "class": "dagger",
+   "name": "Fruit Knife"
+  },
+  "1332002": {
+   "afterImage": "swordOL",
+   "attack": 1,
+   "attackSpeed": 4,
+   "class": "dagger",
+   "name": "Triangular Zamadar"
+  },
+  "1332003": {
+   "afterImage": "swordOS",
+   "attack": 1,
+   "attackSpeed": 3,
+   "class": "dagger",
+   "name": "Field Dagger"
+  },
+  "1332004": {
+   "afterImage": "swordOL",
+   "attack": 1,
+   "attackSpeed": 3,
+   "class": "dagger",
+   "name": "Triple-Tipped Zamadar"
+  },
+  "1332005": {
+   "afterImage": "swordOS",
+   "attack": 1,
+   "attackSpeed": 4,
+   "class": "dagger",
+   "name": "Coconut Knife"
+  },
+  "1332006": {
+   "afterImage": "swordOS",
+   "attack": 1,
+   "attackSpeed": 3,
+   "class": "dagger",
+   "name": "Stinger"
+  },
+  "1332007": {
+   "afterImage": "swordOS",
+   "attack": 1,
+   "attackSpeed": 4,
+   "class": "dagger",
+   "name": "Iron Dagger"
+  },
+  "1332008": {
+   "afterImage": "swordOL",
+   "attack": 1,
+   "attackSpeed": 4,
+   "class": "dagger",
+   "name": "Forked Dagger"
+  },
+  "1332009": {
+   "afterImage": "swordOL",
+   "attack": 1,
+   "attackSpeed": 3,
+   "class": "dagger",
+   "name": "Cass"
+  },
+  "1332010": {
+   "afterImage": "swordOS",
+   "attack": 1,
+   "attackSpeed": 4,
+   "class": "dagger",
+   "name": "Reef Claw"
+  },
+  "1332011": {
+   "afterImage": "swordOL",
+   "attack": 1,
+   "attackSpeed": 4,
+   "class": "dagger",
+   "name": "Halfmoon Zamadar"
+  },
+  "1332012": {
+   "afterImage": "swordOS",
+   "attack": 1,
+   "attackSpeed": 4,
+   "class": "dagger",
+   "name": "Gephart"
+  },
+  "1332013": {
+   "afterImage": "swordOS",
+   "attack": 1,
+   "attackSpeed": 3,
+   "class": "dagger",
+   "name": "Korean Fan"
+  },
+  "1332014": {
+   "afterImage": "swordOS",
+   "attack": 1,
+   "attackSpeed": 3,
+   "class": "dagger",
+   "name": "Bazlud"
+  },
+  "1332015": {
+   "afterImage": "swordOL",
+   "attack": 1,
+   "attackSpeed": 4,
+   "class": "dagger",
+   "name": "Shinkita"
+  },
+  "1332016": {
+   "afterImage": "swordOS",
+   "attack": 1,
+   "attackSpeed": 3,
+   "class": "dagger",
+   "name": "Sai"
+  },
+  "1332017": {
+   "afterImage": "swordOL",
+   "attack": 1,
+   "attackSpeed": 4,
+   "class": "dagger",
+   "name": "Beginner's Triangular Zamadar"
+  },
+  "1332018": {
+   "afterImage": "swordOS",
+   "attack": 1,
+   "attackSpeed": 4,
+   "class": "dagger",
+   "name": "Deadly Fin"
+  },
+  "1332019": {
+   "afterImage": "swordOS",
+   "attack": 1,
+   "attackSpeed": 3,
+   "class": "dagger",
+   "name": "Serpent's Coil"
+  },
+  "1332020": {
+   "afterImage": "swordOS",
+   "attack": 1,
+   "attackSpeed": 4,
+   "class": "dagger",
+   "name": "Kandine"
+  },
+  "1332021": {
+   "afterImage": "swordOS",
+   "attack": 1,
+   "attackSpeed": 3,
+   "class": "dagger",
+   "name": "Golden River"
+  },
+  "1332022": {
+   "afterImage": "swordOS",
+   "attack": 1,
+   "attackSpeed": 3,
+   "class": "dagger",
+   "name": "Plastic Bottle"
+  },
+  "1332023": {
+   "afterImage": "swordOS",
+   "attack": 1,
+   "attackSpeed": 4,
+   "class": "dagger",
+   "name": "Honorbound"
+  },
+  "1332024": {
+   "afterImage": "swordOS",
+   "attack": 1,
+   "attackSpeed": 4,
+   "class": "dagger",
+   "name": "Sworn Brother Dagger"
+  },
+  "1372000": {
+   "afterImage": "mace",
+   "attack": 6,
+   "attackSpeed": 6,
+   "class": "wand",
+   "name": "Wooden Wand"
+  },
+  "1372001": {
+   "afterImage": "mace",
+   "attack": 6,
+   "attackSpeed": 6,
+   "class": "wand",
+   "name": "Hardwood Wand"
+  },
+  "1372002": {
+   "afterImage": "mace",
+   "attack": 6,
+   "attackSpeed": 6,
+   "class": "wand",
+   "name": "Metal Wand"
+  },
+  "1372003": {
+   "afterImage": "mace",
+   "attack": 6,
+   "attackSpeed": 6,
+   "class": "wand",
+   "name": "Ice Wand"
+  },
+  "1372004": {
+   "afterImage": "mace",
+   "attack": 6,
+   "attackSpeed": 6,
+   "class": "wand",
+   "name": "Mithril Wand"
+  },
+  "1372005": {
+   "afterImage": "mace",
+   "attack": 6,
+   "attackSpeed": 6,
+   "class": "wand",
+   "name": "Wizard Wand"
+  },
+  "1372006": {
+   "afterImage": "mace",
+   "attack": 6,
+   "attackSpeed": 6,
+   "class": "wand",
+   "name": "Fairy Wand"
+  },
+  "1372007": {
+   "afterImage": "mace",
+   "attack": 6,
+   "attackSpeed": 6,
+   "class": "wand",
+   "name": "Cromi"
+  },
+  "1372008": {
+   "afterImage": "mace",
+   "attack": 6,
+   "attackSpeed": 6,
+   "class": "wand",
+   "name": "Beginner's Wooden Wand"
+  },
+  "1372009": {
+   "afterImage": "mace",
+   "attack": 6,
+   "attackSpeed": 6,
+   "class": "wand",
+   "name": "Evil Tale"
+  },
+  "1372010": {
+   "afterImage": "mace",
+   "attack": 6,
+   "attackSpeed": 6,
+   "class": "wand",
+   "name": "Angel Wings"
+  },
+  "1382000": {
+   "afterImage": "mace",
+   "attack": 6,
+   "attackSpeed": 7,
+   "class": "staff",
+   "name": "Wooden Staff"
+  },
+  "1382001": {
+   "afterImage": "mace",
+   "attack": 6,
+   "attackSpeed": 7,
+   "class": "staff",
+   "name": "Sapphire Staff"
+  },
+  "1382002": {
+   "afterImage": "mace",
+   "attack": 6,
+   "attackSpeed": 7,
+   "class": "staff",
+   "name": "Emerald Staff"
+  },
+  "1382003": {
+   "afterImage": "mace",
+   "attack": 6,
+   "attackSpeed": 7,
+   "class": "staff",
+   "name": "Old Wooden Staff"
+  },
+  "1382004": {
+   "afterImage": "mace",
+   "attack": 6,
+   "attackSpeed": 7,
+   "class": "staff",
+   "name": "Wizard Staff"
+  },
+  "1382005": {
+   "afterImage": "mace",
+   "attack": 6,
+   "attackSpeed": 7,
+   "class": "staff",
+   "name": "Arc Staff"
+  },
+  "1382006": {
+   "afterImage": "mace",
+   "attack": 6,
+   "attackSpeed": 7,
+   "class": "staff",
+   "name": "Thorns"
+  },
+  "1382007": {
+   "afterImage": "mace",
+   "attack": 6,
+   "attackSpeed": 7,
+   "class": "staff",
+   "name": "Evil Wings"
+  },
+  "1392000": {
+   "afterImage": "barehands",
+   "attack": 8,
+   "attackSpeed": 6,
+   "class": null,
+   "name": null
+  },
+  "1402000": {
+   "afterImage": "swordTS",
+   "attack": 5,
+   "attackSpeed": 5,
+   "class": "sword2H",
+   "name": "Wooden Sword"
+  },
+  "1402001": {
+   "afterImage": "swordTS",
+   "attack": 5,
+   "attackSpeed": 5,
+   "class": "sword2H",
+   "name": "Wooden Baseball Bat"
+  },
+  "1402002": {
+   "afterImage": "swordTS",
+   "attack": 5,
+   "attackSpeed": 5,
+   "class": "sword2H",
+   "name": "Two-Handed Sword"
+  },
+  "1402003": {
+   "afterImage": "swordTS",
+   "attack": 5,
+   "attackSpeed": 5,
+   "class": "sword2H",
+   "name": "Broadsword"
+  },
+  "1402004": {
+   "afterImage": "swordTS",
+   "attack": 5,
+   "attackSpeed": 5,
+   "class": "sword2H",
+   "name": "Aluminum Baseball Bat"
+  },
+  "1402005": {
+   "afterImage": "swordTL",
+   "attack": 5,
+   "attackSpeed": 6,
+   "class": "sword2H",
+   "name": "Scimitar"
+  },
+  "1402006": {
+   "afterImage": "swordTS",
+   "attack": 5,
+   "attackSpeed": 5,
+   "class": "sword2H",
+   "name": "Lionheart"
+  },
+  "1402007": {
+   "afterImage": "swordTS",
+   "attack": 5,
+   "attackSpeed": 5,
+   "class": "sword2H",
+   "name": "Zard"
+  },
+  "1402008": {
+   "afterImage": "swordTL",
+   "attack": 5,
+   "attackSpeed": 6,
+   "class": "sword2H",
+   "name": "Lion's Fang"
+  },
+  "1402009": {
+   "afterImage": "swordTL",
+   "attack": 5,
+   "attackSpeed": 6,
+   "class": "sword2H",
+   "name": "Sparta"
+  },
+  "1402010": {
+   "afterImage": "swordTL",
+   "attack": 5,
+   "attackSpeed": 6,
+   "class": "sword2H",
+   "name": "Doombringer"
+  },
+  "1402011": {
+   "afterImage": "swordTL",
+   "attack": 5,
+   "attackSpeed": 6,
+   "class": "sword2H",
+   "name": "Blade of Harmony"
+  },
+  "1412000": {
+   "afterImage": "axe",
+   "attack": 5,
+   "attackSpeed": 5,
+   "class": "axe2H",
+   "name": "Metal Axe"
+  },
+  "1412001": {
+   "afterImage": "axe",
+   "attack": 5,
+   "attackSpeed": 5,
+   "class": "axe2H",
+   "name": "Iron Axe"
+  },
+  "1412002": {
+   "afterImage": "axe",
+   "attack": 5,
+   "attackSpeed": 6,
+   "class": "axe2H",
+   "name": "Pickaxe"
+  },
+  "1412003": {
+   "afterImage": "axe",
+   "attack": 5,
+   "attackSpeed": 5,
+   "class": "axe2H",
+   "name": "Two-Handed Axe"
+  },
+  "1412004": {
+   "afterImage": "axe",
+   "attack": 5,
+   "attackSpeed": 5,
+   "class": "axe2H",
+   "name": "Blue Axe"
+  },
+  "1412005": {
+   "afterImage": "axe",
+   "attack": 5,
+   "attackSpeed": 5,
+   "class": "axe2H",
+   "name": "Niam"
+  },
+  "1412006": {
+   "afterImage": "axe",
+   "attack": 5,
+   "attackSpeed": 5,
+   "class": "axe2H",
+   "name": "Sabretooth"
+  },
+  "1412007": {
+   "afterImage": "axe",
+   "attack": 5,
+   "attackSpeed": 6,
+   "class": "axe2H",
+   "name": "The Rising"
+  },
+  "1412008": {
+   "afterImage": "axe",
+   "attack": 5,
+   "attackSpeed": 5,
+   "class": "axe2H",
+   "name": "The Shining"
+  },
+  "1412009": {
+   "afterImage": "axe",
+   "attack": 5,
+   "attackSpeed": 6,
+   "class": "axe2H",
+   "name": "Chrono"
+  },
+  "1422000": {
+   "afterImage": "axe",
+   "attack": 5,
+   "attackSpeed": 6,
+   "class": "mace2H",
+   "name": "Wooden Mallet"
+  },
+  "1422001": {
+   "afterImage": "axe",
+   "attack": 5,
+   "attackSpeed": 7,
+   "class": "mace2H",
+   "name": "Heavy Mace"
+  },
+  "1422002": {
+   "afterImage": "axe",
+   "attack": 5,
+   "attackSpeed": 7,
+   "class": "mace2H",
+   "name": "Square Hammer"
+  },
+  "1422003": {
+   "afterImage": "axe",
+   "attack": 5,
+   "attackSpeed": 7,
+   "class": "mace2H",
+   "name": "Monkey Wrench"
+  },
+  "1422004": {
+   "afterImage": "axe",
+   "attack": 5,
+   "attackSpeed": 6,
+   "class": "mace2H",
+   "name": "Mithril Maul"
+  },
+  "1422005": {
+   "afterImage": "axe",
+   "attack": 5,
+   "attackSpeed": 7,
+   "class": "mace2H",
+   "name": "Sledgehammer"
+  },
+  "1422006": {
+   "afterImage": "axe",
+   "attack": 5,
+   "attackSpeed": 7,
+   "class": "mace2H",
+   "name": "Titan"
+  },
+  "1422007": {
+   "afterImage": "axe",
+   "attack": 5,
+   "attackSpeed": 7,
+   "class": "mace2H",
+   "name": "Golden Mole"
+  },
+  "1422008": {
+   "afterImage": "axe",
+   "attack": 5,
+   "attackSpeed": 7,
+   "class": "mace2H",
+   "name": "The Blessing"
+  },
+  "1422009": {
+   "afterImage": "axe",
+   "attack": 5,
+   "attackSpeed": 7,
+   "class": "mace2H",
+   "name": "Gigantic Sledge"
+  },
+  "1432000": {
+   "afterImage": "spear",
+   "attack": 2,
+   "attackSpeed": 7,
+   "class": "spear",
+   "name": "Spear"
+  },
+  "1432001": {
+   "afterImage": "spear",
+   "attack": 2,
+   "attackSpeed": 7,
+   "class": "spear",
+   "name": "Fork on a Stick"
+  },
+  "1432002": {
+   "afterImage": "spear",
+   "attack": 2,
+   "attackSpeed": 6,
+   "class": "spear",
+   "name": "Fish Spear"
+  },
+  "1432003": {
+   "afterImage": "spear",
+   "attack": 2,
+   "attackSpeed": 7,
+   "class": "spear",
+   "name": "Forked Spear"
+  },
+  "1432004": {
+   "afterImage": "spear",
+   "attack": 2,
+   "attackSpeed": 7,
+   "class": "spear",
+   "name": "Nakamaki"
+  },
+  "1432005": {
+   "afterImage": "spear",
+   "attack": 2,
+   "attackSpeed": 6,
+   "class": "spear",
+   "name": "Zeco"
+  },
+  "1432006": {
+   "afterImage": "spear",
+   "attack": 2,
+   "attackSpeed": 6,
+   "class": "spear",
+   "name": "Serpent's Tongue"
+  },
+  "1432007": {
+   "afterImage": "spear",
+   "attack": 2,
+   "attackSpeed": 6,
+   "class": "spear",
+   "name": "Holy Spear"
+  },
+  "1432008": {
+   "afterImage": "spear",
+   "attack": 2,
+   "attackSpeed": 7,
+   "class": "spear",
+   "name": "Redemption"
+  },
+  "1432009": {
+   "afterImage": "spear",
+   "attack": 2,
+   "attackSpeed": 6,
+   "class": "spear",
+   "name": "Bamboo Spear"
+  },
+  "1442000": {
+   "afterImage": "poleArm",
+   "attack": 2,
+   "attackSpeed": 8,
+   "class": "polearm",
+   "name": "Pole Arm"
+  },
+  "1442001": {
+   "afterImage": "poleArm",
+   "attack": 2,
+   "attackSpeed": 8,
+   "class": "polearm",
+   "name": "Iron Ball"
+  },
+  "1442002": {
+   "afterImage": "poleArm",
+   "attack": 2,
+   "attackSpeed": 7,
+   "class": "polearm",
+   "name": "Studded Polearm"
+  },
+  "1442003": {
+   "afterImage": "poleArm",
+   "attack": 2,
+   "attackSpeed": 8,
+   "class": "polearm",
+   "name": "Janitor's Mop"
+  },
+  "1442004": {
+   "afterImage": "poleArm",
+   "attack": 2,
+   "attackSpeed": 8,
+   "class": "polearm",
+   "name": "Mithril Pole Arm"
+  },
+  "1442005": {
+   "afterImage": "poleArm",
+   "attack": 2,
+   "attackSpeed": 8,
+   "class": "polearm",
+   "name": "Axe Pole Arm"
+  },
+  "1442006": {
+   "afterImage": "poleArm",
+   "attack": 2,
+   "attackSpeed": 8,
+   "class": "polearm",
+   "name": "Crescent Polearm"
+  },
+  "1442007": {
+   "afterImage": "poleArm",
+   "attack": 2,
+   "attackSpeed": 8,
+   "class": "polearm",
+   "name": "The Nine Dragons"
+  },
+  "1442008": {
+   "afterImage": "poleArm",
+   "attack": 2,
+   "attackSpeed": 8,
+   "class": "polearm",
+   "name": "Skylar"
+  },
+  "1442009": {
+   "afterImage": "poleArm",
+   "attack": 2,
+   "attackSpeed": 8,
+   "class": "polearm",
+   "name": "The Gold Dragon"
+  },
+  "1442010": {
+   "afterImage": "poleArm",
+   "attack": 2,
+   "attackSpeed": 7,
+   "class": "polearm",
+   "name": "Yellow Mop"
+  },
+  "1442011": {
+   "afterImage": "poleArm",
+   "attack": 2,
+   "attackSpeed": 7,
+   "class": "polearm",
+   "name": "White Mop"
+  },
+  "1442012": {
+   "afterImage": "poleArm",
+   "attack": 2,
+   "attackSpeed": 7,
+   "class": "polearm",
+   "name": "Indigo Mop"
+  },
+  "1452000": {
+   "afterImage": "swordTS",
+   "attack": 3,
+   "attackSpeed": 6,
+   "class": "bow",
+   "name": "War Bow"
+  },
+  "1452001": {
+   "afterImage": "swordTS",
+   "attack": 3,
+   "attackSpeed": 6,
+   "class": "bow",
+   "name": "Composite Bow"
+  },
+  "1452002": {
+   "afterImage": "swordTS",
+   "attack": 3,
+   "attackSpeed": 6,
+   "class": "bow",
+   "name": "Hunter's Bow"
+  },
+  "1452003": {
+   "afterImage": "swordTS",
+   "attack": 3,
+   "attackSpeed": 5,
+   "class": "bow",
+   "name": "Battle Bow"
+  },
+  "1452004": {
+   "afterImage": "swordTS",
+   "attack": 3,
+   "attackSpeed": 6,
+   "class": "bow",
+   "name": "Ryden"
+  },
+  "1452005": {
+   "afterImage": "swordTS",
+   "attack": 3,
+   "attackSpeed": 5,
+   "class": "bow",
+   "name": "Red Viper"
+  },
+  "1452006": {
+   "afterImage": "swordTS",
+   "attack": 3,
+   "attackSpeed": 6,
+   "class": "bow",
+   "name": "Vaulter 2000"
+  },
+  "1452007": {
+   "afterImage": "swordTS",
+   "attack": 3,
+   "attackSpeed": 6,
+   "class": "bow",
+   "name": "Olympus"
+  },
+  "1452008": {
+   "afterImage": "swordTS",
+   "attack": 3,
+   "attackSpeed": 6,
+   "class": "bow",
+   "name": "Beginner's War Bow"
+  },
+  "1452009": {
+   "afterImage": "swordTS",
+   "attack": 3,
+   "attackSpeed": 6,
+   "class": "bow",
+   "name": "Asianic Bow"
+  },
+  "1452010": {
+   "afterImage": "swordTS",
+   "attack": 3,
+   "attackSpeed": 6,
+   "class": "bow",
+   "name": "Red Hinkel"
+  },
+  "1452011": {
+   "afterImage": "swordTS",
+   "attack": 3,
+   "attackSpeed": 6,
+   "class": "bow",
+   "name": "Blue Hinkel"
+  },
+  "1452012": {
+   "afterImage": "swordTS",
+   "attack": 3,
+   "attackSpeed": 6,
+   "class": "bow",
+   "name": "Golden Hinkel"
+  },
+  "1452013": {
+   "afterImage": "swordTS",
+   "attack": 3,
+   "attackSpeed": 6,
+   "class": "bow",
+   "name": "Magical Destruction Bow"
+  },
+  "1462000": {
+   "afterImage": "crossBow",
+   "attack": 4,
+   "attackSpeed": 7,
+   "class": "crossbow",
+   "name": "Crossbow"
+  },
+  "1462001": {
+   "afterImage": "crossBow",
+   "attack": 4,
+   "attackSpeed": 7,
+   "class": "crossbow",
+   "name": "Battle Crossbow"
+  },
+  "1462002": {
+   "afterImage": "crossBow",
+   "attack": 4,
+   "attackSpeed": 6,
+   "class": "crossbow",
+   "name": "Balanche"
+  },
+  "1462003": {
+   "afterImage": "crossBow",
+   "attack": 4,
+   "attackSpeed": 7,
+   "class": "crossbow",
+   "name": "Mountain Crossbow"
+  },
+  "1462004": {
+   "afterImage": "crossBow",
+   "attack": 4,
+   "attackSpeed": 7,
+   "class": "crossbow",
+   "name": "Eagle Crow"
+  },
+  "1462005": {
+   "afterImage": "crossBow",
+   "attack": 4,
+   "attackSpeed": 6,
+   "class": "crossbow",
+   "name": "Heckler"
+  },
+  "1462006": {
+   "afterImage": "crossBow",
+   "attack": 4,
+   "attackSpeed": 7,
+   "class": "crossbow",
+   "name": "Silver Crow"
+  },
+  "1462007": {
+   "afterImage": "crossBow",
+   "attack": 4,
+   "attackSpeed": 7,
+   "class": "crossbow",
+   "name": "Rower"
+  },
+  "1462008": {
+   "afterImage": "crossBow",
+   "attack": 4,
+   "attackSpeed": 7,
+   "class": "crossbow",
+   "name": "Golden Crow"
+  },
+  "1462009": {
+   "afterImage": "crossBow",
+   "attack": 4,
+   "attackSpeed": 7,
+   "class": "crossbow",
+   "name": "Gross Jaeger"
+  },
+  "1472000": {
+   "afterImage": "swordOL",
+   "attack": 7,
+   "attackSpeed": 5,
+   "class": "claw",
+   "name": "Garnier"
+  },
+  "1472001": {
+   "afterImage": "swordOL",
+   "attack": 7,
+   "attackSpeed": 4,
+   "class": "claw",
+   "name": "Steel Titans"
+  },
+  "1472002": {
+   "afterImage": "swordOL",
+   "attack": 7,
+   "attackSpeed": 4,
+   "class": "claw",
+   "name": "Mithril Titans"
+  },
+  "1472003": {
+   "afterImage": "swordOL",
+   "attack": 7,
+   "attackSpeed": 4,
+   "class": "claw",
+   "name": "Gold Titans"
+  },
+  "1472004": {
+   "afterImage": "swordOL",
+   "attack": 7,
+   "attackSpeed": 4,
+   "class": "claw",
+   "name": "Bronze Igor"
+  },
+  "1472005": {
+   "afterImage": "swordOL",
+   "attack": 7,
+   "attackSpeed": 4,
+   "class": "claw",
+   "name": "Steel Igor"
+  },
+  "1472006": {
+   "afterImage": "swordOL",
+   "attack": 7,
+   "attackSpeed": 4,
+   "class": "claw",
+   "name": "Adamantium Igor"
+  },
+  "1472007": {
+   "afterImage": "swordOL",
+   "attack": 7,
+   "attackSpeed": 3,
+   "class": "claw",
+   "name": "Meba"
+  },
+  "1472008": {
+   "afterImage": "swordOL",
+   "attack": 7,
+   "attackSpeed": 4,
+   "class": "claw",
+   "name": "Steel Guards"
+  },
+  "1472009": {
+   "afterImage": "swordOL",
+   "attack": 7,
+   "attackSpeed": 4,
+   "class": "claw",
+   "name": "Mithril Guards"
+  },
+  "1472010": {
+   "afterImage": "swordOL",
+   "attack": 7,
+   "attackSpeed": 4,
+   "class": "claw",
+   "name": "Adamantium Guards"
+  },
+  "1472011": {
+   "afterImage": "swordOL",
+   "attack": 7,
+   "attackSpeed": 4,
+   "class": "claw",
+   "name": "Bronze Guardian"
+  },
+  "1472012": {
+   "afterImage": "swordOL",
+   "attack": 7,
+   "attackSpeed": 4,
+   "class": "claw",
+   "name": "Silver Guardian"
+  },
+  "1472013": {
+   "afterImage": "swordOL",
+   "attack": 7,
+   "attackSpeed": 4,
+   "class": "claw",
+   "name": "Dark Guardian"
+  },
+  "1472014": {
+   "afterImage": "swordOL",
+   "attack": 7,
+   "attackSpeed": 4,
+   "class": "claw",
+   "name": "Steel Avarice"
+  },
+  "1472015": {
+   "afterImage": "swordOL",
+   "attack": 7,
+   "attackSpeed": 4,
+   "class": "claw",
+   "name": "Blood Avarice"
+  },
+  "1472016": {
+   "afterImage": "swordOL",
+   "attack": 7,
+   "attackSpeed": 4,
+   "class": "claw",
+   "name": "Adamantium Avarice"
+  },
+  "1472017": {
+   "afterImage": "swordOL",
+   "attack": 7,
+   "attackSpeed": 4,
+   "class": "claw",
+   "name": "Dark Avarice"
+  },
+  "1472018": {
+   "afterImage": "swordOL",
+   "attack": 7,
+   "attackSpeed": 4,
+   "class": "claw",
+   "name": "Steel Slain"
+  },
+  "1472019": {
+   "afterImage": "swordOL",
+   "attack": 7,
+   "attackSpeed": 4,
+   "class": "claw",
+   "name": "Blood Slain"
+  },
+  "1472020": {
+   "afterImage": "swordOL",
+   "attack": 7,
+   "attackSpeed": 4,
+   "class": "claw",
+   "name": "Sapphire Slain"
+  },
+  "1472021": {
+   "afterImage": "swordOL",
+   "attack": 7,
+   "attackSpeed": 4,
+   "class": "claw",
+   "name": "Dark Slain"
+  },
+  "1472022": {
+   "afterImage": "swordOL",
+   "attack": 7,
+   "attackSpeed": 5,
+   "class": "claw",
+   "name": "Beginner's Garnier"
+  },
+  "1472023": {
+   "afterImage": "swordOL",
+   "attack": 7,
+   "attackSpeed": 4,
+   "class": "claw",
+   "name": "Bronze Gigantic"
+  },
+  "1472024": {
+   "afterImage": "swordOL",
+   "attack": 7,
+   "attackSpeed": 4,
+   "class": "claw",
+   "name": "Blood Gigantic"
+  },
+  "1472025": {
+   "afterImage": "swordOL",
+   "attack": 7,
+   "attackSpeed": 4,
+   "class": "claw",
+   "name": "Sapphire Gigantic"
+  },
+  "1472026": {
+   "afterImage": "swordOL",
+   "attack": 7,
+   "attackSpeed": 4,
+   "class": "claw",
+   "name": "Dark Gigantic"
+  },
+  "1472027": {
+   "afterImage": "swordOL",
+   "attack": 7,
+   "attackSpeed": 4,
+   "class": "claw",
+   "name": "Brown Scarab"
+  },
+  "1472028": {
+   "afterImage": "swordOL",
+   "attack": 7,
+   "attackSpeed": 4,
+   "class": "claw",
+   "name": "Green Scarab"
+  },
+  "1472029": {
+   "afterImage": "swordOL",
+   "attack": 7,
+   "attackSpeed": 4,
+   "class": "claw",
+   "name": "Blue Scarab"
+  },
+  "1472030": {
+   "afterImage": "swordOL",
+   "attack": 7,
+   "attackSpeed": 4,
+   "class": "claw",
+   "name": "Black Scarab"
+  }
+ }
+}

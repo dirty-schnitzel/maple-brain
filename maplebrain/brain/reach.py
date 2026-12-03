@@ -10,9 +10,13 @@ The user's farming recording agrees: swings hit 70-90 % of the mobs 0..140 px in
 (tools/combat/reach.py).
 
 Swing length (`swing_s`, the Weapon's clock): the longest of the weapon's swing stances (the body's frame delays,
-attacks.json stance_ms: swings 800 ms, stabs 750) x (10 + attackSpeed) / 16. attackSpeed per weapon item is in the
-client (polearms 8, spears 6-7); the usual one for the type unless config Combat.attack_speed / --attack-speed says
-otherwise (another weapon, a Booster). Polearm: 0.90 s; live 0.89-0.92 s (runs/probe/sauna1).
+attacks.json stance_ms: swings 800 ms, stabs 750) x (10 + attackSpeed) / 16. The weapon and its attackSpeed are the
+CHARACTER'S (its profile names the weapon; assets/mcw/weapons.json gives the type and attackSpeed: Mithril Pole Arm
+8); config Combat.weapon / attack_speed (--weapon / --attack-speed) override them for one run. No guess: another
+weapon type than the profile's needs its attack speed given. Polearm: 0.90 s; live 0.89-0.92 s (runs/probe/sauna1).
+THE RULE per frame (`stance_ms`; docs/game_rules.md F1, meowdb section 4): each frame lasts trunc(its delay x (10 +
+tier) / 16), the tier = attackSpeed + a matching Booster's change (profile.attack_speed_now), held to 0..10; the time
+MW shows players = that rounded up to 30 ms. A polearm at 8: stab 842 (870), swing 898 (900) ms.
 
 Learned: every swing logs (dx, dy) of the mobs in front and whether each reacted (hit / dying) 0.25..1.0 s later;
 `learned()` = the hit-rate by distance band. Disagreement with the data is reported (`check()`), not acted on yet.
@@ -69,27 +73,53 @@ def boxes_vs(stances: list, mob_box: tuple) -> tuple:
     return sure, maybe
 
 
-def usual_speed(att: dict, weapon: str) -> int:
-    """The attackSpeed most weapons of this type have in the client (polearm 8, spear 6 = a 5-5 tie with 7 since the 2026-11-18
-    patch, a tie -> the faster; normal = 6)."""
-    n = (att.get("speeds") or {}).get(weapon) or {"6": 1}
-    return int(max(n, key=lambda s: (n[s], -int(s))))
+def stance_ms(delays, tier: int, rounded: bool = False) -> int:
+    """THE RULE: a stance's length in ms at an attack speed tier - each frame trunc(delay x (10 + tier) / 16), the
+    tier held to 0..10, summed; `rounded`: up to a multiple of 30 ms (the time MW shows players, "a model")."""
+    tier = min(10, max(0, int(tier)))
+    ms = sum(int(d) * (10 + tier) // 16 for d in delays)
+    return -(-ms // 30) * 30 if rounded else ms
+
+
+def plain_stances(attacks: dict, weapon: str) -> list:
+    """The stance names of a weapon type's plain attack (attacks.json: no finisher, not lying down)."""
+    return [st for st in attacks["weapons"][weapon] if not st.endswith(FINISHERS) and not st.startswith("prone")]
+
+
+def resolve(weapon: str | None, attack_speed: int | None) -> tuple:
+    """(weapon type, attackSpeed): what is given, the rest from the active character's profile (its weapon). A type
+    other than the profile's weapon's with no attack speed given is refused: no guess. So is a thrown or shot weapon
+    (gamedata.RANGED): its afterImage names a swing box (a claw's is swordOL) its attacks never use - their reach is
+    the skill's (track/events.py), which brain v2 does not have."""
+    if weapon is not None and attack_speed is not None:
+        return weapon, attack_speed
+    from ..gamedata import RANGED
+    from ..profile import active
+    p = active()
+    if weapon is None and p.weapon_class in RANGED:
+        raise ValueError(f"{p.name}'s weapon {p.weapon!r} is a {p.weapon_class}: brain v2 knows only melee reach "
+                         f"(a ranged attack's reach is its skill's) - a melee test needs --weapon and --attack-speed")
+    if weapon is None or weapon == p.weapon_type:
+        return p.weapon_type, p.attack_speed if attack_speed is None else attack_speed
+    raise ValueError(f"weapon type {weapon!r} is not the weapon of {p.name}'s profile ({p.weapon!r}: "
+                     f"{p.weapon_type}) - give its attack speed (--attack-speed)")
 
 
 class Reach:
-    def __init__(self, weapon: str = "poleArm", root: Path = ROOT, attacks: dict | None = None,
+    def __init__(self, weapon: str | None = None, root: Path = ROOT, attacks: dict | None = None,
                  attack_speed: int | None = None):
-        """`attack_speed`: the weapon's attackSpeed (2 fastest .. 9; a Booster takes 2 off); None = the usual one for
-        the type in the client data."""
+        """`weapon`: attacks.json's weapon type, `attack_speed`: the weapon's attackSpeed (2 fastest .. 9; a Booster
+        takes 2 off); None = the active character's weapon (its profile)."""
         self.root = Path(root)
         att = attacks if attacks is not None else json.loads((self.root / "attacks.json").read_text(encoding="utf-8"))
+        weapon, attack_speed = resolve(weapon, attack_speed)
         weapons = att["weapons"]
         if weapon not in weapons:
             raise KeyError(f"weapon type {weapon!r} not in attacks.json ({', '.join(sorted(weapons))})")
         self.weapon = weapon
         self.stances = _stances(weapons[weapon])
-        names = [st for st in weapons[weapon] if not st.endswith(FINISHERS) and not st.startswith("prone")]
-        self.attack_speed = attack_speed if attack_speed is not None else usual_speed(att, weapon)
+        names = plain_stances(att, weapon)
+        self.attack_speed = attack_speed
         stance_ms = att.get("stance_ms") or {}
         self.swing_s = max(stance_ms.get(st, 800) for st in names) * (10 + self.attack_speed) / 16 / 1000
         self.cache = {}

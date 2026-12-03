@@ -1,0 +1,5912 @@
+{
+ "skills": {
+  "1000": {
+   "action": [
+    "swingO1",
+    "swingO2",
+    "swingO3"
+   ],
+   "desc": "[Master Level: 3]\\nHurls snail shells to attack monsters from long distance.",
+   "id": 1000,
+   "job": 0,
+   "levels": {
+    "1": {
+     "attackCount": 1,
+     "ball": {
+      "0": {
+       "_hash": "c01325bbff36a8b6555914c7c615c55cc275807b3e4e52bd7d06a5daf5749208",
+       "_size": [
+        32,
+        35
+       ],
+       "delay": 90,
+       "origin": [
+        17,
+        17
+       ]
+      },
+      "1": {
+       "_hash": "b9f272df31b16edac827491ade02424d256d2e59ebc30f161ced1846217e7153",
+       "_size": [
+        33,
+        31
+       ],
+       "delay": 90,
+       "origin": [
+        19,
+        13
+       ]
+      },
+      "2": {
+       "_hash": "739062420d528f179a74bc640b575efde48ecc2569c0fddb27aa48f34f6efea3",
+       "_size": [
+        34,
+        30
+       ],
+       "delay": 90,
+       "origin": [
+        19,
+        16
+       ]
+      }
+     },
+     "bulletCount": 1,
+     "fixdamage": 15,
+     "h": "Snail Shell -1, MP -3; Damage 15",
+     "hit": {
+      "0": {
+       "0": {
+        "_hash": "c7c71a786511968fca820cdc34770c2e3e8aaf20610dc2570da28569e68da8d3",
+        "_size": [
+         76,
+         79
+        ],
+        "delay": 90,
+        "origin": [
+         37,
+         70
+        ]
+       },
+       "1": {
+        "_hash": "a30db39295adc392c29b5c6ca7ff628c5a20e0e0b4a51f762989d92c1605a2d8",
+        "_size": [
+         71,
+         75
+        ],
+        "delay": 90,
+        "origin": [
+         33,
+         68
+        ]
+       },
+       "2": {
+        "_hash": "37c60385ab04beb5ab29538392ed7632a48bd5b7eff87a30fe6254bfc7a9cbc8",
+        "_size": [
+         70,
+         71
+        ],
+        "delay": 90,
+        "origin": [
+         33,
+         67
+        ]
+       },
+       "3": {
+        "_hash": "6b2d8fc92bc11b9094b418ce1e8dca84e3c6f9fddeb04bb6850467a66b3ce128",
+        "_size": [
+         70,
+         68
+        ],
+        "delay": 90,
+        "origin": [
+         34,
+         65
+        ]
+       },
+       "4": {
+        "_hash": "e06a06691a409403134ae384c9f0f6ed6c424d82b2a4dec06495841093abeb2a",
+        "_size": [
+         71,
+         61
+        ],
+        "delay": 90,
+        "origin": [
+         39,
+         60
+        ]
+       },
+       "5": {
+        "_hash": "2c6ed71ae81ceefab5aa75c4ee83fccaf5aa402429406acce7db60268103fa6e",
+        "_size": [
+         73,
+         62
+        ],
+        "delay": 90,
+        "origin": [
+         42,
+         61
+        ]
+       }
+      }
+     },
+     "itemCon": 4000001,
+     "itemConNo": 1,
+     "mobCount": 1,
+     "mpCon": 3
+    },
+    "2": {
+     "attackCount": 1,
+     "ball": {
+      "0": {
+       "_hash": "738c5c665b30d094da766b4a1fcd5d99d7f5c6bfc694695e87640c999f01c479",
+       "_size": [
+        32,
+        35
+       ],
+       "delay": 90,
+       "origin": [
+        17,
+        17
+       ]
+      },
+      "1": {
+       "_hash": "a51c9cbedb9a662fb00cf56d0ce2e20ac4313ce2735215ceb197db647dffc51f",
+       "_size": [
+        33,
+        31
+       ],
+       "delay": 90,
+       "origin": [
+        19,
+        13
+       ]
+      },
+      "2": {
+       "_hash": "519c55863e2efe214150a3ad03d0a5052f055d1e9f70ab6eead543528ccef2ac",
+       "_size": [
+        34,
+        30
+       ],
+       "delay": 90,
+       "origin": [
+        19,
+        16
+       ]
+      }
+     },
+     "bulletCount": 1,
+     "fixdamage": 25,
+     "h": "Blue Snail Shell -1, MP -4; Damage 25",
+     "hit": {
+      "0": {
+       "0": {
+        "_hash": "c07cbace30d1460b24716b3f22f26ecf61b2c4ff7724e3c0d7bdb94ab6c7f955",
+        "_size": [
+         76,
+         79
+        ],
+        "delay": 90,
+        "origin": [
+         37,
+         70
+        ]
+       },
+       "1": {
+        "_hash": "0b4c2574c0e8422ca54d21e233ccab073d6494791a6f4a3a3015eb25b30bbc48",
+        "_size": [
+         71,
+         75
+        ],
+        "delay": 90,
+        "origin": [
+         33,
+         68
+        ]
+       },
+       "2": {
+        "_hash": "ea980ef5a63c4c49d65afcc787b71be870e6d062dda5abcbd17d957bec17ab70",
+        "_size": [
+         70,
+         71
+        ],
+        "delay": 90,
+        "origin": [
+         33,
+         67
+        ]
+       },
+       "3": {
+        "_hash": "23e00035a071e5937cbb900631b91af402e69a49e73ab3880cda7e1b2bab28d6",
+        "_size": [
+         70,
+         68
+        ],
+        "delay": 90,
+        "origin": [
+         34,
+         65
+        ]
+       },
+       "4": {
+        "_hash": "b2e3add1d6b0b6c541199760942bd1eb890d33bf6cfee328440bc4e055d4c46a",
+        "_size": [
+         71,
+         61
+        ],
+        "delay": 90,
+        "origin": [
+         39,
+         60
+        ]
+       },
+       "5": {
+        "_hash": "e2d032dacba9d0c7d6c506b2f1107915f98679f98735f1888a65f0c5af166c28",
+        "_size": [
+         73,
+         62
+        ],
+        "delay": 90,
+        "origin": [
+         42,
+         61
+        ]
+       }
+      }
+     },
+     "itemCon": 4000002,
+     "itemConNo": 1,
+     "mobCount": 1,
+     "mpCon": 4
+    },
+    "3": {
+     "attackCount": 1,
+     "ball": {
+      "0": {
+       "_hash": "b89d7f00579e2ae780bbc88e12a1f2894f1c5fe73fb055d0cb1dd418705db32f",
+       "_size": [
+        32,
+        35
+       ],
+       "delay": 90,
+       "origin": [
+        17,
+        17
+       ]
+      },
+      "1": {
+       "_hash": "a31ef4908a08643dee34245617edfeafdd12b6463e96626568d50cb6e741f962",
+       "_size": [
+        33,
+        31
+       ],
+       "delay": 90,
+       "origin": [
+        19,
+        13
+       ]
+      },
+      "2": {
+       "_hash": "e54a1c14abc43747e54278304efc12460f11b28228e2d2bf7edc8b80a1f35b20",
+       "_size": [
+        34,
+        30
+       ],
+       "delay": 90,
+       "origin": [
+        19,
+        16
+       ]
+      }
+     },
+     "bulletCount": 1,
+     "fixdamage": 40,
+     "h": "Red Snail Shell -1, MP -5; Damage 40",
+     "hit": {
+      "0": {
+       "0": {
+        "_hash": "22ddbd071dabf5afcb578948e66a2b7cd24a722054ea3383575e3386884bfef4",
+        "_size": [
+         76,
+         79
+        ],
+        "delay": 90,
+        "origin": [
+         37,
+         70
+        ]
+       },
+       "1": {
+        "_hash": "80ad709b5d05d7ea6b3abde2ba2fee3524247e20fb1663c4caa7f73b027a3836",
+        "_size": [
+         71,
+         75
+        ],
+        "delay": 90,
+        "origin": [
+         33,
+         68
+        ]
+       },
+       "2": {
+        "_hash": "01d9d146e94bea2861f2ee8743da9eba448b3757f617c0b946fbb3042c96d8b6",
+        "_size": [
+         70,
+         71
+        ],
+        "delay": 90,
+        "origin": [
+         33,
+         67
+        ]
+       },
+       "3": {
+        "_hash": "548d3487162dacfc38b8b799fd27fbe1277808627e3c2c5e5e425ac30929cda6",
+        "_size": [
+         70,
+         68
+        ],
+        "delay": 90,
+        "origin": [
+         34,
+         65
+        ]
+       },
+       "4": {
+        "_hash": "42640deafc7aa677bdcd4728940b9ec048f0d17625799fad777fc86ed325fb53",
+        "_size": [
+         71,
+         61
+        ],
+        "delay": 90,
+        "origin": [
+         39,
+         60
+        ]
+       },
+       "5": {
+        "_hash": "171cbb47e0987f9091f88beb96efc25b635eb4455983645b5c6d1a3b8f2e5394",
+        "_size": [
+         73,
+         62
+        ],
+        "delay": 90,
+        "origin": [
+         42,
+         61
+        ]
+       }
+      }
+     },
+     "itemCon": 4000004,
+     "itemConNo": 1,
+     "mobCount": 1,
+     "mpCon": 5
+    }
+   },
+   "master": 3,
+   "name": "Three Snails",
+   "passive": false,
+   "type": 2
+  },
+  "1000000": {
+   "desc": "[Master Level: 15]\\nHP naturally regenerates over time, not just when standing still. Also, HP recovery from items is boosted.",
+   "id": 1000000,
+   "job": 100,
+   "levels": {
+    "1": {
+     "h": "Regenerates HP every 10 seconds; increases HP recovery from items by 20%",
+     "y": 20
+    },
+    "10": {
+     "h": "Regenerates HP every 10 seconds; increases HP recovery from items by 38%",
+     "y": 38
+    },
+    "11": {
+     "h": "Regenerates HP every 10 seconds; increases HP recovery from items by 40%",
+     "y": 40
+    },
+    "12": {
+     "h": "Regenerates HP every 10 seconds; increases HP recovery from items by 42%",
+     "y": 42
+    },
+    "13": {
+     "h": "Regenerates HP every 10 seconds; increases HP recovery from items by 44%",
+     "y": 44
+    },
+    "14": {
+     "h": "Regenerates HP every 10 seconds; increases HP recovery from items by 46%",
+     "y": 46
+    },
+    "15": {
+     "h": "Regenerates HP every 10 seconds; increases HP recovery from items by 50%",
+     "y": 50
+    },
+    "2": {
+     "h": "Regenerates HP every 10 seconds; increases HP recovery from items by 22%",
+     "y": 22
+    },
+    "3": {
+     "h": "Regenerates HP every 10 seconds; increases HP recovery from items by 24%",
+     "y": 24
+    },
+    "4": {
+     "h": "Regenerates HP every 10 seconds; increases HP recovery from items by 26%",
+     "y": 26
+    },
+    "5": {
+     "h": "Regenerates HP every 10 seconds; increases HP recovery from items by 28%",
+     "y": 28
+    },
+    "6": {
+     "h": "Regenerates HP every 10 seconds; increases HP recovery from items by 30%",
+     "y": 30
+    },
+    "7": {
+     "h": "Regenerates HP every 10 seconds; increases HP recovery from items by 32%",
+     "y": 32
+    },
+    "8": {
+     "h": "Regenerates HP every 10 seconds; increases HP recovery from items by 34%",
+     "y": 34
+    },
+    "9": {
+     "h": "Regenerates HP every 10 seconds; increases HP recovery from items by 36%",
+     "y": 36
+    }
+   },
+   "master": 15,
+   "name": "Improved HP Recovery",
+   "passive": true,
+   "type": 50
+  },
+  "1000001": {
+   "desc": "[Master Level: 15]\\nMax HP increases.\\nRequired Skill: #cAt least Level 3 Improved HP Recovery#",
+   "id": 1000001,
+   "job": 100,
+   "levels": {
+    "1": {
+     "h": "Max HP +10%",
+     "mhpR": 10
+    },
+    "10": {
+     "h": "Max HP +19%",
+     "mhpR": 19
+    },
+    "11": {
+     "h": "Max HP +20%",
+     "mhpR": 20
+    },
+    "12": {
+     "h": "Max HP +21%",
+     "mhpR": 21
+    },
+    "13": {
+     "h": "Max HP +22%",
+     "mhpR": 22
+    },
+    "14": {
+     "h": "Max HP +23%",
+     "mhpR": 23
+    },
+    "15": {
+     "h": "Max HP +25%",
+     "mhpR": 25
+    },
+    "2": {
+     "h": "Max HP +11%",
+     "mhpR": 11
+    },
+    "3": {
+     "h": "Max HP +12%",
+     "mhpR": 12
+    },
+    "4": {
+     "h": "Max HP +13%",
+     "mhpR": 13
+    },
+    "5": {
+     "h": "Max HP +14%",
+     "mhpR": 14
+    },
+    "6": {
+     "h": "Max HP +15%",
+     "mhpR": 15
+    },
+    "7": {
+     "h": "Max HP +16%",
+     "mhpR": 16
+    },
+    "8": {
+     "h": "Max HP +17%",
+     "mhpR": 17
+    },
+    "9": {
+     "h": "Max HP +18%",
+     "mhpR": 18
+    }
+   },
+   "master": 15,
+   "name": "Max HP Increase",
+   "passive": true,
+   "req": {
+    "1000000": 3
+   },
+   "type": 50
+  },
+  "1000002": {
+   "desc": "[Master Level: 15]\\nRepeated practice with your weapon has increased your Accuracy and Critical Rate.",
+   "id": 1000002,
+   "job": 100,
+   "levels": {
+    "1": {
+     "accX": 5,
+     "crtX": 1,
+     "h": "Accuracy +5, Critical Rate +1%"
+    },
+    "10": {
+     "accX": 14,
+     "crtX": 3,
+     "h": "Accuracy +14, Critical Rate +3%"
+    },
+    "11": {
+     "accX": 15,
+     "crtX": 4,
+     "h": "Accuracy +15, Critical Rate +4%"
+    },
+    "12": {
+     "accX": 16,
+     "crtX": 4,
+     "h": "Accuracy +16, Critical Rate +4%"
+    },
+    "13": {
+     "accX": 17,
+     "crtX": 4,
+     "h": "Accuracy +17, Critical Rate +4%"
+    },
+    "14": {
+     "accX": 18,
+     "crtX": 4,
+     "h": "Accuracy +18, Critical Rate +4%"
+    },
+    "15": {
+     "accX": 20,
+     "crtX": 5,
+     "h": "Accuracy +20, Critical Rate +5%"
+    },
+    "2": {
+     "accX": 6,
+     "crtX": 1,
+     "h": "Accuracy +6, Critical Rate +1%"
+    },
+    "3": {
+     "accX": 7,
+     "crtX": 1,
+     "h": "Accuracy +7, Critical Rate +1%"
+    },
+    "4": {
+     "accX": 8,
+     "crtX": 2,
+     "h": "Accuracy +8, Critical Rate +2%"
+    },
+    "5": {
+     "accX": 9,
+     "crtX": 2,
+     "h": "Accuracy +9, Critical Rate +2%"
+    },
+    "6": {
+     "accX": 10,
+     "crtX": 2,
+     "h": "Accuracy +10, Critical Rate +2%"
+    },
+    "7": {
+     "accX": 11,
+     "crtX": 3,
+     "h": "Accuracy +11, Critical Rate +3%"
+    },
+    "8": {
+     "accX": 12,
+     "crtX": 3,
+     "h": "Accuracy +12, Critical Rate +3%"
+    },
+    "9": {
+     "accX": 13,
+     "crtX": 3,
+     "h": "Accuracy +13, Critical Rate +3%"
+    }
+   },
+   "master": 15,
+   "name": "Precise Strikes",
+   "passive": true,
+   "type": 50
+  },
+  "1001": {
+   "desc": "[Master Level: 3]\\nEnables the user to recover HP constantly for 30 sec.",
+   "id": 1001,
+   "job": 0,
+   "levels": {
+    "1": {
+     "cooltime": 120,
+     "h": "MP -5; Recover HP 24 in 30 sec. #cCooldown: 2 min.#",
+     "mpCon": 5,
+     "time": 30,
+     "x": 4
+    },
+    "2": {
+     "cooltime": 120,
+     "h": "MP -10; Recover HP 48 in 30 sec. #cCooldown: 2 min.#",
+     "mpCon": 10,
+     "time": 30,
+     "x": 8
+    },
+    "3": {
+     "cooltime": 120,
+     "h": "MP -15; Recover HP 72 in 30 sec. #cCooldown: 2 min.#",
+     "mpCon": 15,
+     "time": 30,
+     "x": 12
+    }
+   },
+   "master": 3,
+   "name": "Recovery",
+   "passive": false,
+   "type": 31
+  },
+  "1001000": {
+   "action": [
+    "alert2"
+   ],
+   "common": {
+    "x": 300
+   },
+   "desc": "[Master Level: 20]\\nTemporarily increases your Weapon Defense.\\nRequired Skill: #cAt least Level 3 Max HP Increase#",
+   "id": 1001000,
+   "job": 100,
+   "levels": {
+    "1": {
+     "h": "MP -15; Weapon Def. +20% for 300 sec",
+     "indiePddR": 20,
+     "mpCon": 15,
+     "time": 300
+    },
+    "10": {
+     "h": "MP -15; Weapon Def. +29% for 435 sec",
+     "indiePddR": 29,
+     "mpCon": 15,
+     "time": 435
+    },
+    "11": {
+     "h": "MP -15; Weapon Def. +30% for 450 sec",
+     "indiePddR": 30,
+     "mpCon": 15,
+     "time": 450
+    },
+    "12": {
+     "h": "MP -15; Weapon Def. +31% for 465 sec",
+     "indiePddR": 31,
+     "mpCon": 15,
+     "time": 465
+    },
+    "13": {
+     "h": "MP -15; Weapon Def. +32% for 480 sec",
+     "indiePddR": 32,
+     "mpCon": 15,
+     "time": 480
+    },
+    "14": {
+     "h": "MP -15; Weapon Def. +33% for 495 sec",
+     "indiePddR": 33,
+     "mpCon": 15,
+     "time": 495
+    },
+    "15": {
+     "h": "MP -15; Weapon Def. +34% for 510 sec",
+     "indiePddR": 34,
+     "mpCon": 15,
+     "time": 510
+    },
+    "16": {
+     "h": "MP -15; Weapon Def. +35% for 525 sec",
+     "indiePddR": 35,
+     "mpCon": 15,
+     "time": 525
+    },
+    "17": {
+     "h": "MP -15; Weapon Def. +36% for 540 sec",
+     "indiePddR": 36,
+     "mpCon": 15,
+     "time": 540
+    },
+    "18": {
+     "h": "MP -15; Weapon Def. +37% for 555 sec",
+     "indiePddR": 37,
+     "mpCon": 15,
+     "time": 555
+    },
+    "19": {
+     "h": "MP -15; Weapon Def. +38% for 570 sec",
+     "indiePddR": 38,
+     "mpCon": 15,
+     "time": 570
+    },
+    "2": {
+     "h": "MP -15; Weapon Def. +21% for 315 sec",
+     "indiePddR": 21,
+     "mpCon": 15,
+     "time": 315
+    },
+    "20": {
+     "h": "MP -15; Weapon Def. +40% for 600 sec",
+     "indiePddR": 40,
+     "mpCon": 15,
+     "time": 600
+    },
+    "3": {
+     "h": "MP -15; Weapon Def. +22% for 330 sec",
+     "indiePddR": 22,
+     "mpCon": 15,
+     "time": 330
+    },
+    "4": {
+     "h": "MP -15; Weapon Def. +23% for 345 sec",
+     "indiePddR": 23,
+     "mpCon": 15,
+     "time": 345
+    },
+    "5": {
+     "h": "MP -15; Weapon Def. +24% for 360 sec",
+     "indiePddR": 24,
+     "mpCon": 15,
+     "time": 360
+    },
+    "6": {
+     "h": "MP -15; Weapon Def. +25% for 375 sec",
+     "indiePddR": 25,
+     "mpCon": 15,
+     "time": 375
+    },
+    "7": {
+     "h": "MP -15; Weapon Def. +26% for 390 sec",
+     "indiePddR": 26,
+     "mpCon": 15,
+     "time": 390
+    },
+    "8": {
+     "h": "MP -15; Weapon Def. +27% for 405 sec",
+     "indiePddR": 27,
+     "mpCon": 15,
+     "time": 405
+    },
+    "9": {
+     "h": "MP -15; Weapon Def. +28% for 420 sec",
+     "indiePddR": 28,
+     "mpCon": 15,
+     "time": 420
+    }
+   },
+   "master": 20,
+   "name": "Iron Body",
+   "passive": false,
+   "req": {
+    "1000001": 3
+   },
+   "type": 10
+  },
+  "1001001": {
+   "areaAttack": 1,
+   "desc": "[Master Level: 20]\\nConsumes MP to deliver a lethal blow to a single enemy with your weapon.",
+   "id": 1001001,
+   "job": 100,
+   "levels": {
+    "1": {
+     "attackCount": 1,
+     "damage": 160,
+     "h": "MP -4; Damage 160%",
+     "mobCount": 1,
+     "mpCon": 4
+    },
+    "10": {
+     "attackCount": 1,
+     "damage": 205,
+     "h": "MP -7; Damage 205%",
+     "mobCount": 1,
+     "mpCon": 7
+    },
+    "11": {
+     "attackCount": 1,
+     "damage": 210,
+     "h": "MP -7; Damage 210%",
+     "mobCount": 1,
+     "mpCon": 7
+    },
+    "12": {
+     "attackCount": 1,
+     "damage": 215,
+     "h": "MP -8; Damage 215%",
+     "mobCount": 1,
+     "mpCon": 8
+    },
+    "13": {
+     "attackCount": 1,
+     "damage": 220,
+     "h": "MP -8; Damage 220%",
+     "mobCount": 1,
+     "mpCon": 8
+    },
+    "14": {
+     "attackCount": 1,
+     "damage": 225,
+     "h": "MP -9; Damage 225%",
+     "mobCount": 1,
+     "mpCon": 9
+    },
+    "15": {
+     "attackCount": 1,
+     "damage": 230,
+     "h": "MP -9; Damage 230%",
+     "mobCount": 1,
+     "mpCon": 9
+    },
+    "16": {
+     "attackCount": 1,
+     "damage": 235,
+     "h": "MP -10; Damage 235%",
+     "mobCount": 1,
+     "mpCon": 10
+    },
+    "17": {
+     "attackCount": 1,
+     "damage": 240,
+     "h": "MP -10; Damage 240%",
+     "mobCount": 1,
+     "mpCon": 10
+    },
+    "18": {
+     "attackCount": 1,
+     "damage": 245,
+     "h": "MP -11; Damage 245%",
+     "mobCount": 1,
+     "mpCon": 11
+    },
+    "19": {
+     "attackCount": 1,
+     "damage": 250,
+     "h": "MP -11; Damage 250%",
+     "mobCount": 1,
+     "mpCon": 11
+    },
+    "2": {
+     "attackCount": 1,
+     "damage": 165,
+     "h": "MP -4; Damage 165%",
+     "mobCount": 1,
+     "mpCon": 4
+    },
+    "20": {
+     "attackCount": 1,
+     "damage": 260,
+     "h": "MP -12; Damage 260%",
+     "mobCount": 1,
+     "mpCon": 12
+    },
+    "3": {
+     "attackCount": 1,
+     "damage": 170,
+     "h": "MP -4; Damage 170%",
+     "mobCount": 1,
+     "mpCon": 4
+    },
+    "4": {
+     "attackCount": 1,
+     "damage": 175,
+     "h": "MP -4; Damage 175%",
+     "mobCount": 1,
+     "mpCon": 4
+    },
+    "5": {
+     "attackCount": 1,
+     "damage": 180,
+     "h": "MP -5; Damage 180%",
+     "mobCount": 1,
+     "mpCon": 5
+    },
+    "6": {
+     "attackCount": 1,
+     "damage": 185,
+     "h": "MP -5; Damage 185%",
+     "mobCount": 1,
+     "mpCon": 5
+    },
+    "7": {
+     "attackCount": 1,
+     "damage": 190,
+     "h": "MP -5; Damage 190%",
+     "mobCount": 1,
+     "mpCon": 5
+    },
+    "8": {
+     "attackCount": 1,
+     "damage": 195,
+     "h": "MP -6; Damage 195%",
+     "mobCount": 1,
+     "mpCon": 6
+    },
+    "9": {
+     "attackCount": 1,
+     "damage": 200,
+     "h": "MP -6; Damage 200%",
+     "mobCount": 1,
+     "mpCon": 6
+    }
+   },
+   "master": 20,
+   "name": "Power Strike",
+   "passive": false,
+   "type": 1
+  },
+  "1001002": {
+   "areaAttack": 1,
+   "common": {
+    "attackCount": 1,
+    "mobCount": 6
+   },
+   "desc": "[Master Level: 20]\\nConsumes HP and MP to attack up to 6 enemies around you with your weapon.\\nRequired Skill: #cAt least Level 1 Power Strike#",
+   "id": 1001002,
+   "job": 100,
+   "levels": {
+    "1": {
+     "damage": 70,
+     "h": "HP -8; MP -6; Damage 70%; Range +130",
+     "hpCon": 8,
+     "mpCon": 6,
+     "range": 130
+    },
+    "10": {
+     "damage": 97,
+     "h": "HP -11; MP -9; Damage 97%; Range +130",
+     "hpCon": 11,
+     "mpCon": 9,
+     "range": 130
+    },
+    "11": {
+     "damage": 100,
+     "h": "HP -11; MP -9; Damage 100%; Range +150",
+     "hpCon": 11,
+     "mpCon": 9,
+     "range": 150
+    },
+    "12": {
+     "damage": 103,
+     "h": "HP -12; MP -10; Damage 103%; Range +150",
+     "hpCon": 12,
+     "mpCon": 10,
+     "range": 150
+    },
+    "13": {
+     "damage": 106,
+     "h": "HP -12; MP -10; Damage 106%; Range +150",
+     "hpCon": 12,
+     "mpCon": 10,
+     "range": 150
+    },
+    "14": {
+     "damage": 109,
+     "h": "HP -13; MP -11; Damage 109%; Range +150",
+     "hpCon": 13,
+     "mpCon": 11,
+     "range": 150
+    },
+    "15": {
+     "damage": 112,
+     "h": "HP -13; MP -11; Damage 112%; Range +150",
+     "hpCon": 13,
+     "mpCon": 11,
+     "range": 150
+    },
+    "16": {
+     "damage": 115,
+     "h": "HP -14; MP -12; Damage 115%; Range +150",
+     "hpCon": 14,
+     "mpCon": 12,
+     "range": 150
+    },
+    "17": {
+     "damage": 118,
+     "h": "HP -14; MP -12; Damage 118%; Range +150",
+     "hpCon": 14,
+     "mpCon": 12,
+     "range": 150
+    },
+    "18": {
+     "damage": 121,
+     "h": "HP -15; MP -13; Damage 121%; Range +150",
+     "hpCon": 15,
+     "mpCon": 13,
+     "range": 150
+    },
+    "19": {
+     "damage": 124,
+     "h": "HP -15; MP -13; Damage 124%; Range +150",
+     "hpCon": 15,
+     "mpCon": 13,
+     "range": 150
+    },
+    "2": {
+     "damage": 73,
+     "h": "HP -8; MP -6; Damage 73%; Range +130",
+     "hpCon": 8,
+     "mpCon": 6,
+     "range": 130
+    },
+    "20": {
+     "damage": 130,
+     "h": "HP -16; MP -14; Damage 130%; Range +150",
+     "hpCon": 16,
+     "mpCon": 14,
+     "range": 150
+    },
+    "3": {
+     "damage": 76,
+     "h": "HP -8; MP -6; Damage 76%; Range +130",
+     "hpCon": 8,
+     "mpCon": 6,
+     "range": 130
+    },
+    "4": {
+     "damage": 79,
+     "h": "HP -9; MP -7; Damage 79%; Range +130",
+     "hpCon": 9,
+     "mpCon": 7,
+     "range": 130
+    },
+    "5": {
+     "damage": 82,
+     "h": "HP -9; MP -7; Damage 82%; Range +130",
+     "hpCon": 9,
+     "mpCon": 7,
+     "range": 130
+    },
+    "6": {
+     "damage": 85,
+     "h": "HP -9; MP -7; Damage 85%; Range +130",
+     "hpCon": 9,
+     "mpCon": 7,
+     "range": 130
+    },
+    "7": {
+     "damage": 88,
+     "h": "HP -9; MP -7; Damage 88%; Range +130",
+     "hpCon": 9,
+     "mpCon": 7,
+     "range": 130
+    },
+    "8": {
+     "damage": 91,
+     "h": "HP -10; MP -8; Damage 91%; Range +130",
+     "hpCon": 10,
+     "mpCon": 8,
+     "range": 130
+    },
+    "9": {
+     "damage": 94,
+     "h": "HP -10; MP -8; Damage 94%; Range +130",
+     "hpCon": 10,
+     "mpCon": 8,
+     "range": 130
+    }
+   },
+   "master": 20,
+   "name": "Slash Blast",
+   "passive": false,
+   "req": {
+    "1001001": 1
+   },
+   "type": 1
+  },
+  "1002": {
+   "desc": "[Master Level: 3]\\nEnables the character to move around quickly for a short amount of time.",
+   "id": 1002,
+   "job": 0,
+   "levels": {
+    "1": {
+     "cooltime": 180,
+     "h": "MP -4; speed +10 for 10 sec. #cCooldown: 3 min.#",
+     "mpCon": 4,
+     "speed": 10,
+     "time": 10
+    },
+    "2": {
+     "cooltime": 180,
+     "h": "MP -7; speed +10 for 20 sec. #cCooldown: 3 min.#",
+     "mpCon": 7,
+     "speed": 10,
+     "time": 20
+    },
+    "3": {
+     "cooltime": 180,
+     "h": "MP -10; speed +10 for 30 sec. #cCooldown: 3 min.#",
+     "mpCon": 10,
+     "speed": 10,
+     "time": 30
+    }
+   },
+   "master": 3,
+   "name": "Nimble Feet",
+   "passive": false,
+   "type": 10
+  },
+  "1300000": {
+   "desc": "[Master Level: 20]\\nIncreases Spear Mastery and gives a chance to deal damage that ignores the target’s Weapon Def. It only applies when a spear is equipped.",
+   "id": 1300000,
+   "job": 130,
+   "levels": {
+    "1": {
+     "h": "Spear Mastery level 1, 1% chance to ignore enemy Weapon Def.",
+     "mastery": 1,
+     "prop": 1
+    },
+    "10": {
+     "h": "Spear Mastery level 5, 10% chance to ignore enemy Weapon Def.",
+     "mastery": 5,
+     "prop": 10
+    },
+    "11": {
+     "h": "Spear Mastery level 5, 11% chance to ignore enemy Weapon Def.",
+     "mastery": 5,
+     "prop": 11
+    },
+    "12": {
+     "h": "Spear Mastery level 6, 12% chance to ignore enemy Weapon Def.",
+     "mastery": 6,
+     "prop": 12
+    },
+    "13": {
+     "h": "Spear Mastery level 6, 13% chance to ignore enemy Weapon Def.",
+     "mastery": 6,
+     "prop": 13
+    },
+    "14": {
+     "h": "Spear Mastery level 7, 14% chance to ignore enemy Weapon Def.",
+     "mastery": 7,
+     "prop": 14
+    },
+    "15": {
+     "h": "Spear Mastery level 7, 15% chance to ignore enemy Weapon Def.",
+     "mastery": 7,
+     "prop": 15
+    },
+    "16": {
+     "h": "Spear Mastery level 8, 16% chance to ignore enemy Weapon Def.",
+     "mastery": 8,
+     "prop": 16
+    },
+    "17": {
+     "h": "Spear Mastery level 8, 17% chance to ignore enemy Weapon Def.",
+     "mastery": 8,
+     "prop": 17
+    },
+    "18": {
+     "h": "Spear Mastery level 9, 18% chance to ignore enemy Weapon Def.",
+     "mastery": 9,
+     "prop": 18
+    },
+    "19": {
+     "h": "Spear Mastery level 9, 19% chance to ignore enemy Weapon Def.",
+     "mastery": 9,
+     "prop": 19
+    },
+    "2": {
+     "h": "Spear Mastery level 1, 2% chance to ignore enemy Weapon Def.",
+     "mastery": 1,
+     "prop": 2
+    },
+    "20": {
+     "h": "Spear Mastery level 10, 20% chance to ignore enemy Weapon Def.",
+     "mastery": 10,
+     "prop": 20
+    },
+    "3": {
+     "h": "Spear Mastery level 1, 3% chance to ignore enemy Weapon Def.",
+     "mastery": 1,
+     "prop": 3
+    },
+    "4": {
+     "h": "Spear Mastery level 2, 4% chance to ignore enemy Weapon Def.",
+     "mastery": 2,
+     "prop": 4
+    },
+    "5": {
+     "h": "Spear Mastery level 2, 5% chance to ignore enemy Weapon Def.",
+     "mastery": 2,
+     "prop": 5
+    },
+    "6": {
+     "h": "Spear Mastery level 3, 6% chance to ignore enemy Weapon Def.",
+     "mastery": 3,
+     "prop": 6
+    },
+    "7": {
+     "h": "Spear Mastery level 3, 7% chance to ignore enemy Weapon Def.",
+     "mastery": 3,
+     "prop": 7
+    },
+    "8": {
+     "h": "Spear Mastery level 4, 8% chance to ignore enemy Weapon Def.",
+     "mastery": 4,
+     "prop": 8
+    },
+    "9": {
+     "h": "Spear Mastery level 4, 9% chance to ignore enemy Weapon Def.",
+     "mastery": 4,
+     "prop": 9
+    }
+   },
+   "master": 20,
+   "name": "Spear Mastery",
+   "passive": true,
+   "type": 50,
+   "weapon": 43
+  },
+  "1300001": {
+   "desc": "[Master Level: 20]\\nIncreases Polearm Mastery and movement speed. It only applies when a polearm is equipped.",
+   "id": 1300001,
+   "job": 130,
+   "levels": {
+    "1": {
+     "h": "Polearm Mastery level 1, Speed +1",
+     "mastery": 1,
+     "x": 1
+    },
+    "10": {
+     "h": "Polearm Mastery level 5, Speed +10",
+     "mastery": 5,
+     "x": 10
+    },
+    "11": {
+     "h": "Polearm Mastery level 5, Speed +11",
+     "mastery": 5,
+     "x": 11
+    },
+    "12": {
+     "h": "Polearm Mastery level 6, Speed +12",
+     "mastery": 6,
+     "x": 12
+    },
+    "13": {
+     "h": "Polearm Mastery level 6, Speed +13",
+     "mastery": 6,
+     "x": 13
+    },
+    "14": {
+     "h": "Polearm Mastery level 7, Speed +14",
+     "mastery": 7,
+     "x": 14
+    },
+    "15": {
+     "h": "Polearm Mastery level 7, Speed +15",
+     "mastery": 7,
+     "x": 15
+    },
+    "16": {
+     "h": "Polearm Mastery level 8, Speed +16",
+     "mastery": 8,
+     "x": 16
+    },
+    "17": {
+     "h": "Polearm Mastery level 8, Speed +17",
+     "mastery": 8,
+     "x": 17
+    },
+    "18": {
+     "h": "Polearm Mastery level 9, Speed +18",
+     "mastery": 9,
+     "x": 18
+    },
+    "19": {
+     "h": "Polearm Mastery level 9, Speed +19",
+     "mastery": 9,
+     "x": 19
+    },
+    "2": {
+     "h": "Polearm Mastery level 1, Speed +2",
+     "mastery": 1,
+     "x": 2
+    },
+    "20": {
+     "h": "Polearm Mastery level 10, Speed +20",
+     "mastery": 10,
+     "x": 20
+    },
+    "3": {
+     "h": "Polearm Mastery level 1, Speed +3",
+     "mastery": 1,
+     "x": 3
+    },
+    "4": {
+     "h": "Polearm Mastery level 2, Speed +4",
+     "mastery": 2,
+     "x": 4
+    },
+    "5": {
+     "h": "Polearm Mastery level 2, Speed +5",
+     "mastery": 2,
+     "x": 5
+    },
+    "6": {
+     "h": "Polearm Mastery level 3, Speed +6",
+     "mastery": 3,
+     "x": 6
+    },
+    "7": {
+     "h": "Polearm Mastery level 3, Speed +7",
+     "mastery": 3,
+     "x": 7
+    },
+    "8": {
+     "h": "Polearm Mastery level 4, Speed +8",
+     "mastery": 4,
+     "x": 8
+    },
+    "9": {
+     "h": "Polearm Mastery level 4, Speed +9",
+     "mastery": 4,
+     "x": 9
+    }
+   },
+   "master": 20,
+   "name": "Polearm Mastery",
+   "passive": true,
+   "type": 50,
+   "weapon": 44
+  },
+  "1301000": {
+   "condition": "attack",
+   "desc": "[Master Level: 30]\\nUsing attack skills has a chance to enable the Final Attack skill for 60 sec. While enabled, the skill can be used, dealing heavy damage to a single enemy and absorbing some of the damage dealt as HP. The most one can absorb at once is 15% of the character's Max HP, and can't absorb more than the Max HP of the enemy. Only applies when equipped with a spear.\\nRequired Skill: #cAt least Level 3 Spear Mastery#",
+   "finalAttack": 1,
+   "id": 1301000,
+   "job": 130,
+   "levels": {
+    "1": {
+     "attackCount": 1,
+     "damage": 260,
+     "h": "25% trigger?rate;?MP -8;?Final Attack with damage 260%, absorb 5% of damage as HP",
+     "mobCount": 1,
+     "mpCon": 8,
+     "prop": 25,
+     "time": 60,
+     "x": 5
+    },
+    "10": {
+     "attackCount": 1,
+     "damage": 287,
+     "h": "25% trigger?rate;?MP -11;?Final Attack with damage 287%, absorb 6% of damage as HP",
+     "mobCount": 1,
+     "mpCon": 11,
+     "prop": 25,
+     "time": 60,
+     "x": 6
+    },
+    "11": {
+     "attackCount": 1,
+     "damage": 290,
+     "h": "25% trigger?rate;?MP -11;?Final Attack with damage 290%, absorb 6% of damage as HP",
+     "mobCount": 1,
+     "mpCon": 11,
+     "prop": 25,
+     "time": 60,
+     "x": 6
+    },
+    "12": {
+     "attackCount": 1,
+     "damage": 293,
+     "h": "25% trigger?rate;?MP -11;?Final Attack with damage 293%, absorb 7% of damage as HP",
+     "mobCount": 1,
+     "mpCon": 11,
+     "prop": 25,
+     "time": 60,
+     "x": 7
+    },
+    "13": {
+     "attackCount": 1,
+     "damage": 296,
+     "h": "25% trigger?rate;?MP -11;?Final Attack with damage 296%, absorb 7% of damage as HP",
+     "mobCount": 1,
+     "mpCon": 11,
+     "prop": 25,
+     "time": 60,
+     "x": 7
+    },
+    "14": {
+     "attackCount": 1,
+     "damage": 299,
+     "h": "25% trigger?rate;?MP -12;?Final Attack with damage 299%, absorb 7% of damage as HP",
+     "mobCount": 1,
+     "mpCon": 12,
+     "prop": 25,
+     "time": 60,
+     "x": 7
+    },
+    "15": {
+     "attackCount": 1,
+     "damage": 302,
+     "h": "25% trigger?rate;?MP -12;?Final Attack with damage 302%, absorb 7% of damage as HP",
+     "mobCount": 1,
+     "mpCon": 12,
+     "prop": 25,
+     "time": 60,
+     "x": 7
+    },
+    "16": {
+     "attackCount": 1,
+     "damage": 305,
+     "h": "25% trigger?rate;?MP -12;?Final Attack with damage 305%, absorb 7% of damage as HP",
+     "mobCount": 1,
+     "mpCon": 12,
+     "prop": 25,
+     "time": 60,
+     "x": 7
+    },
+    "17": {
+     "attackCount": 1,
+     "damage": 308,
+     "h": "25% trigger?rate;?MP -12;?Final Attack with damage 308%, absorb 7% of damage as HP",
+     "mobCount": 1,
+     "mpCon": 12,
+     "prop": 25,
+     "time": 60,
+     "x": 7
+    },
+    "18": {
+     "attackCount": 1,
+     "damage": 311,
+     "h": "25% trigger?rate;?MP -13;?Final Attack with damage 311%, absorb 8% of damage as HP",
+     "mobCount": 1,
+     "mpCon": 13,
+     "prop": 25,
+     "time": 60,
+     "x": 8
+    },
+    "19": {
+     "attackCount": 1,
+     "damage": 314,
+     "h": "25% trigger?rate;?MP -13;?Final Attack with damage 314%, absorb 8% of damage as HP",
+     "mobCount": 1,
+     "mpCon": 13,
+     "prop": 25,
+     "time": 60,
+     "x": 8
+    },
+    "2": {
+     "attackCount": 1,
+     "damage": 263,
+     "h": "25% trigger?rate;?MP -9;?Final Attack with damage 263%, absorb 5% of damage as HP",
+     "mobCount": 1,
+     "mpCon": 9,
+     "prop": 25,
+     "time": 60,
+     "x": 5
+    },
+    "20": {
+     "attackCount": 1,
+     "damage": 317,
+     "h": "25% trigger?rate;?MP -13;?Final Attack with damage 317%, absorb 8% of damage as HP",
+     "mobCount": 1,
+     "mpCon": 13,
+     "prop": 25,
+     "time": 60,
+     "x": 8
+    },
+    "21": {
+     "attackCount": 1,
+     "damage": 320,
+     "h": "25% trigger?rate;?MP -13;?Final Attack with damage 320%, absorb 8% of damage as HP",
+     "mobCount": 1,
+     "mpCon": 13,
+     "prop": 25,
+     "time": 60,
+     "x": 8
+    },
+    "22": {
+     "attackCount": 1,
+     "damage": 323,
+     "h": "25% trigger?rate;?MP -14;?Final Attack with damage 323%, absorb 8% of damage as HP",
+     "mobCount": 1,
+     "mpCon": 14,
+     "prop": 25,
+     "time": 60,
+     "x": 8
+    },
+    "23": {
+     "attackCount": 1,
+     "damage": 326,
+     "h": "25% trigger?rate;?MP -14;?Final Attack with damage 326%, absorb 8% of damage as HP",
+     "mobCount": 1,
+     "mpCon": 14,
+     "prop": 25,
+     "time": 60,
+     "x": 8
+    },
+    "24": {
+     "attackCount": 1,
+     "damage": 329,
+     "h": "25% trigger?rate;?MP -14;?Final Attack with damage 329%, absorb 9% of damage as HP",
+     "mobCount": 1,
+     "mpCon": 14,
+     "prop": 25,
+     "time": 60,
+     "x": 9
+    },
+    "25": {
+     "attackCount": 1,
+     "damage": 332,
+     "h": "25% trigger?rate;?MP -14;?Final Attack with damage 332%, absorb 9% of damage as HP",
+     "mobCount": 1,
+     "mpCon": 14,
+     "prop": 25,
+     "time": 60,
+     "x": 9
+    },
+    "26": {
+     "attackCount": 1,
+     "damage": 335,
+     "h": "25% trigger?rate;?MP -15;?Final Attack with damage 335%, absorb 9% of damage as HP",
+     "mobCount": 1,
+     "mpCon": 15,
+     "prop": 25,
+     "time": 60,
+     "x": 9
+    },
+    "27": {
+     "attackCount": 1,
+     "damage": 338,
+     "h": "25% trigger?rate;?MP -15;?Final Attack with damage 338%, absorb 9% of damage as HP",
+     "mobCount": 1,
+     "mpCon": 15,
+     "prop": 25,
+     "time": 60,
+     "x": 9
+    },
+    "28": {
+     "attackCount": 1,
+     "damage": 341,
+     "h": "25% trigger?rate;?MP -15;?Final Attack with damage 341%, absorb 9% of damage as HP",
+     "mobCount": 1,
+     "mpCon": 15,
+     "prop": 25,
+     "time": 60,
+     "x": 9
+    },
+    "29": {
+     "attackCount": 1,
+     "damage": 344,
+     "h": "25% trigger?rate;?MP -15;?Final Attack with damage 344%, absorb 9% of damage as HP",
+     "mobCount": 1,
+     "mpCon": 15,
+     "prop": 25,
+     "time": 60,
+     "x": 9
+    },
+    "3": {
+     "attackCount": 1,
+     "damage": 266,
+     "h": "25% trigger?rate;?MP -9;?Final Attack with damage 266%, absorb 5% of damage as HP",
+     "mobCount": 1,
+     "mpCon": 9,
+     "prop": 25,
+     "time": 60,
+     "x": 5
+    },
+    "30": {
+     "attackCount": 1,
+     "damage": 350,
+     "h": "25% trigger?rate;?MP -16;?Final Attack with damage 350%, absorb 10% of damage as HP",
+     "mobCount": 1,
+     "mpCon": 16,
+     "prop": 25,
+     "time": 60,
+     "x": 10
+    },
+    "4": {
+     "attackCount": 1,
+     "damage": 269,
+     "h": "25% trigger?rate;?MP -9;?Final Attack with damage 269%, absorb 5% of damage as HP",
+     "mobCount": 1,
+     "mpCon": 9,
+     "prop": 25,
+     "time": 60,
+     "x": 5
+    },
+    "5": {
+     "attackCount": 1,
+     "damage": 272,
+     "h": "25% trigger?rate;?MP -9;?Final Attack with damage 272%, absorb 5% of damage as HP",
+     "mobCount": 1,
+     "mpCon": 9,
+     "prop": 25,
+     "time": 60,
+     "x": 5
+    },
+    "6": {
+     "attackCount": 1,
+     "damage": 275,
+     "h": "25% trigger?rate;?MP -10;?Final Attack with damage 275%, absorb 6% of damage as HP",
+     "mobCount": 1,
+     "mpCon": 10,
+     "prop": 25,
+     "time": 60,
+     "x": 6
+    },
+    "7": {
+     "attackCount": 1,
+     "damage": 278,
+     "h": "25% trigger?rate;?MP -10;?Final Attack with damage 278%, absorb 6% of damage as HP",
+     "mobCount": 1,
+     "mpCon": 10,
+     "prop": 25,
+     "time": 60,
+     "x": 6
+    },
+    "8": {
+     "attackCount": 1,
+     "damage": 281,
+     "h": "25% trigger?rate;?MP -10;?Final Attack with damage 281%, absorb 6% of damage as HP",
+     "mobCount": 1,
+     "mpCon": 10,
+     "prop": 25,
+     "time": 60,
+     "x": 6
+    },
+    "9": {
+     "attackCount": 1,
+     "damage": 284,
+     "h": "25% trigger?rate;?MP -10;?Final Attack with damage 284%, absorb 6% of damage as HP",
+     "mobCount": 1,
+     "mpCon": 10,
+     "prop": 25,
+     "time": 60,
+     "x": 6
+    }
+   },
+   "master": 30,
+   "name": "Final Attack: Spear",
+   "passive": false,
+   "req": {
+    "1300000": 3
+   },
+   "type": 53,
+   "weapon": 43
+  },
+  "1301001": {
+   "desc": "[Master Level: 30]\\nUsing attack skills has a chance to enable the Final Attack skill for 60 sec. While enabled, the skill can be used, dealing heavy damage to a single enemy and absorbing some of the damage dealt as HP. The most one can absorb at once is 15% of the character's Max HP, and can't absorb more than the Max HP of the enemy. Only applies when equipped with a polearm.\\nRequired Skill: #cAt least Level 3 Polearm Mastery#",
+   "id": 1301001,
+   "job": 130,
+   "levels": {
+    "1": {
+     "attackCount": 1,
+     "damage": 260,
+     "h": "25% trigger?rate;?MP -8;?Final Attack with damage 260%, absorb 5% of damage as HP",
+     "mobCount": 1,
+     "mpCon": 8,
+     "prop": 25,
+     "time": 60,
+     "x": 5
+    },
+    "10": {
+     "attackCount": 1,
+     "damage": 287,
+     "h": "25% trigger?rate;?MP -11;?Final Attack with damage 287%, absorb 6% of damage as HP",
+     "mobCount": 1,
+     "mpCon": 11,
+     "prop": 25,
+     "time": 60,
+     "x": 6
+    },
+    "11": {
+     "attackCount": 1,
+     "damage": 290,
+     "h": "25% trigger?rate;?MP -11;?Final Attack with damage 290%, absorb 6% of damage as HP",
+     "mobCount": 1,
+     "mpCon": 11,
+     "prop": 25,
+     "time": 60,
+     "x": 6
+    },
+    "12": {
+     "attackCount": 1,
+     "damage": 293,
+     "h": "25% trigger?rate;?MP -11;?Final Attack with damage 293%, absorb 7% of damage as HP",
+     "mobCount": 1,
+     "mpCon": 11,
+     "prop": 25,
+     "time": 60,
+     "x": 7
+    },
+    "13": {
+     "attackCount": 1,
+     "damage": 296,
+     "h": "25% trigger?rate;?MP -11;?Final Attack with damage 296%, absorb 7% of damage as HP",
+     "mobCount": 1,
+     "mpCon": 11,
+     "prop": 25,
+     "time": 60,
+     "x": 7
+    },
+    "14": {
+     "attackCount": 1,
+     "damage": 299,
+     "h": "25% trigger?rate;?MP -12;?Final Attack with damage 299%, absorb 7% of damage as HP",
+     "mobCount": 1,
+     "mpCon": 12,
+     "prop": 25,
+     "time": 60,
+     "x": 7
+    },
+    "15": {
+     "attackCount": 1,
+     "damage": 302,
+     "h": "25% trigger?rate;?MP -12;?Final Attack with damage 302%, absorb 7% of damage as HP",
+     "mobCount": 1,
+     "mpCon": 12,
+     "prop": 25,
+     "time": 60,
+     "x": 7
+    },
+    "16": {
+     "attackCount": 1,
+     "damage": 305,
+     "h": "25% trigger?rate;?MP -12;?Final Attack with damage 305%, absorb 7% of damage as HP",
+     "mobCount": 1,
+     "mpCon": 12,
+     "prop": 25,
+     "time": 60,
+     "x": 7
+    },
+    "17": {
+     "attackCount": 1,
+     "damage": 308,
+     "h": "25% trigger?rate;?MP -12;?Final Attack with damage 308%, absorb 7% of damage as HP",
+     "mobCount": 1,
+     "mpCon": 12,
+     "prop": 25,
+     "time": 60,
+     "x": 7
+    },
+    "18": {
+     "attackCount": 1,
+     "damage": 311,
+     "h": "25% trigger?rate;?MP -13;?Final Attack with damage 311%, absorb 8% of damage as HP",
+     "mobCount": 1,
+     "mpCon": 13,
+     "prop": 25,
+     "time": 60,
+     "x": 8
+    },
+    "19": {
+     "attackCount": 1,
+     "damage": 314,
+     "h": "25% trigger?rate;?MP -13;?Final Attack with damage 314%, absorb 8% of damage as HP",
+     "mobCount": 1,
+     "mpCon": 13,
+     "prop": 25,
+     "time": 60,
+     "x": 8
+    },
+    "2": {
+     "attackCount": 1,
+     "damage": 263,
+     "h": "25% trigger?rate;?MP -9;?Final Attack with damage 263%, absorb 5% of damage as HP",
+     "mobCount": 1,
+     "mpCon": 9,
+     "prop": 25,
+     "time": 60,
+     "x": 5
+    },
+    "20": {
+     "attackCount": 1,
+     "damage": 317,
+     "h": "25% trigger?rate;?MP -13;?Final Attack with damage 317%, absorb 8% of damage as HP",
+     "mobCount": 1,
+     "mpCon": 13,
+     "prop": 25,
+     "time": 60,
+     "x": 8
+    },
+    "21": {
+     "attackCount": 1,
+     "damage": 320,
+     "h": "25% trigger?rate;?MP -13;?Final Attack with damage 320%, absorb 8% of damage as HP",
+     "mobCount": 1,
+     "mpCon": 13,
+     "prop": 25,
+     "time": 60,
+     "x": 8
+    },
+    "22": {
+     "attackCount": 1,
+     "damage": 323,
+     "h": "25% trigger?rate;?MP -14;?Final Attack with damage 323%, absorb 8% of damage as HP",
+     "mobCount": 1,
+     "mpCon": 14,
+     "prop": 25,
+     "time": 60,
+     "x": 8
+    },
+    "23": {
+     "attackCount": 1,
+     "damage": 326,
+     "h": "25% trigger?rate;?MP -14;?Final Attack with damage 326%, absorb 8% of damage as HP",
+     "mobCount": 1,
+     "mpCon": 14,
+     "prop": 25,
+     "time": 60,
+     "x": 8
+    },
+    "24": {
+     "attackCount": 1,
+     "damage": 329,
+     "h": "25% trigger?rate;?MP -14;?Final Attack with damage 329%, absorb 9% of damage as HP",
+     "mobCount": 1,
+     "mpCon": 14,
+     "prop": 25,
+     "time": 60,
+     "x": 9
+    },
+    "25": {
+     "attackCount": 1,
+     "damage": 332,
+     "h": "25% trigger?rate;?MP -14;?Final Attack with damage 332%, absorb 9% of damage as HP",
+     "mobCount": 1,
+     "mpCon": 14,
+     "prop": 25,
+     "time": 60,
+     "x": 9
+    },
+    "26": {
+     "attackCount": 1,
+     "damage": 335,
+     "h": "25% trigger?rate;?MP -15;?Final Attack with damage 335%, absorb 9% of damage as HP",
+     "mobCount": 1,
+     "mpCon": 15,
+     "prop": 25,
+     "time": 60,
+     "x": 9
+    },
+    "27": {
+     "attackCount": 1,
+     "damage": 338,
+     "h": "25% trigger?rate;?MP -15;?Final Attack with damage 338%, absorb 9% of damage as HP",
+     "mobCount": 1,
+     "mpCon": 15,
+     "prop": 25,
+     "time": 60,
+     "x": 9
+    },
+    "28": {
+     "attackCount": 1,
+     "damage": 341,
+     "h": "25% trigger?rate;?MP -15;?Final Attack with damage 341%, absorb 9% of damage as HP",
+     "mobCount": 1,
+     "mpCon": 15,
+     "prop": 25,
+     "time": 60,
+     "x": 9
+    },
+    "29": {
+     "attackCount": 1,
+     "damage": 344,
+     "h": "25% trigger?rate;?MP -15;?Final Attack with damage 344%, absorb 9% of damage as HP",
+     "mobCount": 1,
+     "mpCon": 15,
+     "prop": 25,
+     "time": 60,
+     "x": 9
+    },
+    "3": {
+     "attackCount": 1,
+     "damage": 266,
+     "h": "25% trigger?rate;?MP -9;?Final Attack with damage 266%, absorb 5% of damage as HP",
+     "mobCount": 1,
+     "mpCon": 9,
+     "prop": 25,
+     "time": 60,
+     "x": 5
+    },
+    "30": {
+     "attackCount": 1,
+     "damage": 350,
+     "h": "25% trigger?rate;?MP -16;?Final Attack with damage 350%, absorb 10% of damage as HP",
+     "mobCount": 1,
+     "mpCon": 16,
+     "prop": 25,
+     "time": 60,
+     "x": 10
+    },
+    "4": {
+     "attackCount": 1,
+     "damage": 269,
+     "h": "25% trigger?rate;?MP -9;?Final Attack with damage 269%, absorb 5% of damage as HP",
+     "mobCount": 1,
+     "mpCon": 9,
+     "prop": 25,
+     "time": 60,
+     "x": 5
+    },
+    "5": {
+     "attackCount": 1,
+     "damage": 272,
+     "h": "25% trigger?rate;?MP -9;?Final Attack with damage 272%, absorb 5% of damage as HP",
+     "mobCount": 1,
+     "mpCon": 9,
+     "prop": 25,
+     "time": 60,
+     "x": 5
+    },
+    "6": {
+     "attackCount": 1,
+     "damage": 275,
+     "h": "25% trigger?rate;?MP -10;?Final Attack with damage 275%, absorb 6% of damage as HP",
+     "mobCount": 1,
+     "mpCon": 10,
+     "prop": 25,
+     "time": 60,
+     "x": 6
+    },
+    "7": {
+     "attackCount": 1,
+     "damage": 278,
+     "h": "25% trigger?rate;?MP -10;?Final Attack with damage 278%, absorb 6% of damage as HP",
+     "mobCount": 1,
+     "mpCon": 10,
+     "prop": 25,
+     "time": 60,
+     "x": 6
+    },
+    "8": {
+     "attackCount": 1,
+     "damage": 281,
+     "h": "25% trigger?rate;?MP -10;?Final Attack with damage 281%, absorb 6% of damage as HP",
+     "mobCount": 1,
+     "mpCon": 10,
+     "prop": 25,
+     "time": 60,
+     "x": 6
+    },
+    "9": {
+     "attackCount": 1,
+     "damage": 284,
+     "h": "25% trigger?rate;?MP -10;?Final Attack with damage 284%, absorb 6% of damage as HP",
+     "mobCount": 1,
+     "mpCon": 10,
+     "prop": 25,
+     "time": 60,
+     "x": 6
+    }
+   },
+   "master": 30,
+   "name": "Final Attack: Polearm",
+   "passive": false,
+   "req": {
+    "1300001": 3
+   },
+   "type": null,
+   "weapon": 44
+  },
+  "1301002": {
+   "action": [
+    "alert2"
+   ],
+   "desc": "[Master Level: 20]\\nConsumes HP and MP to temporarily increase the Attack Speed of the equipped spear. Only applies when equipped with a spear.\\nRequired Skill: #cAt least Level 5 Spear Mastery#",
+   "id": 1301002,
+   "job": 130,
+   "levels": {
+    "1": {
+     "h": "HP -30, MP -30; Increases Spear Attack Speed by 2 stages for 100 sec",
+     "hpCon": 30,
+     "mpCon": 30,
+     "time": 100,
+     "x": -2
+    },
+    "10": {
+     "h": "HP -21, MP -21; Increases Spear Attack Speed by 2 stages for 190 sec",
+     "hpCon": 21,
+     "mpCon": 21,
+     "time": 190,
+     "x": -2
+    },
+    "11": {
+     "h": "HP -20, MP -20; Increases Spear Attack Speed by 2 stages for 200 sec",
+     "hpCon": 20,
+     "mpCon": 20,
+     "time": 200,
+     "x": -2
+    },
+    "12": {
+     "h": "HP -19, MP -19; Increases Spear Attack Speed by 2 stages for 210 sec",
+     "hpCon": 19,
+     "mpCon": 19,
+     "time": 210,
+     "x": -2
+    },
+    "13": {
+     "h": "HP -18, MP -18; Increases Spear Attack Speed by 2 stages for 220 sec",
+     "hpCon": 18,
+     "mpCon": 18,
+     "time": 220,
+     "x": -2
+    },
+    "14": {
+     "h": "HP -17, MP -17; Increases Spear Attack Speed by 2 stages for 230 sec",
+     "hpCon": 17,
+     "mpCon": 17,
+     "time": 230,
+     "x": -2
+    },
+    "15": {
+     "h": "HP -16, MP -16; Increases Spear Attack Speed by 2 stages for 240 sec",
+     "hpCon": 16,
+     "mpCon": 16,
+     "time": 240,
+     "x": -2
+    },
+    "16": {
+     "h": "HP -15, MP -15; Increases Spear Attack Speed by 2 stages for 250 sec",
+     "hpCon": 15,
+     "mpCon": 15,
+     "time": 250,
+     "x": -2
+    },
+    "17": {
+     "h": "HP -14, MP -14; Increases Spear Attack Speed by 2 stages for 260 sec",
+     "hpCon": 14,
+     "mpCon": 14,
+     "time": 260,
+     "x": -2
+    },
+    "18": {
+     "h": "HP -13, MP -13; Increases Spear Attack Speed by 2 stages for 270 sec",
+     "hpCon": 13,
+     "mpCon": 13,
+     "time": 270,
+     "x": -2
+    },
+    "19": {
+     "h": "HP -12, MP -12; Increases Spear Attack Speed by 2 stages for 280 sec",
+     "hpCon": 12,
+     "mpCon": 12,
+     "time": 280,
+     "x": -2
+    },
+    "2": {
+     "h": "HP -29, MP -29; Increases Spear Attack Speed by 2 stages for 110 sec",
+     "hpCon": 29,
+     "mpCon": 29,
+     "time": 110,
+     "x": -2
+    },
+    "20": {
+     "h": "HP -10, MP -10; Increases Spear Attack Speed by 2 stages for 300 sec",
+     "hpCon": 10,
+     "mpCon": 10,
+     "time": 300,
+     "x": -2
+    },
+    "3": {
+     "h": "HP -28, MP -28; Increases Spear Attack Speed by 2 stages for 120 sec",
+     "hpCon": 28,
+     "mpCon": 28,
+     "time": 120,
+     "x": -2
+    },
+    "4": {
+     "h": "HP -27, MP -27; Increases Spear Attack Speed by 2 stages for 130 sec",
+     "hpCon": 27,
+     "mpCon": 27,
+     "time": 130,
+     "x": -2
+    },
+    "5": {
+     "h": "HP -26, MP -26; Increases Spear Attack Speed by 2 stages for 140 sec",
+     "hpCon": 26,
+     "mpCon": 26,
+     "time": 140,
+     "x": -2
+    },
+    "6": {
+     "h": "HP -25, MP -25; Increases Spear Attack Speed by 2 stages for 150 sec",
+     "hpCon": 25,
+     "mpCon": 25,
+     "time": 150,
+     "x": -2
+    },
+    "7": {
+     "h": "HP -24, MP -24; Increases Spear Attack Speed by 2 stages for 160 sec",
+     "hpCon": 24,
+     "mpCon": 24,
+     "time": 160,
+     "x": -2
+    },
+    "8": {
+     "h": "HP -23, MP -23; Increases Spear Attack Speed by 2 stages for 170 sec",
+     "hpCon": 23,
+     "mpCon": 23,
+     "time": 170,
+     "x": -2
+    },
+    "9": {
+     "h": "HP -22, MP -22; Increases Spear Attack Speed by 2 stages for 180 sec",
+     "hpCon": 22,
+     "mpCon": 22,
+     "time": 180,
+     "x": -2
+    }
+   },
+   "master": 20,
+   "name": "Spear Booster",
+   "passive": false,
+   "req": {
+    "1300000": 5
+   },
+   "type": 10,
+   "weapon": 43
+  },
+  "1301003": {
+   "action": [
+    "alert2"
+   ],
+   "desc": "[Master Level: 20]\\nConsumes HP and MP to temporarily increase the Attack Speed of the equipped polearm. Only applies when equipped with a polearm.\\nRequired Skill: #cAt least Level 5 Polearm Mastery#",
+   "id": 1301003,
+   "job": 130,
+   "levels": {
+    "1": {
+     "h": "HP -30, MP -30; Increases Polearm Attack Speed by 2 stages for 100 sec",
+     "hpCon": 30,
+     "mpCon": 30,
+     "time": 100,
+     "x": -2
+    },
+    "10": {
+     "h": "HP -21, MP -21; Increases Polearm Attack Speed by 2 stages for 190 sec",
+     "hpCon": 21,
+     "mpCon": 21,
+     "time": 190,
+     "x": -2
+    },
+    "11": {
+     "h": "HP -20, MP -20; Increases Polearm Attack Speed by 2 stages for 200 sec",
+     "hpCon": 20,
+     "mpCon": 20,
+     "time": 200,
+     "x": -2
+    },
+    "12": {
+     "h": "HP -19, MP -19; Increases Polearm Attack Speed by 2 stages for 210 sec",
+     "hpCon": 19,
+     "mpCon": 19,
+     "time": 210,
+     "x": -2
+    },
+    "13": {
+     "h": "HP -18, MP -18; Increases Polearm Attack Speed by 2 stages for 220 sec",
+     "hpCon": 18,
+     "mpCon": 18,
+     "time": 220,
+     "x": -2
+    },
+    "14": {
+     "h": "HP -17, MP -17; Increases Polearm Attack Speed by 2 stages for 230 sec",
+     "hpCon": 17,
+     "mpCon": 17,
+     "time": 230,
+     "x": -2
+    },
+    "15": {
+     "h": "HP -16, MP -16; Increases Polearm Attack Speed by 2 stages for 240 sec",
+     "hpCon": 16,
+     "mpCon": 16,
+     "time": 240,
+     "x": -2
+    },
+    "16": {
+     "h": "HP -15, MP -15; Increases Polearm Attack Speed by 2 stages for 250 sec",
+     "hpCon": 15,
+     "mpCon": 15,
+     "time": 250,
+     "x": -2
+    },
+    "17": {
+     "h": "HP -14, MP -14; Increases Polearm Attack Speed by 2 stages for 260 sec",
+     "hpCon": 14,
+     "mpCon": 14,
+     "time": 260,
+     "x": -2
+    },
+    "18": {
+     "h": "HP -13, MP -13; Increases Polearm Attack Speed by 2 stages for 270 sec",
+     "hpCon": 13,
+     "mpCon": 13,
+     "time": 270,
+     "x": -2
+    },
+    "19": {
+     "h": "HP -12, MP -12; Increases Polearm Attack Speed by 2 stages for 280 sec",
+     "hpCon": 12,
+     "mpCon": 12,
+     "time": 280,
+     "x": -2
+    },
+    "2": {
+     "h": "HP -29, MP -29; Increases Polearm Attack Speed by 2 stages for 110 sec",
+     "hpCon": 29,
+     "mpCon": 29,
+     "time": 110,
+     "x": -2
+    },
+    "20": {
+     "h": "HP -10, MP -10; Increases Polearm Attack Speed by 2 stages for 300 sec",
+     "hpCon": 10,
+     "mpCon": 10,
+     "time": 300,
+     "x": -2
+    },
+    "3": {
+     "h": "HP -28, MP -28; Increases Polearm Attack Speed by 2 stages for 120 sec",
+     "hpCon": 28,
+     "mpCon": 28,
+     "time": 120,
+     "x": -2
+    },
+    "4": {
+     "h": "HP -27, MP -27; Increases Polearm Attack Speed by 2 stages for 130 sec",
+     "hpCon": 27,
+     "mpCon": 27,
+     "time": 130,
+     "x": -2
+    },
+    "5": {
+     "h": "HP -26, MP -26; Increases Polearm Attack Speed by 2 stages for 140 sec",
+     "hpCon": 26,
+     "mpCon": 26,
+     "time": 140,
+     "x": -2
+    },
+    "6": {
+     "h": "HP -25, MP -25; Increases Polearm Attack Speed by 2 stages for 150 sec",
+     "hpCon": 25,
+     "mpCon": 25,
+     "time": 150,
+     "x": -2
+    },
+    "7": {
+     "h": "HP -24, MP -24; Increases Polearm Attack Speed by 2 stages for 160 sec",
+     "hpCon": 24,
+     "mpCon": 24,
+     "time": 160,
+     "x": -2
+    },
+    "8": {
+     "h": "HP -23, MP -23; Increases Polearm Attack Speed by 2 stages for 170 sec",
+     "hpCon": 23,
+     "mpCon": 23,
+     "time": 170,
+     "x": -2
+    },
+    "9": {
+     "h": "HP -22, MP -22; Increases Polearm Attack Speed by 2 stages for 180 sec",
+     "hpCon": 22,
+     "mpCon": 22,
+     "time": 180,
+     "x": -2
+    }
+   },
+   "master": 20,
+   "name": "Polearm Booster",
+   "passive": false,
+   "req": {
+    "1300001": 5
+   },
+   "type": 10,
+   "weapon": 44
+  },
+  "1301004": {
+   "action": [
+    "alert2"
+   ],
+   "desc": "[Master Level: 30]\\nTemporarily increases the user's Weapon Defense and grants a chance to ignore knockback effects.",
+   "id": 1301004,
+   "job": 130,
+   "levels": {
+    "1": {
+     "h": "MP -10; Weapon Def. +20, 5% chance to ignore knockbacks for 150 sec",
+     "indiePdd": 20,
+     "mpCon": 10,
+     "prop": 5,
+     "time": 150
+    },
+    "10": {
+     "h": "MP -14; Weapon Def. +29, 14% chance to ignore knockbacks for 195 sec",
+     "indiePdd": 29,
+     "mpCon": 14,
+     "prop": 14,
+     "time": 195
+    },
+    "11": {
+     "h": "MP -14; Weapon Def. +30, 15% chance to ignore knockbacks for 200 sec",
+     "indiePdd": 30,
+     "mpCon": 14,
+     "prop": 15,
+     "time": 200
+    },
+    "12": {
+     "h": "MP -15; Weapon Def. +31, 16% chance to ignore knockbacks for 205 sec",
+     "indiePdd": 31,
+     "mpCon": 15,
+     "prop": 16,
+     "time": 205
+    },
+    "13": {
+     "h": "MP -15; Weapon Def. +32, 17% chance to ignore knockbacks for 210 sec",
+     "indiePdd": 32,
+     "mpCon": 15,
+     "prop": 17,
+     "time": 210
+    },
+    "14": {
+     "h": "MP -16; Weapon Def. +33, 18% chance to ignore knockbacks for 215 sec",
+     "indiePdd": 33,
+     "mpCon": 16,
+     "prop": 18,
+     "time": 215
+    },
+    "15": {
+     "h": "MP -16; Weapon Def. +34, 19% chance to ignore knockbacks for 220 sec",
+     "indiePdd": 34,
+     "mpCon": 16,
+     "prop": 19,
+     "time": 220
+    },
+    "16": {
+     "h": "MP -17; Weapon Def. +35, 20% chance to ignore knockbacks for 225 sec",
+     "indiePdd": 35,
+     "mpCon": 17,
+     "prop": 20,
+     "time": 225
+    },
+    "17": {
+     "h": "MP -17; Weapon Def. +36, 21% chance to ignore knockbacks for 230 sec",
+     "indiePdd": 36,
+     "mpCon": 17,
+     "prop": 21,
+     "time": 230
+    },
+    "18": {
+     "h": "MP -18; Weapon Def. +37, 22% chance to ignore knockbacks for 235 sec",
+     "indiePdd": 37,
+     "mpCon": 18,
+     "prop": 22,
+     "time": 235
+    },
+    "19": {
+     "h": "MP -18; Weapon Def. +38, 23% chance to ignore knockbacks for 240 sec",
+     "indiePdd": 38,
+     "mpCon": 18,
+     "prop": 23,
+     "time": 240
+    },
+    "2": {
+     "h": "MP -10; Weapon Def. +21, 6% chance to ignore knockbacks for 155 sec",
+     "indiePdd": 21,
+     "mpCon": 10,
+     "prop": 6,
+     "time": 155
+    },
+    "20": {
+     "h": "MP -19; Weapon Def. +39, 24% chance to ignore knockbacks for 245 sec",
+     "indiePdd": 39,
+     "mpCon": 19,
+     "prop": 24,
+     "time": 245
+    },
+    "21": {
+     "h": "MP -19; Weapon Def. +40, 25% chance to ignore knockbacks for 250 sec",
+     "indiePdd": 40,
+     "mpCon": 19,
+     "prop": 25,
+     "time": 250
+    },
+    "22": {
+     "h": "MP -20; Weapon Def. +41, 26% chance to ignore knockbacks for 255 sec",
+     "indiePdd": 41,
+     "mpCon": 20,
+     "prop": 26,
+     "time": 255
+    },
+    "23": {
+     "h": "MP -20; Weapon Def. +42, 27% chance to ignore knockbacks for 260 sec",
+     "indiePdd": 42,
+     "mpCon": 20,
+     "prop": 27,
+     "time": 260
+    },
+    "24": {
+     "h": "MP -21; Weapon Def. +43, 28% chance to ignore knockbacks for 265 sec",
+     "indiePdd": 43,
+     "mpCon": 21,
+     "prop": 28,
+     "time": 265
+    },
+    "25": {
+     "h": "MP -21; Weapon Def. +44, 29% chance to ignore knockbacks for 270 sec",
+     "indiePdd": 44,
+     "mpCon": 21,
+     "prop": 29,
+     "time": 270
+    },
+    "26": {
+     "h": "MP -22; Weapon Def. +45, 30% chance to ignore knockbacks for 275 sec",
+     "indiePdd": 45,
+     "mpCon": 22,
+     "prop": 30,
+     "time": 275
+    },
+    "27": {
+     "h": "MP -22; Weapon Def. +46, 31% chance to ignore knockbacks for 280 sec",
+     "indiePdd": 46,
+     "mpCon": 22,
+     "prop": 31,
+     "time": 280
+    },
+    "28": {
+     "h": "MP -23; Weapon Def. +47, 32% chance to ignore knockbacks for 285 sec",
+     "indiePdd": 47,
+     "mpCon": 23,
+     "prop": 32,
+     "time": 285
+    },
+    "29": {
+     "h": "MP -23; Weapon Def. +48, 33% chance to ignore knockbacks for 290 sec",
+     "indiePdd": 48,
+     "mpCon": 23,
+     "prop": 33,
+     "time": 290
+    },
+    "3": {
+     "h": "MP -10; Weapon Def. +22, 7% chance to ignore knockbacks for 160 sec",
+     "indiePdd": 22,
+     "mpCon": 10,
+     "prop": 7,
+     "time": 160
+    },
+    "30": {
+     "h": "MP -25; Weapon Def. +50, 35% chance to ignore knockbacks for 300 sec",
+     "indiePdd": 50,
+     "mpCon": 25,
+     "prop": 35,
+     "time": 300
+    },
+    "4": {
+     "h": "MP -11; Weapon Def. +23, 8% chance to ignore knockbacks for 165 sec",
+     "indiePdd": 23,
+     "mpCon": 11,
+     "prop": 8,
+     "time": 165
+    },
+    "5": {
+     "h": "MP -11; Weapon Def. +24, 9% chance to ignore knockbacks for 170 sec",
+     "indiePdd": 24,
+     "mpCon": 11,
+     "prop": 9,
+     "time": 170
+    },
+    "6": {
+     "h": "MP -12; Weapon Def. +25, 10% chance to ignore knockbacks for 175 sec",
+     "indiePdd": 25,
+     "mpCon": 12,
+     "prop": 10,
+     "time": 175
+    },
+    "7": {
+     "h": "MP -12; Weapon Def. +26, 11% chance to ignore knockbacks for 180 sec",
+     "indiePdd": 26,
+     "mpCon": 12,
+     "prop": 11,
+     "time": 180
+    },
+    "8": {
+     "h": "MP -13; Weapon Def. +27, 12% chance to ignore knockbacks for 185 sec",
+     "indiePdd": 27,
+     "mpCon": 13,
+     "prop": 12,
+     "time": 185
+    },
+    "9": {
+     "h": "MP -13; Weapon Def. +28, 13% chance to ignore knockbacks for 190 sec",
+     "indiePdd": 28,
+     "mpCon": 13,
+     "prop": 13,
+     "time": 190
+    }
+   },
+   "master": 30,
+   "name": "Iron Will",
+   "passive": false,
+   "type": 10
+  },
+  "1301005": {
+   "action": [
+    "rushT",
+    "rushO"
+   ],
+   "desc": "[Master Level: 20]\\nRushes forward a certain distance in the direction you are facing. If there are monsters within the rush range, you can deal damage to up to 6 of them and knock them back a certain distance. While rushing, you will not be knocked back even if attacked by monsters.\\n#cCooldown: 2 sec#",
+   "id": 1301005,
+   "job": 130,
+   "levels": {
+    "1": {
+     "cooltime": 2,
+     "damage": 60,
+     "h": "MP -35; Rush, with 130 in distance; Damage 60%",
+     "lt": [
+      -200,
+      -50
+     ],
+     "mobCount": 6,
+     "mpCon": 35,
+     "range": 130,
+     "rb": [
+      0,
+      0
+     ]
+    },
+    "10": {
+     "cooltime": 2,
+     "damage": 69,
+     "h": "MP -26; Rush, with 150 in distance; Damage 69%",
+     "lt": [
+      -200,
+      -50
+     ],
+     "mobCount": 6,
+     "mpCon": 26,
+     "range": 150,
+     "rb": [
+      0,
+      0
+     ]
+    },
+    "11": {
+     "cooltime": 2,
+     "damage": 69,
+     "h": "MP -25; Rush, with 150 in distance; Damage 70%",
+     "lt": [
+      -220,
+      -50
+     ],
+     "mobCount": 6,
+     "mpCon": 25,
+     "range": 150,
+     "rb": [
+      0,
+      0
+     ]
+    },
+    "12": {
+     "cooltime": 2,
+     "damage": 71,
+     "h": "MP -24; Rush, with 150 in distance; Damage 71%",
+     "lt": [
+      -220,
+      -50
+     ],
+     "mobCount": 6,
+     "mpCon": 24,
+     "range": 150,
+     "rb": [
+      0,
+      0
+     ]
+    },
+    "13": {
+     "cooltime": 2,
+     "damage": 72,
+     "h": "MP -23; Rush, with 150 in distance; Damage 72%",
+     "lt": [
+      -220,
+      -50
+     ],
+     "mobCount": 6,
+     "mpCon": 23,
+     "range": 150,
+     "rb": [
+      0,
+      0
+     ]
+    },
+    "14": {
+     "cooltime": 2,
+     "damage": 74,
+     "h": "MP -22; Rush, with 150 in distance; Damage 73%",
+     "lt": [
+      -220,
+      -50
+     ],
+     "mobCount": 6,
+     "mpCon": 22,
+     "range": 150,
+     "rb": [
+      0,
+      0
+     ]
+    },
+    "15": {
+     "cooltime": 2,
+     "damage": 74,
+     "h": "MP -21; Rush, with 150 in distance; Damage 74%",
+     "lt": [
+      -220,
+      -50
+     ],
+     "mobCount": 6,
+     "mpCon": 21,
+     "range": 150,
+     "rb": [
+      0,
+      0
+     ]
+    },
+    "16": {
+     "cooltime": 2,
+     "damage": 75,
+     "h": "MP -20; Rush, with 150 in distance; Damage 75%",
+     "lt": [
+      -220,
+      -50
+     ],
+     "mobCount": 6,
+     "mpCon": 20,
+     "range": 150,
+     "rb": [
+      0,
+      0
+     ]
+    },
+    "17": {
+     "cooltime": 2,
+     "damage": 76,
+     "h": "MP -19; Rush, with 150 in distance; Damage 76%",
+     "lt": [
+      -220,
+      -50
+     ],
+     "mobCount": 6,
+     "mpCon": 19,
+     "range": 150,
+     "rb": [
+      0,
+      0
+     ]
+    },
+    "18": {
+     "cooltime": 2,
+     "damage": 77,
+     "h": "MP -18; Rush, with 150 in distance; Damage 77%",
+     "lt": [
+      -220,
+      -50
+     ],
+     "mobCount": 6,
+     "mpCon": 18,
+     "range": 150,
+     "rb": [
+      0,
+      0
+     ]
+    },
+    "19": {
+     "cooltime": 2,
+     "damage": 78,
+     "h": "MP -17; Rush, with 150 in distance; Damage 78%",
+     "lt": [
+      -220,
+      -50
+     ],
+     "mobCount": 6,
+     "mpCon": 17,
+     "range": 150,
+     "rb": [
+      0,
+      0
+     ]
+    },
+    "2": {
+     "cooltime": 2,
+     "damage": 61,
+     "h": "MP -34; Rush, with 130 in distance; Damage 61%",
+     "lt": [
+      -200,
+      -50
+     ],
+     "mobCount": 6,
+     "mpCon": 34,
+     "range": 130,
+     "rb": [
+      0,
+      0
+     ]
+    },
+    "20": {
+     "cooltime": 2,
+     "damage": 80,
+     "h": "MP -15; Rush, with 150 in distance; Damage 80%",
+     "lt": [
+      -220,
+      -50
+     ],
+     "mobCount": 6,
+     "mpCon": 15,
+     "range": 150,
+     "rb": [
+      0,
+      0
+     ]
+    },
+    "3": {
+     "cooltime": 2,
+     "damage": 62,
+     "h": "MP -33; Rush, with 130 in distance; Damage 62%",
+     "lt": [
+      -200,
+      -50
+     ],
+     "mobCount": 6,
+     "mpCon": 33,
+     "range": 130,
+     "rb": [
+      0,
+      0
+     ]
+    },
+    "4": {
+     "cooltime": 2,
+     "damage": 63,
+     "h": "MP -32; Rush, with 130 in distance; Damage 63%",
+     "lt": [
+      -200,
+      -50
+     ],
+     "mobCount": 6,
+     "mpCon": 32,
+     "range": 130,
+     "rb": [
+      0,
+      0
+     ]
+    },
+    "5": {
+     "cooltime": 2,
+     "damage": 64,
+     "h": "MP -31; Rush, with 130 in distance; Damage 64%",
+     "lt": [
+      -200,
+      -50
+     ],
+     "mobCount": 6,
+     "mpCon": 31,
+     "range": 130,
+     "rb": [
+      0,
+      0
+     ]
+    },
+    "6": {
+     "cooltime": 2,
+     "damage": 65,
+     "h": "MP -30; Rush, with 130 in distance; Damage 65%",
+     "lt": [
+      -200,
+      -50
+     ],
+     "mobCount": 6,
+     "mpCon": 30,
+     "range": 130,
+     "rb": [
+      0,
+      0
+     ]
+    },
+    "7": {
+     "cooltime": 2,
+     "damage": 66,
+     "h": "MP -29; Rush, with 130 in distance; Damage 66%",
+     "lt": [
+      -200,
+      -50
+     ],
+     "mobCount": 6,
+     "mpCon": 29,
+     "range": 130,
+     "rb": [
+      0,
+      0
+     ]
+    },
+    "8": {
+     "cooltime": 2,
+     "damage": 67,
+     "h": "MP -28; Rush, with 130 in distance; Damage 67%",
+     "lt": [
+      -200,
+      -50
+     ],
+     "mobCount": 6,
+     "mpCon": 28,
+     "range": 130,
+     "rb": [
+      0,
+      0
+     ]
+    },
+    "9": {
+     "cooltime": 2,
+     "damage": 68,
+     "h": "MP -27; Rush, with 130 in distance; Damage 68%",
+     "lt": [
+      -200,
+      -50
+     ],
+     "mobCount": 6,
+     "mpCon": 27,
+     "range": 130,
+     "rb": [
+      0,
+      0
+     ]
+    }
+   },
+   "master": 20,
+   "name": "Rush",
+   "passive": false,
+   "type": null,
+   "weapon": 43,
+   "weapon2": 44
+  },
+  "3000000": {
+   "desc": "[Master Level: 15]\\nIncreases Critical Rate and Critical Damage.",
+   "id": 3000000,
+   "job": 300,
+   "levels": {
+    "1": {
+     "crdX": 1,
+     "crtX": 5,
+     "h": "Critical Rate +5%, Critical Damage +1%"
+    },
+    "10": {
+     "crdX": 10,
+     "crtX": 14,
+     "h": "Critical Rate +14%, Critical Damage +10%"
+    },
+    "11": {
+     "crdX": 11,
+     "crtX": 15,
+     "h": "Critical Rate +15%, Critical Damage +11%"
+    },
+    "12": {
+     "crdX": 12,
+     "crtX": 16,
+     "h": "Critical Rate +16%, Critical Damage +12%"
+    },
+    "13": {
+     "crdX": 13,
+     "crtX": 17,
+     "h": "Critical Rate +17%, Critical Damage +13%"
+    },
+    "14": {
+     "crdX": 14,
+     "crtX": 18,
+     "h": "Critical Rate +18%, Critical Damage +14%"
+    },
+    "15": {
+     "crdX": 15,
+     "crtX": 20,
+     "h": "Critical Rate +20%, Critical Damage +15%"
+    },
+    "2": {
+     "crdX": 2,
+     "crtX": 6,
+     "h": "Critical Rate +6%, Critical Damage +2%"
+    },
+    "3": {
+     "crdX": 3,
+     "crtX": 7,
+     "h": "Critical Rate +7%, Critical Damage +3%"
+    },
+    "4": {
+     "crdX": 4,
+     "crtX": 8,
+     "h": "Critical Rate +8%, Critical Damage +4%"
+    },
+    "5": {
+     "crdX": 5,
+     "crtX": 9,
+     "h": "Critical Rate +9%, Critical Damage +5%"
+    },
+    "6": {
+     "crdX": 6,
+     "crtX": 10,
+     "h": "Critical Rate +10%, Critical Damage +6%"
+    },
+    "7": {
+     "crdX": 7,
+     "crtX": 11,
+     "h": "Critical Rate +11%, Critical Damage +7%"
+    },
+    "8": {
+     "crdX": 8,
+     "crtX": 12,
+     "h": "Critical Rate +12%, Critical Damage +8%"
+    },
+    "9": {
+     "crdX": 9,
+     "crtX": 13,
+     "h": "Critical Rate +13%, Critical Damage +9%"
+    }
+   },
+   "master": 15,
+   "name": "Critical Shot",
+   "passive": true,
+   "type": 50
+  },
+  "3000001": {
+   "desc": "[Master Level: 15]\\nIncreases attack range for bows and crossbows.",
+   "id": 3000001,
+   "job": 300,
+   "levels": {
+    "1": {
+     "h": "Attack range for bows and crossbows: +50",
+     "range": 50
+    },
+    "10": {
+     "h": "Attack range for bows and crossbows: +95",
+     "range": 95
+    },
+    "11": {
+     "h": "Attack range for bows and crossbows: +100",
+     "range": 100
+    },
+    "12": {
+     "h": "Attack range for bows and crossbows: +105",
+     "range": 105
+    },
+    "13": {
+     "h": "Attack range for bows and crossbows: +110",
+     "range": 110
+    },
+    "14": {
+     "h": "Attack range for bows and crossbows: +115",
+     "range": 115
+    },
+    "15": {
+     "h": "Attack range for bows and crossbows: +120",
+     "range": 120
+    },
+    "2": {
+     "h": "Attack range for bows and crossbows: +55",
+     "range": 55
+    },
+    "3": {
+     "h": "Attack range for bows and crossbows: +60",
+     "range": 60
+    },
+    "4": {
+     "h": "Attack range for bows and crossbows: +65",
+     "range": 65
+    },
+    "5": {
+     "h": "Attack range for bows and crossbows: +70",
+     "range": 70
+    },
+    "6": {
+     "h": "Attack range for bows and crossbows: +75",
+     "range": 75
+    },
+    "7": {
+     "h": "Attack range for bows and crossbows: +80",
+     "range": 80
+    },
+    "8": {
+     "h": "Attack range for bows and crossbows: +85",
+     "range": 85
+    },
+    "9": {
+     "h": "Attack range for bows and crossbows: +90",
+     "range": 90
+    }
+   },
+   "master": 15,
+   "name": "The Eye of Amazon",
+   "passive": true,
+   "type": 50
+  },
+  "3001000": {
+   "action": [
+    "alert2"
+   ],
+   "desc": "[Master Level: 20]\\nFocus to temporarily increase Accuracy and Evasion.\\nRequired Skill: #cAt least Level 3 The Eye of Amazon#",
+   "id": 3001000,
+   "job": 300,
+   "levels": {
+    "1": {
+     "h": "MP -8; Accuracy +5, Evasion +5 for 70 sec",
+     "indieAcc": 5,
+     "indieEva": 5,
+     "mpCon": 8,
+     "time": 70
+    },
+    "10": {
+     "h": "MP -10; Accuracy +14, Evasion +14 for 170 sec",
+     "indieAcc": 14,
+     "indieEva": 14,
+     "mpCon": 10,
+     "time": 170
+    },
+    "11": {
+     "h": "MP -13; Accuracy +15, Evasion +15 for 195 sec",
+     "indieAcc": 15,
+     "indieEva": 15,
+     "mpCon": 13,
+     "time": 195
+    },
+    "12": {
+     "h": "MP -13; Accuracy +16, Evasion +16 for 205 sec",
+     "indieAcc": 16,
+     "indieEva": 16,
+     "mpCon": 13,
+     "time": 205
+    },
+    "13": {
+     "h": "MP -13; Accuracy +17, Evasion +17 for 215 sec",
+     "indieAcc": 17,
+     "indieEva": 17,
+     "mpCon": 13,
+     "time": 215
+    },
+    "14": {
+     "h": "MP -13; Accuracy +18, Evasion +18 for 225 sec",
+     "indieAcc": 18,
+     "indieEva": 18,
+     "mpCon": 13,
+     "time": 225
+    },
+    "15": {
+     "h": "MP -13; Accuracy +19, Evasion +19 for 235 sec",
+     "indieAcc": 19,
+     "indieEva": 19,
+     "mpCon": 13,
+     "time": 235
+    },
+    "16": {
+     "h": "MP -16; Accuracy +20, Evasion +20 for 260 sec",
+     "indieAcc": 20,
+     "indieEva": 20,
+     "mpCon": 16,
+     "time": 260
+    },
+    "17": {
+     "h": "MP -16; Accuracy +21, Evasion +21 for 270 sec",
+     "indieAcc": 21,
+     "indieEva": 21,
+     "mpCon": 16,
+     "time": 270
+    },
+    "18": {
+     "h": "MP -16; Accuracy +22, Evasion +22 for 280 sec",
+     "indieAcc": 22,
+     "indieEva": 22,
+     "mpCon": 16,
+     "time": 280
+    },
+    "19": {
+     "h": "MP -16; Accuracy +23, Evasion +23 for 290 sec",
+     "indieAcc": 23,
+     "indieEva": 23,
+     "mpCon": 16,
+     "time": 290
+    },
+    "2": {
+     "h": "MP -8; Accuracy +6, Evasion +6 for 80 sec",
+     "indieAcc": 6,
+     "indieEva": 6,
+     "mpCon": 8,
+     "time": 80
+    },
+    "20": {
+     "h": "MP -16; Accuracy +25, Evasion +25 for 300 sec",
+     "indieAcc": 25,
+     "indieEva": 25,
+     "mpCon": 16,
+     "time": 300
+    },
+    "3": {
+     "h": "MP -8; Accuracy +7, Evasion +7 for 90 sec",
+     "indieAcc": 7,
+     "indieEva": 7,
+     "mpCon": 8,
+     "time": 90
+    },
+    "4": {
+     "h": "MP -8; Accuracy +8, Evasion +8 for 100 sec",
+     "indieAcc": 8,
+     "indieEva": 8,
+     "mpCon": 8,
+     "time": 100
+    },
+    "5": {
+     "h": "MP -8; Accuracy +9, Evasion +9 for 110 sec",
+     "indieAcc": 9,
+     "indieEva": 9,
+     "mpCon": 8,
+     "time": 110
+    },
+    "6": {
+     "h": "MP -10; Accuracy +10, Evasion +10 for 130 sec",
+     "indieAcc": 10,
+     "indieEva": 10,
+     "mpCon": 10,
+     "time": 130
+    },
+    "7": {
+     "h": "MP -10; Accuracy +11, Evasion +11 for 140 sec",
+     "indieAcc": 11,
+     "indieEva": 11,
+     "mpCon": 10,
+     "time": 140
+    },
+    "8": {
+     "h": "MP -10; Accuracy +12, Evasion +12 for 150 sec",
+     "indieAcc": 12,
+     "indieEva": 12,
+     "mpCon": 10,
+     "time": 150
+    },
+    "9": {
+     "h": "MP -10; Accuracy +13, Evasion +13 for 160 sec",
+     "indieAcc": 13,
+     "indieEva": 13,
+     "mpCon": 10,
+     "time": 160
+    }
+   },
+   "master": 20,
+   "name": "Focus",
+   "passive": false,
+   "req": {
+    "3000001": 3
+   },
+   "type": 10
+  },
+  "3001001": {
+   "desc": "[Master Level: 20]\\nFires an arrow with power at a single enemy within 350 range in front. Deals more damage than usual.",
+   "id": 3001001,
+   "job": 300,
+   "levels": {
+    "1": {
+     "attackCount": 1,
+     "bulletConsume": 1,
+     "bulletCount": 1,
+     "damage": 160,
+     "h": "MP -6; Damage 160%",
+     "mobCount": 1,
+     "mpCon": 6,
+     "range": 350
+    },
+    "10": {
+     "attackCount": 1,
+     "bulletConsume": 1,
+     "bulletCount": 1,
+     "damage": 196,
+     "h": "MP -9; Damage 196%",
+     "mobCount": 1,
+     "mpCon": 9,
+     "range": 350
+    },
+    "11": {
+     "attackCount": 1,
+     "bulletConsume": 1,
+     "bulletCount": 1,
+     "damage": 200,
+     "h": "MP -9; Damage 200%",
+     "mobCount": 1,
+     "mpCon": 9,
+     "range": 350
+    },
+    "12": {
+     "attackCount": 1,
+     "bulletConsume": 1,
+     "bulletCount": 1,
+     "damage": 204,
+     "h": "MP -10; Damage 204%",
+     "mobCount": 1,
+     "mpCon": 10,
+     "range": 350
+    },
+    "13": {
+     "attackCount": 1,
+     "bulletConsume": 1,
+     "bulletCount": 1,
+     "damage": 208,
+     "h": "MP -10; Damage 208%",
+     "mobCount": 1,
+     "mpCon": 10,
+     "range": 350
+    },
+    "14": {
+     "attackCount": 1,
+     "bulletConsume": 1,
+     "bulletCount": 1,
+     "damage": 212,
+     "h": "MP -11; Damage 212%",
+     "mobCount": 1,
+     "mpCon": 11,
+     "range": 350
+    },
+    "15": {
+     "attackCount": 1,
+     "bulletConsume": 1,
+     "bulletCount": 1,
+     "damage": 216,
+     "h": "MP -11; Damage 216%",
+     "mobCount": 1,
+     "mpCon": 11,
+     "range": 350
+    },
+    "16": {
+     "attackCount": 1,
+     "bulletConsume": 1,
+     "bulletCount": 1,
+     "damage": 220,
+     "h": "MP -12; Damage 220%",
+     "mobCount": 1,
+     "mpCon": 12,
+     "range": 350
+    },
+    "17": {
+     "attackCount": 1,
+     "bulletConsume": 1,
+     "bulletCount": 1,
+     "damage": 224,
+     "h": "MP -12; Damage 224%",
+     "mobCount": 1,
+     "mpCon": 12,
+     "range": 350
+    },
+    "18": {
+     "attackCount": 1,
+     "bulletConsume": 1,
+     "bulletCount": 1,
+     "damage": 228,
+     "h": "MP -13; Damage 228%",
+     "mobCount": 1,
+     "mpCon": 13,
+     "range": 350
+    },
+    "19": {
+     "attackCount": 1,
+     "bulletConsume": 1,
+     "bulletCount": 1,
+     "damage": 232,
+     "h": "MP -13; Damage 232%",
+     "mobCount": 1,
+     "mpCon": 13,
+     "range": 350
+    },
+    "2": {
+     "attackCount": 1,
+     "bulletConsume": 1,
+     "bulletCount": 1,
+     "damage": 164,
+     "h": "MP -6; Damage 164%",
+     "mobCount": 1,
+     "mpCon": 6,
+     "range": 350
+    },
+    "20": {
+     "attackCount": 1,
+     "bulletConsume": 1,
+     "bulletCount": 1,
+     "damage": 240,
+     "h": "MP -14; Damage 240%",
+     "mobCount": 1,
+     "mpCon": 14,
+     "range": 350
+    },
+    "3": {
+     "attackCount": 1,
+     "bulletConsume": 1,
+     "bulletCount": 1,
+     "damage": 168,
+     "h": "MP -6; Damage 168%",
+     "mobCount": 1,
+     "mpCon": 6,
+     "range": 350
+    },
+    "4": {
+     "attackCount": 1,
+     "bulletConsume": 1,
+     "bulletCount": 1,
+     "damage": 172,
+     "h": "MP -6; Damage 172%",
+     "mobCount": 1,
+     "mpCon": 6,
+     "range": 350
+    },
+    "5": {
+     "attackCount": 1,
+     "bulletConsume": 1,
+     "bulletCount": 1,
+     "damage": 176,
+     "h": "MP -7; Damage 176%",
+     "mobCount": 1,
+     "mpCon": 7,
+     "range": 350
+    },
+    "6": {
+     "attackCount": 1,
+     "bulletConsume": 1,
+     "bulletCount": 1,
+     "damage": 180,
+     "h": "MP -7; Damage 180%",
+     "mobCount": 1,
+     "mpCon": 7,
+     "range": 350
+    },
+    "7": {
+     "attackCount": 1,
+     "bulletConsume": 1,
+     "bulletCount": 1,
+     "damage": 184,
+     "h": "MP -7; Damage 184%",
+     "mobCount": 1,
+     "mpCon": 7,
+     "range": 350
+    },
+    "8": {
+     "attackCount": 1,
+     "bulletConsume": 1,
+     "bulletCount": 1,
+     "damage": 188,
+     "h": "MP -8; Damage 188%",
+     "mobCount": 1,
+     "mpCon": 8,
+     "range": 350
+    },
+    "9": {
+     "attackCount": 1,
+     "bulletConsume": 1,
+     "bulletCount": 1,
+     "damage": 192,
+     "h": "MP -8; Damage 192%",
+     "mobCount": 1,
+     "mpCon": 8,
+     "range": 350
+    }
+   },
+   "master": 20,
+   "name": "Arrow Blow",
+   "passive": false,
+   "type": 2,
+   "weapon": 45,
+   "weapon2": 46
+  },
+  "3001002": {
+   "common": {
+    "ballDelay": 100
+   },
+   "desc": "[Master Level: 20]\\nConsumes 2 arrows to attack up to 2 enemies within 300 range in front.\\nRequired Skill: #cAt least Level 1 Arrow Blow#",
+   "id": 3001002,
+   "job": 300,
+   "levels": {
+    "1": {
+     "attackCount": 1,
+     "bulletConsume": 2,
+     "bulletCount": 2,
+     "damage": 80,
+     "h": "MP -8; Damage 80%",
+     "mobCount": 2,
+     "mpCon": 8,
+     "x": 40,
+     "y": 5
+    },
+    "10": {
+     "attackCount": 1,
+     "bulletConsume": 2,
+     "bulletCount": 2,
+     "damage": 98,
+     "h": "MP -11; Damage 98%",
+     "mobCount": 2,
+     "mpCon": 11,
+     "x": 40,
+     "y": 5
+    },
+    "11": {
+     "attackCount": 1,
+     "bulletConsume": 2,
+     "bulletCount": 2,
+     "damage": 100,
+     "h": "MP -11; Damage 100%",
+     "mobCount": 2,
+     "mpCon": 11,
+     "x": 40,
+     "y": 5
+    },
+    "12": {
+     "attackCount": 1,
+     "bulletConsume": 2,
+     "bulletCount": 2,
+     "damage": 102,
+     "h": "MP -12; Damage 102%",
+     "mobCount": 2,
+     "mpCon": 12,
+     "x": 40,
+     "y": 5
+    },
+    "13": {
+     "attackCount": 1,
+     "bulletConsume": 2,
+     "bulletCount": 2,
+     "damage": 104,
+     "h": "MP -12; Damage 104%",
+     "mobCount": 2,
+     "mpCon": 12,
+     "x": 40,
+     "y": 5
+    },
+    "14": {
+     "attackCount": 1,
+     "bulletConsume": 2,
+     "bulletCount": 2,
+     "damage": 106,
+     "h": "MP -13; Damage 106%",
+     "mobCount": 2,
+     "mpCon": 13,
+     "x": 40,
+     "y": 5
+    },
+    "15": {
+     "attackCount": 1,
+     "bulletConsume": 2,
+     "bulletCount": 2,
+     "damage": 108,
+     "h": "MP -13; Damage 108%",
+     "mobCount": 2,
+     "mpCon": 13,
+     "x": 40,
+     "y": 5
+    },
+    "16": {
+     "attackCount": 1,
+     "bulletConsume": 2,
+     "bulletCount": 2,
+     "damage": 110,
+     "h": "MP -14; Damage 110%",
+     "mobCount": 2,
+     "mpCon": 14,
+     "x": 40,
+     "y": 5
+    },
+    "17": {
+     "attackCount": 1,
+     "bulletConsume": 2,
+     "bulletCount": 2,
+     "damage": 112,
+     "h": "MP -14; Damage 112%",
+     "mobCount": 2,
+     "mpCon": 14,
+     "x": 40,
+     "y": 5
+    },
+    "18": {
+     "attackCount": 1,
+     "bulletConsume": 2,
+     "bulletCount": 2,
+     "damage": 114,
+     "h": "MP -15; Damage 114%",
+     "mobCount": 2,
+     "mpCon": 15,
+     "x": 40,
+     "y": 5
+    },
+    "19": {
+     "attackCount": 1,
+     "bulletConsume": 2,
+     "bulletCount": 2,
+     "damage": 116,
+     "h": "MP -15; Damage 116%",
+     "mobCount": 2,
+     "mpCon": 15,
+     "x": 40,
+     "y": 5
+    },
+    "2": {
+     "attackCount": 1,
+     "bulletConsume": 2,
+     "bulletCount": 2,
+     "damage": 82,
+     "h": "MP -8; Damage 82%",
+     "mobCount": 2,
+     "mpCon": 8,
+     "x": 40,
+     "y": 5
+    },
+    "20": {
+     "attackCount": 1,
+     "bulletConsume": 2,
+     "bulletCount": 2,
+     "damage": 120,
+     "h": "MP -16; Damage 120%",
+     "mobCount": 2,
+     "mpCon": 16,
+     "x": 40,
+     "y": 5
+    },
+    "3": {
+     "attackCount": 1,
+     "bulletConsume": 2,
+     "bulletCount": 2,
+     "damage": 84,
+     "h": "MP -8; Damage 84%",
+     "mobCount": 2,
+     "mpCon": 8,
+     "x": 40,
+     "y": 5
+    },
+    "4": {
+     "attackCount": 1,
+     "bulletConsume": 2,
+     "bulletCount": 2,
+     "damage": 86,
+     "h": "MP -8; Damage 86%",
+     "mobCount": 2,
+     "mpCon": 8,
+     "x": 40,
+     "y": 5
+    },
+    "5": {
+     "attackCount": 1,
+     "bulletConsume": 2,
+     "bulletCount": 2,
+     "damage": 88,
+     "h": "MP -9; Damage 88%",
+     "mobCount": 2,
+     "mpCon": 9,
+     "x": 40,
+     "y": 5
+    },
+    "6": {
+     "attackCount": 1,
+     "bulletConsume": 2,
+     "bulletCount": 2,
+     "damage": 90,
+     "h": "MP -9; Damage 90%",
+     "mobCount": 2,
+     "mpCon": 9,
+     "x": 40,
+     "y": 5
+    },
+    "7": {
+     "attackCount": 1,
+     "bulletConsume": 2,
+     "bulletCount": 2,
+     "damage": 92,
+     "h": "MP -9; Damage 92%",
+     "mobCount": 2,
+     "mpCon": 9,
+     "x": 40,
+     "y": 5
+    },
+    "8": {
+     "attackCount": 1,
+     "bulletConsume": 2,
+     "bulletCount": 2,
+     "damage": 94,
+     "h": "MP -10; Damage 94%",
+     "mobCount": 2,
+     "mpCon": 10,
+     "x": 40,
+     "y": 5
+    },
+    "9": {
+     "attackCount": 1,
+     "bulletConsume": 2,
+     "bulletCount": 2,
+     "damage": 96,
+     "h": "MP -10; Damage 96%",
+     "mobCount": 2,
+     "mpCon": 10,
+     "x": 40,
+     "y": 5
+    }
+   },
+   "master": 20,
+   "name": "Double Shot",
+   "passive": false,
+   "req": {
+    "3001001": 1
+   },
+   "type": 2,
+   "weapon": 45,
+   "weapon2": 46
+  },
+  "3001003": {
+   "desc": "[Master Level: 15]\\nSwings the bow widely to push multiple enemies far back. This attack always hits as a critical, and as the level rises, the number of monsters that one can push back with one swing increases.",
+   "id": 3001003,
+   "job": 300,
+   "levels": {
+    "1": {
+     "attackCount": 1,
+     "damage": 105,
+     "h": "MP -12; Damage 105%, Knockbacks up to 2 enemies by 140; Range +30",
+     "mobCount": 2,
+     "mpCon": 12,
+     "prop": 100,
+     "range": 30,
+     "x": 140
+    },
+    "10": {
+     "attackCount": 1,
+     "damage": 150,
+     "h": "MP -10; Damage 150%, Knockbacks up to 3 enemies by 170; Range +60",
+     "mobCount": 3,
+     "mpCon": 10,
+     "prop": 100,
+     "range": 60,
+     "x": 170
+    },
+    "11": {
+     "attackCount": 1,
+     "damage": 155,
+     "h": "MP -9; Damage 155%, Knockbacks up to 3 enemies by 170; Range +60",
+     "mobCount": 3,
+     "mpCon": 9,
+     "prop": 100,
+     "range": 60,
+     "x": 170
+    },
+    "12": {
+     "attackCount": 1,
+     "damage": 160,
+     "h": "MP -9; Damage 160%, Knockbacks up to 3 enemies by 170; Range +60",
+     "mobCount": 3,
+     "mpCon": 9,
+     "prop": 100,
+     "range": 60,
+     "x": 170
+    },
+    "13": {
+     "attackCount": 1,
+     "damage": 165,
+     "h": "MP -9; Damage 165%, Knockbacks up to 3 enemies by 170; Range +60",
+     "mobCount": 3,
+     "mpCon": 9,
+     "prop": 100,
+     "range": 60,
+     "x": 170
+    },
+    "14": {
+     "attackCount": 1,
+     "damage": 170,
+     "h": "MP -9; Damage 170%, Knockbacks up to 3 enemies by 170; Range +60",
+     "mobCount": 3,
+     "mpCon": 9,
+     "prop": 100,
+     "range": 60,
+     "x": 170
+    },
+    "15": {
+     "attackCount": 1,
+     "damage": 180,
+     "h": "MP -8; Damage 180%, Knockbacks up to 4 enemies by 200; Range +90",
+     "mobCount": 4,
+     "mpCon": 8,
+     "prop": 100,
+     "range": 90,
+     "x": 200
+    },
+    "2": {
+     "attackCount": 1,
+     "damage": 110,
+     "h": "MP -12; Damage 110%, Knockbacks up to 2 enemies by 140; Range +30",
+     "mobCount": 2,
+     "mpCon": 12,
+     "prop": 100,
+     "range": 30,
+     "x": 140
+    },
+    "3": {
+     "attackCount": 1,
+     "damage": 115,
+     "h": "MP -11; Damage 115%, Knockbacks up to 2 enemies by 140; Range +30",
+     "mobCount": 2,
+     "mpCon": 11,
+     "prop": 100,
+     "range": 30,
+     "x": 140
+    },
+    "4": {
+     "attackCount": 1,
+     "damage": 120,
+     "h": "MP -11; Damage 120%, Knockbacks up to 2 enemies by 140; Range +30",
+     "mobCount": 2,
+     "mpCon": 11,
+     "prop": 100,
+     "range": 30,
+     "x": 140
+    },
+    "5": {
+     "attackCount": 1,
+     "damage": 125,
+     "h": "MP -11; Damage 125%, Knockbacks up to 2 enemies by 140; Range +30",
+     "mobCount": 2,
+     "mpCon": 11,
+     "prop": 100,
+     "range": 30,
+     "x": 140
+    },
+    "6": {
+     "attackCount": 1,
+     "damage": 130,
+     "h": "MP -11; Damage 130%, Knockbacks up to 2 enemies by 140; Range +30",
+     "mobCount": 2,
+     "mpCon": 11,
+     "prop": 100,
+     "range": 30,
+     "x": 140
+    },
+    "7": {
+     "attackCount": 1,
+     "damage": 135,
+     "h": "MP -10; Damage 135%, Knockbacks up to 2 enemies by 140; Range +30",
+     "mobCount": 2,
+     "mpCon": 10,
+     "prop": 100,
+     "range": 30,
+     "x": 140
+    },
+    "8": {
+     "attackCount": 1,
+     "damage": 170,
+     "h": "MP -10; Damage 140%, Knockbacks up to 3 enemies by 170; Range +60",
+     "mobCount": 3,
+     "mpCon": 10,
+     "prop": 100,
+     "range": 60,
+     "x": 170
+    },
+    "9": {
+     "attackCount": 1,
+     "damage": 145,
+     "h": "MP -10; Damage 145%, Knockbacks up to 3 enemies by 170; Range +60",
+     "mobCount": 3,
+     "mpCon": 10,
+     "prop": 100,
+     "range": 60,
+     "x": 170
+    }
+   },
+   "master": 15,
+   "name": "Power Knockback",
+   "passive": false,
+   "type": null,
+   "weapon": 45,
+   "weapon2": 46
+  },
+  "4000000": {
+   "desc": "[Master Level: 15]\\nIncreases Accuracy and Evasion.",
+   "id": 4000000,
+   "job": 400,
+   "levels": {
+    "1": {
+     "accX": 1,
+     "evaX": 1,
+     "h": "Accuracy +1, Evasion +1"
+    },
+    "10": {
+     "accX": 10,
+     "evaX": 10,
+     "h": "Accuracy +10, Evasion +10"
+    },
+    "11": {
+     "accX": 11,
+     "evaX": 11,
+     "h": "Accuracy +11, Evasion +11"
+    },
+    "12": {
+     "accX": 12,
+     "evaX": 12,
+     "h": "Accuracy +12, Evasion +12"
+    },
+    "13": {
+     "accX": 13,
+     "evaX": 13,
+     "h": "Accuracy +13, Evasion +13"
+    },
+    "14": {
+     "accX": 14,
+     "evaX": 14,
+     "h": "Accuracy +14, Evasion +14"
+    },
+    "15": {
+     "accX": 15,
+     "evaX": 15,
+     "h": "Accuracy +15, Evasion +15"
+    },
+    "2": {
+     "accX": 2,
+     "evaX": 2,
+     "h": "Accuracy +2, Evasion +2"
+    },
+    "3": {
+     "accX": 3,
+     "evaX": 3,
+     "h": "Accuracy +3, Evasion +3"
+    },
+    "4": {
+     "accX": 4,
+     "evaX": 4,
+     "h": "Accuracy +4, Evasion +4"
+    },
+    "5": {
+     "accX": 5,
+     "evaX": 5,
+     "h": "Accuracy +5, Evasion +5"
+    },
+    "6": {
+     "accX": 6,
+     "evaX": 6,
+     "h": "Accuracy +6, Evasion +6"
+    },
+    "7": {
+     "accX": 7,
+     "evaX": 7,
+     "h": "Accuracy +7, Evasion +7"
+    },
+    "8": {
+     "accX": 8,
+     "evaX": 8,
+     "h": "Accuracy +8, Evasion +8"
+    },
+    "9": {
+     "accX": 9,
+     "evaX": 9,
+     "h": "Accuracy +9, Evasion +9"
+    }
+   },
+   "master": 15,
+   "name": "Nimble Body",
+   "passive": true,
+   "type": 50
+  },
+  "4000001": {
+   "desc": "[Master Level: 15]\\nIncreases attack range for throwing weapons such as Throwing Stars and Knives.\\nRequired Skill: #cAt least Level 3 on Nimble Body#",
+   "id": 4000001,
+   "job": 400,
+   "levels": {
+    "1": {
+     "h": "Attack range for throwing weapons: +50",
+     "range": 50
+    },
+    "10": {
+     "h": "Attack range for throwing weapons: +140",
+     "range": 140
+    },
+    "11": {
+     "h": "Attack range for throwing weapons: +150",
+     "range": 150
+    },
+    "12": {
+     "h": "Attack range for throwing weapons: +160",
+     "range": 160
+    },
+    "13": {
+     "h": "Attack range for throwing weapons: +170",
+     "range": 170
+    },
+    "14": {
+     "h": "Attack range for throwing weapons: +180",
+     "range": 180
+    },
+    "15": {
+     "h": "Attack range for throwing weapons: +200",
+     "range": 200
+    },
+    "2": {
+     "h": "Attack range for throwing weapons: +60",
+     "range": 60
+    },
+    "3": {
+     "h": "Attack range for throwing weapons: +70",
+     "range": 70
+    },
+    "4": {
+     "h": "Attack range for throwing weapons: +80",
+     "range": 80
+    },
+    "5": {
+     "h": "Attack range for throwing weapons: +90",
+     "range": 90
+    },
+    "6": {
+     "h": "Attack range for throwing weapons: +100",
+     "range": 100
+    },
+    "7": {
+     "h": "Attack range for throwing weapons: +110",
+     "range": 110
+    },
+    "8": {
+     "h": "Attack range for throwing weapons: +120",
+     "range": 120
+    },
+    "9": {
+     "h": "Attack range for throwing weapons: +130",
+     "range": 130
+    }
+   },
+   "master": 15,
+   "name": "Keen Eyes",
+   "passive": true,
+   "req": {
+    "4000000": 3
+   },
+   "type": 50
+  },
+  "4001000": {
+   "desc": "[Master Level: 20]\\nTemporarily decreases the Attack Power and Weapon Def. of an enemy and dissuades it from attacking you. Has no effect on a monster that's already in \"Disorder.\"",
+   "id": 4001000,
+   "job": 400,
+   "levels": {
+    "1": {
+     "attackCount": 1,
+     "damage": 100,
+     "h": "MP -5; Enemy's Attack Power -5, Weapon Def. -1 for 10 sec",
+     "mobCount": 1,
+     "mpCon": 5,
+     "time": 10,
+     "x": 5,
+     "y": 1
+    },
+    "10": {
+     "attackCount": 1,
+     "damage": 100,
+     "h": "MP -7; Enemy's Attack Power -14, Weapon Def. -3 for 19 sec",
+     "mobCount": 1,
+     "mpCon": 7,
+     "time": 19,
+     "x": 14,
+     "y": 3
+    },
+    "11": {
+     "attackCount": 1,
+     "damage": 100,
+     "h": "MP -7; Enemy's Attack Power -15, Weapon Def. -3 for 20 sec",
+     "mobCount": 1,
+     "mpCon": 7,
+     "time": 20,
+     "x": 15,
+     "y": 3
+    },
+    "12": {
+     "attackCount": 1,
+     "damage": 100,
+     "h": "MP -8; Enemy's Attack Power -16, Weapon Def. -3 for 21 sec",
+     "mobCount": 1,
+     "mpCon": 8,
+     "time": 21,
+     "x": 16,
+     "y": 3
+    },
+    "13": {
+     "attackCount": 1,
+     "damage": 100,
+     "h": "MP -8; Enemy's Attack Power -17, Weapon Def. -3 for 22 sec",
+     "mobCount": 1,
+     "mpCon": 8,
+     "time": 22,
+     "x": 17,
+     "y": 3
+    },
+    "14": {
+     "attackCount": 1,
+     "damage": 100,
+     "h": "MP -8; Enemy's Attack Power -18, Weapon Def. -3 for 23 sec",
+     "mobCount": 1,
+     "mpCon": 8,
+     "time": 23,
+     "x": 18,
+     "y": 3
+    },
+    "15": {
+     "attackCount": 1,
+     "damage": 100,
+     "h": "MP -9; Enemy's Attack Power -19, Weapon Def. -4 for 24 sec",
+     "mobCount": 1,
+     "mpCon": 9,
+     "time": 24,
+     "x": 19,
+     "y": 4
+    },
+    "16": {
+     "attackCount": 1,
+     "damage": 100,
+     "h": "MP -9; Enemy's Attack Power -20, Weapon Def. -4 for 25 sec",
+     "mobCount": 1,
+     "mpCon": 9,
+     "time": 25,
+     "x": 20,
+     "y": 4
+    },
+    "17": {
+     "attackCount": 1,
+     "damage": 100,
+     "h": "MP -9; Enemy's Attack Power -21, Weapon Def. -4 for 26 sec",
+     "mobCount": 1,
+     "mpCon": 9,
+     "time": 26,
+     "x": 21,
+     "y": 4
+    },
+    "18": {
+     "attackCount": 1,
+     "damage": 100,
+     "h": "MP -10; Enemy's Attack Power -22, Weapon Def. -4 for 27 sec",
+     "mobCount": 1,
+     "mpCon": 10,
+     "time": 27,
+     "x": 22,
+     "y": 4
+    },
+    "19": {
+     "attackCount": 1,
+     "damage": 100,
+     "h": "MP -10; Enemy's Attack Power -23, Weapon Def. -4 for 28 sec",
+     "mobCount": 1,
+     "mpCon": 10,
+     "time": 28,
+     "x": 23,
+     "y": 4
+    },
+    "2": {
+     "attackCount": 1,
+     "damage": 100,
+     "h": "MP -5; Enemy's Attack Power -6, Weapon Def. -1 for 11 sec",
+     "mobCount": 1,
+     "mpCon": 5,
+     "time": 11,
+     "x": 6,
+     "y": 1
+    },
+    "20": {
+     "attackCount": 1,
+     "damage": 100,
+     "h": "MP -10; Enemy's Attack Power -25, Weapon Def. -5 for 30 sec",
+     "mobCount": 1,
+     "mpCon": 10,
+     "time": 30,
+     "x": 25,
+     "y": 5
+    },
+    "3": {
+     "attackCount": 1,
+     "damage": 100,
+     "h": "MP -5; Enemy's Attack Power -7, Weapon Def. -1 for 12 sec",
+     "mobCount": 1,
+     "mpCon": 5,
+     "time": 12,
+     "x": 7,
+     "y": 1
+    },
+    "4": {
+     "attackCount": 1,
+     "damage": 100,
+     "h": "MP -5; Enemy's Attack Power -8, Weapon Def. -1 for 13 sec",
+     "mobCount": 1,
+     "mpCon": 5,
+     "time": 13,
+     "x": 8,
+     "y": 1
+    },
+    "5": {
+     "attackCount": 1,
+     "damage": 100,
+     "h": "MP -5; Enemy's Attack Power -9, Weapon Def. -2 for 14 sec",
+     "mobCount": 1,
+     "mpCon": 5,
+     "time": 14,
+     "x": 9,
+     "y": 2
+    },
+    "6": {
+     "attackCount": 1,
+     "damage": 100,
+     "h": "MP -6; Enemy's Attack Power -10, Weapon Def. -2 for 15 sec",
+     "mobCount": 1,
+     "mpCon": 6,
+     "time": 15,
+     "x": 10,
+     "y": 2
+    },
+    "7": {
+     "attackCount": 1,
+     "damage": 100,
+     "h": "MP -6; Enemy's Attack Power -11, Weapon Def. -2 for 16 sec",
+     "mobCount": 1,
+     "mpCon": 6,
+     "time": 16,
+     "x": 11,
+     "y": 2
+    },
+    "8": {
+     "attackCount": 1,
+     "damage": 100,
+     "h": "MP -6; Enemy's Attack Power -12, Weapon Def. -2 for 17 sec",
+     "mobCount": 1,
+     "mpCon": 6,
+     "time": 17,
+     "x": 12,
+     "y": 2
+    },
+    "9": {
+     "attackCount": 1,
+     "damage": 100,
+     "h": "MP -7; Enemy's Attack Power -13, Weapon Def. -2 for 18 sec",
+     "mobCount": 1,
+     "mpCon": 7,
+     "time": 18,
+     "x": 13,
+     "y": 2
+    }
+   },
+   "master": 20,
+   "name": "Disorder",
+   "passive": false,
+   "type": 1
+  },
+  "4001001": {
+   "action": [
+    "alert2"
+   ],
+   "desc": "[Master Level: 20]\\nConsumes MP to hide in the shadows. Cannot be attacked and cannot attack while hidden. Press the key again to deactivate the effect.\\nRequired Skill: #cAt least Level 3 Disorder#",
+   "id": 4001001,
+   "job": 400,
+   "levels": {
+    "1": {
+     "h": "MP -50; Disappear into the shadows, Speed -20 while active",
+     "mpCon": 50,
+     "speed": 20
+    },
+    "10": {
+     "h": "MP -41; Disappear into the shadows, Speed -11 while active",
+     "mpCon": 41,
+     "speed": 11
+    },
+    "11": {
+     "h": "MP -40; Disappear into the shadows, Speed -10 while active",
+     "mpCon": 40,
+     "speed": 10
+    },
+    "12": {
+     "h": "MP -39; Disappear into the shadows, Speed -9 while active",
+     "mpCon": 39,
+     "speed": 9
+    },
+    "13": {
+     "h": "MP -38; Disappear into the shadows, Speed -8 while active",
+     "mpCon": 38,
+     "speed": 8
+    },
+    "14": {
+     "h": "MP -37; Disappear into the shadows, Speed -7 while active",
+     "mpCon": 37,
+     "speed": 7
+    },
+    "15": {
+     "h": "MP -36; Disappear into the shadows, Speed -6 while active",
+     "mpCon": 36,
+     "speed": 6
+    },
+    "16": {
+     "h": "MP -35; Disappear into the shadows, Speed -5 while active",
+     "mpCon": 35,
+     "speed": 5
+    },
+    "17": {
+     "h": "MP -34; Disappear into the shadows, Speed -4 while active",
+     "mpCon": 34,
+     "speed": 4
+    },
+    "18": {
+     "h": "MP -33; Disappear into the shadows, Speed -3 while active",
+     "mpCon": 33,
+     "speed": 3
+    },
+    "19": {
+     "h": "MP -32; Disappear into the shadows, Speed -2 while active",
+     "mpCon": 32,
+     "speed": 2
+    },
+    "2": {
+     "h": "MP -49; Disappear into the shadows, Speed -19 while active",
+     "mpCon": 49,
+     "speed": 19
+    },
+    "20": {
+     "h": "MP -30; Disappear into the shadows, regular movement speed while active",
+     "mpCon": 30
+    },
+    "3": {
+     "h": "MP -48; Disappear into the shadows, Speed -18 while active",
+     "mpCon": 48,
+     "speed": 18
+    },
+    "4": {
+     "h": "MP -47; Disappear into the shadows, Speed -17 while active",
+     "mpCon": 47,
+     "speed": 17
+    },
+    "5": {
+     "h": "MP -46; Disappear into the shadows, Speed -16 while active",
+     "mpCon": 46,
+     "speed": 16
+    },
+    "6": {
+     "h": "MP -45; Disappear into the shadows, Speed -15 while active",
+     "mpCon": 45,
+     "speed": 15
+    },
+    "7": {
+     "h": "MP -44; Disappear into the shadows, Speed -14 while active",
+     "mpCon": 44,
+     "speed": 14
+    },
+    "8": {
+     "h": "MP -43; Disappear into the shadows, Speed -13 while active",
+     "mpCon": 43,
+     "speed": 13
+    },
+    "9": {
+     "h": "MP -42; Disappear into the shadows, Speed -12 while active",
+     "mpCon": 42,
+     "speed": 12
+    }
+   },
+   "master": 20,
+   "name": "Dark Sight",
+   "passive": false,
+   "req": {
+    "4001000": 3
+   },
+   "type": 10
+  },
+  "4001002": {
+   "action": [
+    "stabO1",
+    "stabO2"
+   ],
+   "desc": "[Master Level: 20]\\nConsumes MP to quickly stab a monster twice using a dagger.",
+   "id": 4001002,
+   "job": 400,
+   "levels": {
+    "1": {
+     "attackCount": 2,
+     "damage": 80,
+     "h": "MP -8; Damage 80%",
+     "mobCount": 1,
+     "mpCon": 8
+    },
+    "10": {
+     "attackCount": 2,
+     "damage": 116,
+     "h": "MP -11; Damage 116%",
+     "mobCount": 1,
+     "mpCon": 11
+    },
+    "11": {
+     "attackCount": 2,
+     "damage": 120,
+     "h": "MP -11; Damage 120%",
+     "mobCount": 1,
+     "mpCon": 11
+    },
+    "12": {
+     "attackCount": 2,
+     "damage": 124,
+     "h": "MP -12; Damage 124%",
+     "mobCount": 1,
+     "mpCon": 12
+    },
+    "13": {
+     "attackCount": 2,
+     "damage": 128,
+     "h": "MP -12; Damage 128%",
+     "mobCount": 1,
+     "mpCon": 12
+    },
+    "14": {
+     "attackCount": 2,
+     "damage": 132,
+     "h": "MP -13; Damage 132%",
+     "mobCount": 1,
+     "mpCon": 13
+    },
+    "15": {
+     "attackCount": 2,
+     "damage": 136,
+     "h": "MP -13; Damage 136%",
+     "mobCount": 1,
+     "mpCon": 13
+    },
+    "16": {
+     "attackCount": 2,
+     "damage": 140,
+     "h": "MP -14; Damage 140%",
+     "mobCount": 1,
+     "mpCon": 14
+    },
+    "17": {
+     "attackCount": 2,
+     "damage": 144,
+     "h": "MP -14; Damage 144%",
+     "mobCount": 1,
+     "mpCon": 14
+    },
+    "18": {
+     "attackCount": 2,
+     "damage": 148,
+     "h": "MP -15; Damage 148%",
+     "mobCount": 1,
+     "mpCon": 15
+    },
+    "19": {
+     "attackCount": 2,
+     "damage": 152,
+     "h": "MP -15; Damage 152%",
+     "mobCount": 1,
+     "mpCon": 15
+    },
+    "2": {
+     "attackCount": 2,
+     "damage": 84,
+     "h": "MP -8; Damage 84%",
+     "mobCount": 1,
+     "mpCon": 8
+    },
+    "20": {
+     "attackCount": 2,
+     "damage": 160,
+     "h": "MP -16; Damage 160%",
+     "mobCount": 1,
+     "mpCon": 16
+    },
+    "3": {
+     "attackCount": 2,
+     "damage": 88,
+     "h": "MP -8; Damage 88%",
+     "mobCount": 1,
+     "mpCon": 8
+    },
+    "4": {
+     "attackCount": 2,
+     "damage": 92,
+     "h": "MP -8; Damage 92%",
+     "mobCount": 1,
+     "mpCon": 8
+    },
+    "5": {
+     "attackCount": 2,
+     "damage": 96,
+     "h": "MP -9; Damage 96%",
+     "mobCount": 1,
+     "mpCon": 9
+    },
+    "6": {
+     "attackCount": 2,
+     "damage": 100,
+     "h": "MP -9; Damage 100%",
+     "mobCount": 1,
+     "mpCon": 9
+    },
+    "7": {
+     "attackCount": 2,
+     "damage": 104,
+     "h": "MP -9; Damage 104%",
+     "mobCount": 1,
+     "mpCon": 9
+    },
+    "8": {
+     "attackCount": 2,
+     "damage": 108,
+     "h": "MP -10; Damage 108%",
+     "mobCount": 1,
+     "mpCon": 10
+    },
+    "9": {
+     "attackCount": 2,
+     "damage": 112,
+     "h": "MP -10; Damage 112%",
+     "mobCount": 1,
+     "mpCon": 10
+    }
+   },
+   "master": 20,
+   "name": "Double Stab",
+   "passive": false,
+   "type": 1,
+   "weapon": 33
+  },
+  "4001003": {
+   "desc": "[Master Level: 20]\\nConsumes MP to throw 2 throwing stars at a single enemy within 200 range in front, dealing powerful damage based on LUK. Attacks based on LUK regardless of Claw Mastery.",
+   "id": 4001003,
+   "job": 400,
+   "levels": {
+    "1": {
+     "attackCount": 1,
+     "bulletCount": 2,
+     "damage": 60,
+     "h": "MP -8; Damage 60%",
+     "mobCount": 1,
+     "mpCon": 8,
+     "x": 30,
+     "y": 5,
+     "z": 500
+    },
+    "10": {
+     "attackCount": 1,
+     "bulletCount": 2,
+     "damage": 96,
+     "h": "MP -11; Damage 96%",
+     "mobCount": 1,
+     "mpCon": 11,
+     "x": 30,
+     "y": 5,
+     "z": 500
+    },
+    "11": {
+     "attackCount": 1,
+     "bulletCount": 2,
+     "damage": 100,
+     "h": "MP -11; Damage 100%",
+     "mobCount": 1,
+     "mpCon": 11,
+     "x": 30,
+     "y": 5,
+     "z": 500
+    },
+    "12": {
+     "attackCount": 1,
+     "bulletCount": 2,
+     "damage": 104,
+     "h": "MP -12; Damage 104%",
+     "mobCount": 1,
+     "mpCon": 12,
+     "x": 30,
+     "y": 5,
+     "z": 500
+    },
+    "13": {
+     "attackCount": 1,
+     "bulletCount": 2,
+     "damage": 108,
+     "h": "MP -12; Damage 108%",
+     "mobCount": 1,
+     "mpCon": 12,
+     "x": 30,
+     "y": 5,
+     "z": 500
+    },
+    "14": {
+     "attackCount": 1,
+     "bulletCount": 2,
+     "damage": 112,
+     "h": "MP -13; Damage 112%",
+     "mobCount": 1,
+     "mpCon": 13,
+     "x": 30,
+     "y": 5,
+     "z": 500
+    },
+    "15": {
+     "attackCount": 1,
+     "bulletCount": 2,
+     "damage": 116,
+     "h": "MP -13; Damage 116%",
+     "mobCount": 1,
+     "mpCon": 13,
+     "x": 30,
+     "y": 5,
+     "z": 500
+    },
+    "16": {
+     "attackCount": 1,
+     "bulletCount": 2,
+     "damage": 120,
+     "h": "MP -14; Damage 120%",
+     "mobCount": 1,
+     "mpCon": 14,
+     "x": 30,
+     "y": 5,
+     "z": 500
+    },
+    "17": {
+     "attackCount": 1,
+     "bulletCount": 2,
+     "damage": 124,
+     "h": "MP -14; Damage 124%",
+     "mobCount": 1,
+     "mpCon": 14,
+     "x": 30,
+     "y": 5,
+     "z": 500
+    },
+    "18": {
+     "attackCount": 1,
+     "bulletCount": 2,
+     "damage": 128,
+     "h": "MP -15; Damage 128%",
+     "mobCount": 1,
+     "mpCon": 15,
+     "x": 30,
+     "y": 5,
+     "z": 500
+    },
+    "19": {
+     "attackCount": 1,
+     "bulletCount": 2,
+     "damage": 132,
+     "h": "MP -15; Damage 132%",
+     "mobCount": 1,
+     "mpCon": 15,
+     "x": 30,
+     "y": 5,
+     "z": 500
+    },
+    "2": {
+     "attackCount": 1,
+     "bulletCount": 2,
+     "damage": 64,
+     "h": "MP -8; Damage 64%",
+     "mobCount": 1,
+     "mpCon": 8,
+     "x": 30,
+     "y": 5,
+     "z": 500
+    },
+    "20": {
+     "attackCount": 1,
+     "bulletCount": 2,
+     "damage": 140,
+     "h": "MP -16; Damage 140%",
+     "mobCount": 1,
+     "mpCon": 16,
+     "x": 30,
+     "y": 5,
+     "z": 500
+    },
+    "3": {
+     "attackCount": 1,
+     "bulletCount": 2,
+     "damage": 68,
+     "h": "MP -8; Damage 68%",
+     "mobCount": 1,
+     "mpCon": 8,
+     "x": 30,
+     "y": 5,
+     "z": 500
+    },
+    "4": {
+     "attackCount": 1,
+     "bulletCount": 2,
+     "damage": 72,
+     "h": "MP -8; Damage 72%",
+     "mobCount": 1,
+     "mpCon": 8,
+     "x": 30,
+     "y": 5,
+     "z": 500
+    },
+    "5": {
+     "attackCount": 1,
+     "bulletCount": 2,
+     "damage": 76,
+     "h": "MP -9; Damage 76%",
+     "mobCount": 1,
+     "mpCon": 9,
+     "x": 30,
+     "y": 5,
+     "z": 500
+    },
+    "6": {
+     "attackCount": 1,
+     "bulletCount": 2,
+     "damage": 80,
+     "h": "MP -9; Damage 80%",
+     "mobCount": 1,
+     "mpCon": 9,
+     "x": 30,
+     "y": 5,
+     "z": 500
+    },
+    "7": {
+     "attackCount": 1,
+     "bulletCount": 2,
+     "damage": 84,
+     "h": "MP -9; Damage 84%",
+     "mobCount": 1,
+     "mpCon": 9,
+     "x": 30,
+     "y": 5,
+     "z": 500
+    },
+    "8": {
+     "attackCount": 1,
+     "bulletCount": 2,
+     "damage": 88,
+     "h": "MP -10; Damage 88%",
+     "mobCount": 1,
+     "mpCon": 10,
+     "x": 30,
+     "y": 5,
+     "z": 500
+    },
+    "9": {
+     "attackCount": 1,
+     "bulletCount": 2,
+     "damage": 92,
+     "h": "MP -10; Damage 92%",
+     "mobCount": 1,
+     "mpCon": 10,
+     "x": 30,
+     "y": 5,
+     "z": 500
+    }
+   },
+   "master": 20,
+   "name": "Lucky Seven",
+   "passive": false,
+   "type": 2,
+   "weapon": 47
+  },
+  "4100000": {
+   "desc": "[Master Level: 20]\\nIncreases Claw Mastery and Attack Power, and gives a chance to recover used throwing stars when using throwing star attacks. Only applies when a claw is equipped.",
+   "id": 4100000,
+   "job": 410,
+   "levels": {
+    "1": {
+     "h": "Claw Mastery level 1, Attack Power +1, 5% chance to retrieve used throwing stars",
+     "mastery": 1,
+     "prop": 5,
+     "x": 1
+    },
+    "10": {
+     "h": "Claw Mastery level 5, Attack Power +10, 14% chance to retrieve used throwing stars",
+     "mastery": 5,
+     "prop": 14,
+     "x": 10
+    },
+    "11": {
+     "h": "Claw Mastery level 5, Attack Power +11, 15% chance to retrieve used throwing stars",
+     "mastery": 5,
+     "prop": 15,
+     "x": 11
+    },
+    "12": {
+     "h": "Claw Mastery level 6, Attack Power +12, 16% chance to retrieve used throwing stars",
+     "mastery": 6,
+     "prop": 16,
+     "x": 12
+    },
+    "13": {
+     "h": "Claw Mastery level 6, Attack Power +13, 17% chance to retrieve used throwing stars",
+     "mastery": 6,
+     "prop": 17,
+     "x": 13
+    },
+    "14": {
+     "h": "Claw Mastery level 7, Attack Power +14, 18% chance to retrieve used throwing stars",
+     "mastery": 7,
+     "prop": 18,
+     "x": 14
+    },
+    "15": {
+     "h": "Claw Mastery level 7, Attack Power +15, 19% chance to retrieve used throwing stars",
+     "mastery": 7,
+     "prop": 19,
+     "x": 15
+    },
+    "16": {
+     "h": "Claw Mastery level 8, Attack Power +16, 20% chance to retrieve used throwing stars",
+     "mastery": 8,
+     "prop": 20,
+     "x": 16
+    },
+    "17": {
+     "h": "Claw Mastery level 8, Attack Power +17, 21% chance to retrieve used throwing stars",
+     "mastery": 8,
+     "prop": 21,
+     "x": 17
+    },
+    "18": {
+     "h": "Claw Mastery level 9, Attack Power +18, 22% chance to retrieve used throwing stars",
+     "mastery": 9,
+     "prop": 22,
+     "x": 18
+    },
+    "19": {
+     "h": "Claw Mastery level 9, Attack Power +19, 23% chance to retrieve used throwing stars",
+     "mastery": 9,
+     "prop": 23,
+     "x": 19
+    },
+    "2": {
+     "h": "Claw Mastery level 1, Attack Power +2, 6% chance to retrieve used throwing stars",
+     "mastery": 1,
+     "prop": 6,
+     "x": 2
+    },
+    "20": {
+     "h": "Claw Mastery level 10, Attack Power +20, 25% chance to retrieve used throwing stars",
+     "mastery": 10,
+     "prop": 25,
+     "x": 20
+    },
+    "3": {
+     "h": "Claw Mastery level 1, Attack Power +3, 7% chance to retrieve used throwing stars",
+     "mastery": 1,
+     "prop": 7,
+     "x": 3
+    },
+    "4": {
+     "h": "Claw Mastery level 2, Attack Power +4, 8% chance to retrieve used throwing stars",
+     "mastery": 2,
+     "prop": 8,
+     "x": 4
+    },
+    "5": {
+     "h": "Claw Mastery level 2, Attack Power +5, 9% chance to retrieve used throwing stars",
+     "mastery": 2,
+     "prop": 9,
+     "x": 5
+    },
+    "6": {
+     "h": "Claw Mastery level 3, Attack Power +6, 10% chance to retrieve used throwing stars",
+     "mastery": 3,
+     "prop": 10,
+     "x": 6
+    },
+    "7": {
+     "h": "Claw Mastery level 3, Attack Power +7, 11% chance to retrieve used throwing stars",
+     "mastery": 3,
+     "prop": 11,
+     "x": 7
+    },
+    "8": {
+     "h": "Claw Mastery level 4, Attack Power +8, 12% chance to retrieve used throwing stars",
+     "mastery": 4,
+     "prop": 12,
+     "x": 8
+    },
+    "9": {
+     "h": "Claw Mastery level 4, Attack Power +9, 13% chance to retrieve used throwing stars",
+     "mastery": 4,
+     "prop": 13,
+     "x": 9
+    }
+   },
+   "master": 20,
+   "name": "Claw Mastery",
+   "passive": true,
+   "type": 50,
+   "weapon": 47
+  },
+  "4100001": {
+   "desc": "[Master Level: 30]\\nIncreases Critical Rate and Critical Damage.\\nRequired Skill: #cAt least Level 3 Claw Mastery#",
+   "id": 4100001,
+   "job": 410,
+   "levels": {
+    "1": {
+     "crdX": 5,
+     "crtX": 1,
+     "h": "Critical Rate +1%, Critical Damage +5%"
+    },
+    "10": {
+     "crdX": 14,
+     "crtX": 5,
+     "h": "Critical Rate +5%, Critical Damage +14%"
+    },
+    "11": {
+     "crdX": 15,
+     "crtX": 5,
+     "h": "Critical Rate +5%, Critical Damage +15%"
+    },
+    "12": {
+     "crdX": 16,
+     "crtX": 6,
+     "h": "Critical Rate +6%, Critical Damage +16%"
+    },
+    "13": {
+     "crdX": 17,
+     "crtX": 6,
+     "h": "Critical Rate +6%, Critical Damage +17%"
+    },
+    "14": {
+     "crdX": 18,
+     "crtX": 7,
+     "h": "Critical Rate +7%, Critical Damage +18%"
+    },
+    "15": {
+     "crdX": 19,
+     "crtX": 7,
+     "h": "Critical Rate +7%, Critical Damage +19%"
+    },
+    "16": {
+     "crdX": 20,
+     "crtX": 8,
+     "h": "Critical Rate +8%, Critical Damage +20%"
+    },
+    "17": {
+     "crdX": 21,
+     "crtX": 8,
+     "h": "Critical Rate +8%, Critical Damage +21%"
+    },
+    "18": {
+     "crdX": 22,
+     "crtX": 9,
+     "h": "Critical Rate +9%, Critical Damage +22%"
+    },
+    "19": {
+     "crdX": 23,
+     "crtX": 9,
+     "h": "Critical Rate +9%, Critical Damage +23%"
+    },
+    "2": {
+     "crdX": 6,
+     "crtX": 1,
+     "h": "Critical Rate +1%, Critical Damage +6%"
+    },
+    "20": {
+     "crdX": 24,
+     "crtX": 10,
+     "h": "Critical Rate +10%, Critical Damage +24%"
+    },
+    "21": {
+     "crdX": 25,
+     "crtX": 10,
+     "h": "Critical Rate +10%, Critical Damage +25%"
+    },
+    "22": {
+     "crdX": 26,
+     "crtX": 11,
+     "h": "Critical Rate +11%, Critical Damage +26%"
+    },
+    "23": {
+     "crdX": 27,
+     "crtX": 11,
+     "h": "Critical Rate +11%, Critical Damage +27%"
+    },
+    "24": {
+     "crdX": 28,
+     "crtX": 12,
+     "h": "Critical Rate +12%, Critical Damage +28%"
+    },
+    "25": {
+     "crdX": 29,
+     "crtX": 12,
+     "h": "Critical Rate +12%, Critical Damage +29%"
+    },
+    "26": {
+     "crdX": 30,
+     "crtX": 13,
+     "h": "Critical Rate +13%, Critical Damage +30%"
+    },
+    "27": {
+     "crdX": 31,
+     "crtX": 13,
+     "h": "Critical Rate +13%, Critical Damage +31%"
+    },
+    "28": {
+     "crdX": 32,
+     "crtX": 14,
+     "h": "Critical Rate +14%, Critical Damage +32%"
+    },
+    "29": {
+     "crdX": 33,
+     "crtX": 14,
+     "h": "Critical Rate +14%, Critical Damage +33%"
+    },
+    "3": {
+     "crdX": 7,
+     "crtX": 1,
+     "h": "Critical Rate +1%, Critical Damage +7%"
+    },
+    "30": {
+     "crdX": 35,
+     "crtX": 15,
+     "h": "Critical Rate +15%, Critical Damage +35%"
+    },
+    "4": {
+     "crdX": 8,
+     "crtX": 2,
+     "h": "Critical Rate +2%, Critical Damage +8%"
+    },
+    "5": {
+     "crdX": 9,
+     "crtX": 2,
+     "h": "Critical Rate +2%, Critical Damage +9%"
+    },
+    "6": {
+     "crdX": 10,
+     "crtX": 3,
+     "h": "Critical Rate +3%, Critical Damage +10%"
+    },
+    "7": {
+     "crdX": 11,
+     "crtX": 3,
+     "h": "Critical Rate +3%, Critical Damage +11%"
+    },
+    "8": {
+     "crdX": 12,
+     "crtX": 4,
+     "h": "Critical Rate +4%, Critical Damage +12%"
+    },
+    "9": {
+     "crdX": 13,
+     "crtX": 4,
+     "h": "Critical Rate +4%, Critical Damage +13%"
+    }
+   },
+   "master": 30,
+   "name": "Critical Throw",
+   "passive": true,
+   "req": {
+    "4100000": 3
+   },
+   "type": null
+  },
+  "4100002": {
+   "desc": "[Master Level: 20]\\nRecovers additional HP and MP with a certain chance when landing a critical hit. Cannot recover again within 30 seconds after a recovery.",
+   "id": 4100002,
+   "job": 410,
+   "levels": {
+    "1": {
+     "cooltime": 30,
+     "h": "Recover 1% HP and 1% MP with a 20% chance when landing a critical hit",
+     "prop": 20,
+     "x": 1,
+     "y": 1
+    },
+    "10": {
+     "cooltime": 30,
+     "h": "Recover 5% HP and 5% MP with a 56% chance when landing a critical hit",
+     "prop": 56,
+     "x": 5,
+     "y": 5
+    },
+    "11": {
+     "cooltime": 30,
+     "h": "Recover 5% HP and 5% MP with a 60% chance when landing a critical hit",
+     "prop": 60,
+     "x": 5,
+     "y": 5
+    },
+    "12": {
+     "cooltime": 30,
+     "h": "Recover 6% HP and 6% MP with a 64% chance when landing a critical hit",
+     "prop": 64,
+     "x": 6,
+     "y": 6
+    },
+    "13": {
+     "cooltime": 30,
+     "h": "Recover 6% HP and 6% MP with a 68% chance when landing a critical hit",
+     "prop": 68,
+     "x": 6,
+     "y": 6
+    },
+    "14": {
+     "cooltime": 30,
+     "h": "Recover 7% HP and 7% MP with a 72% chance when landing a critical hit",
+     "prop": 72,
+     "x": 7,
+     "y": 7
+    },
+    "15": {
+     "cooltime": 30,
+     "h": "Recover 7% HP and 7% MP with a 76% chance when landing a critical hit",
+     "prop": 76,
+     "x": 7,
+     "y": 7
+    },
+    "16": {
+     "cooltime": 30,
+     "h": "Recover 8% HP and 8% MP with a 80% chance when landing a critical hit",
+     "prop": 80,
+     "x": 8,
+     "y": 8
+    },
+    "17": {
+     "cooltime": 30,
+     "h": "Recover 8% HP and 8% MP with a 84% chance when landing a critical hit",
+     "prop": 84,
+     "x": 8,
+     "y": 8
+    },
+    "18": {
+     "cooltime": 30,
+     "h": "Recover 9% HP and 9% MP with a 88% chance when landing a critical hit",
+     "prop": 88,
+     "x": 9,
+     "y": 9
+    },
+    "19": {
+     "cooltime": 30,
+     "h": "Recover 9% HP and 9% MP with a 92% chance when landing a critical hit",
+     "prop": 92,
+     "x": 9,
+     "y": 9
+    },
+    "2": {
+     "cooltime": 30,
+     "h": "Recover 1% HP and 1% MP with a 24% chance when landing a critical hit",
+     "prop": 24,
+     "x": 1,
+     "y": 1
+    },
+    "20": {
+     "cooltime": 30,
+     "h": "Recover 10% HP and 10% MP with a 100% chance when landing a critical hit",
+     "prop": 100,
+     "x": 10,
+     "y": 10
+    },
+    "3": {
+     "cooltime": 30,
+     "h": "Recover 1% HP and 1% MP with a 28% chance when landing a critical hit",
+     "prop": 28,
+     "x": 1,
+     "y": 1
+    },
+    "4": {
+     "cooltime": 30,
+     "h": "Recover 2% HP and 2% MP with a 32% chance when landing a critical hit",
+     "prop": 32,
+     "x": 2,
+     "y": 2
+    },
+    "5": {
+     "cooltime": 30,
+     "h": "Recover 2% HP and 2% MP with a 36% chance when landing a critical hit",
+     "prop": 36,
+     "x": 2,
+     "y": 2
+    },
+    "6": {
+     "cooltime": 30,
+     "h": "Recover 3% HP and 3% MP with a 40% chance when landing a critical hit",
+     "prop": 40,
+     "x": 3,
+     "y": 3
+    },
+    "7": {
+     "cooltime": 30,
+     "h": "Recover 3% HP and 3% MP with a 44% chance when landing a critical hit",
+     "prop": 44,
+     "x": 3,
+     "y": 3
+    },
+    "8": {
+     "cooltime": 30,
+     "h": "Recover 4% HP and 4% MP with a 48% chance when landing a critical hit",
+     "prop": 48,
+     "x": 4,
+     "y": 4
+    },
+    "9": {
+     "cooltime": 30,
+     "h": "Recover 4% HP and 4% MP with a 52% chance when landing a critical hit",
+     "prop": 52,
+     "x": 4,
+     "y": 4
+    }
+   },
+   "master": 20,
+   "name": "Critical Recovery",
+   "passive": true,
+   "type": null
+  },
+  "4101000": {
+   "action": [
+    "alert2"
+   ],
+   "desc": "[Master Level: 20]\\nConsumes HP and MP to temporarily increase the Attack Speed of the equipped claw. Only applies when equipped with a claw.\\nRequired Skill: #cAt least Level 5 Claw Mastery#",
+   "id": 4101000,
+   "job": 410,
+   "levels": {
+    "1": {
+     "h": "HP -30, MP -30; Increases Claw?Attack Speed by 2 stages for 100 sec",
+     "hpCon": 30,
+     "mpCon": 30,
+     "time": 100,
+     "x": -2
+    },
+    "10": {
+     "h": "HP -21, MP -21; Increases Claw?Attack Speed by 2 stages for 190 sec",
+     "hpCon": 21,
+     "mpCon": 21,
+     "time": 190,
+     "x": -2
+    },
+    "11": {
+     "h": "HP -20, MP -20; Increases Claw?Attack Speed by 2 stages for 200 sec",
+     "hpCon": 20,
+     "mpCon": 20,
+     "time": 200,
+     "x": -2
+    },
+    "12": {
+     "h": "HP -19, MP -19; Increases Claw?Attack Speed by 2 stages for 210 sec",
+     "hpCon": 19,
+     "mpCon": 19,
+     "time": 210,
+     "x": -2
+    },
+    "13": {
+     "h": "HP -18, MP -18; Increases Claw?Attack Speed by 2 stages for 220 sec",
+     "hpCon": 18,
+     "mpCon": 18,
+     "time": 220,
+     "x": -2
+    },
+    "14": {
+     "h": "HP -17, MP -17; Increases Claw?Attack Speed by 2 stages for 230 sec",
+     "hpCon": 17,
+     "mpCon": 17,
+     "time": 230,
+     "x": -2
+    },
+    "15": {
+     "h": "HP -16, MP -16; Increases Claw?Attack Speed by 2 stages for 240 sec",
+     "hpCon": 16,
+     "mpCon": 16,
+     "time": 240,
+     "x": -2
+    },
+    "16": {
+     "h": "HP -15, MP -15; Increases Claw?Attack Speed by 2 stages for 250 sec",
+     "hpCon": 15,
+     "mpCon": 15,
+     "time": 250,
+     "x": -2
+    },
+    "17": {
+     "h": "HP -14, MP -14; Increases Claw?Attack Speed by 2 stages for 260 sec",
+     "hpCon": 14,
+     "mpCon": 14,
+     "time": 260,
+     "x": -2
+    },
+    "18": {
+     "h": "HP -13, MP -13; Increases Claw?Attack Speed by 2 stages for 270 sec",
+     "hpCon": 13,
+     "mpCon": 13,
+     "time": 270,
+     "x": -2
+    },
+    "19": {
+     "h": "HP -12, MP -12; Increases Claw?Attack Speed by 2 stages for 280 sec",
+     "hpCon": 12,
+     "mpCon": 12,
+     "time": 280,
+     "x": -2
+    },
+    "2": {
+     "h": "HP -29, MP -29; Increases Claw?Attack Speed by 2 stages for 110 sec",
+     "hpCon": 29,
+     "mpCon": 29,
+     "time": 110,
+     "x": -2
+    },
+    "20": {
+     "h": "HP -10, MP -10; Increases Claw Attack Speed by 2 stages for 300 sec",
+     "hpCon": 10,
+     "mpCon": 10,
+     "time": 300,
+     "x": -2
+    },
+    "3": {
+     "h": "HP -28, MP -28; Increases Claw?Attack Speed by 2 stages for 120 sec",
+     "hpCon": 28,
+     "mpCon": 28,
+     "time": 120,
+     "x": -2
+    },
+    "4": {
+     "h": "HP -27, MP -27; Increases Claw?Attack Speed by 2 stages for 130 sec",
+     "hpCon": 27,
+     "mpCon": 27,
+     "time": 130,
+     "x": -2
+    },
+    "5": {
+     "h": "HP -26, MP -26; Increases Claw?Attack Speed by 2 stages for 140 sec",
+     "hpCon": 26,
+     "mpCon": 26,
+     "time": 140,
+     "x": -2
+    },
+    "6": {
+     "h": "HP -25, MP -25; Increases Claw?Attack Speed by 2 stages for 150 sec",
+     "hpCon": 25,
+     "mpCon": 25,
+     "time": 150,
+     "x": -2
+    },
+    "7": {
+     "h": "HP -24, MP -24; Increases Claw?Attack Speed by 2 stages for 160 sec",
+     "hpCon": 24,
+     "mpCon": 24,
+     "time": 160,
+     "x": -2
+    },
+    "8": {
+     "h": "HP -23, MP -23; Increases Claw?Attack Speed by 2 stages for 170 sec",
+     "hpCon": 23,
+     "mpCon": 23,
+     "time": 170,
+     "x": -2
+    },
+    "9": {
+     "h": "HP -22, MP -22; Increases Claw?Attack Speed by 2 stages for 180 sec",
+     "hpCon": 22,
+     "mpCon": 22,
+     "time": 180,
+     "x": -2
+    }
+   },
+   "master": 20,
+   "name": "Claw Booster",
+   "passive": false,
+   "req": {
+    "4100000": 5
+   },
+   "type": null,
+   "weapon": 47
+  },
+  "4101001": {
+   "action": [
+    "alert2"
+   ],
+   "desc": "[Master Level: 20]\\nTemporarily increases the speed and jump of all party members around the area.",
+   "id": 4101001,
+   "job": 410,
+   "levels": {
+    "1": {
+     "h": "MP -15;?Speed +10, Jump +1 for 100 sec",
+     "indieJump": 1,
+     "indieSpeed": 10,
+     "lt": [
+      -250,
+      -150
+     ],
+     "mpCon": 15,
+     "rb": [
+      250,
+      150
+     ],
+     "time": 100
+    },
+    "10": {
+     "h": "MP -24; Speed +19, Jump +5?for 190 sec",
+     "indieJump": 5,
+     "indieSpeed": 19,
+     "lt": [
+      -250,
+      -150
+     ],
+     "mpCon": 24,
+     "rb": [
+      250,
+      150
+     ],
+     "time": 190
+    },
+    "11": {
+     "h": "MP -25; Speed +20, Jump +5?for 200 sec",
+     "indieJump": 5,
+     "indieSpeed": 20,
+     "lt": [
+      -300,
+      -200
+     ],
+     "mpCon": 25,
+     "rb": [
+      300,
+      200
+     ],
+     "time": 200
+    },
+    "12": {
+     "h": "MP -26; Speed +21, Jump +6?for 210 sec",
+     "indieJump": 6,
+     "indieSpeed": 21,
+     "lt": [
+      -300,
+      -200
+     ],
+     "mpCon": 26,
+     "rb": [
+      300,
+      200
+     ],
+     "time": 210
+    },
+    "13": {
+     "h": "MP -27; Speed +22, Jump +6?for 220 sec",
+     "indieJump": 6,
+     "indieSpeed": 22,
+     "lt": [
+      -300,
+      -200
+     ],
+     "mpCon": 27,
+     "rb": [
+      300,
+      200
+     ],
+     "time": 220
+    },
+    "14": {
+     "h": "MP -28; Speed +23, Jump +7 for 230 sec",
+     "indieJump": 7,
+     "indieSpeed": 23,
+     "lt": [
+      -300,
+      -200
+     ],
+     "mpCon": 28,
+     "rb": [
+      300,
+      200
+     ],
+     "time": 230
+    },
+    "15": {
+     "h": "MP -29; Speed +24, Jump +7?for 240 sec",
+     "indieJump": 7,
+     "indieSpeed": 24,
+     "lt": [
+      -300,
+      -200
+     ],
+     "mpCon": 29,
+     "rb": [
+      300,
+      200
+     ],
+     "time": 240
+    },
+    "16": {
+     "h": "MP -30; Speed +25, Jump +8?for 250 sec",
+     "indieJump": 8,
+     "indieSpeed": 25,
+     "lt": [
+      -300,
+      -200
+     ],
+     "mpCon": 30,
+     "rb": [
+      300,
+      200
+     ],
+     "time": 250
+    },
+    "17": {
+     "h": "MP -31; Speed +26, Jump +8?for 260 sec",
+     "indieJump": 8,
+     "indieSpeed": 26,
+     "lt": [
+      -300,
+      -200
+     ],
+     "mpCon": 31,
+     "rb": [
+      300,
+      200
+     ],
+     "time": 260
+    },
+    "18": {
+     "h": "MP -32; Speed +27, Jump +9?for 270 sec",
+     "indieJump": 9,
+     "indieSpeed": 27,
+     "lt": [
+      -300,
+      -200
+     ],
+     "mpCon": 32,
+     "rb": [
+      300,
+      200
+     ],
+     "time": 270
+    },
+    "19": {
+     "h": "MP -33; Speed +28, Jump +9?for 280 sec",
+     "indieJump": 9,
+     "indieSpeed": 28,
+     "lt": [
+      -300,
+      -200
+     ],
+     "mpCon": 33,
+     "rb": [
+      300,
+      200
+     ],
+     "time": 280
+    },
+    "2": {
+     "h": "MP -16; Speed +11, Jump +1?for 110 sec",
+     "indieJump": 1,
+     "indieSpeed": 11,
+     "lt": [
+      -250,
+      -150
+     ],
+     "mpCon": 16,
+     "rb": [
+      250,
+      150
+     ],
+     "time": 110
+    },
+    "20": {
+     "h": "MP -35; Speed +30, Jump +10?for 300 sec",
+     "indieJump": 10,
+     "indieSpeed": 30,
+     "lt": [
+      -300,
+      -200
+     ],
+     "mpCon": 35,
+     "rb": [
+      300,
+      200
+     ],
+     "time": 300
+    },
+    "3": {
+     "h": "MP -17; Speed +12, Jump +1?for 120 sec",
+     "indieJump": 1,
+     "indieSpeed": 12,
+     "lt": [
+      -250,
+      -150
+     ],
+     "mpCon": 17,
+     "rb": [
+      250,
+      150
+     ],
+     "time": 120
+    },
+    "4": {
+     "h": "MP -18; Speed +13, Jump +2?for 130 sec",
+     "indieJump": 2,
+     "indieSpeed": 13,
+     "lt": [
+      -250,
+      -150
+     ],
+     "mpCon": 18,
+     "rb": [
+      250,
+      150
+     ],
+     "time": 130
+    },
+    "5": {
+     "h": "MP -19; Speed +14, Jump +2?for 140 sec",
+     "indieJump": 2,
+     "indieSpeed": 14,
+     "lt": [
+      -250,
+      -150
+     ],
+     "mpCon": 19,
+     "rb": [
+      250,
+      150
+     ],
+     "time": 140
+    },
+    "6": {
+     "h": "MP -20; Speed +15, Jump +3?for 150 sec",
+     "indieJump": 3,
+     "indieSpeed": 15,
+     "lt": [
+      -250,
+      -150
+     ],
+     "mpCon": 20,
+     "rb": [
+      250,
+      150
+     ],
+     "time": 150
+    },
+    "7": {
+     "h": "MP -21; Speed +16, Jump +3?for 160 sec",
+     "indieJump": 3,
+     "indieSpeed": 16,
+     "lt": [
+      -250,
+      -150
+     ],
+     "mpCon": 21,
+     "rb": [
+      250,
+      150
+     ],
+     "time": 160
+    },
+    "8": {
+     "h": "MP -22; Speed +17, Jump +4?for 170 sec",
+     "indieJump": 4,
+     "indieSpeed": 17,
+     "lt": [
+      -250,
+      -150
+     ],
+     "mpCon": 22,
+     "rb": [
+      250,
+      150
+     ],
+     "time": 170
+    },
+    "9": {
+     "h": "MP -23; Speed +18, Jump +4?for 180 sec",
+     "indieJump": 4,
+     "indieSpeed": 18,
+     "lt": [
+      -250,
+      -150
+     ],
+     "mpCon": 23,
+     "rb": [
+      250,
+      150
+     ],
+     "time": 180
+    }
+   },
+   "master": 20,
+   "name": "Haste",
+   "passive": false,
+   "type": null
+  },
+  "4101002": {
+   "desc": "[Master Level: 30]\\nAbsorbs some of the damage dealt to the enemy as HP. The most one can absorb at once is 25% of the character's Max HP, and can't absorb more than the Max HP of the enemy.\\nRequired Skill : #cAt least Level 3 Critical Recovery#",
+   "id": 4101002,
+   "job": 410,
+   "levels": {
+    "1": {
+     "attackCount": 1,
+     "bulletCount": 1,
+     "damage": 180,
+     "h": "MP -14; damage 180%, 2% chance to absorb 5% of damage as HP",
+     "mobCount": 1,
+     "mpCon": 14,
+     "prop": 2,
+     "x": 5
+    },
+    "10": {
+     "attackCount": 1,
+     "bulletCount": 1,
+     "damage": 198,
+     "h": "MP -18; damage 198%, 5% chance to absorb 8% of damage as HP",
+     "mobCount": 1,
+     "mpCon": 18,
+     "prop": 5,
+     "x": 8
+    },
+    "11": {
+     "attackCount": 1,
+     "bulletCount": 1,
+     "damage": 200,
+     "h": "MP -18; damage 200%, 5% chance to absorb 8% of damage as HP",
+     "mobCount": 1,
+     "mpCon": 18,
+     "prop": 5,
+     "x": 8
+    },
+    "12": {
+     "attackCount": 1,
+     "bulletCount": 1,
+     "damage": 202,
+     "h": "MP -19; damage 202%, 6% chance to absorb 9% of damage as HP",
+     "mobCount": 1,
+     "mpCon": 19,
+     "prop": 6,
+     "x": 9
+    },
+    "13": {
+     "attackCount": 1,
+     "bulletCount": 1,
+     "damage": 204,
+     "h": "MP -19; damage 204%, 6% chance to absorb 9% of damage as HP",
+     "mobCount": 1,
+     "mpCon": 19,
+     "prop": 6,
+     "x": 9
+    },
+    "14": {
+     "attackCount": 1,
+     "bulletCount": 1,
+     "damage": 206,
+     "h": "MP -20; damage 206%, 6% chance to absorb 9% of damage as HP",
+     "mobCount": 1,
+     "mpCon": 20,
+     "prop": 6,
+     "x": 9
+    },
+    "15": {
+     "attackCount": 1,
+     "bulletCount": 1,
+     "damage": 208,
+     "h": "MP -20; damage 208%, 7% chance to absorb 10% of damage as HP",
+     "mobCount": 1,
+     "mpCon": 20,
+     "prop": 7,
+     "x": 10
+    },
+    "16": {
+     "attackCount": 1,
+     "bulletCount": 1,
+     "damage": 210,
+     "h": "MP -21; damage 210%, 7% chance to absorb 10% of damage as HP",
+     "mobCount": 1,
+     "mpCon": 21,
+     "prop": 7,
+     "x": 10
+    },
+    "17": {
+     "attackCount": 1,
+     "bulletCount": 1,
+     "damage": 212,
+     "h": "MP -21; damage 212%, 7% chance to absorb 10% of damage as HP",
+     "mobCount": 1,
+     "mpCon": 21,
+     "prop": 7,
+     "x": 10
+    },
+    "18": {
+     "attackCount": 1,
+     "bulletCount": 1,
+     "damage": 214,
+     "h": "MP -22; damage 214%, 8% chance to absorb 11% of damage as HP",
+     "mobCount": 1,
+     "mpCon": 22,
+     "prop": 8,
+     "x": 11
+    },
+    "19": {
+     "attackCount": 1,
+     "bulletCount": 1,
+     "damage": 216,
+     "h": "MP -22; damage 216%, 8% chance to absorb 11% of damage as HP",
+     "mobCount": 1,
+     "mpCon": 22,
+     "prop": 8,
+     "x": 11
+    },
+    "2": {
+     "attackCount": 1,
+     "bulletCount": 1,
+     "damage": 182,
+     "h": "MP -14; damage 182%, 2% chance to absorb 5% of damage as HP",
+     "mobCount": 1,
+     "mpCon": 14,
+     "prop": 2,
+     "x": 5
+    },
+    "20": {
+     "attackCount": 1,
+     "bulletCount": 1,
+     "damage": 218,
+     "h": "MP -23; damage 218%, 8% chance to absorb 11% of damage as HP",
+     "mobCount": 1,
+     "mpCon": 23,
+     "prop": 8,
+     "x": 11
+    },
+    "21": {
+     "attackCount": 1,
+     "bulletCount": 1,
+     "damage": 220,
+     "h": "MP -23; damage 220%, 9% chance to absorb 12% of damage as HP",
+     "mobCount": 1,
+     "mpCon": 23,
+     "prop": 9,
+     "x": 12
+    },
+    "22": {
+     "attackCount": 1,
+     "bulletCount": 1,
+     "damage": 222,
+     "h": "MP -24; damage 222%, 9% chance to absorb 12% of damage as HP",
+     "mobCount": 1,
+     "mpCon": 24,
+     "prop": 9,
+     "x": 12
+    },
+    "23": {
+     "attackCount": 1,
+     "bulletCount": 1,
+     "damage": 224,
+     "h": "MP -24; damage 224%, 9% chance to absorb 12% of damage as HP",
+     "mobCount": 1,
+     "mpCon": 24,
+     "prop": 9,
+     "x": 12
+    },
+    "24": {
+     "attackCount": 1,
+     "bulletCount": 1,
+     "damage": 226,
+     "h": "MP -25; damage 226%, 10% chance to absorb 13% of damage as HP",
+     "mobCount": 1,
+     "mpCon": 25,
+     "prop": 10,
+     "x": 13
+    },
+    "25": {
+     "attackCount": 1,
+     "bulletCount": 1,
+     "damage": 228,
+     "h": "MP -25; damage 228%, 10% chance to absorb 13% of damage as HP",
+     "mobCount": 1,
+     "mpCon": 25,
+     "prop": 10,
+     "x": 13
+    },
+    "26": {
+     "attackCount": 1,
+     "bulletCount": 1,
+     "damage": 230,
+     "h": "MP -26; damage 230%, 10% chance to absorb 13% of damage as HP",
+     "mobCount": 1,
+     "mpCon": 26,
+     "prop": 10,
+     "x": 13
+    },
+    "27": {
+     "attackCount": 1,
+     "bulletCount": 1,
+     "damage": 232,
+     "h": "MP -26; damage 232%, 11% chance to absorb 14% of damage as HP",
+     "mobCount": 1,
+     "mpCon": 26,
+     "prop": 11,
+     "x": 14
+    },
+    "28": {
+     "attackCount": 1,
+     "bulletCount": 1,
+     "damage": 234,
+     "h": "MP -27; damage 234%, 11% chance to absorb 14% of damage as HP",
+     "mobCount": 1,
+     "mpCon": 27,
+     "prop": 11,
+     "x": 14
+    },
+    "29": {
+     "attackCount": 1,
+     "bulletCount": 1,
+     "damage": 236,
+     "h": "MP -27; damage 236%, 11% chance to absorb 14% of damage as HP",
+     "mobCount": 1,
+     "mpCon": 27,
+     "prop": 11,
+     "x": 14
+    },
+    "3": {
+     "attackCount": 1,
+     "bulletCount": 1,
+     "damage": 184,
+     "h": "MP -14; damage 184%, 3% chance to absorb 6% of damage as HP",
+     "mobCount": 1,
+     "mpCon": 14,
+     "prop": 3,
+     "x": 6
+    },
+    "30": {
+     "attackCount": 1,
+     "bulletCount": 1,
+     "damage": 240,
+     "h": "MP -28; damage 240%, 12% chance to absorb 15% of damage as HP",
+     "mobCount": 1,
+     "mpCon": 28,
+     "prop": 12,
+     "x": 15
+    },
+    "4": {
+     "attackCount": 1,
+     "bulletCount": 1,
+     "damage": 186,
+     "h": "MP -15; damage 186%, 3% chance to absorb 6% of damage as HP",
+     "mobCount": 1,
+     "mpCon": 15,
+     "prop": 3,
+     "x": 6
+    },
+    "5": {
+     "attackCount": 1,
+     "bulletCount": 1,
+     "damage": 188,
+     "h": "MP -15; damage 188%, 3% chance to absorb 6% of damage as HP",
+     "mobCount": 1,
+     "mpCon": 15,
+     "prop": 3,
+     "x": 6
+    },
+    "6": {
+     "attackCount": 1,
+     "bulletCount": 1,
+     "damage": 190,
+     "h": "MP -16; damage 190%, 4% chance to absorb 7% of damage as HP",
+     "mobCount": 1,
+     "mpCon": 16,
+     "prop": 4,
+     "x": 7
+    },
+    "7": {
+     "attackCount": 1,
+     "bulletCount": 1,
+     "damage": 192,
+     "h": "MP -16; damage 192%, 4% chance to absorb 7% of damage as HP",
+     "mobCount": 1,
+     "mpCon": 16,
+     "prop": 4,
+     "x": 7
+    },
+    "8": {
+     "attackCount": 1,
+     "bulletCount": 1,
+     "damage": 194,
+     "h": "MP -17; damage 194%, 4% chance to absorb 7% of damage as HP",
+     "mobCount": 1,
+     "mpCon": 17,
+     "prop": 4,
+     "x": 7
+    },
+    "9": {
+     "attackCount": 1,
+     "bulletCount": 1,
+     "damage": 196,
+     "h": "MP -17; damage 196%, 5% chance to absorb 8% of damage as HP",
+     "mobCount": 1,
+     "mpCon": 17,
+     "prop": 5,
+     "x": 8
+    }
+   },
+   "master": 30,
+   "name": "Drain",
+   "passive": false,
+   "req": {
+    "4100002": 3
+   },
+   "type": null,
+   "weapon": 47
+  }
+ },
+ "skipped": [
+  "200"
+ ]
+}

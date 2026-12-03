@@ -8,7 +8,7 @@ from types import SimpleNamespace
 import pytest
 
 from maplebrain.brain.brain_v2 import BrainV2
-from maplebrain.brain.reach import SWING_LAND_S, Reach, body, boxes_vs
+from maplebrain.brain.reach import SWING_LAND_S, Reach, body, boxes_vs, stance_ms
 from maplebrain.brain.v2.breaks import Breaks
 from maplebrain.brain.v2.scene import Scene
 from maplebrain.brain.v3.model import Character, Map, Mob
@@ -47,7 +47,7 @@ def _brain(nav, seed=1):
 def _build(now, mobs, s, facing, **hud):
     """A Scene from track dicts at SelfState s, looking `facing` (spear reach), via the world model's objects."""
     obs = _obs(mobs, **hud)
-    return Scene.build(now, [Mob(d) for d in obs.mobs], Character.of(s, facing, obs), Reach("spear"))
+    return Scene.build(now, [Mob(d) for d in obs.mobs], Character.of(s, facing, obs), Reach("spear", attack_speed=6))
 
 
 class Drv(SimDriver):
@@ -71,24 +71,57 @@ def _presses(drv, key=ATTACK):
 # ---------------------------------------------------------------- reach
 def test_spear_and_polearm_reach_vs_bubbling_from_the_client_boxes():
     for w in ("spear", "poleArm"):
-        sure, maybe = Reach(w).vs(BUBBLING)
+        sure, maybe = Reach(w, attack_speed=6).vs(BUBBLING)
         assert 20 <= sure.lo <= 32 and 130 <= sure.hi <= 142      # stab/swing boxes overlap 52..111 + body +-26
         assert maybe.lo < 5 and 150 <= maybe.hi <= 165
         assert sure.has(72, 0) and not sure.has(170, 0) and not sure.has(80, -60)   # the user's median kill: 72
 
 
-def test_swing_length_from_the_client_stances_and_attack_speed():
-    assert Reach("poleArm").attack_speed == 8 and Reach("poleArm").swing_s == pytest.approx(0.90)   # live 0.89-0.92
-    # spears: 5 at speed 6 and 5 at speed 7 since the 2026-11-18 patch (it added faster ones); a tie -> the faster
-    assert Reach("spear").attack_speed == 6 and Reach("spear").swing_s == pytest.approx(0.80)
+def test_swing_length_from_the_client_stances_and_the_profiles_weapon():
+    """JenkinsJob's Mithril Pole Arm (his profile; attackSpeed 8 in assets/mcw/weapons.json): the swing and the
+    reach exactly as before step 6b."""
+    r = Reach()
+    assert (r.weapon, r.attack_speed) == ("poleArm", 8) and r.swing_s == pytest.approx(0.90)       # live 0.89-0.92
+    assert Reach("poleArm").attack_speed == 8
+    assert BrainV2(Config(), None, Humanizer(seed=1)).weapon.swing_s == pytest.approx(0.90 + 0.02)
     assert Reach("poleArm", attack_speed=6).swing_s == pytest.approx(0.80)                         # a Booster: -2
     cfg = Config()
-    cfg.combat.attack_speed = 6
+    cfg.combat.attack_speed = 6                                                                     # --attack-speed
     assert BrainV2(cfg, None, Humanizer(seed=1)).weapon.swing_s == pytest.approx(0.80 + 0.02)
+    with pytest.raises(ValueError, match="give its attack speed"):                                  # no guess
+        Reach("spear")
+    assert Reach("spear", attack_speed=6).swing_s == pytest.approx(0.80)
+
+
+def test_the_attack_speed_is_the_profiles_weapons(tmp_path, monkeypatch):
+    """Another weapon named in the profile -> its own attackSpeed from the files (a spear at 6: 0.80 s)."""
+    from maplebrain import profile
+    from maplebrain.gamedata import load_weapons
+    w = load_weapons()
+    sid, spear = next((i, x) for i, x in sorted(w.items()) if x["class"] == "spear" and x["attackSpeed"] == 6)
+    text = (profile.PROFILES / "JenkinsJob.toml").read_text(encoding="utf-8")
+    p = tmp_path / "Spear.toml"
+    p.write_text(text.replace('"Mithril Pole Arm"', f'"{spear["name"]}"'), encoding="utf-8")
+    monkeypatch.setitem(profile._active, "name", str(p))
+    monkeypatch.setitem(profile._active, "key", None)
+    monkeypatch.setitem(profile._active, "profile", None)          # restored after: the next test's JenkinsJob
+    r = Reach()
+    assert (r.weapon, r.attack_speed, r.swing_s) == ("spear", 6, pytest.approx(0.80))
+
+
+def test_the_rule_per_frame_frame_exact_and_rounded_up_to_30_ms():
+    """Each frame trunc(delay x (10 + tier) / 16) (MW "confirmed"); shown rounded up to 30 ms (MW's table)."""
+    stab, swing = (300, 100, 350), (300, 150, 350)                  # stabT1, swingP1 / swingO1 (the body's delays)
+    assert (stance_ms(stab, 8), stance_ms(stab, 8, True)) == (842, 870)          # a polearm's stab
+    assert (stance_ms(swing, 8), stance_ms(swing, 8, True)) == (898, 900)        # ... its swing (MW: 900)
+    assert (stance_ms(swing, 3), stance_ms(swing, 3, True)) == (648, 660)        # Meba
+    assert (stance_ms(swing, 1), stance_ms(swing, 1, True)) == (549, 570)        # Meba + Claw Booster
+    assert stance_ms(swing, 4, True) == 720 and stance_ms(stab, 4, True) == 660  # MW: 720; a spear's stab 660
+    assert stance_ms(swing, -3) == stance_ms(swing, 0) and stance_ms(swing, 12) == stance_ms(swing, 10)
 
 
 def test_a_wider_mob_is_reached_from_further():
-    st = Reach("spear").stances
+    st = Reach("spear", attack_speed=6).stances
     small, _ = boxes_vs(st, (-20, -40, 20, 0))
     wide, _ = boxes_vs(st, (-40, -60, 40, 0))
     assert wide.hi - small.hi == pytest.approx(20) and wide.lo - small.lo == pytest.approx(-20)

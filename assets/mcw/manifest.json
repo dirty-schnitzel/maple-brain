@@ -1,5 +1,5 @@
 {
- "built": "2026-11-18T21:07:28+00:00",
+ "built": "2026-11-29T00:15:10+00:00",
  "export": "C:\\Users\\Yoav\\dev\\cw-data\\export",
  "items": {
   "cash": 2688,
@@ -5577,5 +5577,32 @@
    "name": "Test(Undead)"
   }
  },
- "source": "Classic World client files, exported by tools/cwdata/export.ps1"
+ "skills": {
+  "jobs": [
+   0,
+   100,
+   130,
+   300,
+   400,
+   410
+  ],
+  "skills": 35,
+  "skipped": [
+   "200"
+  ]
+ },
+ "slots": {
+  "actions": 47,
+  "classes": 5059,
+  "items": 5313,
+  "items_blank_in_cell": 4,
+  "labels": 71,
+  "shared": 221,
+  "skill_pictures": 300
+ },
+ "source": "Classic World client files, exported by tools/cwdata/export.ps1",
+ "weapons": {
+  "unnamed": 1,
+  "weapons": 223
+ }
 }

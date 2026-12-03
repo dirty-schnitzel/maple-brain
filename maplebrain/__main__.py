@@ -1,4 +1,4 @@
-"""python -m maplebrain run <out_dir> [--seconds 60] [--attack KEY] [--jump shift]
+"""python -m maplebrain run <out_dir> [--seconds 60] [--character NAME] [--attack KEY] [--jump KEY]
    python -m maplebrain record [OUT]                  (you play, everything is recorded as lossless video; PLAN-data.md)
    python -m maplebrain assets build [--export DIR]   (game data from the client export, see assets/README.md)
 
@@ -11,6 +11,14 @@ from pathlib import Path
 from .config import Combat, Keys, corpus_root
 
 
+CHARACTER_HELP = ("the character played: its profile profiles/NAME.toml gives the game keys, the skills and the "
+                  "name tag perception finds us by (default: the environment variable MAPLE_CHARACTER, else "
+                  "JenkinsJob)")
+KEY_HELP = " (default: the character's profile)"
+WEAPON_HELP = ("weapon type for the reach, this run only (poleArm, spear, ...; default: the profile's weapon's; another "
+               "type needs --attack-speed)")
+SPEED_HELP = ("the weapon's attackSpeed for this run, sets the swing length (default: the profile's weapon's, from "
+              "assets/mcw/weapons.json; a Booster takes 2 off)")
 VIDEO_HELP = ("every frame into a lossless video in the run folder (frames_0000.mkv ..., ~0.2-0.7 GB a minute) "
               "instead of frame files; with --frames-png the PNG files are written too")
 
@@ -21,15 +29,15 @@ def main(argv=None) -> int:
     r = sub.add_parser("run", help="hunt live (elevated)")
     r.add_argument("out", type=Path)
     r.add_argument("--seconds", type=float, default=60)
-    r.add_argument("--attack", default=Keys.attack)
-    r.add_argument("--basic-attack", default=Keys.basic_attack, help="plain attack used while out of MP and MP potions")
-    r.add_argument("--jump", default=Keys.jump)
+    r.add_argument("--character", default=None, metavar="NAME", help=CHARACTER_HELP)
+    r.add_argument("--attack", default=None, help="the attack key" + KEY_HELP)
+    r.add_argument("--basic-attack", default=None, help="plain attack used while out of MP and MP potions" + KEY_HELP)
+    r.add_argument("--jump", default=None, help="the jump key" + KEY_HELP)
     r.add_argument("--hp-stop", type=float, default=0.45)
     r.add_argument("--map", type=int, default=None, help="Classic World map id (42 = Snail Hunting Ground III); "
                    "default: recognised from the minimap at the start")
-    r.add_argument("--weapon", default=Combat.weapon, help="weapon type for the reach (poleArm, spear, ...)")
-    r.add_argument("--attack-speed", type=int, default=None, help="the weapon's attackSpeed, sets the swing "
-                   "length (default: the usual one for the type in the client data; a Booster takes 2 off)")
+    r.add_argument("--weapon", default=Combat.weapon, help=WEAPON_HELP)
+    r.add_argument("--attack-speed", type=int, default=None, help=SPEED_HELP)
     r.add_argument("--no-focus", action="store_true", help="don't bring the game to front; wait for you to")
     r.add_argument("--frames-every", type=int, default=3, help="save every Nth frame (1 = all, for tracker tests)")
     r.add_argument("--frames-png", action="store_true", help="save the frames lossless (PNG, ~1.1 MB each) instead "
@@ -38,14 +46,14 @@ def main(argv=None) -> int:
     v = sub.add_parser("serve", help=f"stay loaded; {Keys.start.upper()} starts hunting, {Keys.stop.upper()} stops (elevated, game focused); "
                                      f"between hunts {Keys.mode.upper()} = mode (auto / platform), {Keys.mark.upper()} = mark the platform you stand on")
     v.add_argument("out", type=Path, nargs="?", default=Path("runs/manual"), help="one folder per hunt in here")
-    v.add_argument("--attack", default=Keys.attack)
-    v.add_argument("--basic-attack", default=Keys.basic_attack, help="plain attack used while out of MP and MP potions")
-    v.add_argument("--jump", default=Keys.jump)
+    v.add_argument("--character", default=None, metavar="NAME", help=CHARACTER_HELP)
+    v.add_argument("--attack", default=None, help="the attack key" + KEY_HELP)
+    v.add_argument("--basic-attack", default=None, help="plain attack used while out of MP and MP potions" + KEY_HELP)
+    v.add_argument("--jump", default=None, help="the jump key" + KEY_HELP)
     v.add_argument("--hp-stop", type=float, default=0.45)
     v.add_argument("--map", type=int, default=None, help="fix the map; default: recognised from the minimap on every start")
-    v.add_argument("--weapon", default=Combat.weapon, help="weapon type for the reach (poleArm, spear, ...)")
-    v.add_argument("--attack-speed", type=int, default=None, help="the weapon's attackSpeed, sets the swing "
-                   "length (default: the usual one for the type in the client data; a Booster takes 2 off)")
+    v.add_argument("--weapon", default=Combat.weapon, help=WEAPON_HELP)
+    v.add_argument("--attack-speed", type=int, default=None, help=SPEED_HELP)
     v.add_argument("--start-key", default=Keys.start)
     v.add_argument("--stop-key", default=Keys.stop)
     v.add_argument("--frames", action="store_true", help="also save every 3rd frame (~50 MB per 10 min)")
@@ -62,6 +70,7 @@ def main(argv=None) -> int:
     c.add_argument("--corpus", type=Path, default=None, metavar="DIR",
                    help=f"where the recordings go: the corpus folder, recordings land in DIR\\incoming (default: "
                         f"{corpus_root()} = CORPUS in maplebrain/config.py, or the environment variable MAPLE_CORPUS)")
+    c.add_argument("--character", default=None, metavar="NAME", help=CHARACTER_HELP + " - kept with the recording")
     c.add_argument("--start-key", default=Keys.start)
     c.add_argument("--stop-key", default=Keys.stop)
     c.add_argument("--note-key", default=Keys.note, help="the marker key: a key the game does not use, pressed when "
@@ -77,7 +86,8 @@ def main(argv=None) -> int:
     g.add_argument("--to", type=float, nargs="+", default=None, metavar=("PLATFORM", "X"),
                    help="one trip to this platform id (and x on it), then stop")
     g.add_argument("--seconds", type=float, default=180)
-    g.add_argument("--jump", default=Keys.jump)
+    g.add_argument("--character", default=None, metavar="NAME", help=CHARACTER_HELP)
+    g.add_argument("--jump", default=None, help="the jump key" + KEY_HELP)
     g.add_argument("--hp-stop", type=float, default=0.45)
     g.add_argument("--map", type=int, default=None)
     g.add_argument("--seed", type=int, default=None)
@@ -104,6 +114,12 @@ def main(argv=None) -> int:
     s.add_argument("maps", type=int, nargs="*", help="scene: these map ids (default: every map with mob spawns)")
     s.add_argument("--export", type=Path, default=None, help="the export folder (default: export.ps1's)")
     a = ap.parse_args(argv)
+    if a.cmd in ("run", "serve", "goto", "watch", "record"):   # before any Config(): its game keys come from
+        from .profile import ProfileError, load, set_active   # this profile (--character, MAPLE_CHARACTER, else
+        try:                                                  # JenkinsJob): one that does not read is named here
+            set_active(a.character) if getattr(a, "character", None) else load()
+        except ProfileError as e:
+            ap.error(str(e))
     if a.cmd in ("run", "serve", "goto", "watch", "record"):   # beside the game: a background process, else on the slow cores
         from .procperf import prefer_performance
         print(prefer_performance())
@@ -129,9 +145,12 @@ def main(argv=None) -> int:
         from .config import Config
         from .keyboard import validate
         from .runtime.goto import goto
-        validate(a.jump)
         cfg = Config()
-        cfg.keys.jump, cfg.safety.hp_stop, cfg.perception.map_id = a.jump, a.hp_stop, a.map
+        cfg.keys.jump = a.jump or cfg.keys.jump
+        if miss := cfg.keys.unbound(("jump", "hp_potion")):
+            ap.error(miss)
+        validate(cfg.keys.jump)
+        cfg.safety.hp_stop, cfg.perception.map_id = a.hp_stop, a.map
         to = (int(a.to[0]), a.to[1] if len(a.to) > 1 else None) if a.to else None
         return goto(a.out, cfg, a.seconds, to, focus=not a.no_focus, frames_every=a.frames_every, seed=a.seed)
     if a.cmd == "assets":
@@ -147,17 +166,20 @@ def main(argv=None) -> int:
         from .config import Config
         from .keyboard import validate
         from .runtime.runner import VK, run, serve
-        for k in (a.attack, a.basic_attack, a.jump):
-            validate(k)
         cfg = Config()
-        cfg.keys.attack, cfg.keys.jump, cfg.safety.hp_stop = a.attack, a.jump, a.hp_stop
-        cfg.keys.basic_attack = a.basic_attack
+        cfg.keys.attack, cfg.keys.jump = a.attack or cfg.keys.attack, a.jump or cfg.keys.jump
+        cfg.keys.basic_attack = a.basic_attack or cfg.keys.basic_attack
+        if miss := cfg.keys.unbound(("attack", "basic_attack", "jump", "hp_potion", "mp_potion")):   # the hunt's
+            ap.error(miss)
+        for k in (cfg.keys.attack, cfg.keys.basic_attack, cfg.keys.jump):
+            validate(k)
+        cfg.safety.hp_stop = a.hp_stop
         cfg.perception.map_id = a.map
         cfg.combat.weapon, cfg.combat.attack_speed = a.weapon, a.attack_speed
         from .brain.reach import Reach
         try:
-            Reach(a.weapon)
-        except KeyError as e:
+            Reach(a.weapon, attack_speed=a.attack_speed)
+        except (KeyError, ValueError) as e:
             ap.error(str(e))
         if a.cmd == "run":
             return run(a.out, a.seconds, cfg, focus=not a.no_focus, frames_every=a.frames_every,

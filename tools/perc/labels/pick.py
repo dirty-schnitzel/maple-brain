@@ -58,7 +58,7 @@ def main():
     saved = c.sight(a.tracks)
     swings = []
     if (c.run / "keys.jsonl").exists():
-        attack = {Keys.attack, Keys.basic_attack}
+        attack = {Keys().attack, Keys().basic_attack}
         swings = [k["t"] for k in map(json.loads, open(c.run / "keys.jsonl", encoding="utf-8"))
                   if k.get("down") and k.get("key") in attack]
     rows, j = [], 0

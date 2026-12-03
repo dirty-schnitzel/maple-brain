@@ -7,7 +7,9 @@
 #   Mob\<7-digit id>.img.xml        every mob (info + per-frame origin/lt/rb/head/delay)
 #   Mob\png\<7-digit id>\<anim>_<n>.png  every frame of every animation, links resolved, as stored (facing left)
 #   Afterimage\<weapon>.img.xml     attack boxes per weapon type (lt/rb per stance); Skill\<job>.img.xml skills
-#   String\Map.img.xml, Mob.img.xml  names
+#   String\Map.img.xml, Mob.img.xml, Skill.img.xml, Eqp.img.xml  names
+#   Character\weapons.json           every weapon: afterImage, attackSpeed, attack (its stance list's number)
+#   Slots\...                        the quickslot bar's pictures (export_slots.ps1, called at the end)
 #   Item\png\<8-digit id>_raw.png, Item\items.json  what a drop shows (item pictures; the section below)
 # Run (R2R off, see load.ps1): $env:DOTNET_ReadyToRun=0; pwsh -NoProfile -File tools\cwdata\export.ps1
 param([string]$Out = 'C:\Users\Yoav\dev\cw-data\export')
@@ -274,10 +276,10 @@ foreach ($img in $ms.WzDirectory.WzImages) {
 }
 "mobs: $nMob ($nPng frames)"
 
-# attack boxes (brain-v2 reach): Character\Afterimage (per weapon type: lt/rb per attack stance) + the 1st-job skills
+# attack boxes (brain-v2 reach): Character\Afterimage (per weapon type: lt/rb per attack stance) + the 1st-job skills, the assassin's 2nd (410)
 foreach ($sub in 'Afterimage', 'Skill') { if (Test-Path "$Out\$sub") { Remove-Item -Recurse -Force "$Out\$sub" } }
 foreach ($i in (Open-Bms "$D\Character\Afterimage\Afterimage_000.wz").WzDirectory.WzImages) { Save-Xml $i "$Out\Afterimage\$($i.Name).xml" }
-foreach ($i in (Open-Ms "$D\Packs\Skill_00000.ms").WzDirectory.WzImages | ? Name -in '000.img', '100.img', '130.img', '200.img', '300.img', '400.img') {
+foreach ($i in (Open-Ms "$D\Packs\Skill_00000.ms").WzDirectory.WzImages | ? Name -in '000.img', '100.img', '130.img', '200.img', '300.img', '400.img', '410.img') {
   Save-Xml $i "$Out\Skill\$($i.Name).xml" }
 "attack boxes: $((Get-ChildItem "$Out\Afterimage").Count) weapon types"
 
@@ -288,17 +290,24 @@ foreach ($i in (Open-Bms "$D\Character\Character_000.wz").WzDirectory.WzImages |
 $weapons = [ordered]@{}
 foreach ($w in Get-ChildItem "$D\Character\Weapon" -Filter 'Weapon_*.wz') {
   foreach ($i in (Open-Bms $w.FullName).WzDirectory.WzImages) {
-    $t = $i.GetFromPath('info/afterImage'); $s = $i.GetFromPath('info/attackSpeed')
-    if ($t -and $s) { $weapons[$i.Name.Split('.')[0]] = @{ afterImage = "$($t.Value)"; attackSpeed = [int]"$($s.Value)" } }
+    $t = $i.GetFromPath('info/afterImage'); $s = $i.GetFromPath('info/attackSpeed'); $a = $i.GetFromPath('info/attack')
+    if ($t -and $s) {                                          # attack: the plain attack's stance list (2 spear / polearm, 7 claw ...)
+      $weapons[$i.Name.Split('.')[0]] = @{ afterImage = "$($t.Value)"; attackSpeed = [int]"$($s.Value)"
+                                           attack = $(if ($a) { [int]"$($a.Value)" } else { $null }) } }
   }
 }
 $weapons | ConvertTo-Json | Set-Content -Encoding utf8 "$Out\Character\weapons.json"
 "swing data: body stances + $($weapons.Count) weapons"
 
-# names
+# names (Eqp.img: every equip's name - a profile names its weapon by it, maplebrain/profile.py; PLAN-tracker step 6b)
 foreach ($s in Get-ChildItem "$D\String" -Filter '*_000.wz' -Recurse) {
-  foreach ($i in (Open-Bms $s.FullName).WzDirectory.WzImages | ? Name -in 'Mob.img', 'Map.img', 'Skill.img') { Save-Xml $i "$Out\String\$($i.Name).xml" }
+  foreach ($i in (Open-Bms $s.FullName).WzDirectory.WzImages | ? Name -in 'Mob.img', 'Map.img', 'Skill.img', 'Eqp.img') { Save-Xml $i "$Out\String\$($i.Name).xml" }
 }
+
+# the quickslot bar's pictures (PLAN-tracker step 7, perception/slots.py): its own script, Slots\ (its header)
+$global:LASTEXITCODE = 0
+& "$PSScriptRoot\export_slots.ps1" -Out $Out
+if ($LASTEXITCODE) { $fails.Add("export_slots.ps1 failed ($LASTEXITCODE)") }
 
 "failed: $($fails.Count)"; $fails | % { "  $_" }
 "done in $([int]((Get-Date) - $t0).TotalSeconds) s -> $Out"

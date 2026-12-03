@@ -148,6 +148,8 @@ def _load_map(rig: "Rig", map_id: int, say) -> bool:
                 for i in ids if (mcw / "mobs" / str(i) / "mob.json").exists()}
         navmap = NavMap.for_map(map_id, mcw, cfg.nav)
         kit = MapKit(map_id, navmap, mobs)
+        from ..track.graph import Graph                             # the tracker's graph (nodes + placement)
+        kit.graph = Graph(mj, cfg.nav, cfg.track, edges=False)
         try:
             import torch
             kit.dev = "cuda" if torch.cuda.is_available() else None
@@ -251,7 +253,10 @@ def _setup(cfg: Config, say, focus: bool):
     screen = Screen(hwnd)
     say(f"capture: {screen.kind}{' (' + screen.note + ')' if screen.note else ''}")
     from ..perception.liedetector import LieDetector
-    rig = Rig(cfg, hz, kb, screen, None, LieDetector.load(ASSETS), np.load(ASSETS / "self_tag_gray.npy"))
+    from ..profile import active
+    prof = active()                                 # the character: perception finds US by its name tag's picture
+    say(f"character: {prof.name} ({prof.path})")
+    rig = Rig(cfg, hz, kb, screen, None, LieDetector.load(ASSETS), prof.self_tag())
     if cfg.perception.map_id is not None:
         if not _load_map(rig, cfg.perception.map_id, say):
             return None

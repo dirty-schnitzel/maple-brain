@@ -4,6 +4,8 @@ A recording is kept for years and read by tools that do not exist yet (PLAN-data
 collected). Its frames and keys say WHAT happened; this file says what that meant on the day:
   config    every tunable as it was (config.py): which key is the attack, the jump, the potions (`keys`), the
             weapon and its speed (`combat`) - "q went down" means nothing once the keys or the character change
+  profile   the character played: its name and its profile file's text (profiles/<name>.toml) - every key's
+            skill / action / item, the skills' levels (PLAN-tracker.md step 6)
   code      the git commit that recorded (and whether tracked files differed from it)
   client    when assets/mcw was built from the client export: the game data the map / mob names come from
   clock     `epoch` = the wall clock (seconds since 1970, UTC) at t = 0 of frames.jsonl / keys.jsonl
@@ -82,12 +84,24 @@ def display() -> dict:
         return {}
 
 
+def _profile() -> dict:
+    """The active character's profile as it was (maplebrain/profile.py): its name and the file's own text - the
+    game keys in `config.keys` came from it."""
+    try:
+        from ..profile import active
+        p = active()
+        return {"name": p.name, "file": str(p.path), "text": p.path.read_text(encoding="utf-8")}
+    except Exception as e:                                    # noqa: BLE001 - a fact less, never a recording less
+        return {"error": str(e)}
+
+
 def facts(cfg, by: str, assets: Path, labels=(), capture: dict | None = None) -> dict:
     """Everything known before a recording starts (asked once: the git calls take a moment). `started` / `epoch`
     are added by `write` at the recording's t = 0."""
     return {"v": V, "by": by, "labels": [str(x) for x in labels or () if str(x).strip()],
             "code": code(), "client": client(assets),
             "config": asdict(cfg) if is_dataclass(cfg) else dict(cfg or {}),
+            "profile": _profile(),
             "capture": {**(capture or {}), **display()},
             "inputs": INPUTS,
             "python": sys.version.split()[0], "os": platform.platform()}

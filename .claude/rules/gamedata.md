@@ -24,4 +24,7 @@ paths:
   it from footage first" a precondition (the user, 2026-11-20). The v83 sources are AGPL-3.0 and meowdb is
   someone's site: rules in our own words, a constant or one line quoted at most.
 - No further work on server data (respawn, aggro, drop lifetime, EXP) until a job needs it (the user, 2026-11-21).
-- The character's own numbers (damage range, speed, jump) are in no game file: they are config.
+- The character's own numbers (speed, jump, its skills' levels, its keys) are in no game file: they are in its
+  profile (`profiles/<character>.toml`, `maplebrain/profile.py`). A skill's numbers per level are in the files
+  (`assets/mcw/skills.json`); what is measured live (walk, climb, the swing, a potion) is in the facts registry
+  (`maplebrain/track/facts.py`), the rule's number kept beside it.

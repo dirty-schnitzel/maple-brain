@@ -498,6 +498,28 @@ servers of its family, not Classic World's.
     700 ms. **This formula is in neither HC nor CO** (CO never computes a swing length). The two cross near
     attackSpeed 8 (a polearm's usual: 900 ms ours, 889 ms HC - the live swing ends of 0.89-0.92 s fit both) and
     part below it: at a spear's 6 they are 68-73 ms apart (table 3, question 10). MW's formula is ours.
+  - **Observed (2026-11-28, PLAN-tracker step 6b; a held key, casts by their MP step):** Power Strike on a polearm
+    at attackSpeed 8: **0.836 s** a cast over a 13.07 s hold (16 casts); Slash Blast **0.894 s** (13 casts); Lucky
+    Seven on a claw at 3: **0.664 s** (15 casts), with Claw Booster lv 1 **0.596 s** (14 casts). Both polearm skills
+    mix stabs and swings (our pose, frame by frame). Power Strike held starts again sooner than even its stab (842 ms
+    frame-exact): the rule's stance length does not give a held skill's rhythm. **Claw Booster lv 1 made Lucky Seven
+    1 tier faster** (tier 3 -> 2: 648 / 660 -> 599 / 600 ms), not the 2 its Skill.img text and meowdb say. The MP
+    step trails the press by 0.15-0.24 s and jitters by ~0.3 s, so one gap cannot decide frame-exact against rounded:
+    not decided by the footage. **The user (2026-11-28): close enough - the rule from the files is used** (a Booster
+    = its Skill.img change; the swing = the longest stance x (10 + tier) / 16); not checked further. meowdb's Lucky
+    Seven (docs/meowdb.md 4: 660 ms on a tier-3 claw, 570 with Booster = 2 tiers) against ours: 0.664 s without (fits),
+    0.596 s with (26 ms over its 570, 4 ms off tier 2's 600); the line fitted through every cast gives 0.660 / 0.582
+    (12 ms over 570, 18 under 600; ~6-10 ms uncertainty each) - 14 casts cannot tell 1 tier from 2. A 60 s Booster hold
+    (~100 casts, < 1 ms) would; not wanted (the user, 2026-11-28: "stay with close enough") - the files' 2 tiers stand. Weapon ids: Classic World names 1442004 "Mithril Pole Arm" (v83: 1442001, in CW "Iron Ball").
+  - **Observed (2026-11-29, PLAN-tracker step 5b; the assassin, two captures):** **a key pressed inside a swing and
+    still down when it ends casts then** (a press 0.637 s after a Lucky Seven cast, let go 0.12 s later: an MP step
+    0.15 s after it) - the hold of HC's first bullet, for a press as for a held key. **A buff's own action** (Haste,
+    Claw Booster: Skill.img `action` alert2, `Character\00002000.img` 3 x 200 ms) **fits the rule at the weapon's own
+    tier, 486 ms at 3**, also with Claw Booster running (a press 0.472 s after Haste did not cast; the boosted 411 ms
+    would have let it) - the Booster speeds the attacks, not the buff's action (the cases bracket it only to 0.472-0.539
+    s; HC paces a skill's action by the attack speed, `Char.cpp:247-253`). With Claw Booster running Lucky Seven's
+    held casts come every <= 0.578 s (4 in a 1.73 s hold) - the boosted rule's 549 ms fits; its time (Skill.img 100 s at
+    level 1) is not confirmed by the footage (the user rebuffed after 67-161 s).
 - Fields: `assets/mcw/attacks.json` `stance_ms`, `items` (weapon id -> type, `attackSpeed`); skill 1301002 Spear
   Booster `x` = -2.
 - Ours: `brain/reach.py:94` - **same** as MW (the per-frame truncation and the 30 ms display rounding aside);
@@ -513,6 +535,13 @@ servers of its family, not Classic World's.
   300 ms lying down** at factor 1; with HC's factor at attackSpeed 6: 364 / 409 / 455 / 273 ms.
 - CO: the attack packet carries a per-target delay which the server uses to delay the drop (H1); it does not
   compute it.
+- **Observed, a throw (2026-11-29, PLAN-tracker step 5b; Lucky Seven on a claw at tier 3, two Ant Tunnel IV
+  captures, the key-down to the mob's reaction against the mob's feet in front of ours at the key-down):** the hit
+  pose begins **0.353 s + 1.305 ms a px** (n 61), the die pose **0.473 s + 1.400 ms a px** (n 244), both within
+  +-0.11 s - the star flies at ~720-770 px/s; **the HP meter appears 0.215-0.80 s after the key-down at any distance**
+  (n 55, no trend): the server's answer, so far out the meter shows before the star lands. The mobs hit stood 5-430
+  px in front (Lucky Seven 200 + Keen Eyes 15's 200), their feet 55 px above to 90 px below ours (a jump shot's feet
+  are in the air). `config.Events` `flight`, `reach`.
 - Ours: `brain/reach.py:27` `SWING_LAND_S 0.45` - **same** as a swing at factor 1 (a stab lands 50 ms earlier).
   That the targets are fixed at the press, not at the landing: **missing** in FakeMobs
   (`test_brain_v2.py:490-499` tests reach at the landing time).
