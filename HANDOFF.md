@@ -134,9 +134,16 @@ that led to it: HISTORY.md, the block of 2026-11-24).
   `.claude/worktrees/slots` (an empty leftover), `tracker-build-facts` + `.claude/worktrees/facts` (its `runs` is a junction to the main folder's: remove the
   junction first, never by a recursive delete). `utility-plan` and `brain-plan`: other sessions' plans. The main
   folder's untracked `profiles/yoav.toml` and `PLAN-mouse-logger.md` are another session's: their owner decides.
+- **`lie-record`** (`.claude/worktrees/lie-record`, off `dev`): serve records every Lie Detector into the bank's `lie\`
+  (f907df9, green; not merged - the user tests it live). Its `[no-merge] brain:` commits are another session's, never
+  merged. The worktree's `assets\scene` is a junction: remove it first, never by a recursive delete. Next session:
+  `docs/prompts/lie-detector-miss.md` (Opus, medium).
 - `main` has not moved since 2026-11-09 (02a639a) and has no CLAUDE.md. Parked: `vnc-keys` (the VM attempt).
 
 ## Waiting on the user
+- **A Lie Detector on video** (`record`): hunt `20261129_122124_4` missed one (best score 0.50; failed, Lie Detector
+  room) - new kind or GPU look, unknown; no fix without footage (the user, 2026-11-29). Then
+  `docs/prompts/lie-detector-miss.md`.
 - **Step 5b, to look at** (the plan, "Step 5b, 2026-11-29"): the corpse check made exact (step 5's loose check listed 3
   pairs on the assassin captures - each two mobs on the sheets `...\step5b\sheets\<cap>_corpse.png`); two rules came
   from the first chance run's cases (a meter fall taken back = a misread; no pad around a box measured at the key-down).
