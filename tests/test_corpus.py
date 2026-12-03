@@ -737,3 +737,11 @@ def test_the_lie_detector_is_looked_for_only_where_the_recorder_saw_it(tmp_path)
     assert corpus.lie_hints(tmp_path) == []                  # the recorder watched and saw none: nothing to look at
     (tmp_path / "session.json").write_text(json.dumps({"by": "bot"}))
     assert corpus.lie_hints(tmp_path) is None                # no recorder's log: every second is looked at
+
+
+def test_a_stay_the_bot_played_in_during_a_serve_recording_is_bot():
+    """serve's F5 / F6 recording lists its hunts in session.json: a stay one of the bot's overlaps is "bot"."""
+    facts = {"hunts": [{"n": 1, "bot": True, "t": [100.0, 200.0]}, {"n": 2, "bot": False, "t": [300.0, None]}]}
+    assert corpus.bot_played(facts, 150.0, 400.0) and corpus.bot_played(facts, 0.0, 100.5)
+    assert not corpus.bot_played(facts, 0.0, 100.0) and not corpus.bot_played(facts, 200.0, 999.0)
+    assert not corpus.bot_played({}, 0.0, 999.0)

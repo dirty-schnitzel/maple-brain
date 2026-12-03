@@ -49,6 +49,7 @@ def hunt_v2(rig, rec, t0: float, until, area=None) -> str:
     status, start, frames_n = "ok", time.perf_counter(), 0
     speed = []                                   # (tick ms, perceiver parts) per tick: the speed line at the end
     lost_t, lost_n, n_lost = 0.0, 0, 0           # the scene camera: lost since (s), ticks so far, pauses
+    tap = getattr(rig, "tap", None)
     try:
         while (reason := until()) is None:
             try:
@@ -62,6 +63,8 @@ def hunt_v2(rig, rec, t0: float, until, area=None) -> str:
                 window.guard(screen)                 # aimed before and after: the frame is the whole game picture
                 frames_n += 1
                 tg = time.perf_counter()
+                if tap is not None:                  # serve's F5 / F6 recording: only queues the frame
+                    tap(frame, tg)
                 t = tg - t0
                 obs = perceiver.observe(frame, t, screen.cursor())
                 tp = time.perf_counter()

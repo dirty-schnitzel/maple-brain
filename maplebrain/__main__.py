@@ -58,7 +58,9 @@ def main(argv=None) -> int:
                    "of JPEG: reference recordings")
     r.add_argument("--video", action="store_true", help=VIDEO_HELP)
     v = sub.add_parser("serve", help=f"stay loaded; {Keys.start.upper()} starts hunting, {Keys.stop.upper()} stops (elevated, game focused); "
-                                     f"between hunts {Keys.mode.upper()} = mode (auto / platform), {Keys.mark.upper()} = mark the platform you stand on")
+                                     f"between hunts {Keys.mode.upper()} = mode (auto / platform), {Keys.mark.upper()} = mark the platform you stand on; "
+                                     f"at any moment {Keys.rec_start.upper()} = record every frame + the keys, "
+                                     f"{Keys.rec_stop.upper()} = end it and file it into the corpus")
     v.add_argument("out", type=Path, nargs="?", default=Path("runs/manual"), help="one folder per hunt in here")
     v.add_argument("--character", default=None, metavar="NAME", help=CHARACTER_HELP)
     v.add_argument("--attack", default=None, help="the attack key" + KEY_HELP)
@@ -204,6 +206,9 @@ def main(argv=None) -> int:
             if k not in VK:
                 ap.error(f"hotkeys must be F1-F12, got {k!r}")
         cfg.keys.start, cfg.keys.stop = a.start_key, a.stop_key
+        if {a.start_key, a.stop_key} & {cfg.keys.rec_start, cfg.keys.rec_stop}:
+            ap.error(f"{cfg.keys.rec_start.upper()} / {cfg.keys.rec_stop.upper()} start and end serve's recording: "
+                     "pick other hotkeys")
         if a.video and (a.frames or a.frames_every is not None) and not a.frames_png:
             ap.error("--video already holds every frame, lossless: JPEG frame files beside it are not written "
                      "(--frames-png adds PNG files of every Nth frame)")
