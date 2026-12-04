@@ -316,6 +316,31 @@ def _lie_clip(rig: Rig, root: Path, facts: dict, say) -> None:
         raise KeyboardInterrupt
 
 
+def _lie_taped(rig: Rig, tape, say) -> None:
+    """serve's `on_lie` while its F5 recording runs (the user, 2026-12-04: "if a recording has started manually,
+    auto record doesn't do anything"): no clip of its own - the siren on a thread, and the running recording goes
+    on taking every frame until a look no longer sees the Lie Detector (the siren's own end, 120 s at most)."""
+    state = {"there": True}
+    siren = threading.Thread(target=lambda: lie_alarm(lambda: state["there"]), name="lie-siren", daemon=True)
+    siren.start()
+    next_look = 0.0
+    try:
+        while siren.is_alive():
+            frame = rig.screen.grab()
+            now = time.perf_counter()
+            if frame is None:
+                time.sleep(0.03)
+                continue
+            if rig.kb.focused():                         # (another window's picture never gets into a recording)
+                tape.frame(frame, now)
+            if now >= next_look:
+                next_look = now + rig.lie.every_s
+                state["there"] = bool(rig.lie.seen(frame))
+    finally:
+        state["there"] = False
+    say("lie detector window gone")
+
+
 def _hunt(rig: Rig, rec: Recorder, t0: float, until, observe: bool = False, area=None) -> str:
     """A hunt (runtime/hunt_v2.py; `area`: platform mode's marked platforms) or, `observe`, a recording: perceive
     and record only until `until()` returns a reason - no brain, no key ever sent or released (the player plays;
@@ -496,6 +521,8 @@ def serve(out_root: Path, cfg: Config, frames: int = 0,
     ends), an observe run: from the look that sees it until it has been gone a few seconds, every frame + the keys
     + the mouse into `lie_root` (default: the corpus' incoming/), then filed into the corpus' lie/ by itself
     (runtime/record.py record_lie). Nothing is buffered before it: no cost until one shows up.
+    **One recording at a time** (the user, 2026-12-04): while the F5 recording runs a Lie Detector gets no clip -
+    it is in that recording (`_lie_taped`); while a clip runs the hotkeys are not read, so F5 does nothing.
     **cfg.keys.rec_start / rec_stop (F5 / F6)** start and end a recording of every frame + the keys at any moment,
     in a hunt or between hunts (the user, 2026-12-03): into `rec_root` (default: the corpus' incoming/), filed
     into the corpus when it ends (runtime/record.py Tape). Nothing runs for it until F5."""
@@ -526,12 +553,14 @@ def serve(out_root: Path, cfg: Config, frames: int = 0,
     rec_root = Path(rec_root) if rec_root is not None else corpus_root() / "incoming"
     tape = Tape(rec_root, cfg, rig.kb, rig.screen, say, {**facts, "labels": []})    # (the clips' facts, no "lie")
     rig.tap = tape.frame
+    clip = rig.on_lie                # one recording at a time: a Lie Detector met while the F5 recording runs is
+    rig.on_lie = lambda said: _lie_taped(rig, tape, said) if tape.on else clip(said)   # in it - no clip beside it
     say(f"{rec_key.upper()} = record every frame + the keys (in a hunt or not), {rec_end.upper()} = end it and "
         f"file it into the corpus; recordings -> {rec_root}")
 
     def tape_keys(in_hunt: bool):
-        if hk.pressed(rec_key):
-            tape.start(calibrate=not in_hunt)
+        if hk.pressed(rec_key):                          # (never during a Lie Detector clip: its loop has the
+            tape.start(calibrate=not in_hunt)            # frames then, and this is not called)
         if hk.pressed(rec_end) and not tape.stop(f"stopped by {rec_end.upper()}"):
             say(f"{rec_end.upper()} ignored: no recording is running")
     marks = Marks()

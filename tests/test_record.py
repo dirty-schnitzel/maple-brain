@@ -7,6 +7,7 @@ import time
 from pathlib import Path
 
 import cv2
+import pytest
 
 import maplebrain.runtime.record as record
 import maplebrain.runtime.runner as runner
@@ -399,3 +400,56 @@ def test_a_failing_video_ends_the_recording_not_the_hunt(tmp_path, monkeypatch, 
     kb, inc, s = _serve_taping(tmp_path, monkeypatch, presses, quit_at=80, video=Broken)
     assert any("aborted: OSError: the pipe is gone" in x for x in s.said) and s.filed == []
     assert any(f"hunt #1 ended: stopped by {STOP.upper()}" in x for x in s.said)
+
+
+class LieAtGrab(FakeScreen):
+    """The Lie Detector's window on the grabs 20..39 of the session."""
+
+    def __init__(self, hwnd):
+        super().__init__(hwnd)
+        self.lie = cv2.imread(str(FX / "lie_detector_game.jpg"))
+
+    def grab(self):
+        f = super().grab()
+        return self.lie if 20 <= self.i < 40 else f
+
+
+@pytest.fixture
+def look_always(monkeypatch):
+    """A Lie Detector look at every frame (the fake loop runs thousands of frames inside the real 0.3 s)."""
+    real = runner._setup
+
+    def setup(cfg, say, focus):
+        rig = real(cfg, say, focus)
+        rig.lie.every_s = 0.0
+        return rig
+
+    monkeypatch.setattr(runner, "_setup", setup)
+
+
+def test_a_lie_detector_during_the_f5_recording_gets_no_clip_of_its_own(tmp_path, monkeypatch, look_always):
+    """One recording at a time: the F5 recording goes on through the Lie Detector (its frames are in it), the
+    siren sounds, and no Lie Detector clip is started beside it."""
+    monkeypatch.setattr(runner, "_lie_clip", lambda *a, **k: pytest.fail("a clip beside the running recording"))
+    sirens = []
+
+    def siren(still_there, max_s=120.0):
+        sirens.append(1)
+        while still_there():
+            time.sleep(0.005)
+
+    monkeypatch.setattr(runner, "lie_alarm", siren)
+    kb, inc, s = _serve_taping(tmp_path, monkeypatch, {REC: [4], REC_END: [60]}, quit_at=90, screen=LieAtGrab)
+    (rec,) = list(inc.iterdir())
+    v = FakeVideo.last
+    lie = cv2.imread(str(FX / "lie_detector_game.jpg"))
+    assert sirens == [1] and sum(f[3] is not None and f[3].shape == lie.shape and (f[3] == lie).all()
+                                 for f in v.frames) >= 10
+    assert s.filed == [rec] and any("lie detector window gone" in x for x in s.said)
+
+
+def test_a_lie_detector_with_no_f5_recording_gets_its_clip(tmp_path, monkeypatch, look_always):
+    clips = []
+    monkeypatch.setattr(runner, "_lie_clip", lambda rig, root, facts, say: clips.append(root))
+    kb, inc, s = _serve_taping(tmp_path, monkeypatch, {}, quit_at=60, screen=LieAtGrab)
+    assert len(clips) >= 1 and FakeVideo.last is None
