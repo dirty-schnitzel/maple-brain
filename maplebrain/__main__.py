@@ -15,7 +15,7 @@ from .config import Combat, Keys, corpus_root
 # keep their polearm reach. Restore: Combat.weapon / None / Keys.basic_attack in the run / serve defaults below,
 # drop the two cfg lines marked TEMP and this block.
 # The weapon: Beginner's Garnier (item 1472022), a claw throwing stars (brain/reach.py RANGED), attackSpeed 5 in
-# the client ("Fast"): a throw lasts 800 ms x (10 + 5) / 16 = 0.75 s. Keen Eyes level 0.
+# the client ("Fast"): a throw lasts 800 ms x (10 + 5) / 16 = 0.75 s. Keen Eyes level 1 (reach.py KEEN_EYES).
 TEMP_WEAPON = "claw"
 TEMP_ATTACK_SPEED = 5
 # Q is the plain attack (no skill, no MP): the out-of-MP fallback is the same key and never needed.

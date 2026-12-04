@@ -33,9 +33,11 @@ SWING_LAND_S = 0.45                  # press -> the hit lands (the tracker shows
 # [no-merge] TEMP (branch lie-record, 2026-11-29): a claw throwing stars, which attacks.json does not have (it files
 # claws under swordOL = the swing without stars). v83 client (HeavenClient CharStats.cpp:52, :248 and
 # CharLook.cpp:487-493): a ranged attack's box is (-400, -50, -5, 50) facing left = 5..400 px in front, +-50 px of
-# our feet (Keen Eyes level 0 adds nothing), and a claw throws in stance swingO1 or swingO2 (800 ms each at speed
-# factor 1). Not checked against Classic World footage: Reach.check() logs the live hits against it.
-RANGED = {"claw": {"swingO1": [-400, -50, -5, 50], "swingO2": [-400, -50, -5, 50]}}
+# our feet, and a claw throws in stance swingO1 or swingO2 (800 ms each at speed factor 1). Keen Eyes level 1 (the
+# user, 2026-12-04) adds 50 px (assets/mcw/skills.json 4000001, levels.1.range): 5..450 px in front. Not checked
+# against Classic World footage: Reach.check() logs the live hits against it.
+KEEN_EYES = 50
+RANGED = {"claw": {st: [-400 - KEEN_EYES, -50, -5, 50] for st in ("swingO1", "swingO2")}}
 
 
 @dataclass
