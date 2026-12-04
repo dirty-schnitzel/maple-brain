@@ -77,6 +77,37 @@ with the measured number. Then the user decides how PLAN-motor is amended and wh
 4. **PLAN-motor's M2** (the style file and the likeness score, offline, from your recordings) does not depend on
    any of this: held too, or may it run meanwhile?
 
+## Session prompts
+**P2 + P3, the link and the key grid (Opus, medium; no capture card needed; written 2026-12-04 - the user has the
+Leonardo, the USB-to-TTL adapter and the cables; the card on hand is the MS2109, the MS2130 is on order):**
+```text
+Second PC, tests P2 and P3 (the link, then the key grid). Read PLAN-second-pc.md - the setup, the wiring, rows P2
+and P3, the stop rules - and PLAN-motor.md's measurements 1, 3, 4 and E2 (`git show origin/utility-plan:PLAN-motor.md`),
+tools/brain/keys_anatomy.py and proto_motor_clock.py, maplebrain/runtime/keylog.py. Work in a worktree on a branch
+`second-pc` off dev. Build nothing in maplebrain/: tools in tools/hw/, the firmware in firmware/leonardo_hid/,
+outputs in F:\dev\maple-corpus\work\second-pc\.
+
+Ask the user first: (1) the bench - recommended: the Leonardo's USB plugged into THIS PC with the game closed, so
+our own key hook logs what a PC sees (P3) and Notepad's text can be read back (P2); or a third machine; (2) how the
+firmware is flashed (Arduino IDE or arduino-cli on this PC: ask before installing anything).
+
+Order: 1. The adapter: its chip and COM port (Get-PnpDevice), its TX level measured or read from its jumper BEFORE
+it is wired to the Leonardo (the Leonardo's TX is 5 V; VCC is never connected). 2. The firmware: key down / up,
+mouse move / button, release-all, heartbeat, a 1 s dead-man, every command answered with micros(); two modes - send
+at once, and send on the firmware's own 7.5 ms tick. Its first test is the dead-man and release-all, before any
+long run. 3. P2's numbers: command -> answer p50 / p99 / max at 115,200 and 500,000 baud; 10,000 press pairs into
+Notepad, lost or reordered; the drift between the two clocks over 10 minutes; the dead-man's time with the serial
+cable pulled (the user pulls it). 4. P3's numbers: 5 minutes of a recorded key stream (the keys of
+20261126_202434_4#0) typed in both modes, logged by our key hook, read by keys_anatomy.py: the grid's period and
+R, the holds against the same stream as the user typed it, and whether the events are marked injected.
+
+Safety: the Leonardo types into whatever window is in front. Each run starts only on the user's word, with Notepad
+(or the hook's own sink window) focused, never the terminal; a run is at most 5 minutes and ends with release-all.
+Stop rules 3, 4, 5, 6 apply. Numbers into PLAN-second-pc.md under "Findings", P2 and P3, and for PLAN-motor one line
+each: where the report grid must live (this PC or the firmware), how early a command must leave, whether E2's
+software grid, repeat and jitter model are needed on this path. End with the `handoff` skill.
+```
+
 ## Findings
 (none yet)
 
