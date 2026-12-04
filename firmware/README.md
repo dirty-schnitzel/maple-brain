@@ -31,8 +31,12 @@ firmware\build.ps1 -Upload -Port COM7       # compile + flash through the board'
 .venv\Scripts\python tools\hw\usb_dump.py 2341 046d      # what the board (and the real receiver) report
 .venv\Scripts\python tools\hw\hid_caps.py 046d:c52b      # the HID collections Windows parsed, both devices
 ```
-After a flash that changes the ids, Windows gives the serial port a new COM number: `arduino-cli board list`, or
-Device Manager, then `--arduino COMn`.
+**Found at the first flash (2026-12-05): on a PC that has Logitech's receiver driver installed, the `receiver`
+board has no working serial port.** Logitech's driver package claims `USB\VID_046D&PID_C52B&MI_00`, which on the
+real receiver is the keyboard and on this board is the serial port's control interface: the device shows "Logitech
+USB Input Device", error code 10, and no COM port appears. The three HID interfaces work. So on such a PC the
+board is commanded through pins 0 / 1 (the USB-to-TTL adapter) and flashed with the reset button, exactly as
+`receiver_nocdc` - which is then the honest build to use.
 
 ## Recovery: the board does not enumerate after a flash
 The bootloader (Caterina) is not touched by an upload and always works:
