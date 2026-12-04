@@ -4,7 +4,13 @@ Classic World renders 1366x768 and scales it to fill the screen (pillarboxed on 
 is cropped to the game picture and scaled back to 1366x768: one set of coordinates on any monitor.
 The standard setup (PLAN-perception.md, 2026-11-16) is the game WINDOWED with a client area of exactly 1366x768:
 then the picture is the game's own pixels and nothing is resized (`Screen.describe()` says which it is).
+
+Several monitors (2026-12-04): dxcam duplicates ONE output (a monitor) and takes a region in that output's own
+coordinates, so the camera is made on the output that holds the whole game picture (`pick_output`, `region_on`) and
+follows the window when it is moved to another one (`calibrate()`, called by runtime/window.py's re-aim). A picture
+that is not whole on one monitor is grabbed by mss, and the start-up line says why.
 """
+import atexit
 import ctypes
 import time
 from ctypes import wintypes
@@ -69,8 +75,73 @@ def picture(cols: tuple, height: int | None, kind: str) -> str:
     return f"game picture at x {cols}, {w}x{height} {how} ({kind})"
 
 
+def pick_output(pic: tuple, monitors: list) -> int | None:
+    """Which monitor holds the WHOLE picture? `pic` and each monitor are (left, top, right, bottom) on the desktop
+    (a monitor left of or above the primary has negative coordinates). None: it spans two, or hangs off all."""
+    for i, (left, top, right, bottom) in enumerate(monitors):
+        if left <= pic[0] and top <= pic[1] and pic[2] <= right and pic[3] <= bottom:
+            return i
+    return None
+
+
+def region_on(pic: tuple, monitor: tuple) -> tuple:
+    """The picture's rectangle relative to its monitor's own origin: what dxcam's `region` expects (it checks
+    0 <= left < right <= the output's width, the same for the height)."""
+    return (pic[0] - monitor[0], pic[1] - monitor[1], pic[2] - monitor[0], pic[3] - monitor[1])
+
+
+def output_name(device: int, output: int, monitor: tuple) -> str:
+    """The monitor in the start-up line: 'output 1, 1366x768 at 3440,0' (its dxcam index, size, desktop origin)."""
+    which = f"output {output}" if device == 0 else f"device {device} output {output}"
+    return f"{which}, {monitor[2] - monitor[0]}x{monitor[3] - monitor[1]} at {monitor[0]},{monitor[1]}"
+
+
+def dxgi_outputs() -> list:
+    """dxcam's outputs that are part of the desktop, as (device index, output index, desktop rectangle) - read
+    again from DXGI at every call (dxcam lists them once, at import). The indices are `dxcam.create`'s."""
+    import dxcam
+    outs = []
+    for d, row in enumerate(getattr(dxcam, "__factory").outputs):
+        for o, out in enumerate(row):
+            out.update_desc()
+            if out.attached_to_desktop:
+                r = out.desc.DesktopCoordinates
+                outs.append((d, o, (r.left, r.top, r.right, r.bottom)))
+    return outs
+
+
+_cams: dict = {}        # (device, output) -> its dxcam camera, kept for the life of the process
+
+
+def camera(device: int, output: int):
+    """The one dxcam camera of an output: made at first use, then only stopped and started again, never released.
+    dxcam 0.3.0's `release()` (also run when a camera is dropped: its `__del__`) calls Release() on its duplicator
+    and its staging texture and then drops the comtypes pointers, which release them once more - measured
+    2026-12-04: it owns 1 and 2 references, and gives back 2 and 3. That was the pair of 'Exception ignored in
+    _compointer_base.__del__ ... access violation' tracebacks after a failed start."""
+    cam = _cams.get((device, output))
+    if cam is None:
+        import dxcam
+        if not _cams:
+            atexit.register(_retire)
+        cam = _cams[device, output] = dxcam.create(device_idx=device, output_idx=output, output_color="BGR")
+    return cam
+
+
+def _retire():
+    """At exit: stop every camera and mark it released, so that dxcam's `__del__` does not run its `release()`
+    (see `camera`); comtypes gives each COM object back once itself."""
+    for cam in _cams.values():
+        try:
+            cam.stop()
+            cam._is_released = True
+        except Exception:                           # noqa: BLE001
+            pass
+
+
 class Screen:
-    """Latest game frame as BGR 1366x768. Uses DXGI desktop duplication (dxcam) when available, else mss."""
+    """Latest game frame as BGR 1366x768. Uses DXGI desktop duplication (dxcam) of the monitor the game is on
+    when it can, else mss. `kind` is which; `note` is the monitor (dxcam) or why not dxcam (mss)."""
 
     def __init__(self, hwnd, dxcam: bool = True):
         """`dxcam` False: mss only (`watch`: a hunt's dxcam in another process stays untouched)."""
@@ -102,22 +173,31 @@ class Screen:
         raw = np.asarray(self._mss.grab(self.box))[:, :, :3]
         self.cols = game_columns(raw)
         self.close()
-        self.cam = None
+        self.cam, self.kind, self.note = None, "mss", ""
         if not self.use_dxcam:
             return self.cols
+        pic = (self.box["left"] + self.cols[0], self.box["top"],
+               self.box["left"] + self.cols[1], self.box["top"] + self.box["height"])
         try:
-            import dxcam
-            region = (self.box["left"] + self.cols[0], self.box["top"],
-                      self.box["left"] + self.cols[1], self.box["top"] + self.box["height"])
-            self.cam = dxcam.create(output_color="BGR")
-            self.cam.start(region=region, target_fps=60, video_mode=True)
+            outs = dxgi_outputs()
+            monitors = [m for _, _, m in outs]
+            i = pick_output(pic, monitors)
+            if i is None:                           # no camera is made: nothing to clean up
+                on = sum(1 for m in monitors if pic[0] < m[2] and m[0] < pic[2] and pic[1] < m[3] and m[1] < pic[3])
+                where = f"spans {on} monitors" if on > 1 else "is not whole on a monitor"
+                self.note = (f"the game picture at ({pic[0]}, {pic[1]}) {where}: dxcam grabs one monitor - move "
+                             f"the window fully onto one")
+                return self.cols
+            device, output, monitor = outs[i]
+            self.cam = camera(device, output)
+            self.cam.start(region=region_on(pic, monitor), target_fps=60, video_mode=True)
             time.sleep(0.3)
             f = self.cam.get_latest_frame()
             if f is None or f.max() < 10:
                 raise RuntimeError("dxcam returned an empty frame")
-            self.kind, self.note = "dxcam", ""
+            self.kind, self.note = "dxcam", output_name(device, output, monitor)
         except Exception as e:                      # noqa: BLE001 - any failure: fall back to mss
-            self.close()
+            self.close()                            # stopped and kept (`camera`): dropping it is what crashed
             self.cam, self.kind, self.note = None, "mss", str(e)
         return self.cols
 
@@ -129,6 +209,10 @@ class Screen:
 
     def describe(self) -> str:
         return picture(self.cols, self.box["height"], self.kind)
+
+    def source(self) -> str:
+        """'dxcam (output 1, 1366x768 at 3440,0)' / 'mss (why not dxcam)': the start-up line and the re-aim's."""
+        return f"{self.kind} ({self.note})" if self.note else self.kind
 
     def cursor(self):
         """Mouse position in frame coordinates, or None when outside the game picture."""
