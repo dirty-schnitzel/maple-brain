@@ -15,6 +15,10 @@ CHARACTER_HELP = ("the character played: its profile profiles/NAME.toml gives th
                   "name tag perception finds us by (default: the environment variable MAPLE_CHARACTER, else "
                   "JenkinsJob)")
 KEY_HELP = " (default: the character's profile)"
+ARDUINO_HELP = ("send every key through an Arduino Leonardo on this serial port (COM7) instead of SendInput: the "
+                "board is a real USB keyboard (maplebrain/leonardo.py; firmware/leonardo_hid on branch second-pc)")
+ARDUINO_TICK_HELP = ("with --arduino: the firmware sends keys on its own clock of this period (7.5 = the user's "
+                     "keyboard); default 0 = each key at once")
 WEAPON_HELP = ("weapon type for the reach, this run only (poleArm, spear, ...; default: the profile's weapon's; another "
                "type needs --attack-speed)")
 SPEED_HELP = ("the weapon's attackSpeed for this run, sets the swing length (default: the profile's weapon's, from "
@@ -43,6 +47,8 @@ def main(argv=None) -> int:
     r.add_argument("--frames-png", action="store_true", help="save the frames lossless (PNG, ~1.1 MB each) instead "
                    "of JPEG: reference recordings")
     r.add_argument("--video", action="store_true", help=VIDEO_HELP)
+    r.add_argument("--arduino", default=None, metavar="PORT", help=ARDUINO_HELP)
+    r.add_argument("--arduino-tick", type=float, default=0.0, metavar="MS", help=ARDUINO_TICK_HELP)
     v = sub.add_parser("serve", help=f"stay loaded; {Keys.start.upper()} starts hunting, {Keys.stop.upper()} stops (elevated, game focused); "
                                      f"between hunts {Keys.mode.upper()} = mode (auto / platform), {Keys.mark.upper()} = mark the platform you stand on; "
                                      f"at any moment {Keys.rec_start.upper()} = record every frame + the keys, "
@@ -63,6 +69,8 @@ def main(argv=None) -> int:
     v.add_argument("--frames-png", action="store_true", help="save the frames lossless (PNG, ~1.1 MB each, ~3.3 GB "
                    "per 5 min; implies --frames) instead of JPEG: reference recordings")
     v.add_argument("--video", action="store_true", help=VIDEO_HELP)
+    v.add_argument("--arduino", default=None, metavar="PORT", help=ARDUINO_HELP)
+    v.add_argument("--arduino-tick", type=float, default=0.0, metavar="MS", help=ARDUINO_TICK_HELP)
     v.add_argument("--observe", action="store_true", help="record only: you play, the bot presses no keys")
     c = sub.add_parser("record", help=f"you play, everything the game shows is recorded as lossless video + your keys "
                                       f"(no perception, nothing pressed); {Keys.start.upper()} starts a recording, "
@@ -94,6 +102,8 @@ def main(argv=None) -> int:
     g.add_argument("--map", type=int, default=None)
     g.add_argument("--seed", type=int, default=None)
     g.add_argument("--no-focus", action="store_true")
+    g.add_argument("--arduino", default=None, metavar="PORT", help=ARDUINO_HELP)
+    g.add_argument("--arduino-tick", type=float, default=0.0, metavar="MS", help=ARDUINO_TICK_HELP)
     g.add_argument("--frames-every", type=int, default=3)
     lm = sub.add_parser("livemap", help="console map of the running hunt (tracks), redrawn in place")
     lm.add_argument("dir", type=Path, nargs="?", default=Path("runs/manual"),
@@ -125,6 +135,18 @@ def main(argv=None) -> int:
     if a.cmd in ("run", "serve", "goto", "watch", "record"):   # beside the game: a background process, else on the slow cores
         from .procperf import prefer_performance
         print(prefer_performance())
+    if a.cmd in ("run", "serve", "goto") and a.arduino:      # every key through the Leonardo, not SendInput
+        import atexit
+        from . import keyboard
+        from .leonardo import Leonardo
+        try:
+            leo = Leonardo(a.arduino, tick_ms=a.arduino_tick)
+        except Exception as e:
+            ap.error(f"--arduino {a.arduino}: {e}")
+        keyboard.use_sender(leo)
+        atexit.register(lambda: (leo.close(), print(leo.stats())))
+        print(f"keys: Arduino Leonardo on {a.arduino}, " + (f"on its own {a.arduino_tick:g} ms tick"
+                                                           if a.arduino_tick else "each sent at once"))
     if a.cmd == "livemap":
         from .livemap import follow, replay
         if a.replay:
