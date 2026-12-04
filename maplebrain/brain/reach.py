@@ -31,13 +31,13 @@ FINISHERS = ("F",)                   # stances ending in F (swingPF, stabTF): sk
 SWING_LAND_S = 0.45                  # press -> the hit lands (the tracker shows it ~0.6 s after the press, farming)
 
 # [no-merge] TEMP (branch lie-record, 2026-11-29): a claw throwing stars, which attacks.json does not have (it files
-# claws under swordOL = the swing without stars). v83 client (HeavenClient CharStats.cpp:52, :248 and
-# CharLook.cpp:487-493): a ranged attack's box is (-400, -50, -5, 50) facing left = 5..400 px in front, +-50 px of
-# our feet, and a claw throws in stance swingO1 or swingO2 (800 ms each at speed factor 1). Keen Eyes level 1 (the
-# user, 2026-12-04) adds 50 px (assets/mcw/skills.json 4000001, levels.1.range): 5..450 px in front. Not checked
-# against Classic World footage: Reach.check() logs the live hits against it.
-KEEN_EYES = 50
-RANGED = {"claw": {st: [-400 - KEEN_EYES, -50, -5, 50] for st in ("swingO1", "swingO2")}}
+# claws under swordOL = the swing without stars). The range (the user, 2026-12-04: meowdb, not v83's 400): stars
+# reach 200 px (docs/meowdb.md section 5), Keen Eyes level 1 adds 50 (assets/mcw/skills.json 4000001,
+# levels.1.range) = 5..250 px in front. Our footage agrees with meowdb's base: at Keen Eyes 15 (+200) the mobs hit
+# stood 5-430 px in front (docs/game_rules.md, "Observed, a throw"). +-50 px of our feet and the stances swingO1 /
+# swingO2 (800 ms each at speed factor 1) are v83's (HeavenClient CharStats.cpp:52, :248, CharLook.cpp:487-493).
+STAR_RANGE, KEEN_EYES = 200, 50
+RANGED = {"claw": {st: [-STAR_RANGE - KEEN_EYES, -50, -5, 50] for st in ("swingO1", "swingO2")}}
 
 
 @dataclass
