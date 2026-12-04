@@ -85,7 +85,9 @@ class Aim:
             old = self.screen.box
             self.screen.calibrate()
             self.last = self.said = None
-            self.say(f"capture re-aimed: game window moved {fmt(old)} -> {fmt(self.screen.box)}")
+            source = getattr(self.screen, "source", None)   # which monitor's dxcam now, or mss and why
+            self.say(f"capture re-aimed: game window moved {fmt(old)} -> {fmt(self.screen.box)}"
+                     + (f"; {source()}" if source else ""))
             return self.screen.check()[0] == "ok"
         self.last = None
         if self.said != state:

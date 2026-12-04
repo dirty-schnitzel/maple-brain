@@ -73,6 +73,16 @@ def test_moved_box_raises_then_reaims_when_at_rest_and_logs_old_and_new():
     window.guard(s)                                          # aimed again
 
 
+def test_the_reaim_line_names_the_capture_it_ended_on():
+    """A window dragged to the other monitor: the camera follows it (test_capture_monitors.py), the log says so."""
+    s, said = Win(lambda t: at(3432, -32)), []
+    s.source = lambda: "dxcam (output 1, 1366x768 at 3440,0)"
+    aim = window.Aim(s, said.append)
+    assert not aim.ok() and aim.ok()
+    assert said == ["capture re-aimed: game window moved (8, 32) 1366x768 -> (3440, 0) 1366x768; "
+                    "dxcam (output 1, 1366x768 at 3440,0)"]
+
+
 def test_a_window_still_being_dragged_is_not_reaimed():
     s = Win(lambda t: at(-10 * (int(t) + 1), 0) if t < 5 else at(-60, 0))
     aim = window.Aim(s, lambda m: None)
