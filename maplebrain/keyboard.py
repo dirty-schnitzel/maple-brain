@@ -48,6 +48,21 @@ def use_sender(sender) -> None:
     _sender = sender
 
 
+_forwarder = None       # forward.KeyHook while the user's own keys go through the board (--forward-keys)
+
+
+def use_forwarder(hook) -> None:
+    global _forwarder
+    _forwarder = hook
+
+
+def forwarder_first() -> None:
+    """Call after installing another low-level keyboard hook: the forwarder's hook goes in front of it again, so
+    that hook sees only the keys that reach the game (the board's), never the user's swallowed ones."""
+    if _forwarder is not None:
+        _forwarder.rehook()
+
+
 def sender_mark():
     """The sender's counters now (None with SendInput): a hunt takes it at its start for `sender_stats`."""
     return _sender.mark() if _sender is not None else None

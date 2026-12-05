@@ -14,6 +14,10 @@ What differs from SendInput, and why:
   the bot is quiet; when the dead-man fires all the same, what we believed down is forgotten;
 - a link that fails (the cable out) never raises into the key thread: `ok` turns False, and `Keyboard.focused`
   then says "not focused", which pauses the hunt and releases everything, as a lost window does.
+
+Two owners of keys: the bot (`send`, by name, `down`) and the user's own keyboard forwarded through the board
+(`send_code`, by code, `user`; forward.py). Neither releases a key the other holds, and the bot's `release_all`
+leaves the user's keys down.
 """
 from __future__ import annotations
 
@@ -48,7 +52,9 @@ class Leonardo:
             serial_port = serial.Serial(port, baud, timeout=0.1, write_timeout=0.5)
         self.ser, self.port, self.say, self.tick_ms = serial_port, port, say, tick_ms
         self.lock = threading.Lock()
-        self.down: set = set()
+        self.down: set = set()                 # the bot's keys, by name
+        self.user: set = set()                 # the user's own keys, by code (forward.py)
+        self.on_key = None                     # called (code, up) for every key event the board is told to make
         self.seq = 0
         self.ok, self.error = True, ""
         self.sent = self.answered = self.refused = self.deadman = 0
@@ -80,6 +86,7 @@ class Leonardo:
             self.last_write = time.perf_counter()
 
     def send(self, key: str, up: bool) -> None:
+        """The bot's key. A key the user holds through the forwarder (`user`) is left as it is."""
         code = CODES[key]
         if up:
             if key not in self.down:
@@ -89,14 +96,51 @@ class Leonardo:
             if key in self.down:
                 return
             self.down.add(key)
+        if code not in self.user:
+            self._key(code, up)
+
+    def send_code(self, code: int, up: bool) -> None:
+        """The user's own key, by the firmware's key code (forward.py). A key the bot holds is left as it is."""
+        if up:
+            if code not in self.user:
+                return
+            self.user.discard(code)
+        else:
+            if code in self.user:
+                return
+            self.user.add(code)
+        if code not in self._bot_codes():
+            self._key(code, up)
+
+    def _bot_codes(self) -> set:
+        return {CODES[k] for k in tuple(self.down)}
+
+    def held(self) -> set:
+        """The key codes the board holds down now, as commanded: the bot's and the user's."""
+        return self._bot_codes() | set(self.user)
+
+    def _key(self, code: int, up: bool) -> None:
+        if self.on_key is not None:
+            self.on_key(code, up)                      # before the write: the key comes back within milliseconds
         self._write("U" if up else "D", code)
 
     def release_all(self) -> None:
+        """The bot lets go of everything. While the user holds keys through the forwarder only the bot's own
+        keys go up, one by one; else the firmware's release-everything."""
+        mine = self._bot_codes() - self.user
         self.down.clear()
+        if self.user:
+            for code in sorted(mine):
+                self._key(code, True)
+            return
+        if self.on_key is not None:
+            for code in sorted(mine):
+                self.on_key(code, True)
         self._write("R")
 
     def close(self) -> None:
         self._stop.set()
+        self.user.clear()
         self.release_all()
         self._write("T", 0, 15)
         for t in self._threads:
@@ -111,6 +155,7 @@ class Leonardo:
         if status == DEADMAN:
             self.deadman += 1
             self.down.clear()
+            self.user.clear()
             self.say("arduino: its dead-man released every key (no command for 1 s)")
         elif status:
             self.refused += 1

@@ -16,7 +16,7 @@ import threading
 import time
 from ctypes import wintypes
 
-from ..keyboard import EXTENDED, SCAN
+from ..keyboard import EXTENDED, SCAN, forwarder_first
 
 WH_KEYBOARD_LL, WM_QUIT = 13, 0x0012
 WM_KEYDOWN, WM_KEYUP, WM_SYSKEYDOWN, WM_SYSKEYUP = 0x100, 0x101, 0x104, 0x105
@@ -96,6 +96,7 @@ class KeyLogger:
         self._thread = threading.Thread(target=self._run, name="keylog", daemon=True)
         self._thread.start()
         self._ready.wait(2.0)
+        forwarder_first()                # --forward-keys: log the board's keys (what the game gets), not the swallowed ones
         return self
 
     def _record(self, name: str, up: bool, injected: bool, lag_ms: int) -> None:
