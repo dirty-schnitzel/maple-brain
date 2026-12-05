@@ -48,6 +48,16 @@ def use_sender(sender) -> None:
     _sender = sender
 
 
+def sender_mark():
+    """The sender's counters now (None with SendInput): a hunt takes it at its start for `sender_stats`."""
+    return _sender.mark() if _sender is not None else None
+
+
+def sender_stats(mark) -> str:
+    """The sender's line for a hunt's log, counted from `mark`; "" with SendInput."""
+    return _sender.stats(mark) if _sender is not None else ""
+
+
 def _send(key: str, up: bool) -> None:
     if _sender is not None:
         _sender.send(key, up)

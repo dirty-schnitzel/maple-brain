@@ -147,6 +147,13 @@ class Leonardo:
             if time.perf_counter() - self.last_write >= self.heartbeat_s:
                 self._write("H")
 
-    def stats(self) -> str:
-        return (f"arduino {self.port}: {self.sent} commands, {self.answered} answered, {self.refused} refused, "
-                f"dead-man {self.deadman}" + ("" if self.ok else f", LINK LOST ({self.error})"))
+    def mark(self) -> tuple:
+        """The counters now: `stats(mark)` then counts from here (one hunt of a serve that stays loaded)."""
+        return self.sent, self.answered, self.refused, self.deadman
+
+    def stats(self, since: tuple | None = None) -> str:
+        """Commands count the heartbeats too; an answer still on the wire is not counted yet."""
+        s, a, r, d = since or (0, 0, 0, 0)
+        return (f"arduino {self.port}: {self.sent - s} commands, {self.answered - a} answered, "
+                f"{self.refused - r} refused, dead-man {self.deadman - d}"
+                + ("" if self.ok else f", LINK LOST ({self.error})"))

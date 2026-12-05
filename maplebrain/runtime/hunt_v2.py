@@ -11,7 +11,7 @@ import time
 import traceback
 
 from ..brain.brain_v2 import BrainV2
-from ..keyboard import FocusLost, foreground_title
+from ..keyboard import FocusLost, foreground_title, sender_mark, sender_stats
 from . import window
 from ..nav.selfstate import SelfTracker
 from ..perception.perceiver import Perceiver
@@ -46,6 +46,7 @@ def hunt_v2(rig, rec, t0: float, until, area=None) -> str:
         f"{brain.reach.swing_s:.2f} s), sure reach {s0.lo:.0f}..{s0.hi:.0f} px in front "
         f"(maybe {m0.lo:.0f}..{m0.hi:.0f}), attack {cfg.keys.attack} / plain {cfg.keys.basic_attack}")
     driver = KeyDriver(kb.send, kb.focused, hz, cfg.humanize).start()
+    sent0 = sender_mark()                        # --arduino: the board's counters at this hunt's start
     status, start, frames_n = "ok", time.perf_counter(), 0
     speed = []                                   # (tick ms, perceiver parts) per tick: the speed line at the end
     lost_t, lost_n, n_lost = 0.0, 0, 0           # the scene camera: lost since (s), ticks so far, pauses
@@ -125,6 +126,8 @@ def hunt_v2(rig, rec, t0: float, until, area=None) -> str:
         driver.stop()
         rig.kb.release_all()
         say(f"keys: {driver.sent} key events sent")
+        if sender_stats(sent0):
+            say(sender_stats(sent0))
     elapsed = time.perf_counter() - start
     st = brain.stats
     say(status)

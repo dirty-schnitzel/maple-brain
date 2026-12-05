@@ -119,3 +119,33 @@ def test_keyboard_sends_through_the_sender():
     finally:
         keyboard.use_sender(None)
     assert ser.frames() == [("D", 0xD7, 0), ("U", 0xD7, 0)]
+
+
+def test_stats_of_one_hunt_count_from_its_mark():
+    """serve stays loaded over many hunts: a hunt's log line counts only what happened since its own mark."""
+    leo, ser, _ = link()
+    leo.send("q", False)                       # an earlier hunt
+    leo.on_answer(1, 0)
+    mark = leo.mark()
+    leo.send("left", False)
+    leo.send("left", True)
+    leo.on_answer(2, 0)
+    leo.on_answer(3, 2)                        # refused
+    leo.on_answer(0, DEADMAN)
+    assert leo.stats(mark) == "arduino COMx: 2 commands, 1 answered, 1 refused, dead-man 1"
+    assert leo.stats().startswith(f"arduino COMx: {leo.sent} commands, 2 answered, 1 refused, dead-man 1")
+
+
+def test_keyboard_sender_stats():
+    assert keyboard.sender_mark() is None and keyboard.sender_stats(None) == ""      # SendInput: no line
+    leo, ser, _ = link()
+    keyboard.use_sender(leo)
+    try:
+        mark = keyboard.sender_mark()
+        keyboard._send("right", False)
+        assert keyboard.sender_stats(mark) == "arduino COMx: 1 commands, 0 answered, 0 refused, dead-man 0"
+        ser.fail = True
+        keyboard._send("right", True)
+        assert "LINK LOST" in keyboard.sender_stats(mark)
+    finally:
+        keyboard.use_sender(None)
