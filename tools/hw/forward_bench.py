@@ -6,12 +6,16 @@ Between the two beeps every key typed on the user's keyboard is swallowed and ty
 (maplebrain/forward.py), as `serve --arduino COM8 --forward-keys` does; nothing else of the bot runs. Type into
 Notepad: text, a key held for its auto-repeat, Shift / Ctrl combinations, the arrows.
 
-The audit: Raw Input names the device of every key event, but only after the hook has decided. Both streams
-are kept and paired afterwards (the same scan code and direction, in order, within 0.2 s), and the board's
-device is learned from one F15 the board types at the start. The table then says, per decision of the
-forwarder, where the events really came from:
-    through   + the board          right            swallowed + the user's keyboard   right
-    through   + the user's keyboard  a LEAK         swallowed + the board             a key the game lost
+The audit: Raw Input names the device of a key event, but only after the hook has decided, and - found on the
+first run, 2026-12-06 - only for an event the hook let through: a swallowed key makes no Raw Input event at
+all (917 hook events, 458 through, 458 Raw Input events). Both streams are kept and paired afterwards (a Raw
+Input event with the latest hook event before it of the same scan code and direction), and the board's device
+is learned from one F15 the board types at the start. The table says, per decision of the forwarder, where
+the events really came from:
+    through   + the board            right          through + the user's keyboard    a LEAK
+    swallowed + no raw input event   as expected (the user's key, or the user's keyboard's auto-repeat)
+So a leak shows directly; a key of the board swallowed by mistake does not (compare "typed by the board" with
+"came back", and the auto-repeats through with those swallowed: one of each pair).
 Only counts are printed and stored (F:\\dev\\maple-corpus\\work\\second-pc\\<NAME>.json): no key names, no text.
 """
 from __future__ import annotations
@@ -39,24 +43,28 @@ F15_MAKE = 0x66
 def audit(hook_log: list, raw: list, board) -> tuple[Counter, list]:
     """Pair each hook event with its Raw Input event -> counts of (decision, source), and through-events' delays
     from the user's key to the board's (seconds), per forwarded key-down."""
-    used = [False] * len(raw)
-    table = Counter()
-    start = 0
-    for t, vk, scan, flags, swallowed in hook_log:
-        up = bool(flags & LLKHF_UP)
-        src = "no raw input event"
-        while start < len(raw) and raw[start][0] < t - 0.5:
-            start += 1
-        for i in range(start, len(raw)):
-            rt, dev, make, rup = raw[i]
-            if rt > t + 0.2:
+    source = [None] * len(hook_log)
+    unpaired = []
+    last = 0                                          # hook events up to here are older than the raw event
+    for r in raw:
+        rt, dev, make, rup = r
+        while last < len(hook_log) and hook_log[last][0] <= rt + 0.002:
+            last += 1
+        for i in range(last - 1, -1, -1):             # the latest hook event before it, of the same key and direction
+            t, _, scan, flags, _ = hook_log[i]
+            if rt - t > 0.2:
+                i = -1
                 break
-            if not used[i] and make == scan and rup == up and rt >= t - 0.01:
-                used[i] = True
-                src = "the board" if dev == board else "injected" if not dev else "the user's keyboard"
+            if source[i] is None and scan == make and bool(flags & LLKHF_UP) == rup:
                 break
-        table[("swallowed" if swallowed else "through", src)] += 1
-    return table, [r for r, u in zip(raw, used) if not u]
+        else:
+            i = -1
+        if i < 0:
+            unpaired.append(r)
+        else:
+            source[i] = "the board" if dev == board else "injected" if not dev else "the user's keyboard"
+    table = Counter(("swallowed" if h[4] else "through", s or "no raw input event") for h, s in zip(hook_log, source))
+    return table, unpaired
 
 
 def main() -> int:
@@ -104,7 +112,8 @@ def main() -> int:
     print(leo.stats() + f"; hook lag max {hook.lag_max} ms" + (f"; hook error {hook.error}" if hook.error else ""))
     print("the audit (decision, where the event really came from):")
     for (dec, src), n in sorted(table.items()):
-        mark = {("through", "the user's keyboard"): "   <- LEAK", ("swallowed", "the board"): "   <- lost"}
+        mark = {("through", "the user's keyboard"): "   <- LEAK", ("swallowed", "the board"): "   <- lost",
+                ("through", "no raw input event"): "   <- unexplained"}
         print(f"  {n:6d}  {dec:9s}  {src}{mark.get((dec, src), '')}")
     src = Counter("the board" if d == board else "injected" if not d else "the user's keyboard"
                   for _, d, _, _ in unpaired)
