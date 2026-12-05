@@ -37,7 +37,8 @@ use. Its folder is named for people: <date>_<time it began>_<its labels>_<length
 tools behaves differently for one. First the ones the player gave the recording (`record --label NAME`, as many
 as wanted: exploration, expiry), then the one worked out from what was pressed during the stay (`play_label`):
 `farming` (FARM_ATTACKS or more attack presses), `traveling` (crossed), `town` (TOWN_S or longer on a map without
-mobs), `idle` (IDLE_S or longer without fighting), `bot` (a bot hunt). Nothing but people reads a name, so a
+mobs), `idle` (IDLE_S or longer without fighting), `bot` (a bot hunt, or a stay of a
+`serve` F5 / F6 recording a bot hunt ran in). Nothing but people reads a name, so a
 better rule - or a label added later - can rename folders without breaking anything.
 In the folder:
   <map name>_<stay>_000.mkv ...  its frames, lossless, 5-minute files (runtime/video.py)
@@ -789,6 +790,14 @@ def map_folder(map_id: int | None) -> str:
     return "_unknown" if map_id is None else f"{safe(map_json(map_id).get('name') or 'map')} ({map_id})"
 
 
+def bot_played(facts: dict, t0: float, t1: float) -> bool:
+    """Did the bot play during t0..t1 of a recording `serve` made with its F5 / F6 keys? Its session.json lists the
+    hunts that ran in it (runtime/record.py Tape: `hunts`, each with `bot` and t = [from, to] on the recording's
+    clock). Such a stay is "bot", never "farming" - the attack presses in its keys.jsonl are the bot's."""
+    return any(h.get("bot") and h["t"][0] < t1 and (h["t"][1] is None or h["t"][1] > t0)
+               for h in facts.get("hunts") or [])
+
+
 def play_label(bot: bool, attacks: int, seconds: float, mobs: bool | None) -> str:
     """The label the tool gives a stay itself, from what was pressed during it (module docstring). `mobs`: does
     the map have mobs (None: an unknown map)."""
@@ -880,7 +889,8 @@ def _line(ses: str, k: int, s: dict, bound: tuple, rows: list, attack: list, mar
     m = s["map"]
     mj = map_json(m) if m is not None else {}
     group = group_of(m, dev)
-    play = play_label(by == "bot", len(hits), t1 - t0, bool(mj.get("mobs")) if mj else None)
+    play = play_label(by == "bot" or bot_played(facts, t0, t1), len(hits), t1 - t0,
+                      bool(mj.get("mobs")) if mj else None)
     labels = [x for x in given_labels(facts) if x != play] + [play]      # the player's, then the tool's
     began = start + timedelta(seconds=t0)
     stay = stay_name(began, labels, t1 - t0, k)

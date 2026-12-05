@@ -71,7 +71,7 @@ lives: the last section.
 ```powershell
 .venv\Scripts\python -m pytest                                        # no game needed; ends with the "bot speed" line
 .venv\Scripts\python -m maplebrain watch runs\watch --seconds 14400   # the Lie Detector siren, no hunt
-.venv\Scripts\python -m maplebrain serve runs\v2 [--frames-png | --video]   # stays loaded: F7 hunt, F8 stop, Ctrl+C quit
+.venv\Scripts\python -m maplebrain serve runs\v2 [--frames-png | --video]   # stays loaded: F7 hunt, F8 stop, F5 / F6 record -> the bank, Ctrl+C quit
 .venv\Scripts\python -m maplebrain run runs\v2\NAME --seconds 180 [--frames-png]
 .venv\Scripts\python -m maplebrain record [--label NAME]              # the user plays -> the bank (F7 / F8); no perception, nothing pressed
 .venv\Scripts\python -m maplebrain goto OUT [--to P [X]]              # movement test
