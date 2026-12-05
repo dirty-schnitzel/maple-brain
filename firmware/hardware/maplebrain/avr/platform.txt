@@ -1,0 +1,2 @@
+name=maplebrain boards (Arduino's AVR core, referenced)
+version=1.0.0

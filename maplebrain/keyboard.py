@@ -39,7 +39,44 @@ class FocusLost(Exception):
     """The game is not the foreground window: nothing may be sent."""
 
 
+_sender = None          # None = SendInput; else leonardo.Leonardo (`--arduino PORT`): send(key, up), ok, release_all()
+
+
+def use_sender(sender) -> None:
+    """Every key event leaves through `sender` from now on (None: back to SendInput)."""
+    global _sender
+    _sender = sender
+
+
+_forwarder = None       # forward.KeyHook while the user's own keys go through the board (--forward-keys)
+
+
+def use_forwarder(hook) -> None:
+    global _forwarder
+    _forwarder = hook
+
+
+def forwarder_first() -> None:
+    """Call after installing another low-level keyboard hook: the forwarder's hook goes in front of it again, so
+    that hook sees only the keys that reach the game (the board's), never the user's swallowed ones."""
+    if _forwarder is not None:
+        _forwarder.rehook()
+
+
+def sender_mark():
+    """The sender's counters now (None with SendInput): a hunt takes it at its start for `sender_stats`."""
+    return _sender.mark() if _sender is not None else None
+
+
+def sender_stats(mark) -> str:
+    """The sender's line for a hunt's log, counted from `mark`; "" with SendInput."""
+    return _sender.stats(mark) if _sender is not None else ""
+
+
 def _send(key: str, up: bool) -> None:
+    if _sender is not None:
+        _sender.send(key, up)
+        return
     flags = KEYEVENTF_SCANCODE | (KEYEVENTF_KEYUP if up else 0)
     if key in EXTENDED:
         code, flags = EXTENDED[key], flags | KEYEVENTF_EXTENDEDKEY
@@ -75,6 +112,8 @@ class Keyboard:
         self.hz = hz or Humanizer(self.hcfg.jitter, self.hcfg.seed)
 
     def focused(self) -> bool:
+        if _sender is not None and not _sender.ok:       # the Arduino's link is gone: as a lost window
+            return False
         return user32.GetForegroundWindow() == self.hwnd
 
     def _guard(self):
@@ -113,6 +152,8 @@ class Keyboard:
                 _send(k, True)
             except (OSError, KeyError):
                 pass
+        if _sender is not None:
+            _sender.release_all()
         self.held.clear()
 
 

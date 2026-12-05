@@ -4971,3 +4971,10 @@ The row of the order table, the open item and the waiting item as they stood bef
 - **Kept replays on a33531f** (`work\<cap>\mmask\`, Beeperz's tag): `20261127_235920_1#2` 26,244 frames, 0 without a
   camera, 317 tracks started; `20261128_201547_1#0` 1,398 / 0 (was 1,398 / 1,398), 13 tracks (was 0);
   `20261127_235920_1#1` (Murky Swamp I) 1,478 / 0, 39 tracks. The places and tracks themselves not checked by eye.
+
+## 2026-12-06 - the Arduino key path before the adapter (moved from HANDOFF.md)
+- **`serve-arduino`** (`.claude/worktrees/serve-arduino`; holds `second-pc`'s firmware): `--arduino PORT` sends keys
+  through a Leonardo that enumerates as a Logitech Unifying receiver (046D:C52B; flashed 2026-12-05, HID identical to
+  the real one, its USB serial port dead under Logitech's driver - no key typed yet). State: `docs/arduino.md`. **Next
+  session (Opus, medium): `docs/prompts/arduino-ttl-serve.md`** - the USB-to-TTL adapter, `receiver_nocdc`, live serve.
+- **The USB-to-TTL adapter** for the Leonardo: which chip, 5 V on its RX or not; wired at the next Arduino session.

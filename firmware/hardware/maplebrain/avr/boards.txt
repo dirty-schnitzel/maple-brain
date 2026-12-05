@@ -1,0 +1,58 @@
+# The Leonardo under another USB identity. The core, the variant and the upload tool are Arduino's own, referenced
+# (arduino:...), never copied or edited: only the identity and the build flags live here. firmware/README.md.
+#
+# The values are the user's own Logitech Unifying receiver's, as dumped by tools/hw/usb_dump.py:
+#   idVendor 046D, idProduct C52B, bcdDevice 2411, "Logitech" / "USB Receiver", no serial string, 98 mA,
+#   endpoints polled every 8 ms (keyboard) and 2 ms (mouse, vendor).
+
+receiver.name=Leonardo as a Logitech Unifying receiver (serial port kept)
+
+receiver.upload.tool=arduino:avrdude
+receiver.upload.tool.default=arduino:avrdude
+receiver.upload.protocol=avr109
+receiver.upload.maximum_size=28672
+receiver.upload.maximum_data_size=2560
+receiver.upload.speed=57600
+receiver.upload.disable_flushing=true
+receiver.upload.use_1200bps_touch=true
+receiver.upload.wait_for_upload_port=true
+
+receiver.build.mcu=atmega32u4
+receiver.build.f_cpu=16000000L
+receiver.build.vid=0x046D
+receiver.build.pid=0xC52B
+receiver.build.usb_manufacturer="Logitech"
+receiver.build.usb_product="USB Receiver"
+receiver.build.board=AVR_LEONARDO
+receiver.build.core=arduino:arduino
+receiver.build.variant=arduino:leonardo
+receiver.build.identity_flags=-DUSB_BCD_DEVICE=0x2411 -DUSB_CONFIG_POWER=98 -DKBD_INTERVAL=8 -DMOUSE_INTERVAL=2 -DVENDOR_INTERVAL=2
+receiver.build.extra_flags={build.usb_flags} {build.identity_flags}
+
+# The same without the USB serial port (-DCDC_DISABLED): device class 00, interfaces 0-2, endpoints 1-3, as the
+# receiver. Commands then come in on pins 0 / 1 only (the USB-to-TTL adapter), and every upload needs the reset
+# button: no 1200-baud touch.
+
+receiver_nocdc.name=Leonardo as a Logitech Unifying receiver (no serial port)
+
+receiver_nocdc.upload.tool=arduino:avrdude
+receiver_nocdc.upload.tool.default=arduino:avrdude
+receiver_nocdc.upload.protocol=avr109
+receiver_nocdc.upload.maximum_size=28672
+receiver_nocdc.upload.maximum_data_size=2560
+receiver_nocdc.upload.speed=57600
+receiver_nocdc.upload.disable_flushing=true
+receiver_nocdc.upload.use_1200bps_touch=false
+receiver_nocdc.upload.wait_for_upload_port=false
+
+receiver_nocdc.build.mcu=atmega32u4
+receiver_nocdc.build.f_cpu=16000000L
+receiver_nocdc.build.vid=0x046D
+receiver_nocdc.build.pid=0xC52B
+receiver_nocdc.build.usb_manufacturer="Logitech"
+receiver_nocdc.build.usb_product="USB Receiver"
+receiver_nocdc.build.board=AVR_LEONARDO
+receiver_nocdc.build.core=arduino:arduino
+receiver_nocdc.build.variant=arduino:leonardo
+receiver_nocdc.build.identity_flags=-DUSB_BCD_DEVICE=0x2411 -DUSB_CONFIG_POWER=98 -DKBD_INTERVAL=8 -DMOUSE_INTERVAL=2 -DVENDOR_INTERVAL=2 -DCDC_DISABLED
+receiver_nocdc.build.extra_flags={build.usb_flags} {build.identity_flags}
