@@ -46,7 +46,7 @@ class Leonardo:
         if serial_port is None:
             import serial
             serial_port = serial.Serial(port, baud, timeout=0.1, write_timeout=0.5)
-        self.ser, self.port, self.say = serial_port, port, say
+        self.ser, self.port, self.say, self.tick_ms = serial_port, port, say, tick_ms
         self.lock = threading.Lock()
         self.down: set = set()
         self.seq = 0
@@ -154,6 +154,7 @@ class Leonardo:
     def stats(self, since: tuple | None = None) -> str:
         """Commands count the heartbeats too; an answer still on the wire is not counted yet."""
         s, a, r, d = since or (0, 0, 0, 0)
-        return (f"arduino {self.port}: {self.sent - s} commands, {self.answered - a} answered, "
+        mode = f", {self.tick_ms:g} ms tick" if self.tick_ms else ""
+        return (f"arduino {self.port}{mode}: {self.sent - s} commands, {self.answered - a} answered, "
                 f"{self.refused - r} refused, dead-man {self.deadman - d}"
                 + ("" if self.ok else f", LINK LOST ({self.error})"))

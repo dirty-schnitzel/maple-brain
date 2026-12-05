@@ -149,3 +149,9 @@ def test_keyboard_sender_stats():
         assert "LINK LOST" in keyboard.sender_stats(mark)
     finally:
         keyboard.use_sender(None)
+
+
+def test_stats_name_the_tick_mode():
+    """A hunt's log must say how its keys were sent: at once, or on the firmware's own clock."""
+    leo, _, _ = link(tick_ms=7.5)
+    assert leo.stats(leo.mark()) == "arduino COMx, 7.5 ms tick: 0 commands, 0 answered, 0 refused, dead-man 0"
