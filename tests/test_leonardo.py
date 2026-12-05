@@ -1,4 +1,6 @@
 """Keys through the Arduino Leonardo (maplebrain/leonardo.py): the frames on the wire, no board needed."""
+import time
+
 import pytest
 
 from maplebrain import keyboard
@@ -6,18 +8,37 @@ from maplebrain.leonardo import CODES, DEADMAN, Leonardo, frame
 
 
 class FakeSerial:
+    """The adapter, with a board behind it that answers every command (`board` False: a silent board)."""
+
     def __init__(self):
         self.out = bytearray()
+        self.inbox = bytearray()
         self.fail = False
         self.closed = False
+        self.board = True
+        self.status = {}                       # (op, a) -> the status the firmware answers it with (else 0)
 
     def write(self, b):
         if self.fail:
             raise OSError("the cable is out")
         self.out += b
+        if self.board:
+            for i in range(0, len(b), 6):
+                self.answer(b[i + 4], self.status.get((chr(b[i + 1]), b[i + 2]), 0))
+
+    def answer(self, seq, status):
+        a = bytes([0x5A, seq, status, 1, 2, 3, 4])
+        x = 0
+        for v in a:
+            x ^= v
+        self.inbox += a + bytes([x])
 
     def read(self, n):
-        return b""
+        got = bytes(self.inbox[:n])
+        del self.inbox[:n]
+        if not got:
+            time.sleep(0.001)                  # (the reader thread's test: a real port waits for its timeout)
+        return got
 
     def close(self):
         self.closed = True
@@ -33,9 +54,9 @@ class FakeSerial:
         return got
 
 
-def link(tick_ms=0.0):
+def link(tick_ms=0.0, clock=lambda: 100.0):
     ser = FakeSerial()
-    leo = Leonardo("COMx", tick_ms=tick_ms, serial_port=ser, threads=False, say=lambda s: None)
+    leo = Leonardo("COMx", tick_ms=tick_ms, serial_port=ser, threads=False, clock=clock, say=lambda s: None)
     start = ser.frames()
     ser.out.clear()
     return leo, ser, start
@@ -123,17 +144,16 @@ def test_keyboard_sends_through_the_sender():
 
 def test_stats_of_one_hunt_count_from_its_mark():
     """serve stays loaded over many hunts: a hunt's log line counts only what happened since its own mark."""
-    leo, ser, _ = link()
+    leo, ser, _ = link()                       # its start: R and T, answered
     leo.send("q", False)                       # an earlier hunt
-    leo.on_answer(1, 0)
+    assert leo.ok                              # (its answer read)
     mark = leo.mark()
+    ser.status[("D", ord("w"))] = 2            # refused
     leo.send("left", False)
-    leo.send("left", True)
-    leo.on_answer(2, 0)
-    leo.on_answer(3, 2)                        # refused
+    leo.send("w", False)
     leo.on_answer(0, DEADMAN)
     assert leo.stats(mark) == "arduino COMx: 2 commands, 1 answered, 1 refused, dead-man 1"
-    assert leo.stats().startswith(f"arduino COMx: {leo.sent} commands, 2 answered, 1 refused, dead-man 1")
+    assert leo.stats().startswith(f"arduino COMx: {leo.sent} commands, 4 answered, 1 refused, dead-man 1")
 
 
 def test_keyboard_sender_stats():
@@ -143,7 +163,7 @@ def test_keyboard_sender_stats():
     try:
         mark = keyboard.sender_mark()
         keyboard._send("right", False)
-        assert keyboard.sender_stats(mark) == "arduino COMx: 1 commands, 0 answered, 0 refused, dead-man 0"
+        assert keyboard.sender_stats(mark) == "arduino COMx: 1 commands, 1 answered, 0 refused, dead-man 0"
         ser.fail = True
         keyboard._send("right", True)
         assert "LINK LOST" in keyboard.sender_stats(mark)
@@ -155,3 +175,102 @@ def test_stats_name_the_tick_mode():
     """A hunt's log must say how its keys were sent: at once, or on the firmware's own clock."""
     leo, _, _ = link(tick_ms=7.5)
     assert leo.stats(leo.mark()) == "arduino COMx, 7.5 ms tick: 0 commands, 0 answered, 0 refused, dead-man 0"
+
+
+class Clock:
+    def __init__(self):
+        self.t = 100.0
+
+    def __call__(self):
+        return self.t
+
+
+def test_start_refuses_a_board_that_does_not_answer():
+    """A wrong port, the wires swapped, the Leonardo's own USB plug out: the adapter takes the bytes all the same."""
+    ser = FakeSerial()
+    ser.board = False
+    with pytest.raises(ConnectionError, match="no answer from the board"):
+        Leonardo("COMx", serial_port=ser, threads=False, start_s=0.05, say=lambda s: None)
+    assert ser.closed
+
+
+def test_start_refuses_a_port_that_cannot_be_written():
+    ser = FakeSerial()
+    ser.fail = True
+    with pytest.raises(ConnectionError, match="cable"):
+        Leonardo("COMx", serial_port=ser, threads=False, start_s=0.05, say=lambda s: None)
+
+
+def test_a_board_that_stops_answering_loses_the_link():
+    clock = Clock()
+    leo, ser, _ = link(clock=clock)
+    ser.board = False                          # unplugged / reset after the start: the writes still succeed
+    leo.send("q", False)
+    clock.t += 0.2
+    assert leo.ok                              # an answer may still be on its way
+    clock.t += 0.2
+    assert not leo.ok and "no answer" in leo.error
+    ser.out.clear()
+    leo.send("left", False)
+    assert ser.frames() == []                  # nothing is sent any more
+    ser.board = True
+    leo._write("H")
+    assert not leo.ok                          # and it stays lost: serve is restarted
+
+
+def test_answers_keep_the_link_and_quiet_is_not_silence():
+    clock = Clock()
+    leo, ser, _ = link(clock=clock)
+    clock.t += 5.0                             # nothing sent, nothing owed
+    assert leo.ok
+    leo.send("q", False)
+    clock.t += 1.0
+    assert leo.ok                              # it was answered
+    ser.answer(0, 0)                           # one answer more than asked for: harmless
+    leo.send("q", True)
+    clock.t += 1.0
+    assert leo.ok
+
+
+def test_a_refused_key_is_forgotten_and_its_owner_told():
+    """The firmware's six keys are down, or its queue is full: it never made this key event."""
+    leo, ser, _ = link()
+    dropped = []
+    leo.on_drop = lambda code, up: dropped.append((code, up))
+    ser.status[("D", ord("q"))] = 2
+    leo.send("q", False)
+    assert leo.ok
+    assert dropped == [(ord("q"), False)] and leo.down == set() and leo.refused == 1
+    del ser.status[("D", ord("q"))]
+    ser.out.clear()
+    leo.send("q", False)                       # the bot's next press of it is sent again
+    assert ser.frames() == [("D", ord("q"), 0)]
+    ser.status[("D", 0x2B + 136)] = 2
+    leo.send_code(0x2B + 136, False)           # the user's (forward.py)
+    assert leo.ok and leo.user == set() and dropped[-1] == (0x2B + 136, False)
+
+
+def test_the_dead_man_tells_the_forwarder():
+    leo, ser, _ = link()
+    resets = []
+    leo.on_reset = lambda: resets.append(1)
+    leo.send_code(0x2B + 136, False)
+    leo.on_answer(0, DEADMAN)
+    assert resets == [1] and leo.user == set()
+
+
+def test_the_reader_thread_finds_a_silent_board():
+    """The real threads: the start waits for the reader, a board that goes quiet is found by the heartbeat."""
+    ser = FakeSerial()
+    leo = Leonardo("COMx", serial_port=ser, heartbeat_s=0.04, answer_s=0.1, say=lambda s: None)
+    try:
+        assert leo.ok and leo.answered >= 2
+        time.sleep(0.15)
+        assert leo.ok                          # heartbeats, answered
+        ser.board = False
+        end = time.perf_counter() + 2.0
+        while leo.ok and time.perf_counter() < end:
+            time.sleep(0.01)
+        assert not leo.ok and "no answer" in leo.error
+    finally:
+        leo.close()

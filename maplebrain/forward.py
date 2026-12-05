@@ -9,7 +9,11 @@ the board was told to do.
 
 THE RULE, for one key event the hook sees (`Forwarder.event`; True = swallow it):
   - flagged injected, a key not in `KEYS`, or the link to the board is gone      -> let it through, untouched
-  - the board was just told to make exactly this event (`echo`, 0.3 s)           -> the board's: through
+    (gone = a write failed, or the board answered nothing for `Leonardo.answer_s`: a silent board never
+    leaves the user's keyboard dead for longer than that)
+  - the board was just told to make exactly this event (`echo`, 0.3 s; the first of its direction in that
+    key's queue - the older ones are dropped; one the firmware refused is taken back, and a dead-man
+    forgets them all and what the user held)                                    -> the board's: through
   - a key-down:
       the board was told to let go of this key and its key-up has not come back yet: the board's last
         auto-repeat, made by Windows in the ~5 ms the key-up needs to arrive     -> through
@@ -88,21 +92,48 @@ class Forwarder:
         self.echo: dict = {}                       # key code -> deque of (up, when) the board was told to make
         self.rep: dict = {}                        # (scan, ext) -> when the first repeat of a pair was swallowed
         self.n = {"forwarded": 0, "echo": 0, "repeat_swallowed": 0, "repeat_through": 0, "board": 0, "other": 0,
-                  "echo_expired": 0, "late_repeat": 0}
+                  "echo_expired": 0, "late_repeat": 0, "echo_skipped": 0, "refused": 0, "deadman": 0}
         sender.on_key = self.sent
+        sender.on_drop = self.dropped
+        sender.on_reset = self.reset
 
     def sent(self, code: int, up: bool) -> None:
         with self.lock:
             self.echo.setdefault(code, deque()).append((up, self.clock()))
 
+    def dropped(self, code: int, up: bool) -> None:
+        """The firmware refused this key event (a seventh key, its queue full): it will not come back. Its echo
+        is taken back - the last one of that direction, the refusal comes within milliseconds."""
+        with self.lock:
+            q = self.echo.get(code)
+            for i in range(len(q or ()) - 1, -1, -1):
+                if q[i][0] == up:
+                    del q[i]
+                    break
+            self.n["refused"] += 1
+
+    def reset(self) -> None:
+        """The firmware's dead-man let go of every key: no echo is owed, and the user holds nothing on the board.
+        (A key the user still holds comes back as a new press at its next auto-repeat.)"""
+        with self.lock:
+            self.echo.clear()
+            self.phys.clear()
+            self.rep.clear()
+            self.n["deadman"] += 1
+
     def _is_echo(self, code: int, up: bool, now: float) -> bool:
+        """The first echo of this direction in the key's queue; the ones before it were never made by the board
+        (they would have come first) and are dropped."""
         q = self.echo.get(code)
         while q and now - q[0][1] > self.echo_s:
             q.popleft()
             self.n["echo_expired"] += 1
-        if q and q[0][0] == up:
-            q.popleft()
-            return True
+        for i, (u, _) in enumerate(q or ()):
+            if u == up:
+                for _ in range(i + 1):
+                    q.popleft()
+                self.n["echo_skipped"] += i
+                return True
         return False
 
     def event(self, scan: int, extended: bool, up: bool, injected: bool = False) -> bool:
@@ -160,7 +191,8 @@ class Forwarder:
         return (f"forwarded keys: {n['forwarded']} key events typed by the board, {n['echo']} came back, "
                 f"{n['echo_expired']} did not; auto-repeats {n['repeat_through']} through / "
                 f"{n['repeat_swallowed']} swallowed; {n['board']} of the board's own, {n['late_repeat']} repeats "
-                f"after a release, {n['other']} not forwarded")
+                f"after a release, {n['other']} not forwarded; {n['refused']} refused by the board, "
+                f"{n['echo_skipped']} echoes skipped, dead-man {n['deadman']}")
 
 
 # ---------------------------------------------------------------------------------------------------- Windows

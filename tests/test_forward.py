@@ -16,8 +16,8 @@ class Clock:
 
 
 def rig():
-    leo, ser, _ = link()
     clock = Clock()
+    leo, ser, _ = link(clock=clock)
     return Forwarder(leo, clock=clock), leo, ser, clock
 
 
@@ -239,3 +239,76 @@ def test_a_repeat_after_the_users_own_key_up_is_not_a_new_press():
     assert fwd.event(*Q, up=False) is False                    # the board's repeat, made before its key-up
     assert fwd.event(*Q, up=True) is False
     assert ser.frames() == [("D", ord("q"), 0), ("U", ord("q"), 0)] and not fwd.phys and not leo.user
+
+
+CTRL, C = (0x1D, False), (0x2E, False)
+
+
+def test_a_silent_board_gives_the_keyboard_back():
+    """The review's finding 1: the board unplugged, reset or silent - the writes still succeed. Before: every key
+    swallowed, Ctrl+C too, for as long as it lasted."""
+    fwd, leo, ser, clock = rig()
+    ser.board = False
+    assert fwd.event(*Q, up=False) is True                     # in flight: an answer may still come
+    clock.t += 0.1
+    assert fwd.event(*Q, up=True) is True
+    clock.t += 0.25                                            # no answer for 0.35 s
+    assert fwd.event(*CTRL, up=False) is False                 # Ctrl+C reaches the console
+    assert fwd.event(*C, up=False) is False
+    assert fwd.event(*C, up=True) is False and fwd.event(*CTRL, up=True) is False
+    assert not leo.ok and not fwd.phys
+
+
+def test_the_dead_mans_key_up_before_its_answer_leaves_nothing_stuck():
+    """The review's finding 2(a): the board's dead-man key-up reaches the hook before its 0xDD answer, so it is
+    taken for the user's let-go and a stale 'U' is queued. Before: the user's next press was swallowed, and the
+    bot could not press q until the user pressed it again."""
+    fwd, leo, ser, clock = rig()
+    fwd.event(*Q, up=False)                                    # the user holds q
+    clock.t += 0.005
+    fwd.event(*Q, up=False)                                    # its echo
+    clock.t += 1.2
+    fwd.event(*Q, up=True)                                     # the dead-man's key-up, first
+    leo.on_answer(0, DEADMAN)                                  # then its answer
+    clock.t += 0.05
+    ser.out.clear()
+    assert fwd.event(*Q, up=False) is True                     # the user's q (a repeat of the held key, or a press)
+    assert ser.frames() == [("D", ord("q"), 0)]                # typed by the board
+    clock.t += 0.005
+    assert fwd.event(*Q, up=False) is False                    # the board's key-down reaches the game
+    clock.t += 0.08
+    assert fwd.event(*Q, up=True) is True                      # the user lets go
+    assert fwd.event(*Q, up=True) is False
+    assert not fwd.phys and not leo.user
+    leo.send("q", False)                                       # the bot's q is the bot's again
+    assert ser.frames()[-1] == ("D", ord("q"), 0) and fwd.n["deadman"] == 1
+
+
+def test_a_refused_seventh_key_is_not_left_as_an_echo():
+    """The review's finding 2(b): the firmware refuses a seventh key. Before: its echo stayed, and the user's next
+    press within 0.3 s matched it and went to the game untracked."""
+    fwd, leo, ser, clock = rig()
+    ser.status[("D", ord("q"))] = 2
+    assert fwd.event(*Q, up=False) is True                     # swallowed; the board refuses it
+    clock.t += 0.08
+    assert fwd.event(*Q, up=True) is True                      # (its answer was read) the user lets go
+    assert ser.frames() == [("D", ord("q"), 0)]                # no key-up for a key the board never pressed
+    assert fwd.n["refused"] == 1 and not fwd.echo[ord("q")]
+    del ser.status[("D", ord("q"))]
+    clock.t += 0.1
+    assert fwd.event(*Q, up=False) is True                     # a new press: typed by the board, tracked
+    assert ser.frames()[-1] == ("D", ord("q"), 0) and fwd.phys == {Q: ord("q")} and leo.user == {ord("q")}
+
+
+def test_an_echo_behind_one_the_board_never_made_is_still_found():
+    """An echo the board never made (a race) at the head of the key's queue: the real echo behind it is found and
+    the stale one dropped, so nothing is left to catch the user's next press."""
+    fwd, leo, ser, clock = rig()
+    fwd.sent(ord("q"), True)                                   # never made by the board
+    leo.send("q", False)                                       # the bot
+    clock.t += 0.005
+    assert fwd.event(*Q, up=False) is False
+    leo.send("q", True)
+    clock.t += 0.005
+    assert fwd.event(*Q, up=True) is False
+    assert not fwd.echo[ord("q")] and fwd.n["echo_skipped"] == 1 and fwd.n["echo"] == 2

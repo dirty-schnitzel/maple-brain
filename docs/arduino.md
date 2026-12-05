@@ -165,6 +165,24 @@ Seen by the user: after F8 the character walked right for a few seconds and the 
 - **On the board, no game:** `tools/hw/late_repeat.py COM8` (Notepad in front, hands off): "taken for the user's"
   must be 0, "repeats after a release" says how often the case occurs.
 
+## A silent board, and echoes the board never made (fixed 2026-12-06, REPORT-arduino-review.md 1 and 2)
+- **A silent board left the keyboard dead.** The writes go to the USB-to-TTL adapter and succeed whether or not the
+  board is there, so a board unplugged, reset or wired wrong (or `--arduino` naming another port) swallowed every
+  key the user pressed, Ctrl+C too. Now the start waits for the answers to `R` and `T` (`start_s` 1 s) and refuses
+  to start without them; after that, no answer at all for `answer_s` (0.3 s; an answer takes ~2 ms, ~10 on the
+  7.5 ms tick) after a command = the link is lost: the forwarder lets every key through, the hunt pauses, and the
+  line says "restart". The heartbeat (every 0.25 s while quiet) makes sure a quiet board is asked.
+- **An echo the board never made swallowed the user's key, then stuck it.** The forwarder recognised the board's
+  keys by a queue per key that kept an event the board never made, and checked only its head. Now a key command
+  the firmware refuses (a seventh key, its queue full) is taken back from the owner's set and from the queue; the
+  dead-man's answer forgets every echo and what the user held (their next repeat is a new press); and an echo is
+  the first of its direction in the queue, the older ones dropped. Serve's line at Ctrl+C counts "refused by the
+  board, echoes skipped, dead-man".
+- Tests: `tests/test_leonardo.py` (the start, the silence, a refusal, the reader thread) and `tests/test_forward.py`
+  (the review's cases 1, 2a, 2b; each fails on the old code).
+- **Not checked on the board:** the start against the real board (and a wrong port), and pulling the Leonardo's USB
+  plug during serve with `--forward-keys`: the keyboard must come back within ~0.3 s.
+
 ## Not checked yet
 - **The stuck key's fix live**: `late_repeat.py` on the board, and a hunt with F8 as before (the user).
 - **The possible 1-2 dropped keys with `--forward-keys` in the game.** Not reproduced, no data: the forwarder's
