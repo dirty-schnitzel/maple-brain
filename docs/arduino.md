@@ -21,7 +21,7 @@ commands over a serial line; the board turns each into a USB HID report. Nothing
 | The board entries (the USB identity) | `firmware/hardware/maplebrain/avr/boards.txt`: `receiver`, `receiver_nocdc` (flashed) |
 | Build / flash | `firmware/build.ps1` (arduino-cli 1.6.0 at `C:\Users\Yoav\dev\arduino-cli\`, core `arduino:avr` 1.8.8) |
 | Dumps | `tools/hw/usb_dump.py` (device / configuration / strings through the hub), `tools/hw/hid_caps.py` (the HID collections Windows parsed) |
-| Bench tools | `tools/hw/link.py`, `p2_link.py`, `p3_grid.py` (PLAN-second-pc P2 / P3); `keys_check.py` (every key name and the mouse, read back); `swallow_test.py`, `rawsrc_probe.py`, `forward_bench.py` (key forwarding) |
+| Bench tools | `tools/hw/link.py`, `p2_link.py`, `p3_grid.py` (PLAN-second-pc P2 / P3); `keys_check.py` (every key name and the mouse, read back); `swallow_test.py`, `rawsrc_probe.py`, `forward_bench.py`, `late_repeat.py` (key forwarding) |
 | The dumps and numbers taken | `F:\dev\maple-corpus\work\second-pc\`: `usb-identity\` (`before`, `after`, `nocdc` + `_caps`, `c52b_caps.txt`), `p2_link_nocdc.json`, `keys_check_nocdc.json`, `forward_bench.json` |
 
 The PC side takes the port by name only (`--arduino COM8`); nothing looks the board up by vendor / product id.
@@ -144,13 +144,35 @@ The rule is `maplebrain/forward.py`'s docstring. What was measured for it:
 - With forwarding the recorder's key log (`runtime/keylog.py`) puts the forwarder's hook in front of its own, so
   keys.jsonl holds the board's keys - what the game gets.
 
+## The stuck key (found and fixed 2026-12-06)
+Seen by the user: after F8 the character walked right for a few seconds and the user's own keys did not turn it.
+- **The cause.** Windows auto-repeats a key the board holds. When the bot (or the user) lets go, the board's
+  key-up needs ~5 ms to arrive (the 8 ms poll), and Windows can make one more repeat key-down in that time. The
+  hook saw that key-down after the key had left the bot's keys: by the old rule it was "a press of the user's",
+  so it was swallowed and typed again by the board - which then held the key for the user, who never pressed it.
+  Nothing released it until the user pressed and released that same key (or serve quit): the bot's `release_all`
+  leaves the user's keys down. So the key was down ON THE BOARD, not only in Windows' view.
+- **The evidence.** Hunt `runs261206_011150_1` (the run analyst): the bot's last "right" was held 0.805 s
+  (past the repeat delay) and released at 51.652 s on the tick a swing started; a second swing started at 52.467 s,
+  F8 came at 52.51 s; at the last tick the bot wanted no key. The game does not walk during a swing, so the
+  re-pressed "right" showed only when the swings ended - after the stop. The session's counters fit (0 echoes
+  lost, 0 refused, dead-man 0: no key was lost, one was added). Not on record: how it ended (the user pressing
+  "right" would end it; nothing else in the code does).
+- **The fix** (`forward.py`'s rule): a key-down of a key whose key-up the board was just told to make, and that
+  has not come back yet, is the board's last repeat: let through. And who holds a key now changes under one lock
+  with the forwarder's decision (`Leonardo.keys`). Tests: `tests/test_forward.py`, the three "repeat" / "F8"
+  tests (they fail on the old rule). Serve's line at Ctrl+C now counts "N repeats after a release".
+- **On the board, no game:** `tools/hw/late_repeat.py COM8` (Notepad in front, hands off): "taken for the user's"
+  must be 0, "repeats after a release" says how often the case occurs.
+
 ## Not checked yet
+- **The stuck key's fix live**: `late_repeat.py` on the board, and a hunt with F8 as before (the user).
 - **The possible 1-2 dropped keys with `--forward-keys` in the game.** Not reproduced, no data: the forwarder's
   counters of that session were not kept (the line serve prints at Ctrl+C: "forwarded keys: ..., hook lag max N
   ms"). The hook shares Python's lock with the perceiver, so a key can wait for a tick's work: read the lag and
   the "did not come back" count after a hunt; `forward_bench.py` beside a running hunt would measure it.
 - A recording (F5 / F6, `record`) made with `--forward-keys`: the key log's order of hooks was not run live.
-- A key the user presses while the bot holds the same key goes to the game from the user's keyboard (the rule's
-  limit); the board holds six keys at once (the receiver's boot-keyboard report).
+- A key the user presses while the bot holds the same key, or in the ~5 ms after a release of it, goes to the
+  game from the user's keyboard (the rule's limit); the board holds six keys at once (the receiver's boot-keyboard report).
 - The mouse through the board in the game (the bot sends no mouse yet).
 - With two PCs (PLAN-second-pc): the forwarder needs no swallowing there - not built.

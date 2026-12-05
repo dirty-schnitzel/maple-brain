@@ -11,6 +11,9 @@ THE RULE, for one key event the hook sees (`Forwarder.event`; True = swallow it)
   - flagged injected, a key not in `KEYS`, or the link to the board is gone      -> let it through, untouched
   - the board was just told to make exactly this event (`echo`, 0.3 s)           -> the board's: through
   - a key-down:
+      the board was told to let go of this key and its key-up has not come back yet: the board's last
+        auto-repeat, made by Windows in the ~5 ms the key-up needs to arrive     -> through
+        (taken for a press of the user's it was typed again and stayed down: the stuck "right" of 2026-12-06)
       the user holds this key (`phys`): auto-repeat. Windows repeats a held key per keyboard, so the user's
         keyboard and the board both repeat, a few ms apart, in pairs: the first of a pair is swallowed, the
         second let through (one repeat reaches the game per pair; which keyboard made it cannot be told)
@@ -20,7 +23,11 @@ THE RULE, for one key event the hook sees (`Forwarder.event`; True = swallow it)
       the user holds this key: the user let go                                   -> swallow, the board lets go
       else (the board's dead-man, the bot's release)                             -> through
 
-Limits: a key the user presses while the bot holds the same key goes to the game from the user's keyboard;
+The rule is decided under the board's own lock (`Leonardo.keys`): who holds a key and what the board was told
+change in one step, as the hook sees it.
+
+Limits: a key the user presses while the bot holds the same key (or in the ~5 ms after it let go, or after the
+user's own key-up) goes to the game from the user's keyboard;
 Pause and Print Screen are not forwarded (they go through as they are); the board holds six keys at once.
 If this process dies the hook dies with it and the keyboard is normal again; the board's dead-man lets go.
 """
@@ -76,12 +83,12 @@ class Forwarder:
 
     def __init__(self, sender, clock=time.perf_counter, echo_s: float = 0.3, pair_s: float = 0.02):
         self.sender, self.clock, self.echo_s, self.pair_s = sender, clock, echo_s, pair_s
-        self.lock = threading.RLock()
+        self.lock = getattr(sender, "keys", None) or threading.RLock()     # one lock with the board's owners
         self.phys: dict = {}                       # (scan, ext) the user holds -> its key code
         self.echo: dict = {}                       # key code -> deque of (up, when) the board was told to make
         self.rep: dict = {}                        # (scan, ext) -> when the first repeat of a pair was swallowed
         self.n = {"forwarded": 0, "echo": 0, "repeat_swallowed": 0, "repeat_through": 0, "board": 0, "other": 0,
-                  "echo_expired": 0}
+                  "echo_expired": 0, "late_repeat": 0}
         sender.on_key = self.sent
 
     def sent(self, code: int, up: bool) -> None:
@@ -121,6 +128,10 @@ class Forwarder:
                 self.n["forwarded"] += 1
                 self.sender.send_code(code, True)
                 return True
+            q = self.echo.get(code)
+            if q and q[0][0]:                      # its key-up is on the way: the board's last auto-repeat
+                self.n["late_repeat"] += 1
+                return False
             if key in self.phys:                   # auto-repeat, of the user's keyboard or of the board
                 if code in self.sender.held() and now - self.rep.get(key, -1e9) <= self.pair_s:
                     del self.rep[key]
@@ -148,7 +159,8 @@ class Forwarder:
         n = self.n
         return (f"forwarded keys: {n['forwarded']} key events typed by the board, {n['echo']} came back, "
                 f"{n['echo_expired']} did not; auto-repeats {n['repeat_through']} through / "
-                f"{n['repeat_swallowed']} swallowed; {n['board']} of the board's own, {n['other']} not forwarded")
+                f"{n['repeat_swallowed']} swallowed; {n['board']} of the board's own, {n['late_repeat']} repeats "
+                f"after a release, {n['other']} not forwarded")
 
 
 # ---------------------------------------------------------------------------------------------------- Windows

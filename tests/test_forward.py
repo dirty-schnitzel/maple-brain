@@ -184,3 +184,58 @@ def test_stop_lets_go_of_what_the_user_holds():
     ser.out.clear()
     fwd.stop()
     assert ser.frames() == [("U", ord("q"), 0)] and not leo.user
+
+
+RIGHT, F8 = (EXTENDED["right"], True), (0x42, False)
+
+
+def test_a_repeat_made_before_the_bots_key_up_arrived_is_the_boards_not_a_press():
+    """The stuck "right" of 2026-12-06: the bot lets go, Windows has one more auto-repeat of the board's key under
+    way (the key-up needs ~5 ms to arrive), and it reaches the hook before the key-up does."""
+    fwd, leo, ser, clock = rig()
+    leo.send("right", False)                                   # the bot walks right
+    clock.t += 0.005
+    assert fwd.event(*RIGHT, up=False) is False                # its echo
+    clock.t += 0.6
+    assert fwd.event(*RIGHT, up=False) is False                # the board's auto-repeat
+    ser.out.clear()
+    leo.send("right", True)                                    # the bot lets go
+    clock.t += 0.002
+    assert fwd.event(*RIGHT, up=False) is False                # a repeat from before the key-up: the board's
+    clock.t += 0.003
+    assert fwd.event(*RIGHT, up=True) is False                 # the key-up
+    assert ser.frames() == [("U", CODES["right"], 0)]          # nothing pressed again
+    assert not fwd.phys and not leo.user and leo.held() == set()
+
+
+def test_the_hunts_stop_with_f8_held_leaves_nothing_down():
+    """F8 through the forwarder while the bot holds right, then the hunt's stop path (release_all twice)."""
+    fwd, leo, ser, clock = rig()
+    leo.send("right", False)
+    fwd.event(*RIGHT, up=False)
+    clock.t += 0.6
+    assert fwd.event(*F8, up=False) is True                    # the user's F8: typed by the board
+    fwd.event(*F8, up=False)
+    leo.release_all()                                          # KeyDriver.release_all -> the bot's keys, one by one
+    leo.release_all()
+    clock.t += 0.002
+    assert fwd.event(*RIGHT, up=False) is False                # the stale repeat
+    assert fwd.event(*RIGHT, up=True) is False
+    clock.t += 0.08
+    assert fwd.event(*F8, up=True) is True
+    assert fwd.event(*F8, up=True) is False
+    assert not fwd.phys and leo.held() == set()
+    assert [f for f in ser.frames() if f[1] == CODES["right"]] == [("D", CODES["right"], 0), ("U", CODES["right"], 0)]
+
+
+def test_a_repeat_after_the_users_own_key_up_is_not_a_new_press():
+    """The same for the user's key: the board's last repeat reaches the hook after the user's key-up was sent."""
+    fwd, leo, ser, clock = rig()
+    fwd.event(*Q, up=False)
+    fwd.event(*Q, up=False)                                    # the echo
+    clock.t += 0.6
+    assert fwd.event(*Q, up=True) is True                      # the user let go
+    clock.t += 0.002
+    assert fwd.event(*Q, up=False) is False                    # the board's repeat, made before its key-up
+    assert fwd.event(*Q, up=True) is False
+    assert ser.frames() == [("D", ord("q"), 0), ("U", ord("q"), 0)] and not fwd.phys and not leo.user
