@@ -11,6 +11,11 @@ measurements and prototypes are in `tools/brain/`; their outputs are in `F:\dev\
 what was kept, changed and dropped is in "Against PLAN-brain.md". Like that plan it **replaces PLAN-tracker's step 9**
 (the user, 2026-11-27): the brain reads the tracker's state directly; nothing adapts the old brain to it.
 
+**2026-12-06 (the user; PLAN-motor's amendment, "The key path"):** the keys leave through the Arduino Leonardo. Every
+live gate of this plan runs on this PC with `--arduino PORT` (PLAN-motor's phase 1). The second PC (its phase 2,
+which waits for the capture card's perception) is in no step here. Nothing else changes in this file: the brain talks
+to the Motor's verbs, not to the key path.
+
 ## The user's goal (2026-11-28, their words)
 - "Design a two tier (hierarchical) Utility AI as the project's brain."
 - "A few goals to start with are: Combat, Potion, Buff, Loot, Rest." "The main focus is the combat loop within a
@@ -330,7 +335,8 @@ for each: the trade the project's second goal asks about.
   a mob in the box in front -> doubt the facing, turn (v2's rule); no MP step with MP enough, K times -> out of stars.
 - **Outside the goals** (as today): the Lie Detector, focus, the window, a lost scene camera.
 - **Stops** (a log line and a chirp): HP under the critical line with no HP potion; we died; MP potions gone and MP
-  under one cast; out of stars (the user, 2026-11-28); the dead-man release fired twice in a minute. **Stuck:** 10 s
+  under one cast; out of stars (the user, 2026-11-28); the dead-man release (the board's: PLAN-motor E2) fired twice
+  in a minute. **Stuck:** 10 s
   with no kill, no move and no shot while mobs are known in the area -> logged as `stuck` (a gate counts it).
 
 ### B13. How it is tested without the game
@@ -362,7 +368,8 @@ hour), the simulator engine.
 - **PLAN-tracker step 5** (events: `cast`, `mob_hit` / `mob_died` by us for a ranged class, the HUD steps' causes):
   the kill counts of steps 2-6 and the `hits` fact come from it. Steps 1 and 2 can start without it (a cast = our
   key + its MP step, as the prototypes read it).
-- **PLAN-motor M1** before step 1; **M2** before step 2 (the jump-shot is a gesture).
+- **PLAN-motor M1** before step 1; **M2** before step 2 (the jump-shot is a gesture). Both are its phase 1 (the keys
+  through the Arduino board on this PC); its phase 2 (M4-M5, the second PC) is needed by no step here.
 - **Captures to grade on.** Capture 3 (`20261127_235920_1#2`, Murky Swamp II) has a kept replay since 2026-11-29
   (`work\<cap>\mmask`; `tools/brain/capload.py` finds it, `BRAIN_KEPT=<folder>` names one): what is fitted on
   capture 1 is graded on it - another map and stronger mobs. Still asked: **a kept replay of capture 2**
@@ -373,10 +380,11 @@ hour), the simulator engine.
 
 ---
 
-## Steps (one executor session each: Opus; branch `utility-build` off `tracker-build` with `motor-build` merged in)
+## Steps (one executor session each: Opus; branch `utility-build` off `motor-build`'s own base with `motor-build` merged in)
+(`motor-build`'s base, since 2026-12-06: `dev` with the Arduino key path merged - PLAN-motor, "Steps".)
 Every step: its area's tests green and the whole suite when it touches the hunt loop; the `bot speed` line reported;
 the numbers written under the step in this file; live runs only with the user watching (they say what they saw),
-each read afterwards by the `run-analyst` agent; a gate missed: stop (stop rules). "Capture 1 / capture 2 / the
+through the board (`--arduino PORT`), each read afterwards by the `run-analyst` agent; a gate missed: stop (stop rules). "Capture 1 / capture 2 / the
 reference" as above. EXP an hour is reported beside the user's with the other players in view, not gated (the user,
 2026-11-28: "lets wait on the number for the gate to have measurements").
 
@@ -387,7 +395,7 @@ reference" as above. EXP an hour is reported beside the user's with the other pl
 | **3** | **Combat: where** (hop with its ways, wait, the area, off the area and the leash; `travel.py` / `moves.py` through the Motor) | **Open loop** (fitted on capture 1, graded on capture 2 and the reference): the first choice = the user's next node at least as often as the nearest-node rule on each, and on >= 50 %. **Arena** (Ant Tunnel IV's graph): no target off the area but a mob in the box; back on the area within the leash + the route + 15 s after forced drops; 0 `stuck`; changes of goal and of platform a minute <= 1.5 x the user's. **Live** (the cluster, 10 minutes): EXP an hour beside the user's 64,363; the visits' length and the share ended empty beside the user's (4.8 s; 36 of 51); shooting / moving shares beside the user's (48 % / 36-41 %); 0 `stuck`, 0 deaths | xhigh |
 | **4** | **Loot** (the live drop tracker first; `loot.py`; the drop worths fitted) | **Replay:** the live drop tracker's records = the kept-replay run's on capture 1 on >= 99.5 % of drop-frames. **Open loop** (graded on a capture not fitted on): the goal, Combat or Loot at 10 Hz, = the user's more often than "always Combat" by >= 3 points (79.9 % on capture 1; the naive rule: 77.7 %); >= 70 % of the user's loot runs overlap one of ours. **Live** (15 minutes): the taken share of our kills' drops within 0.7-1.3 x 72 % at likeness 1 (question 3; the user's own 58 % and 12.8 drops a minute reported beside it); loot's share of the time 8-16 %; 0 loot presses while a swing runs; presses a drop and EXP an hour reported beside step 3's | high |
 | **5** | **Buff and Rest** (`buff.py`, `rest.py`; the lags and the rests' lengths from all captures) | **Tests:** a rest ends within one tick of an HP loss; none starts with a mob in the box; never at a ladder's top. **Live** (20 minutes, likeness 1): every buff cast confirmed by its HUD step with taps inside the user's range; every recast at or before its buff's end (question 5), the leads' spread reported; each buff's share of the time up reported; rests at the rate the user decides (question 2), each on a rope or with no mob in the box; EXP an hour reported beside step 4's | high |
-| **6** | **The long run, the calibration, the dial:** reaction delays fitted from the events (a mob into the box -> the cast, a drop landing near -> the first loot press, a platform cleared -> the first key toward the next, HP under the line -> the potion); tau, kappa and the constants refitted on all captures but one; the reference's 5-minute windows read for a drift | **Live, 60 minutes at likeness 1** (the user watches the start and the end): no stop but by potions or the user; 0 deaths; in each 5-minute window casts, jumps, loot presses and potions a minute, the time shares and the kinds' shares inside the band of the reference's windows (p10-p90) on >= 80 % of windows; the keys' likeness as PLAN-motor M2's gate; EXP an hour beside the user's. **Then 15 minutes at likeness 0:** EXP an hour and the likeness score, both runs in one table. Then the user's look: 2 minutes of the run beside 2 minutes of theirs | high |
+| **6** | **The long run, the calibration, the dial:** reaction delays fitted from the events (a mob into the box -> the cast, a drop landing near -> the first loot press, a platform cleared -> the first key toward the next, HP under the line -> the potion); tau, kappa and the constants refitted on all captures but one; the reference's 5-minute windows read for a drift | **Live, 60 minutes at likeness 1** (the user watches the start and the end): no stop but by potions or the user; 0 deaths; in each 5-minute window casts, jumps, loot presses and potions a minute, the time shares and the kinds' shares inside the band of the reference's windows (p10-p90) on >= 80 % of windows; the keys' likeness as PLAN-motor M2's gate (live, through the board: its E5, last point); EXP an hour beside the user's. **Then 15 minutes at likeness 0:** EXP an hour and the likeness score, both runs in one table. Then the user's look: 2 minutes of the run beside 2 minutes of theirs | high |
 | **7** | **The switch:** `--brain utility` and `--motor new` the defaults; `world.py` and what only it needs, brain v2 / v3 and `runtime/keys.py` deleted (question 7: "deleted"); `Fitter.look` removed with `world.py` (PLAN-tracker step 3: no gain, 481 false sightings, ~0.6 ms a frame); `tools/perc/replay/gate.py` and the bench re-based in that commit; CLAUDE.md's code map | pytest green; the bench not slower than the baseline; the whole frame's p50 not above today's + 0.3 ms with `world.py` gone (PLAN-tracker step 3's carry-over 3, taken over from its step 9 - the user, 2026-11-29); the user's live check: 5 minutes as step 6's first 5 | high |
 
 Steps 4 and 5 touch different files and could be built side by side in two worktrees; each needs the game for its
@@ -417,7 +425,7 @@ live gate, one at a time. PLAN-motor M2 runs beside step 1.
 | The side | the box in front, else behind | keep the side faced while it has a mob | 84 % against 73 % (measurement 2) |
 | Loot | taps under us on its own channel while fighting; a detour in lulls | a foreground goal priced against Combat; never on another node | no pickup during an attack; measurement 4 |
 | Rest | not in it | a goal | you named it |
-| Input | whole recorded gestures replayed with jitter, through the KeyDriver | PLAN-motor: smoothed draws with a tempo, a keyboard-like clock in its own process, a likeness score as the gate | the KeyDriver's 15.6 ms grid; replayed instances repeat |
+| Input | whole recorded gestures replayed with jitter, through the KeyDriver | PLAN-motor: smoothed draws with a tempo, each key written at its due time to the Arduino board - a real keyboard's grid and repeat (amended 2026-12-06; before: a keyboard-like clock in its own process), a likeness score as the gate | the KeyDriver's 15.6 ms grid; replayed instances repeat |
 | Kept | the tracker's state read directly (step 9 replaced); potions as a goal with drawn lines; the Lie Detector and focus outside; class and style profiles; where next two platforms ahead; the legs held in the air; the drawn shooting distance; the area and the leash; open-loop checks; its stop rules; its answers 1-8 and 10 | | |
 
 ## Questions for the user
@@ -454,6 +462,8 @@ The questions as asked:
 - **The reference:** 30 minutes of assassin farming on Ant Tunnel IV in your usual area, solo, chat minimized,
   today's graphics settings, playing as you always do - buffs, potions, and your usual breaks if you take any:
   `.venv\Scripts\python -m maplebrain record --label assassin --label farming --label reference`.
+  Open since 2026-12-06 (PLAN-motor question 5): whether it is recorded through the board instead
+  (`serve --arduino COM8 --forward-keys`, F5 / F6), so that its keys carry the board's grid as the bot's will.
 - Later (step 6, optional): 10 minutes on a second map you farm, to check the habits away from their map (Murky
   Swamp II is in already: measurement 6).
 - Welcome for step 2: 10 more minutes on Murky Swamp II or another map of 2-3 hit mobs - capture 3 is the only
@@ -464,8 +474,8 @@ The questions as asked:
 Utility brain, step 1 (the skeleton and the Potion goal). Needs PLAN-motor M1 merged, the user's answers 1 and 6.
 Read PLAN-utility.md - Words, measurements 3 and 5, B1-B5, B8, B12-B14, step 1, the stop rules - docs/state_model.md,
 .claude/rules/brain.md, maplebrain/track/state.py and us.py, runtime/hunt_v2.py, tools/brain/capload.py and
-proto_tiers.py. Branch utility-build off tracker-build with motor-build merged (a worktree if another session uses the
-main folder). Build maplebrain/brain/utility/ (situation.py, value.py, tiers.py, style.py, potion.py),
+proto_tiers.py. Branch utility-build off motor-build's base with motor-build merged (the plan's "Steps"; a worktree if
+another session uses the main folder); live runs with `--arduino PORT`. Build maplebrain/brain/utility/ (situation.py, value.py, tiers.py, style.py, potion.py),
 runtime/hunt_utility.py, `--brain utility --character Beeperz --likeness`, platform marks on graph ids,
 tools/brain/replay_brain.py and scores.py. Tests first. Then the gate in its order: tests, open loop on
 20261126_200826_2#0, the live 5 minutes with the user. Numbers into the plan under "Step 1"; a gate missed: stop.
