@@ -30,6 +30,15 @@ ROOT = Path(__file__).resolve().parents[2] / "assets" / "mcw"
 FINISHERS = ("F",)                   # stances ending in F (swingPF, stabTF): skill finishers, not a plain swing
 SWING_LAND_S = 0.45                  # press -> the hit lands (the tracker shows it ~0.6 s after the press, farming)
 
+# [no-merge] TEMP (branch lie-record, 2026-11-29): a claw throwing stars, which attacks.json does not have (it files
+# claws under swordOL = the swing without stars). The range (the user, 2026-12-04: meowdb, not v83's 400): stars
+# reach 200 px (docs/meowdb.md section 5), Keen Eyes level 1 adds 50 (assets/mcw/skills.json 4000001,
+# levels.1.range) = 5..250 px in front. Our footage agrees with meowdb's base: at Keen Eyes 15 (+200) the mobs hit
+# stood 5-430 px in front (docs/game_rules.md, "Observed, a throw"). +-50 px of our feet and the stances swingO1 /
+# swingO2 (800 ms each at speed factor 1) are v83's (HeavenClient CharStats.cpp:52, :248, CharLook.cpp:487-493).
+STAR_RANGE, KEEN_EYES = 200, 50
+RANGED = {"claw": {st: [-STAR_RANGE - KEEN_EYES, -50, -5, 50] for st in ("swingO1", "swingO2")}}
+
 
 @dataclass
 class Box:
@@ -113,12 +122,12 @@ class Reach:
         self.root = Path(root)
         att = attacks if attacks is not None else json.loads((self.root / "attacks.json").read_text(encoding="utf-8"))
         weapon, attack_speed = resolve(weapon, attack_speed)
-        weapons = att["weapons"]
+        weapons = {**att["weapons"], **RANGED}          # [no-merge] TEMP: + the claw (RANGED above)
         if weapon not in weapons:
             raise KeyError(f"weapon type {weapon!r} not in attacks.json ({', '.join(sorted(weapons))})")
         self.weapon = weapon
         self.stances = _stances(weapons[weapon])
-        names = plain_stances(att, weapon)
+        names = plain_stances({"weapons": weapons}, weapon)     # [no-merge] TEMP: `att` on dev (RANGED above)
         self.attack_speed = attack_speed
         stance_ms = att.get("stance_ms") or {}
         self.swing_s = max(stance_ms.get(st, 800) for st in names) * (10 + self.attack_speed) / 16 / 1000

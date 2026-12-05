@@ -10,6 +10,20 @@ from pathlib import Path
 
 from .config import Combat, Keys, corpus_root
 
+# [no-merge] TEMP (branch lie-record, 2026-11-29): the beginner character's setup for run / serve; it stays on this
+# branch and is never merged (its commits are marked "[no-merge]"). Config keeps the warrior's values, so the tests
+# keep their polearm reach. Restore: Combat.weapon / None / Keys.basic_attack in the run / serve defaults below,
+# drop the two cfg lines marked TEMP and this block.
+# The weapon: Beginner's Garnier (item 1472022), a claw throwing stars (brain/reach.py RANGED), attackSpeed 5 in
+# the client ("Fast"): a throw lasts 800 ms x (10 + 5) / 16 = 0.75 s. Keen Eyes level 1 (reach.py KEEN_EYES).
+TEMP_WEAPON = "claw"
+TEMP_ATTACK_SPEED = 5
+# Q is the plain attack (no skill, no MP): the out-of-MP fallback is the same key and never needed.
+TEMP_BASIC_ATTACK = "q"
+TEMP_SKILL_MP = 0
+# An HP potion below 15 % HP instead of Safety.hp_potion_at (50 %).
+TEMP_HP_POTION_AT = 0.15
+
 
 CHARACTER_HELP = ("the character played: its profile profiles/NAME.toml gives the game keys, the skills and the "
                   "name tag perception finds us by (default: the environment variable MAPLE_CHARACTER, else "
@@ -38,13 +52,13 @@ def main(argv=None) -> int:
     r.add_argument("--seconds", type=float, default=60)
     r.add_argument("--character", default=None, metavar="NAME", help=CHARACTER_HELP)
     r.add_argument("--attack", default=None, help="the attack key" + KEY_HELP)
-    r.add_argument("--basic-attack", default=None, help="plain attack used while out of MP and MP potions" + KEY_HELP)
+    r.add_argument("--basic-attack", default=TEMP_BASIC_ATTACK, help="plain attack used while out of MP and MP potions" + KEY_HELP)
     r.add_argument("--jump", default=None, help="the jump key" + KEY_HELP)
     r.add_argument("--hp-stop", type=float, default=0.45)
     r.add_argument("--map", type=int, default=None, help="Classic World map id (42 = Snail Hunting Ground III); "
                    "default: recognised from the minimap at the start")
-    r.add_argument("--weapon", default=Combat.weapon, help=WEAPON_HELP)
-    r.add_argument("--attack-speed", type=int, default=None, help=SPEED_HELP)
+    r.add_argument("--weapon", default=TEMP_WEAPON, help=WEAPON_HELP)
+    r.add_argument("--attack-speed", type=int, default=TEMP_ATTACK_SPEED, help=SPEED_HELP)
     r.add_argument("--no-focus", action="store_true", help="don't bring the game to front; wait for you to")
     r.add_argument("--frames-every", type=int, default=3, help="save every Nth frame (1 = all, for tracker tests)")
     r.add_argument("--frames-png", action="store_true", help="save the frames lossless (PNG, ~1.1 MB each) instead "
@@ -59,12 +73,12 @@ def main(argv=None) -> int:
     v.add_argument("out", type=Path, nargs="?", default=Path("runs/manual"), help="one folder per hunt in here")
     v.add_argument("--character", default=None, metavar="NAME", help=CHARACTER_HELP)
     v.add_argument("--attack", default=None, help="the attack key" + KEY_HELP)
-    v.add_argument("--basic-attack", default=None, help="plain attack used while out of MP and MP potions" + KEY_HELP)
+    v.add_argument("--basic-attack", default=TEMP_BASIC_ATTACK, help="plain attack used while out of MP and MP potions" + KEY_HELP)
     v.add_argument("--jump", default=None, help="the jump key" + KEY_HELP)
     v.add_argument("--hp-stop", type=float, default=0.45)
     v.add_argument("--map", type=int, default=None, help="fix the map; default: recognised from the minimap on every start")
-    v.add_argument("--weapon", default=Combat.weapon, help=WEAPON_HELP)
-    v.add_argument("--attack-speed", type=int, default=None, help=SPEED_HELP)
+    v.add_argument("--weapon", default=TEMP_WEAPON, help=WEAPON_HELP)
+    v.add_argument("--attack-speed", type=int, default=TEMP_ATTACK_SPEED, help=SPEED_HELP)
     v.add_argument("--start-key", default=Keys.start)
     v.add_argument("--stop-key", default=Keys.stop)
     v.add_argument("--frames", action="store_true", help="also save every 3rd frame (~50 MB per 10 min)")
@@ -215,6 +229,8 @@ def main(argv=None) -> int:
         cfg.safety.hp_stop = a.hp_stop
         cfg.perception.map_id = a.map
         cfg.combat.weapon, cfg.combat.attack_speed = a.weapon, a.attack_speed
+        cfg.safety.hp_potion_at = TEMP_HP_POTION_AT     # [no-merge] TEMP (the block at the top)
+        cfg.combat.skill_mp = TEMP_SKILL_MP              # [no-merge] TEMP (the block at the top)
         from .brain.reach import Reach
         try:
             Reach(a.weapon, attack_speed=a.attack_speed)
