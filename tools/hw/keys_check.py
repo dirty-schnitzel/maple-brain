@@ -62,9 +62,11 @@ class MSL(ctypes.Structure):
 
 
 class Hooks:
-    """Both low-level hooks on a thread of their own; `keys` / `mouse` fill while `swallow` is on."""
+    """Both low-level hooks on a thread of their own; `keys` / `mouse` fill always, and while `swallow` is on
+    no event goes further (the mouse's only with `swallow_mouse`)."""
 
-    def __init__(self):
+    def __init__(self, swallow_mouse: bool = True):
+        self.swallow_mouse = swallow_mouse
         self.keys: list = []
         self.mouse: list = []
         self.swallow = False
@@ -87,7 +89,7 @@ class Hooks:
             if code == 0:
                 m = ctypes.cast(lp, ctypes.POINTER(MSL)).contents
                 self.mouse.append((time.perf_counter(), int(wp), m.pt.x, m.pt.y, m.flags))
-                if self.swallow:
+                if self.swallow and self.swallow_mouse:
                     return 1
             return user32.CallNextHookEx(None, code, wp, lp)
 
