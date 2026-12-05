@@ -138,6 +138,10 @@ that led to it: HISTORY.md, the block of 2026-11-24).
   (f907df9, green; not merged - the user tests it live). Its `[no-merge] brain:` commits are another session's, never
   merged. The worktree's `assets\scene` is a junction: remove it first, never by a recursive delete. Next session:
   `docs/prompts/lie-detector-miss.md` (Opus, medium).
+- **`serve-arduino`** (`.claude/worktrees/serve-arduino`; holds `second-pc`'s firmware): `--arduino PORT` sends keys
+  through a Leonardo that enumerates as a Logitech Unifying receiver (046D:C52B; flashed 2026-12-05, HID identical to
+  the real one, its USB serial port dead under Logitech's driver - no key typed yet). State: `docs/arduino.md`. **Next
+  session (Opus, medium): `docs/prompts/arduino-ttl-serve.md`** - the USB-to-TTL adapter, `receiver_nocdc`, live serve.
 - `main` has not moved since 2026-11-09 (02a639a) and has no CLAUDE.md. Parked: `vnc-keys` (the VM attempt).
 
 ## Waiting on the user
@@ -155,4 +159,5 @@ that led to it: HISTORY.md, the block of 2026-11-24).
 - **The fade-in measured: 0.82 s** (v83 E3: 0.32; PLAN-tracker "Step 3b, try 2") - into game_rules.md E3? (not asked)
 - Footage welcome: the tracker plan's ("Footage asked of the user": a map with flying mobs), PLAN-moving-scenery's for
   its steps 6-7 (and its last section's questions, if open), more walks (`record --label NAME`, chat minimized).
+- **The USB-to-TTL adapter** for the Leonardo: which chip, 5 V on its RX or not; wired at the next Arduino session.
 - The "explained" reading of PLAN-data's stop rule (REPORT-track-before.md 3), to confirm or change.
