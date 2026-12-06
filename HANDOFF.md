@@ -28,22 +28,10 @@ that led to it: HISTORY.md, the block of 2026-11-24).
 | 4b | Wide maps: plan, then execute, the scrolling minimap placed by several agreeing patches (Open items, "Ideas from another bot") | Fable, max -> Opus | after the tracker (the user, 2026-11-22) | - |
 | 5 | **All AI and learning options** (FSM or clone, the clone, the benchmark) | - | **postponed until the utility brain is functional** (the user, 2026-11-29) | - |
 
-### Decided by the user (also: the rules' sources - `.claude/rules/gamedata.md`; the graphics settings -
-`.claude/rules/perception.md`; earlier ones in HISTORY.md)
-- **Question 8 (2026-11-26) = (a):** EXP is out of the live kill rule, only the offline grader on solo captures; solo
-  only, parties later; a death's credit = ours / shared / theirs / unknown + our share of the HP the meter saw lost
-  (`.claude/rules/perception.md`, `docs/state_model.md` section 4, PLAN-tracker "Step 5 - the user's answers").
-- **Step 5 accepted as built (2026-11-29):** the widened meter windows taken (built in 5b), the credit rows against EXP,
-  L4 88.5 % and the one MP -15 step accepted; "main goal is assassin jump shot gameplay for now"; a proper multi-hit
-  build gets its own footage later (PLAN-tracker "Step 5, 2026-11-28", "The user's decision").
+### Decided by the user (also in the rules files: `.claude/rules/gamedata.md` - the sources, movement, no server data;
+`perception.md` - the graphics settings, a death's credit (question 8); PLAN-tracker - step 5 accepted; earlier: HISTORY.md)
 - **Not wanted now:** the two bot hunts for PLAN-data gate (b)'s tick cost; loot scene 3 of PLAN-loot.md section
   13 (windows over drops: "inventory will come much later down the line and is not a part of tracking").
-- **Drops in the tracker:** "expect the loot to be there for 2 mins (max loot decay time) and if it disappears
-  then update the model" - a drop stays in the model from its first resting sighting until its place is seen
-  without it, or until it is 130 s old when we never look there again.
-- **Movement and server data (2026-11-21):** Classic World raised the base jump and move speed, so our fitted
-  movement values stand over v83's constants (`Nav.jump_vx` 155 etc.; meowdb explains it: walking 150 px/s at
-  Speed 100); **no further work on server data (respawn, aggro, drop lifetime, EXP) until a job needs it.**
 
 ### What the next sessions build on
 - **`docs/state_model.md` (OK'd) + `PLAN-tracker.md` (APPROVED 2026-11-24).** The model: the map's graph, the
@@ -114,6 +102,10 @@ that led to it: HISTORY.md, the block of 2026-11-24).
   converted on the user's word.
 - **Wide maps:** F7 recognises sideways-scrolling minimaps, but their canvas is not found (HISTORY.md, "minimap canvas
   on its opaque pixels"); locator + perception untested. To plan and execute (the user, 2026-11-22), idea above.
+- **The Arduino key path, after its merge (REPORT-arduino-review.md, in `dev`):** findings 3 (a slow hook dropped by
+  Windows: queue in the hook, write on a thread), 5-9; 4 is fixed by 13c84d1; the timings into a config class. Live
+  2026-12-06: the Leonardo's USB pulled -> "link ... lost (no answer for 417 ms)". Not run live: a wrong port at start;
+  the "1-2 dropped keys" (finding 2 likely; serve's Ctrl+C line now counts refused / echoes skipped / dead-man).
 - **A recording's logged mouse is 2 frames (33 ms) ahead of its picture** (found 2026-11-28 on the bank's two Lie
   Detector sections: frames.jsonl's `cur` is read after the grab; `tools/perc/ld/cursor_delay.py`, numbers in its
   docstring). To fix when more footage is in (the user); until then pair frame i with the `cur` of frame i - 2.
@@ -125,11 +117,11 @@ that led to it: HISTORY.md, the block of 2026-11-24).
   and "turning too slowly" (2026-11-08); a rope top read as rope, "air" with no way out, ladder 778's tag +10 px; the Lie
   Detector not looked for while the game is unfocused, no capture watchdog; a phone alert on a Lie Detector.
 
-## Branches (2026-11-29)
-- `dev` holds everything up to the tracker plan; merged into it and deletable: `rules`, `claude-arch`, `tracker`,
+## Branches (2026-12-06)
+- `dev` holds everything up to the tracker plan and the Arduino key path; the main folder is on `dev`; merged into it and deletable: `rules`, `claude-arch`, `tracker`,
   `data`, `moving-scenery`, `tracker-plan`. `wt64` (detached at 64f9713, in another session's scratchpad) is not this
   layout's worktree - leave it to that session.
-- **`tracker-build`** (off `dev` at 8f00b8e): PLAN-tracker's steps; **the main folder is on it** (step 5b, 4ca4bbb + its
+- **`tracker-build`** (off `dev` at 8f00b8e): PLAN-tracker's steps (step 5b, 4ca4bbb + its
   docs, pushed). Deletable: `tracker-build-drops` + `.claude/worktrees/drops`,
   `.claude/worktrees/slots` (an empty leftover), `tracker-build-facts` + `.claude/worktrees/facts` (its `runs` is a junction to the main folder's: remove the
   junction first, never by a recursive delete). `utility-plan` and `brain-plan`: other sessions' plans. The main
@@ -138,10 +130,10 @@ that led to it: HISTORY.md, the block of 2026-11-24).
   (f907df9, green; not merged - the user tests it live). Its `[no-merge] brain:` commits are another session's, never
   merged. The worktree's `assets\scene` is a junction: remove it first, never by a recursive delete. Next session:
   `docs/prompts/lie-detector-miss.md` (Opus, medium).
-- **`serve-arduino`** (`.claude/worktrees/serve-arduino`): `--arduino COM8` = every key through a Leonardo that is a
-  Logitech Unifying receiver to Windows (hunts live 2026-12-05 / 06), `--forward-keys` = the user's keyboard too:
-  `docs/arduino.md`. Its `[no-merge] brain:` commit 69258fc is never merged: **the PR to `dev` is `serve-arduino-pr`** (the
-  same commits without it). **Next session (Opus, high): the code review, `docs/prompts/arduino-review.md`**; then the user merges.
+- **The Arduino key path is in `dev`** (088162e, 2026-12-06: `--arduino COM8`, `serve --forward-keys`, `docs/arduino.md`,
+  with the review's fixes 1-2). Deletable: `serve-arduino-pr` (its local copy is in another session's scratchpad
+  worktree), `arduino-fixes` + `.claude/worktrees/arduino-fixes` and `arduino-review` + its worktree (remove
+  `arduino-fixes\assets\scene`, a junction, first). `serve-arduino` keeps its `[no-merge] brain:` commit 69258fc: never merged.
 - `main` has not moved since 2026-11-09 (02a639a) and has no CLAUDE.md. Parked: `vnc-keys` (the VM attempt).
 
 ## Waiting on the user
@@ -159,5 +151,4 @@ that led to it: HISTORY.md, the block of 2026-11-24).
 - **The fade-in measured: 0.82 s** (v83 E3: 0.32; PLAN-tracker "Step 3b, try 2") - into game_rules.md E3? (not asked)
 - Footage welcome: the tracker plan's ("Footage asked of the user": a map with flying mobs), PLAN-moving-scenery's for
   its steps 6-7 (and its last section's questions, if open), more walks (`record --label NAME`, chat minimized).
-- **`--forward-keys`: "1-2 dropped keys", maybe** (the user, 2026-12-06): serve's "forwarded keys: ..." line at Ctrl+C (`docs/arduino.md`).
 - The "explained" reading of PLAN-data's stop rule (REPORT-track-before.md 3), to confirm or change.

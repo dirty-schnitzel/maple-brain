@@ -4978,3 +4978,22 @@ The row of the order table, the open item and the waiting item as they stood bef
   the real one, its USB serial port dead under Logitech's driver - no key typed yet). State: `docs/arduino.md`. **Next
   session (Opus, medium): `docs/prompts/arduino-ttl-serve.md`** - the USB-to-TTL adapter, `receiver_nocdc`, live serve.
 - **The USB-to-TTL adapter** for the Leonardo: which chip, 5 V on its RX or not; wired at the next Arduino session.
+
+## 2026-12-06 - decisions recorded in the rules files and plans; the Arduino branch before its merge (moved from HANDOFF.md)
+- **Question 8 (2026-11-26) = (a):** EXP is out of the live kill rule, only the offline grader on solo captures; solo
+  only, parties later; a death's credit = ours / shared / theirs / unknown + our share of the HP the meter saw lost
+  (`.claude/rules/perception.md`, `docs/state_model.md` section 4, PLAN-tracker "Step 5 - the user's answers").
+- **Step 5 accepted as built (2026-11-29):** the widened meter windows taken (built in 5b), the credit rows against EXP,
+  L4 88.5 % and the one MP -15 step accepted; "main goal is assassin jump shot gameplay for now"; a proper multi-hit
+  build gets its own footage later (PLAN-tracker "Step 5, 2026-11-28", "The user's decision").
+- **Movement and server data (2026-11-21):** Classic World raised the base jump and move speed, so our fitted
+  movement values stand over v83's constants (`Nav.jump_vx` 155 etc.; meowdb explains it: walking 150 px/s at
+  Speed 100); **no further work on server data (respawn, aggro, drop lifetime, EXP) until a job needs it.**
+- **`serve-arduino`** (`.claude/worktrees/serve-arduino`): `--arduino COM8` = every key through a Leonardo that is a
+  Logitech Unifying receiver to Windows (hunts live 2026-12-05 / 06), `--forward-keys` = the user's keyboard too:
+  `docs/arduino.md`. Its `[no-merge] brain:` commit 69258fc is never merged: **the PR to `dev` is `serve-arduino-pr`** (the
+  same commits without it). **Next session (Opus, high): the code review, `docs/prompts/arduino-review.md`**; then the user merges.
+- **`--forward-keys`: "1-2 dropped keys", maybe** (the user, 2026-12-06): serve's "forwarded keys: ..." line at Ctrl+C (`docs/arduino.md`).
+- **Drops in the tracker:** "expect the loot to be there for 2 mins (max loot decay time) and if it disappears
+  then update the model" - a drop stays in the model from its first resting sighting until its place is seen
+  without it, or until it is 130 s old when we never look there again.
