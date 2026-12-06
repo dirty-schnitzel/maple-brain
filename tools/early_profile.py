@@ -3,7 +3,7 @@ import json, re, sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))          # run as a plain script too
-from maplebrain.config import Keys
+from neuro.config import Keys
 
 SWING_KEYS = Keys().swing_keys
 N = float(sys.argv[1])

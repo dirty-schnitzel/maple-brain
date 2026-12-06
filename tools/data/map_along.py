@@ -17,7 +17,7 @@ import cv2
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-from maplebrain.nav.identify import MapIdentifier  # noqa: E402
+from neuro.nav.identify import MapIdentifier  # noqa: E402
 
 
 def main():

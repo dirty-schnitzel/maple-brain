@@ -32,11 +32,11 @@ def main():
     ap.add_argument("--rounds", type=int, default=3)
     ap.add_argument("--n", type=int, default=150)
     a = ap.parse_args()
-    from maplebrain.procperf import prefer_performance
+    from neuro.procperf import prefer_performance
     print(prefer_performance())
     import frames as rec
     from run import bench_module
-    from maplebrain.perception.perceiver import Perceiver
+    from neuro.perception.perceiver import Perceiver
     bench = bench_module()
     P = lambda v, q: float(np.percentile(v, q)) if len(v) else float("nan")  # noqa: E731
     for name in a.clips.split(","):

@@ -1,5 +1,5 @@
 """Tracker plan, step 5a, measured first: THE HP METER Classic World draws over a mob (PLAN-tracker.md "Step 5a").
-A prototype: nothing here is built into maplebrain/. Everything from the recordings (no v83 reference).
+A prototype: nothing here is built into neuro/. Everything from the recordings (no v83 reference).
 
     python tools/perc/track/proto_meter.py scan --sound [--jobs 8]   every frame -> meters (the whole play area)
     python tools/perc/track/proto_meter.py place | picture | new | ties | when | starts --sound    the questions
@@ -54,7 +54,7 @@ IN_DX, IN_DY = 3, 3                     # the inside's first green row / column 
 
 
 def meter_dir() -> Path:
-    from maplebrain.config import CORPUS
+    from neuro.config import CORPUS
     d = Path(CORPUS) / "work" / "track-plan" / "meter"
     d.mkdir(parents=True, exist_ok=True)
     return d

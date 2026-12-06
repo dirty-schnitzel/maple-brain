@@ -4,7 +4,7 @@ picture does the scene explain?
     python tools/perc/scene_check.py RUN [--n 200] [--tol 4] [--pictures 6] [--map ID] [--follow] [--t1 S]
 
 RUN = a recording with frames (PNG at native 1366x768 for --tol 4; old JPEG runs: --tol 30). Needs
-`python -m maplebrain assets scene MAP` first. On --n saved frames, evenly spread:
+`python -m neuro assets scene MAP` first. On --n saved frames, evenly spread:
 - camera: `Scene.locate` from the tracker's camera (ticks.jsonl) - or with --follow from the camera of the saved
   frame before (every saved frame is registered, as the bot would; the tracker's camera only to recover: needed
   where the tracker itself is lost); share of landmarks matching; difference to the
@@ -36,7 +36,7 @@ import frames as rec  # noqa: E402  (undoes a recording's 1 px capture error: RU
 
 
 def ui_mask(h: int, w: int) -> np.ndarray:
-    from maplebrain.perception import hud
+    from neuro.perception import hud
     m = np.ones((h, w), bool)
     for x0, y0, x1, y1 in hud.UI_RECTS:
         m[y0:min(y1, h), x0:x1] = False
@@ -45,7 +45,7 @@ def ui_mask(h: int, w: int) -> np.ndarray:
 
 def dynamic_mask(obs: dict, tags: list, h: int, w: int, pad: int = 14) -> np.ndarray:
     """True where something dynamic we know of is drawn: tracked mobs, players' tags + bodies, our body."""
-    from maplebrain.perception.tags import tag_body
+    from neuro.perception.tags import tag_body
     m = np.zeros((h, w), bool)
 
     def box(x, y, bw, bh):
@@ -73,8 +73,8 @@ def main():
     ap.add_argument("--t1", type=float, default=None, help="only ticks before this time (s)")
     a = ap.parse_args()
     import torch
-    from maplebrain.perception.tags import find_tags
-    from maplebrain.scene import PLAY_H, Scene
+    from neuro.perception.tags import find_tags
+    from neuro.scene import PLAY_H, Scene
     map_id = a.map
     if map_id is None:
         log = (a.run / "log.txt").read_text(encoding="utf-8", errors="replace")

@@ -14,7 +14,7 @@ import torch
 
 import msl
 import proto
-from maplebrain.scene import H_TILED, HOFF, MOVING, V_TILED, WOFF
+from neuro.scene import H_TILED, HOFF, MOVING, V_TILED, WOFF
 
 SW, PLAY_H = 1366, 700
 

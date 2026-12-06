@@ -18,7 +18,7 @@ import sys
 from collections import Counter, defaultdict
 
 import msl
-from maplebrain.gamedata import load_xml
+from neuro.gamedata import load_xml
 
 ASSETS = msl.ROOT / "assets" / "mcw"
 SCENE = msl.ROOT / "assets" / "scene"

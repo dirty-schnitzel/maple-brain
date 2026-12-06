@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 ASSETS = ROOT / "assets" / "mcw"
 
-from maplebrain.perception.vote import _pic  # noqa: E402
+from neuro.perception.vote import _pic  # noqa: E402
 
 
 def main():

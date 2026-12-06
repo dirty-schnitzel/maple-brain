@@ -59,8 +59,8 @@ def _apart(box, other, pad=12) -> bool:
 
 
 def clear_hits(hits: list, tags: list, score: float, play_h: int, width: int) -> list:
-    from maplebrain.perception import hud
-    from maplebrain.perception.tags import tag_body
+    from neuro.perception import hud
+    from neuro.perception.tags import tag_body
     ui = [(a, b, c - a, d - b) for a, b, c, d in hud.UI_RECTS]
     bodies = [tag_body(t) for t in tags]
     out = []

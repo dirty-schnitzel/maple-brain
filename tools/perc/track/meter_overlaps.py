@@ -1,4 +1,4 @@
-"""PLAN-tracker step 5a, close, PART 2 - REPORT ONLY (nothing built into maplebrain/): the user's idea "could we use the
+"""PLAN-tracker step 5a, close, PART 2 - REPORT ONLY (nothing built into neuro/): the user's idea "could we use the
 meters to help when mobs overlap?", measured on the real tracker's rows (replay_mobs.py run --sound --meters --tag
 t5a3) against the hindsight truth (oracle.py's chains, the fair counts of proto_mobs.py `sticky` / `why_switch`).
 

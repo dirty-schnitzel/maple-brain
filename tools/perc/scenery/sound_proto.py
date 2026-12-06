@@ -43,7 +43,7 @@ class Cells:
 
 def run(cap, every=3):
     msl.guard()
-    from maplebrain.perception import hud
+    from neuro.perception import hud
     c = msl.clip(cap)
     fr = c.frames()
     cams = [r for r in camlib.cams(cap)["rows"] if r[3] is not None]

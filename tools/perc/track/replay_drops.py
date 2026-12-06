@@ -1,4 +1,4 @@
-"""PLAN-tracker step 4a: THE REAL DROP TRACKER FROM A KEPT REPLAY - maplebrain/track/drops.py over every frame of a
+"""PLAN-tracker step 4a: THE REAL DROP TRACKER FROM A KEPT REPLAY - neuro/track/drops.py over every frame of a
 capture's kept replay (dump.py: the finder's sightings + the two bitmaps; no GPU), beside the real mob tracker
 (track/mobs.py: the deaths from_mob is read from), our feet (the row's me_map) and our keys (keys.jsonl) - graded
 like the prototype: proto_drops.numbers() reads this tool's results as it reads its own.
@@ -69,12 +69,12 @@ def life_of(d, pics, done, cfg) -> dict:
 
 
 def run(cap, truth=False, verbose=True) -> dict:
-    from maplebrain.config import Config
-    from maplebrain.perception.vote import load_poses
-    from maplebrain.track.drops import DropTracker, Fronts, Pictures
-    from maplebrain.track.graph import Graph
-    from maplebrain.track.kinds import kinds
-    from maplebrain.track.mobs import MobTracker
+    from neuro.config import Config
+    from neuro.perception.vote import load_poses
+    from neuro.track.drops import DropTracker, Fronts, Pictures
+    from neuro.track.graph import Graph
+    from neuro.track.kinds import kinds
+    from neuro.track.mobs import MobTracker
     cfg = Config()
     c = cfg.track
     mp = load.Map(load.map_of(cap))
@@ -179,7 +179,7 @@ def open_pairs(r) -> list:
 
 
 def gate_lines(rs) -> str:
-    from maplebrain.config import Track
+    from neuro.config import Track
     c = Track()
     lives = [l for r in rs for l in r["lives"]]
     born = [l for l in lives if l["born_view"]]
@@ -235,7 +235,7 @@ def cmd_numbers(caps, truth, tag):
 # ---------------------------------------------------------------------------------------------- the port check
 def cmd_port(caps):
     """The --truth run (the deaths the prototype read) against the prototype's kept lives, capture by capture."""
-    from maplebrain.config import Track
+    from neuro.config import Track
     c = Track()
     tot = Counter()
     for cap in caps:
@@ -373,7 +373,7 @@ def main():
     a = ap.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     if a.pin:
-        from maplebrain.procperf import prefer_performance
+        from neuro.procperf import prefer_performance
         print(prefer_performance(), flush=True)
     if a.cmd == "sheets":
         what, caps = a.caps[0], (cache.SOUND if a.sound else a.caps[1:])

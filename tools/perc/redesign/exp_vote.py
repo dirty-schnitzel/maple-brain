@@ -244,8 +244,8 @@ class Voter:
 
 def scene_world(map_id, dev):
     """(Scene, world mask): hud.ui_mask with the chat rect as world (the user keeps the chat minimized)."""
-    from maplebrain.perception import hud
-    from maplebrain.scene import Scene
+    from neuro.perception import hud
+    from neuro.scene import Scene
     ui = hud.ui_mask((768, SW)) > 0
     ui[630:PLAY_H, 285:850] = True
     return Scene.load(map_id), torch.from_numpy(np.ascontiguousarray(ui[:PLAY_H])).to(dev)

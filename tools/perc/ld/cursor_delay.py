@@ -168,7 +168,7 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     if a.corpus:
         os.environ["MAPLE_CORPUS"] = str(a.corpus)
-    from maplebrain.config import corpus_root
+    from neuro.config import corpus_root
     lie = corpus_root() / "lie"
     dirs = [Path(s) if Path(s).is_dir() else lie / s for s in a.sections] or sorted(p.parent for p in lie.glob("*/video.json"))
     if not dirs:

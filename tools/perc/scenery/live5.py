@@ -1,4 +1,4 @@
-"""PLAN-moving-scenery.md step 5's gate on footage: maplebrain's live path on a weather-cloud map, frame by frame as the
+"""PLAN-moving-scenery.md step 5's gate on footage: neuro's live path on a weather-cloud map, frame by frame as the
 Perceiver runs it - the movers followed (scene.MoverFollow), the expected picture, the clouds followed
 (perception/clouds.py), the frame undone, the fit with the cloud (the tolerant vote, the cloud numbers).
     python tools/perc/scenery/live5.py CAP [--every K] [--compare] [--sheets]
@@ -22,11 +22,11 @@ import torch
 import cam as camlib
 import msl
 import proto
-from maplebrain.config import Perception
-from maplebrain.perception import hud
-from maplebrain.perception.clouds import Clouds
-from maplebrain.perception.fit import Fitter
-from maplebrain.scene import MoverFollow, Scene
+from neuro.config import Perception
+from neuro.perception import hud
+from neuro.perception.clouds import Clouds
+from neuro.perception.fit import Fitter
+from neuro.scene import MoverFollow, Scene
 
 SW, PLAY_H = 1366, 700
 

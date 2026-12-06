@@ -3,7 +3,7 @@ run's saved frames -> the tracks of every frame. The gate of every perception ch
 same frames (compare.py).
 
     python tools/perc/replay/run.py RUN                           # the working tree -> RUN/replay/work.jsonl
-    python tools/perc/replay/run.py RUN --old HEAD                # maplebrain/ as committed at HEAD -> RUN/replay/HEAD.jsonl
+    python tools/perc/replay/run.py RUN --old HEAD                # neuro/ as committed at HEAD -> RUN/replay/HEAD.jsonl
     python tools/perc/replay/run.py RUN --old dev --only perception/world.py,cover.py     # only these files from `dev`
     python tools/perc/replay/run.py RUN [--map ID] [--t0 S --t1 S] [--every K] [--out NAME]
     python tools/perc/replay/run.py RECORDING#K [--holdout]       # a segment of the recording corpus (one map of a
@@ -13,7 +13,7 @@ RUN = a run folder (frames as PNG files or as the lossless video: tools/perc/fra
 segment (tools/data/corpus.py list --segments; a hold-out segment only with --holdout). The map is read from
 RUN/log.txt (`map recognised: ID`) or is the segment's, unless given. (The mob score is gone with the old detector,
 2026-11-17: the fit's sightings are 1.0 and no score bar applies.)
-`--old REF` swaps modules, not files: an import hook serves maplebrain's sources from `git show REF:...` under the
+`--old REF` swaps modules, not files: an import hook serves neuro's sources from `git show REF:...` under the
 working tree's file names (so the assets are found as always); nothing is checked out or written. The rig is built
 by the working tree's tools/perf/bench.py: a REF whose Rig / _load_map differ too much won't build (then check it
 out in a worktree and run its own copy) - every ref before the old perception's deletion (58d266e and older) is
@@ -49,23 +49,23 @@ class _Loader(importlib.abc.SourceLoader):
 
 
 class GitSource(importlib.abc.MetaPathFinder):
-    """maplebrain's modules from a git ref (all of them, or `only` these files), named like the working tree's."""
+    """neuro's modules from a git ref (all of them, or `only` these files), named like the working tree's."""
 
     def __init__(self, ref: str, only: list | None = None):
-        names = subprocess.run(["git", "ls-tree", "-r", "--name-only", ref, "maplebrain"], cwd=ROOT,
+        names = subprocess.run(["git", "ls-tree", "-r", "--name-only", ref, "neuro"], cwd=ROOT,
                                capture_output=True, text=True, check=True).stdout.split("\n")
         self.ref = ref
         self.files = {n for n in names if n.endswith(".py")}
         if only:
-            pick = {n for n in self.files if any(n == f"maplebrain/{o}" or n.endswith("/" + o) for o in only)}
-            missing = [o for o in only if not any(n == f"maplebrain/{o}" or n.endswith("/" + o) for n in pick)]
+            pick = {n for n in self.files if any(n == f"neuro/{o}" or n.endswith("/" + o) for o in only)}
+            missing = [o for o in only if not any(n == f"neuro/{o}" or n.endswith("/" + o) for n in pick)]
             if missing:
                 raise SystemExit(f"--only: not in {ref}: {missing}")
             self.files = pick
         self.served = []
 
     def find_spec(self, fullname, path=None, target=None):
-        if fullname != "maplebrain" and not fullname.startswith("maplebrain."):
+        if fullname != "neuro" and not fullname.startswith("neuro."):
             return None
         rel = fullname.replace(".", "/")
         for cand, pkg in ((rel + "/__init__.py", True), (rel + ".py", False)):
@@ -115,7 +115,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("run", help="a run folder, or a corpus segment RECORDING#K")
     ap.add_argument("--holdout", action="store_true", help="RUN is a hold-out segment of the corpus: only at gates (the use is logged)")
-    ap.add_argument("--old", default=None, metavar="REF", help="maplebrain's code from this git ref (default: the working tree)")
+    ap.add_argument("--old", default=None, metavar="REF", help="neuro's code from this git ref (default: the working tree)")
     ap.add_argument("--only", default=None, help="with --old: only these files from REF, comma separated (perception/world.py)")
     ap.add_argument("--map", type=int, default=None)
     ap.add_argument("--t0", type=float, default=0.0)

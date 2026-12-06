@@ -9,7 +9,7 @@ fallback path is left for it to test). `--quick` = QUICK (3 clips, ~3 min): ever
 tracking. A change that can't touch tracking (docs, tools, code off the live path) needs pytest + the speed line only:
 the gate says so itself when the fingerprints are equal.
 
-Cache: a replay depends on maplebrain/, the tracked assets/ (templates! `run.py --old` swaps only the code), the
+Cache: a replay depends on neuro/, the tracked assets/ (templates! `run.py --old` swaps only the code), the
 replay tools (bench.py, run.py, frames.py) - their git tree / blob ids are the FINGERPRINT. Every replay is kept as
 RUN/replay/fp_<fingerprint>_<clip>.jsonl (`--base-only`: fill the base's), so the working tree's replay of one sub-step is the base of the next one
 (computed once, never twice). A base not in the cache is replayed with `run.py --old REF` - only possible when REF's
@@ -47,7 +47,7 @@ CLIPS = {
     "darkcave": (PLAY + "20261116_084719_1", 0, 16.3),    # Dark Cave (only 0-16.3 s clean: the window was dragged)
 }
 QUICK = ("ant4", "line1", "transfer")
-DEPS_TREES = ("maplebrain", "assets")
+DEPS_TREES = ("neuro", "assets")
 DEPS_FILES = ("tools/perf/bench.py", "tools/perc/replay/run.py", "tools/perc/frames.py")
 
 
@@ -88,8 +88,8 @@ def replay(clip: str, fp: str, old: str | None) -> Path:
 def surface(run: Path, rows: list) -> float | None:
     """Share of sighted live mob track-frames whose feet are within 2 px of their platform's surface."""
     import frames as rec
-    from maplebrain.config import Config
-    from maplebrain.nav.navmap import NavMap
+    from neuro.config import Config
+    from neuro.nav.navmap import NavMap
     nav = NavMap.for_map(rec.map_of(run), ROOT / "assets" / "mcw", Config().nav)
     plats = nav.platforms if isinstance(nav.platforms, dict) else {p.id: p for p in nav.platforms}
     n = ok = 0

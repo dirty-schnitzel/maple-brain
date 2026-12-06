@@ -26,8 +26,8 @@ def cams(cap, every=1, force=False, t0=0.0, t1=1e9):
                         rows[i]["facts"].get("scene_share") or 0])
     else:
         msl.guard()
-        from maplebrain.perception import hud
-        from maplebrain.scene import SceneCamera
+        from neuro.perception import hud
+        from neuro.scene import SceneCamera
         scene = msl.scene_of(c.map_id)
         sc = SceneCamera(scene)
         ui = None

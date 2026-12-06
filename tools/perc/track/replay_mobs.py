@@ -1,4 +1,4 @@
-"""PLAN-tracker step 3: THE REAL MOB TRACKER FROM A KEPT REPLAY - maplebrain/track/mobs.py (with track/graph.py's
+"""PLAN-tracker step 3: THE REAL MOB TRACKER FROM A KEPT REPLAY - neuro/track/mobs.py (with track/graph.py's
 placement, track/kinds.py, the bitmap evidence of track/evidence.py) over every frame of a capture's kept replay
 (dump.py: the fit's sightings + the two bitmaps; no GPU), graded like the prototype (proto_mobs.py): score.py against
 the hindsight truth (cache.chains), the fair counts (`sticky`), the memory's episodes, why ids switched.
@@ -70,7 +70,7 @@ class LazyBits:
         self.sh, self.wo, self.ready, self.dec, self._b = sh, wo, sh is not None, 0.0, None
 
     def _bits(self):
-        from maplebrain.track.evidence import Bitmaps
+        from neuro.track.evidence import Bitmaps
         if self._b is None:
             a = time.perf_counter()
             self._b = Bitmaps(dump.bits(self.sh), dump.bits(self.wo))
@@ -84,12 +84,12 @@ class LazyBits:
         return self._bits().columns(cx, top, reach, half)
 
     def ask_columns(self, cx, top, reach, half):
-        from maplebrain.track.evidence import Answer
+        from neuro.track.evidence import Answer
         return Answer(self.columns(cx, top, reach, half))
 
 
 def seen_rule():
-    from maplebrain.perception.fit import FitConfig
+    from neuro.perception.fit import FitConfig
     c = FitConfig()
 
     def seen(h):
@@ -99,11 +99,11 @@ def seen_rule():
 
 
 def tracker(mp):
-    from maplebrain.config import Track
-    from maplebrain.perception.vote import load_poses
-    from maplebrain.track.graph import Graph
-    from maplebrain.track.kinds import kinds
-    from maplebrain.track.mobs import MobTracker
+    from neuro.config import Track
+    from neuro.perception.vote import load_poses
+    from neuro.track.graph import Graph
+    from neuro.track.kinds import kinds
+    from neuro.track.mobs import MobTracker
     cfg = Track()
     g = Graph(mp.json, track=cfg, edges=False)
     return MobTracker(g, kinds(mp.mobs, load_poses(mp.id, ASSETS)), cfg, keep=True)
@@ -135,12 +135,12 @@ def run(cap, hints=False, sort=True, meters=None, hook=None) -> dict:
     mp = Map(map_of(cap))
     trk = tracker(mp)
     us = pl = None
-    from maplebrain.track.spawns import Spawns  # the spawn points after the mobs, as the Perceiver (step 3b)
+    from neuro.track.spawns import Spawns  # the spawn points after the mobs, as the Perceiver (step 3b)
     from replay_players import minimap_ui
     sp, ui = Spawns(trk.g, trk.kinds, trk.cfg), minimap_ui(cap)[0]
     if sort:                                    # the sorted tag list, as the Perceiver (step 4b)
-        from maplebrain.track.players import Players, sorted_boxes
-        from maplebrain.track.us import Us
+        from neuro.track.players import Players, sorted_boxes
+        from neuro.track.us import Us
         from replay_players import Facts as PFacts
         us, pl = Us(trk.g, trk.cfg), Players(trk.g, trk.cfg, ui=ui, npcs=trk.g.npcs)
     d = dump.out_dir(cap)
@@ -308,9 +308,9 @@ def cmd_feet(caps, kept, tag):
         res = pickle.loads(out_path(cap, kept, tag).read_bytes())
         mp = Map(map_of(cap))
         nav = mp.nav
-        from maplebrain.config import Track
-        from maplebrain.perception.vote import load_poses
-        from maplebrain.track.kinds import kinds
+        from neuro.config import Track
+        from neuro.perception.vote import load_poses
+        from neuro.track.kinds import kinds
         c = Track()
         kd = kinds(mp.mobs, load_poses(mp.id, ASSETS))
         rows = res["rows"]
@@ -593,7 +593,7 @@ def cmd_time(cap, n, runs):
     sys.path.insert(0, str(ROOT / "tools" / "perc" / "replay"))
     import frames as rec
     import run as replay
-    from maplebrain.procperf import prefer_performance
+    from neuro.procperf import prefer_performance
     print(prefer_performance())
     c = dump.clip_of(cap)
     fr = c.frames(0.0, 1e9)[:n]

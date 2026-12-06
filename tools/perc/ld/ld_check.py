@@ -24,8 +24,8 @@ def main():
     ap.add_argument("--step", type=int, default=25, help="every n-th native frame")
     a = ap.parse_args()
     import torch
-    from maplebrain.perception.liedetector import GpuLieLook, LieDetector
-    from maplebrain.runtime.runner import ASSETS
+    from neuro.perception.liedetector import GpuLieLook, LieDetector
+    from neuro.runtime.runner import ASSETS
     lie = LieDetector.load(ASSETS, background=False)
     look = GpuLieLook(lie.templates, torch.device("cuda"))
     pos = sorted(glob.glob(str(ROOT / "runs" / "*" / "lie*.png")))

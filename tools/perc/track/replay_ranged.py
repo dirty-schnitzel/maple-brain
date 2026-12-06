@@ -1,5 +1,5 @@
 """PLAN-tracker step 5b: THE ASSASSIN'S EVENTS MEASURED - Lucky Seven's star against the real tracker's records, from
-the step-5 cache (replay_events.py `cache`) and an events run over it (replay_events.py `run`). Nothing in maplebrain/ is
+the step-5 cache (replay_events.py `cache`) and an events run over it (replay_events.py `run`). Nothing in neuro/ is
 changed by it; it reads events.py's casts and witnesses and the mob records.
 
     python tools/perc/track/replay_ranged.py measure CAP [CAP ...]     the numbers (below) -> OUT/<cap>_ranged.json
@@ -42,7 +42,7 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(ROOT))
 import replay_events as RE  # noqa: E402
 
-from maplebrain.config import corpus_root  # noqa: E402
+from neuro.config import corpus_root  # noqa: E402
 
 OUT = corpus_root() / "work" / "track-plan" / "step5b"
 CLEAN_S = 1.6

@@ -21,7 +21,7 @@ sys.path.insert(0, '.')
 sys.path.insert(0, 'tools/perc')
 import exp_vote as E  # noqa
 import frames as rec  # noqa
-from maplebrain.scene import Scene  # noqa
+from neuro.scene import Scene  # noqa
 
 PH, SW = 700, 1366
 MOBS = Path('assets/mcw/mobs')

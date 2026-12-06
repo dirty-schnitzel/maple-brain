@@ -1,4 +1,4 @@
-"""PLAN-tracker step 5: THE EVENTS FROM A KEPT REPLAY - maplebrain/track/events.py over a capture, fed what it reads live:
+"""PLAN-tracker step 5: THE EVENTS FROM A KEPT REPLAY - neuro/track/events.py over a capture, fed what it reads live:
 our keys (keys.jsonl), the HUD's numbers, our feet and place (track/us.py), the REAL mob tracker's records (track/mobs.py
 with the HP meters, step 5a) and the other trackers' events (us, the players, the spawn points, the drops) - graded.
 
@@ -43,7 +43,7 @@ sys.path.insert(0, str(ROOT))
 import dump  # noqa: E402
 import load  # noqa: E402
 
-from maplebrain.config import corpus_root  # noqa: E402
+from neuro.config import corpus_root  # noqa: E402
 
 OUT = corpus_root() / "work" / "track-plan" / "step5"
 CHAR = {"20261126_200826_2#0": "Beeperz", "20261126_202434_4#0": "Beeperz"}   # the rest: JenkinsJob
@@ -67,8 +67,8 @@ def path(cap, what) -> Path:
 # ------------------------------------------------------------------ cache: the trackers over the kept replay
 def cache(cap):
     import replay_mobs
-    from maplebrain.config import Config
-    from maplebrain.track.drops import DropTracker, Fronts, Pictures
+    from neuro.config import Config
+    from neuro.track.drops import DropTracker, Fronts, Pictures
     cfg = Config()
     mp = load.Map(load.map_of(cap))
     kept_meters = None
@@ -83,12 +83,12 @@ def cache(cap):
             kept_meters[r["n"]] = r["facts"].get("meters")
         mt = kept_meters
     keys = sorted(load.keys(cap), key=lambda k: k["t"])
-    from maplebrain import profile
+    from neuro import profile
     pick = profile.load(CHAR.get(cap) or "JenkinsJob").roles().get("pickup")
     drops, me_us = [None], [None]
     frames, ki = [], [0]
-    from maplebrain.track.graph import PLACES, Graph
-    from maplebrain.track.us import Us
+    from neuro.track.graph import PLACES, Graph
+    from neuro.track.us import Us
     from replay_players import Facts as PFacts
 
     def hook(r, f, ev, recs, evs, us):
@@ -130,12 +130,12 @@ WHAT_IF = {}                                     # --meter-win "Rush=0.15,0.90;S
 
 
 def build(cap, character=None):
-    from maplebrain import profile as P
-    from maplebrain.config import Config
-    from maplebrain.gamedata import load_skills
-    from maplebrain.track import facts as registry
-    from maplebrain.track.events import Events
-    from maplebrain.track.measure import Hits
+    from neuro import profile as P
+    from neuro.config import Config
+    from neuro.gamedata import load_skills
+    from neuro.track import facts as registry
+    from neuro.track.events import Events
+    from neuro.track.measure import Hits
     prof = P.load(character or CHAR.get(cap) or "JenkinsJob")
     cfg = Config()
     cfg.events.meter_win.update(WHAT_IF)
@@ -232,7 +232,7 @@ def report(cap, res, ev, pos, me_all, mp):
 def chance(res, ev, pos, me_all):
     """The control: every cast moved by -7 .. +7 s (our place and facing then): the witnesses judged 'another' that a
     moved window with the mob in reach would take."""
-    from maplebrain.track.events import Cast
+    from neuro.track.events import Cast
     W = [(r, by) for r, by, c in res["witnesses"] if by == "another"]
     us_n = sum(1 for r, by, c in res["witnesses"] if by == "us")
     T = np.array([t for t, _ in me_all])
@@ -290,7 +290,7 @@ def subsets(vals):
 
 def credit(res, mp):
     """The deaths' credit against the EXP steps (solo captures only: the offline grader)."""
-    from maplebrain.config import Events as C
+    from neuro.config import Events as C
     lo, hi = C().exp_die
     E = res["events"]
     deaths = [e for e in E if e["ev"] == "mob_died"]
@@ -522,7 +522,7 @@ def overlap(res, pos, ev):
 # ------------------------------------------------------------------ L4
 def cmd_l4():
     import json as J
-    from maplebrain.config import CORPUS
+    from neuro.config import CORPUS
     tot, agree, rows = 0, 0, Counter()
     bad = []
     for cap in ("20261121_000219_2#0", "20261120_235747_1#0"):

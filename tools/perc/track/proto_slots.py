@@ -1,4 +1,4 @@
-"""Tracker plan, an experiment (a PROTOTYPE: nothing in maplebrain/ imports it): THE QUICKSLOT READER - for every
+"""Tracker plan, an experiment (a PROTOTYPE: nothing in neuro/ imports it): THE QUICKSLOT READER - for every
 key of the quickslot bar at the bottom right of the game window, what is on it (an item, a skill, a key-binding
 action, nothing) and the item's amount, read EXACTLY from the frame and followed over time (a potion drunk = the
 amount on its key steps by -1).
@@ -65,7 +65,7 @@ ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "tools" / "perc"))
 
-from maplebrain.config import CORPUS  # noqa: E402
+from neuro.config import CORPUS  # noqa: E402
 
 OUT = Path(os.environ.get("MAPLE_CORPUS") or CORPUS) / "work" / "track-plan" / "slots"
 PACK, PACK_JSON = OUT / "pack.npz", OUT / "pack.json"
@@ -84,7 +84,7 @@ SIG_GAP = 3                            # the bar's own pixels this far from ever
 SIG_BOTTOM = 107                       # ... above this panel row: from it down the status bar's shadow lies over the
                                        # bar (measured: 155 of the 438 opaque border px differ there on a clean frame)
 
-# scan code of UI/QuickSlot.img key/<code> -> the key's name as maplebrain names keys (keyboard.SCAN / EXTENDED,
+# scan code of UI/QuickSlot.img key/<code> -> the key's name as neuro names keys (keyboard.SCAN / EXTENDED,
 # runtime/keylog.py)
 KEY_NAMES = {1: "esc", 12: "-", 13: "=", 26: "[", 27: "]", 29: "ctrl", 39: ";", 40: "'", 41: "`", 42: "shift",
              43: "\\", 51: ",", 52: ".", 56: "alt", 57: "space", 70: "scrolllock", 71: "home", 73: "pageup",
@@ -785,10 +785,10 @@ def cap_dir(cap: str) -> Path:
 
 def run(cap: str, every: int = 1, audit: int = 499) -> None:
     """Every frame (or every `every`-th) of a capture through SlotTracker, + the HUD's HP / MP of the same frames
-    (maplebrain.perception.hud.HudText: the live reader, CPU) -> cap_dir/reads.npz + events.json. Every `audit`-th
+    (neuro.perception.hud.HudText: the live reader, CPU) -> cap_dir/reads.npz + events.json. Every `audit`-th
     frame, and every frame on which a reading changed, is also read from scratch (read_slots) and compared."""
     import frames as rec
-    from maplebrain.perception import hud
+    from neuro.perception import hud
     c = rec.clip(cap, False, "proto_slots")
     fr = c.frames()[::every]
     p = Pack()

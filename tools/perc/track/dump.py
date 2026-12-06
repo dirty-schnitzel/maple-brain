@@ -127,7 +127,7 @@ def bits_rows(cap, packed: bool = False):
 def recording() -> list:
     """The folders of incoming/ still being recorded: those the filer has no log of yet (a recording it could not
     file - no map name - stays in incoming/ with its log in work/filing/, finished)."""
-    from maplebrain.config import CORPUS
+    from neuro.config import CORPUS
     inc, logs = Path(CORPUS) / "incoming", Path(CORPUS) / "work" / "filing"
     return [p.name for p in inc.iterdir() if p.is_dir() and not (logs / f"{p.name}.log").exists()] if inc.exists() else []
 
@@ -197,7 +197,7 @@ def dump(cap, t0: float, t1: float, force: bool) -> None:
             bts.append((n, pack(sh_np), pack(va_np)))
             ev = getattr(per, "evidence", None)
             if mt is not None and mt.asked and ev is not None and ev.last and ev.last[0] is per.fitter._last:
-                from maplebrain.track.evidence import Bitmaps    # the GPU's answers against the bitmaps': per place
+                from neuro.track.evidence import Bitmaps    # the GPU's answers against the bitmaps': per place
                 _, groups, gpu = ev.last
                 cpu = Bitmaps(sh_np, va_np).count(groups)
                 same = sum(int(((a[0] == b[0]) & (a[1] == b[1]) & (a[2] == b[2])).sum()) for a, b in zip(gpu, cpu))
@@ -213,11 +213,11 @@ def dump(cap, t0: float, t1: float, force: bool) -> None:
     if rws:
         flush()
     commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
-    dirty = subprocess.run(["git", "status", "--porcelain", "maplebrain"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    dirty = subprocess.run(["git", "status", "--porcelain", "neuro"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
     m = {"cap": c.name, "map": c.map_id, "frames": n_done, "no_cam": no_cam, "chunk": CHUNK, "chunks": k,
          "t": [fr[0][2], fr[-1][2]] if fr else None, "observe_s": round(gpu_s, 1), "decode_s": round(dec_s, 1),
          "wall_s": round(time.perf_counter() - t_start, 1), "bytes": nbytes, "code": commit,
-         "maplebrain_dirty": bool(dirty), "made": time.strftime("%Y-%m-%dT%H:%M:%S"), "kept": KEPT,
+         "neuro_dirty": bool(dirty), "made": time.strftime("%Y-%m-%dT%H:%M:%S"), "kept": KEPT,
          "self_tag": SELF_TAG,
          "tracker_stats": dict(getattr(per.world, "stats", {}) or {})}
     (out / "meta.json").write_text(json.dumps(m, indent=1), encoding="utf-8")

@@ -36,8 +36,8 @@ ap.add_argument("--no-chat", action="store_true", help="leave out the rows from 
 a = ap.parse_args()
 
 import torch  # noqa: E402
-from maplebrain.perception import hud  # noqa: E402
-from maplebrain.scene import Scene  # noqa: E402
+from neuro.perception import hud  # noqa: E402
+from neuro.scene import Scene  # noqa: E402
 
 run = Path(a.run)
 scene = Scene.load(map_of(run))

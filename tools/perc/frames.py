@@ -3,7 +3,7 @@ tool works on (`clip`): a run folder, or a segment of the recording corpus.
 
 **Frames.** `read(run, name)` returns the picture of frame `name` ("000123.png", as ticks.jsonl's "frame"):
 the file RUN/frames/<name> if it exists, else frame `name` of the recording's video (PLAN-data.md section 5:
-RUN/frames_0000.mkv ... written by maplebrain/runtime/video.py, bit-identical to the PNG it replaces). The video
+RUN/frames_0000.mkv ... written by neuro/runtime/video.py, bit-identical to the PNG it replaces). The video
 holds the frames RUN/frames.jsonl lists, in that order (lines with "drop" are not in it); the k-th of them is frame
 k % chunk of chunk file k // chunk (chunk = 18,000 frames = 5 minutes; video.json says it). `Video.frame` reads
 forward when the wanted frame is near (decoding runs at ~400 frames a second) and jumps otherwise (~0.25 s).
@@ -299,7 +299,7 @@ def measure(run: Path, n: int = 20) -> int:
     of opaque tile / object pixels the scene explains at the registered camera - a column from outside the window
     explains ~0 %."""
     import torch
-    from maplebrain.scene import PLAY_H, Scene
+    from neuro.scene import PLAY_H, Scene
     scene = Scene.load(map_of(run))
     ticks = [json.loads(l) for l in open(Path(run) / "ticks.jsonl", encoding="utf-8")]
     ticks = [k for k in ticks if k.get("frame") and k["obs"].get("cam")]

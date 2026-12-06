@@ -1,4 +1,4 @@
-"""Prototype: the mob fit (maplebrain.perception.fit.Fitter, unchanged) on a map with moving scenery, three ways:
+"""Prototype: the mob fit (neuro.perception.fit.Fitter, unchanged) on a map with moving scenery, three ways:
   A  today's expected picture (movers unknown, the export's sky colour)
   B  the prototype's (movers drawn at their places, colours fixed)
   C  B + the weather clouds undone: frame' = (frame - cloud colour x alpha) / (1 - alpha) where alpha <= AMAX, the
@@ -16,8 +16,8 @@ import cam as camlib
 import clouds as cl
 import msl
 import proto
-from maplebrain.perception import hud
-from maplebrain.perception.fit import Fitter
+from neuro.perception import hud
+from neuro.perception.fit import Fitter
 
 AMAX = 0.85
 ASSETS = msl.ROOT / "assets" / "mcw"

@@ -55,7 +55,7 @@ MINIMAP = {10005063: (233, 201), 10003061: (280, 155), 10005065: (222, 201), 100
 def world_mask(map_id: int, shape) -> np.ndarray:
     """bool (PLAY_H, SW): True = game world (hud.ui_mask with the map's measured minimap rectangle, the chat rect as
     world: the user keeps the chat minimized)."""
-    from maplebrain.perception import hud
+    from neuro.perception import hud
     w, h = MINIMAP.get(int(map_id), (240, 205))
     m = hud.ui_mask(shape, (0, 0, w, h))[:PLAY_H] > 0
     x0, y0, x1, y1 = hud.CHAT_WORLD

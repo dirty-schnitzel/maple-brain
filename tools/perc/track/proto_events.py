@@ -1,6 +1,6 @@
 """Tracker plan, Part 2, experiment: THE EVENTS of the state model (docs/state_model.md section 4) as measured
 rules - `cast`, `mob_hit`, `mob_died` (by us / another / unknown) and the HUD's `hp` / `mp` / `exp` steps with
-their causes. A prototype: nothing here is built into maplebrain/.
+their causes. A prototype: nothing here is built into neuro/.
 
     python tools/perc/track/proto_events.py [CAP] [--refresh] [--only 1,2,...] [--tracks TAG]
 
@@ -49,7 +49,7 @@ from oracle import FACE, I, POSE, SEEN, T, X, Y  # noqa: E402
 SKILL_XML = Path(r"C:\Users\Yoav\dev\cw-data\export\Skill")
 
 # ------------------------------------------------------------------ the profile (state_model.md section 6)
-# What the user's keys do today (the data model's profile file; `maplebrain/config.py` Keys knows q, c, z, end,
+# What the user's keys do today (the data model's profile file; `neuro/config.py` Keys knows q, c, z, end,
 # delete, shift). A skill's level is the one whose cost the HUD's step shows (block 1).
 PROFILE = {
     "q": {"skill": 1001001, "name": "Power Strike", "level": 20},
@@ -114,7 +114,7 @@ def skills() -> dict:
 
 # ------------------------------------------------------------------ loading
 def events_dir() -> Path:
-    from maplebrain.config import CORPUS
+    from neuro.config import CORPUS
     d = Path(CORPUS) / "work" / "track-plan" / "events"
     d.mkdir(parents=True, exist_ok=True)
     return d
@@ -505,7 +505,7 @@ class Reaches:
     weapon's stances; a skill's `range` percent stretches the far edge, a skill's own box replaces the stances)."""
 
     def __init__(self, sk: dict):
-        from maplebrain.brain.reach import Reach, body, boxes_vs
+        from neuro.brain.reach import Reach, body, boxes_vs
         self.sk, self.r, self.body, self.boxes_vs, self.cache = sk, Reach(WEAPON), body, boxes_vs, {}
 
     def box(self, key: str, kind: int):
@@ -952,7 +952,7 @@ def block1(w: World):
         g = np.sort(np.array(g))
         print(f"     gap to the next cast's key-down after a {st} ({len(g)}, {int((g < 1.3).sum())} under 1.3 s): the shortest "
               f"{np.round(g[:6], 3).tolist()}  {hist(g[g < 1.3], 0.80, 1.30, 0.05)}")
-    from maplebrain.brain.reach import Reach
+    from neuro.brain.reach import Reach
     r = Reach(WEAPON)
     print(f"     brain/reach.py for {WEAPON} (attackSpeed {r.attack_speed}): swing_s {r.swing_s:.3f} s = the swing stance; a stab = "
           f"{0.75 * (10 + r.attack_speed) / 16:.3f} s. Measured: a new cast {min(gaps['stab']):.3f} s after a stab, {min(gaps['swing']):.3f} s after a swing")

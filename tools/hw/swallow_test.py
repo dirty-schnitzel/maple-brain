@@ -27,7 +27,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.append(str(HERE))
 sys.path.append(str(HERE.parent.parent))
 from keys_check import LLKHF_EXTENDED, LLKHF_INJECTED, LLKHF_UP, Hooks  # noqa: E402
-from maplebrain.keyboard import EXTENDED, SCAN  # noqa: E402
+from neuro.keyboard import EXTENDED, SCAN  # noqa: E402
 
 NAMES = {(v, False): k for k, v in SCAN.items()} | {(v, True): k for k, v in EXTENDED.items()}
 

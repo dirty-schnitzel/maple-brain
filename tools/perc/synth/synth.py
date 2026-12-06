@@ -75,7 +75,7 @@ def load_sprites(mob: int) -> list:
 
 def load_digits(export: Path) -> dict:
     """{"big": [(bgra, origin)] * 10, "small": ...}: the client's red damage digits (NoRed1 = the first, NoRed0)."""
-    from maplebrain.gamedata import load_xml
+    from neuro.gamedata import load_xml
     eff = Path(export) / "Effect"
     x = load_xml(eff / "BasicEff.img.xml")
     out = {}
@@ -93,8 +93,8 @@ def front_planes(map_id: int, layers, export: Path) -> dict:
     what the game draws over a mob on layer L. Rendered once from the client export (scene.build_scene on the map's
     layers above L), cached in runs/synth/cache/<map>/front_L.png. (Step 3.2 builds its own per-layer planes in
     scene.py; this is the tool's.)"""
-    from maplebrain.gamedata import load_xml
-    from maplebrain.scene import _Parts, build_scene
+    from neuro.gamedata import load_xml
+    from neuro.scene import _Parts, build_scene
     out, img, parts = {}, None, None
     for L in layers:
         f = CACHE / str(map_id) / f"front_{L}.png"
@@ -129,8 +129,8 @@ class Synth:
         """`run`: a run folder, a corpus segment RECORDING#K, or a frames.Clip of either (labels.json and
         labels/cams.json are looked for in the clip's work folder, then in the recording's own; our position per
         frame comes from its ticks.jsonl, or - a `record` walk - from the replay `tracks`)."""
-        from maplebrain.gamedata import EXPORT
-        from maplebrain.scene import Scene
+        from neuro.gamedata import EXPORT
+        from neuro.scene import Scene
         self.clip = run if isinstance(run, rec.Clip) else rec.clip(run, tool="synth")
         self.run = self.clip.run
         self.export = Path(export or EXPORT)

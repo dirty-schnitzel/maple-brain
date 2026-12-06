@@ -3,7 +3,7 @@
 You look at sheet images (PNG) of MapleStory footage and write one judgment per case. The reference is your look:
 judge only by what the pictures show. Do NOT read or run anything else of the project for answers: not
 cases.json, b_cases.json, any other *.jsonl in tools/perc/track/judged/, the prototypes' outputs or code. You may
-make enlarged crops of a sheet to look closer: `C:\Users\Yoav\dev\maple-work\.venv\Scripts\python.exe` with cv2
+make enlarged crops of a sheet to look closer: `C:\Users\Yoav\dev\neuro\.venv\Scripts\python.exe` with cv2
 (headless: write a PNG into your own scratch folder, then Read it). Never write anywhere but your output file
 (and your scratch folder).
 

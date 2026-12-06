@@ -4,7 +4,7 @@ hindsight truth (cache.chains).
 
     python tools/perc/track/proto_mobs.py CAP [CAP ...] | --sound  [--set key=value ...] [--today] [--why N] [--quiet]
 
-What it does differently from maplebrain/perception/world.py (PLAN-tracker.md, "The design"):
+What it does differently from neuro/perception/world.py (PLAN-tracker.md, "The design"):
   * a track the fit does not see keeps a POSSIBLE SET: the places on its platform it can have reached (its kind's
     top speed from the client files), minus every place where the frame shows the scenery its body would cover
     (the `shows` bitmap). Seen again next to it: the same id. The set empty: the mob is gone, at once. Nothing to
@@ -112,7 +112,7 @@ class Kind:
 
 
 def kinds_of(mp: Map, speed_x: float = 1.0) -> dict:
-    from maplebrain.perception.vote import load_poses
+    from neuro.perception.vote import load_poses
     poses = load_poses(mp.id, ASSETS)
     return {i: Kind(i, m, poses, speed_x) for i, m in mp.mobs.items()}
 

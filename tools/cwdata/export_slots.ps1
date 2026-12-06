@@ -1,4 +1,4 @@
-# The client pictures a quickslot is drawn from (PLAN-tracker step 7; maplebrain/perception/slots.py's docstring says
+# The client pictures a quickslot is drawn from (PLAN-tracker step 7; neuro/perception/slots.py's docstring says
 # what the client draws). Reads the COPY of the game's Data folder ($D in load.ps1), never the install. Writes
 # <Out>\Slots\ only (cleaned first):
 #   ui\QuickSlot.img.xml + ui\png\QuickSlot\...   the bar's background, the key labels, cooldown shade + digits
@@ -10,7 +10,7 @@
 #   skill\<id>.png, _d.png, _m.png + skill\skills.json   every skill's icon, iconDisabled, iconMouseOver
 # Called by export.ps1 at its end; alone (after a patch, or to refresh only this part), ~25 s:
 #   $env:DOTNET_ReadyToRun=0; pwsh -NoProfile -File tools\cwdata\export_slots.ps1
-# then `python -m maplebrain assets build` -> assets/mcw/slots (the reader's picture pack).
+# then `python -m neuro assets build` -> assets/mcw/slots (the reader's picture pack).
 param([string]$Out = 'C:\Users\Yoav\dev\cw-data\export')
 $ErrorActionPreference = 'Stop'
 . "$PSScriptRoot\load.ps1"

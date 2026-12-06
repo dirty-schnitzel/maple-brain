@@ -7,13 +7,13 @@ import json
 import sys
 from types import SimpleNamespace
 
-from maplebrain.brain.brain_v2 import BrainV2
-from maplebrain.config import Config
-from maplebrain.humanize import Humanizer
-from maplebrain.nav.navmap import NavMap
-from maplebrain.brain.v2.scene import Scene
-from maplebrain.brain.v3.model import Character, Mob
-from maplebrain.nav.selfstate import SelfState
+from neuro.brain.brain_v2 import BrainV2
+from neuro.config import Config
+from neuro.humanize import Humanizer
+from neuro.nav.navmap import NavMap
+from neuro.brain.v2.scene import Scene
+from neuro.brain.v3.model import Character, Mob
+from neuro.nav.selfstate import SelfState
 
 ASSETS = "assets/mcw"
 

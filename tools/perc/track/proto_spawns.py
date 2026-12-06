@@ -343,10 +343,10 @@ HOP = 78.0                      # px: a hop's apex (PLAN-tracker measurement 3)
 
 def graph_of(mid, cache_={}):
     if mid not in cache_:
-        from maplebrain.config import Track
-        from maplebrain.perception.vote import load_poses
-        from maplebrain.track.graph import Graph
-        from maplebrain.track.kinds import kinds
+        from neuro.config import Track
+        from neuro.perception.vote import load_poses
+        from neuro.track.graph import Graph
+        from neuro.track.kinds import kinds
         from load import ASSETS
         mp = Map(mid)
         cfg = Track()

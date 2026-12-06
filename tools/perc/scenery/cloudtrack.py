@@ -199,7 +199,7 @@ class CloudTracker:
 
 def main():
     import cam as camlib
-    from maplebrain.perception import hud
+    from neuro.perception import hud
     ap = argparse.ArgumentParser()
     ap.add_argument("cap")
     ap.add_argument("--fit", action="store_true")
@@ -218,7 +218,7 @@ def main():
     ct = CloudTracker(cf, fc)
     fz = None
     if a.fit:
-        from maplebrain.perception.fit import Fitter
+        from neuro.perception.fit import Fitter
         fz = Fitter(ms.scene, c.map_id, msl.ROOT / "assets" / "mcw")
         import cloudvote
         cvote = cloudvote.CloudVote(fz.voter)

@@ -1,17 +1,17 @@
 """The data model's graph audit (docs/prompts/tracker-plan.md, Part 1 item 1): today's nav/navmap.py measured on
 every map of assets/mcw - nodes, placement, edges, routes - so each part gets keep / change / rebuild with numbers.
-Reads only; nothing in maplebrain/ is touched.
+Reads only; nothing in neuro/ is touched.
 
     python tools/model/nav_audit.py nodes          chains, floors, joins, slopes, layers (all maps)
     python tools/model/nav_audit.py place          platform_at / surfaces / below: time per call, close surfaces
     python tools/model/nav_audit.py edges [--n N]  link counts by kind, build time and where it goes, drop edges
     python tools/model/nav_audit.py routes         route() time, an all-pairs table's build time and size
     python tools/model/nav_audit.py all
-    python tools/model/nav_audit.py graph [--no-edges]   PLAN-tracker step 2's gate: maplebrain/track/graph.py on
+    python tools/model/nav_audit.py graph [--no-edges]   PLAN-tracker step 2's gate: neuro/track/graph.py on
                                                          every map against navmap (nodes, floors, placement, the
                                                          edges and the seconds table; ~5 minutes with the edges)
 
-Timing: this process pins itself to the performance cores (maplebrain/procperf.py); say what else was running.
+Timing: this process pins itself to the performance cores (neuro/procperf.py); say what else was running.
 """
 import argparse
 import cProfile
@@ -30,8 +30,8 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 ASSETS = ROOT / "assets" / "mcw"
 
-from maplebrain.config import Config  # noqa: E402
-from maplebrain.nav.navmap import NavMap, SAME  # noqa: E402
+from neuro.config import Config  # noqa: E402
+from neuro.nav.navmap import NavMap, SAME  # noqa: E402
 
 
 def maps() -> list:
@@ -475,9 +475,9 @@ def time_place(g, xs, ys, rounds=7):
 
 
 def cmd_graph(ms, cfg, edges=True):
-    """PLAN-tracker step 2's gate: maplebrain/track/graph.py built on every map, against navmap."""
-    from maplebrain.config import Track
-    from maplebrain.track.graph import Graph, route_table
+    """PLAN-tracker step 2's gate: neuro/track/graph.py built on every map, against navmap."""
+    from neuro.config import Track
+    from neuro.track.graph import Graph, route_table
     tr = Track()
     rnd = random.Random(1)                              # the same 72,800 points as `place`
     n_chains = 0
@@ -589,7 +589,7 @@ def main():
     ap.add_argument("--no-edges", action="store_true", help="graph: nodes, floors and placement only")
     a = ap.parse_args()
     try:
-        from maplebrain.procperf import prefer_performance
+        from neuro.procperf import prefer_performance
         print("pinned:", prefer_performance())
     except Exception as e:                                  # noqa: BLE001
         print("not pinned:", e)

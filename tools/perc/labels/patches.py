@@ -183,8 +183,8 @@ def main():
     ap.add_argument("--holdout", action="store_true", help="RUN is a hold-out segment of the corpus: only at gates (the use is logged)")
     a = ap.parse_args()
     import torch
-    from maplebrain.perception import hud
-    from maplebrain.scene import Scene
+    from neuro.perception import hud
+    from neuro.scene import Scene
     c = rec.clip(a.run, a.holdout, "labels/patches.py")
     map_id = c.map_id
     scene = Scene.load(map_id)

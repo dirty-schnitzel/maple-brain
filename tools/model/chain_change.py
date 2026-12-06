@@ -29,7 +29,7 @@ def main():
     import load
     import oracle
     from nav_audit import Index, nav_nolinks
-    from maplebrain.config import Config
+    from neuro.config import Config
     tot = defaultdict(lambda: {"lives": 0, "changed": 0, "kinds": Counter(), "air": [], "jumper": False, "name": "",
                                "settled": [], "settled_lives": set()})
     for cap in sys.argv[1:]:

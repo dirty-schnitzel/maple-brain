@@ -1,4 +1,4 @@
-"""PLAN-tracker step 5a: THE REAL HP METER READER AND THE TRACKER'S hp FROM THE RECORDINGS - maplebrain/perception/
+"""PLAN-tracker step 5a: THE REAL HP METER READER AND THE TRACKER'S hp FROM THE RECORDINGS - neuro/perception/
 meters.py over every frame of a capture (its video; the fit's mobs from the kept replay, as the Perceiver hands them),
 then the mob tracker over the kept replay with those meters (replay_mobs.py run --meters), graded.
 
@@ -36,7 +36,7 @@ STEP3 = Path(r"F:\dev\maple-corpus\work\track-plan\step3")
 
 
 def out_dir() -> Path:
-    from maplebrain.config import CORPUS
+    from neuro.config import CORPUS
     d = Path(CORPUS) / "work" / "track-plan" / "meter"
     d.mkdir(parents=True, exist_ok=True)
     return d
@@ -54,8 +54,8 @@ PART = 9000
 def _read_part(job):
     cap, a, b = job
     import frames as fr
-    from maplebrain.perception.meters import MeterReader
-    from maplebrain.config import Perception
+    from neuro.perception.meters import MeterReader
+    from neuro.config import Perception
     p = Perception()
     rd = MeterReader(load.Map(load.map_of(cap)).mobs, p.meter_tol, p.meter_tie)
     rows = {r["n"]: r for r in dump.rows(cap)}
@@ -398,7 +398,7 @@ def cmd_time(cap, n, runs, start=0):
     sys.path.insert(0, str(ROOT / "tools" / "perc" / "replay"))
     import frames as rec
     import run as replay
-    from maplebrain.procperf import prefer_performance
+    from neuro.procperf import prefer_performance
     print(prefer_performance())
     c = dump.clip_of(cap)
     fr = c.frames(0.0, 1e9)[start:start + n]
