@@ -131,9 +131,10 @@ that led to it: HISTORY.md, the block of 2026-11-24).
   merged. The worktree's `assets\scene` is a junction: remove it first, never by a recursive delete. Next session:
   `docs/prompts/lie-detector-miss.md` (Opus, medium).
 - **The Arduino key path is in `dev`** (088162e, 2026-12-06: `--arduino COM8`, `serve --forward-keys`, `docs/arduino.md`,
-  with the review's fixes 1-2). Deletable: `serve-arduino-pr` (its local copy is in another session's scratchpad
-  worktree), `arduino-fixes` + `.claude/worktrees/arduino-fixes` and `arduino-review` + its worktree (remove
-  `arduino-fixes\assets\scene`, a junction, first). `serve-arduino` keeps its `[no-merge] brain:` commit 69258fc: never merged.
+  with the review's fixes 1-2); its branches and worktrees are deleted (their runs moved to `runs\v2\`). Left: the empty
+  folder `.claude/worktrees/serve-arduino`, held open by a console - `rmdir` it once that is closed.
+- **`tmp-assassin-brain`** (off `dev` at cc606da, pushed, no worktree): the `[no-merge] brain:` Beginner fixes (91909a9)
+  on top of today's `dev` - for hunts with the Arduino; never merged.
 - `main` has not moved since 2026-11-09 (02a639a) and has no CLAUDE.md. Parked: `vnc-keys` (the VM attempt).
 
 ## Waiting on the user
