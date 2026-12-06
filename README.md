@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🍄 maple-brain
+# 🍄 neuro
 
 **A vision-only hunting bot for MapleStory Classic World.**
 It looks at the screen, works out where it is and what's around it, and fights with key presses.

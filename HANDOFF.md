@@ -110,8 +110,9 @@ that led to it: HISTORY.md, the block of 2026-11-24).
 - **The scene camera waits ~1 s on every map entry**, and **after a 6.4 s hole in a recording it never came back**
   (`20261118_232410_1#11`: 22 s blind; REPORT-track-before.md, "What surprised me" 1-2). **PLAN-data.md:** no `refile`
   command for a walk cut in the wrong place; "ONE gate list" on the bank agreed as a future plan session.
-
-- **After the rename:** `gate.py --base` before 70948c6 stops with a git error (not fixed, the user's choice); old
+- **To delete in the near future (the user, 2026-12-06):** `C:\Users\Yoav\.claude\projects\C--Users-Yoav-dev-maple-work`
+  (~270 old transcripts, 4.3 GB; `memory\` already gone) and its 8 `...-claude-worktrees-*` siblings, on the user's day.
+- **After the rename:** `gate.py --base` before 70948c6 stops with a git error (accepted by the user, 2026-12-06); old
   pickles naming `maplebrain.*` load through `tools/perc/track/oldpickle.py`; old kept replays say `maplebrain_dirty`.
 
 ## Branches (2026-12-06)
@@ -130,9 +131,8 @@ that led to it: HISTORY.md, the block of 2026-11-24).
 - `main` has not moved since 2026-11-09 (02a639a) and has no CLAUDE.md. Parked: `vnc-keys` (the VM attempt).
 
 ## Waiting on the user
-- **The rename's leftovers outside git:** the old Claude project folder `...\.claude\projects\C--Users-Yoav-dev-maple-work`
-  (`memory\` deleted; ~270 old transcripts, 4.3 GB, kept until the user says) + 8 `...-claude-worktrees-*` siblings;
-  `.venv`'s `Scripts\*.exe` (pip.exe fails, `python -m pip` works); the GitHub repo `maple-brain`; `.idea\maple-work.iml`.
+- **The rename's last leftover:** `.idea\maple-work.iml` (the IDE's project file, not in git). The GitHub repo is
+  `dirty-schnitzel/neuro` (origin updated) and `.venv` was made anew (2026-12-06).
 - **A Lie Detector on video** (`record`): hunt `20261129_122124_4` missed one (best score 0.50; failed, Lie Detector
   room) - new kind or GPU look, unknown; no fix without footage (the user, 2026-11-29). Then
   `docs/prompts/lie-detector-miss.md`.
