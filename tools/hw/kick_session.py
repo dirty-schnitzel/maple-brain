@@ -44,7 +44,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 MAIN = ROOT if (ROOT / ".venv").exists() else ROOT.parents[2]       # a worktree's main folder holds .venv
-HUNT_TREE = MAIN / ".claude" / "worktrees" / "tmp-assassin-brain"
+HUNT_TREE = MAIN / ".claude" / "worktrees" / "kick-hunt"      # tmp-assassin-brain + Keen Eyes 6 ([no-merge])
 OUT_ROOT = Path(r"F:\dev\maple-corpus\work\arduino-kick\step1")
 GAME_DIR = Path(r"C:\Nexon\Library\maplestorycw")
 GAME_TITLE = "MapleStory"
@@ -68,9 +68,11 @@ class Arm:
 
 
 ARMS = {
-    "A": Arm("A", "a 120 s hunt through the board (JenkinsJob profile), then the wait",
-             ["-u", "-m", "neuro", "run", "{out}", "--seconds", "120", "--character", "JenkinsJob",
-              "--arduino", "COM8"],
+    # The pilot (20261206_152739) ran 120 s with the Sword's reach from tmp-assassin-brain. The user, after it: a 3-minute
+    # hunt with Beginner's Garnier and Keen Eyes 6 (meowdb's 200 px + 100 = 5..300 px; branch kick-hunt).
+    "A": Arm("A", "a 180 s hunt through the board (JenkinsJob profile, Beginner's Garnier, Keen Eyes 6), then the wait",
+             ["-u", "-m", "neuro", "run", "{out}", "--seconds", "180", "--character", "JenkinsJob",
+              "--weapon", "claw", "--attack-speed", "5", "--arduino", "COM8"],
              {"board": 1, "dongle": 0, "adapter": 1, "arduino": 0}),
 }
 
@@ -351,6 +353,14 @@ def parse_dose(lines: list, ticks_first: list) -> dict:
     return out
 
 
+def hunt_folder(out: Path) -> Path | None:
+    """Where `run OUT` wrote its hunt: OUT itself (log.txt, ticks.jsonl), or its newest sub-folder."""
+    if (out / "ticks.jsonl").exists() or (out / "log.txt").exists():
+        return out
+    subs = sorted(p for p in out.glob("*") if p.is_dir() and (p / "log.txt").exists()) if out.exists() else []
+    return subs[-1] if subs else None
+
+
 def first_ticks(hunt: Path | None, n: int = 200) -> list:
     if hunt is None or not (hunt / "ticks.jsonl").exists():
         return []
@@ -591,7 +601,8 @@ def start(a) -> int:
          "wait_spot": wait_spot, "plugs": counts,
          "usb_devices": [f"{v:04X}:{p:04X} packet {m}" for v, p, m in found],
          "previous": None if prev is None else {"session": prev.get("session"), "outcome": prev.get("outcome")},
-         "session": out.name, "start": _iso(t_start), "cap_s": CAP_S}
+         "session": out.name, "start": _iso(t_start), "cap_s": CAP_S, "hunt_tree": str(HUNT_TREE),
+         "dose_cmd": " ".join(arm.dose)}
     (out / "pnp_before.txt").write_text(pnp(), encoding="utf-8")
     for script, args, name in (("usb_dump.py", ["046d", "0403", "2341"], "usb_dump.txt"),
                                ("hid_caps.py", ["046d:c52b"], "hid_caps.txt")):
@@ -632,8 +643,7 @@ def start(a) -> int:
         interrupted = True
         proc.terminate()
     t_dose_end = time.time()
-    hunts = sorted(p for p in hunt_out.glob("*") if p.is_dir()) if hunt_out.exists() else []
-    hunt = hunts[-1] if hunts else None
+    hunt = hunt_folder(hunt_out)
     dose = parse_dose(lines, first_ticks(hunt))
     last_key = dose["last_key"] or t_dose_end
     cap = last_key + CAP_S

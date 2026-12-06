@@ -30,6 +30,11 @@ about the board's keys causes it - the cheapest and most reversible check first,
   text is read by step 1's tool at the first kick).
 - **Session:** one start of the client to its end (a kick, or the user closing it at the cap).
 - **Dose:** the board's keys of one session. Step 1: one hunt of 120 s (`run --seconds 120 --arduino COM8`).
+  **Changed by the user after the pilot, 2026-12-06** (the pilot hunted with the Sword's reach, the tmp branch's
+  default, and stopped after 54 s of keys at HP 37 % with no potion): "for next run can we run with Beginner's Garnier
+  claw weapon (200px range) and keen eyes lv6 (meowdb range data not v83) ... also lets do a 3 min serve before 1h
+  wait". So from session 2: `run --seconds 180 --weapon claw --attack-speed 5` from the worktree `kick-hunt`
+  (tmp-assassin-brain + one `[no-merge]` commit: Keen Eyes 6 = +100, stars reach 5..300 px in front).
 - **Wait, cap:** after the dose's last key the character stands with no key and no mouse; the session ends at a kick
   or **60 minutes** after the last key (the cap). Changed by the user during the pilot, 2026-12-06: "Can we increase
   to 1h wait, keep the 3 mins play time" (was 15 minutes, from their longest delay "up to 10 mins approx"); and

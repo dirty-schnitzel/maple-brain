@@ -52,6 +52,19 @@ def test_parse_dose_puts_the_keys_on_the_wall_clock():
     assert d["last_key"] == pytest.approx(t0 + 130.0)
 
 
+def test_hunt_folder_is_the_out_folder_itself_or_its_newest_run(tmp_path):
+    assert ks.hunt_folder(tmp_path / "missing") is None
+    flat = tmp_path / "flat"
+    flat.mkdir()
+    (flat / "ticks.jsonl").write_text("", encoding="utf-8")         # `run OUT` writes into OUT (the pilot)
+    assert ks.hunt_folder(flat) == flat
+    nest = tmp_path / "nest"
+    for name in ("20261206_100000_1", "20261206_110000_2"):
+        (nest / name).mkdir(parents=True)
+        (nest / name / "log.txt").write_text("", encoding="utf-8")
+    assert ks.hunt_folder(nest) == nest / "20261206_110000_2"
+
+
 def test_outcome_voids_a_lie_detector_no_keys_and_an_interrupt():
     ok = {"keys_sent": 10, "lie_detector": False}
     assert ks.outcome({"t": 1}, ok, False) == ("kicked", None)
