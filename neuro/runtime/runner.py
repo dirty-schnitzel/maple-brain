@@ -135,7 +135,7 @@ def _load_scene(map_id: int):
     weather clouds followed and undone since step 5)."""
     from ..scene import Scene
     if not Scene.have(map_id):
-        return None, f"no scene model (python -m maplebrain assets scene {map_id})"
+        return None, f"no scene model (python -m neuro assets scene {map_id})"
     scene = Scene.load(map_id)
     if not Scene.clean_meta(scene.meta):
         return None, "backgrounds the scene model does not follow yet (PLAN-moving-scenery.md step 6)"

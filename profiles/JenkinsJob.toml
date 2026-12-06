@@ -1,4 +1,4 @@
-# JenkinsJob - the spearman. One file per character (maplebrain/profile.py says what each field means; PLAN-tracker.md
+# JenkinsJob - the spearman. One file per character (neuro/profile.py says what each field means; PLAN-tracker.md
 # design 9). Edit it while the bot runs: the file is read again and every changed value is a `fact` event.
 # No numbers of skills or items here: a skill's numbers per level come from the client files (assets/mcw/skills.json),
 # what a potion gives is measured. "?" = not known yet.

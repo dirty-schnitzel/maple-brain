@@ -39,7 +39,7 @@ from pathlib import Path
 
 import numpy as np
 
-from maplebrain.perception.vote import PLAY_H, SW, TINTS, Voter, load_poses, tinted
+from neuro.perception.vote import PLAY_H, SW, TINTS, Voter, load_poses, tinted
 
 
 @dataclass
@@ -468,7 +468,7 @@ class Fitter:
     def hit(self, mob_type: int, pose: str, facing: str, feet):
         """A fit mob / a SEEN look as the tracker's sighting (sighting.Hit): the pose's box at the feet, score 1.0
         (the fit's rule decided)."""
-        from maplebrain.perception.sighting import Hit, Pose
+        from neuro.perception.sighting import Hit, Pose
         p = self.poses[self.pose_ix[(mob_type, pose, facing)]]
         anim, n = pose.rsplit("_", 1)
         fx, fy = int(feet[0]), int(feet[1])

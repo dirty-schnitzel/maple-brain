@@ -195,7 +195,7 @@ def stance_rule(attacks: dict, weapon: str, tier: int) -> dict:
 
 def add_profile(f: Facts, prof, skills: dict | None = None, attacks: dict | None = None, t: float | None = None,
                 root=None, active: tuple = ()) -> list:
-    """The character's facts from its profile (maplebrain/profile.py) and the client files; called again with a
+    """The character's facts from its profile (neuro/profile.py) and the client files; called again with a
     re-read profile, every changed value is a `fact` event. `active`: the buffs running now (their names).
     -> the skills the profile names that the files lack."""
     from ..gamedata import load_skills

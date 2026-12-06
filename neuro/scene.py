@@ -6,7 +6,7 @@ coordinates) + background layers marked `front`. With the game window at native 
 effects), so: frame - expected scene = everything dynamic, and the frame registered against the tiles / objects =
 the camera, exact to the pixel.
 
-Build (`python -m maplebrain assets scene [MAP ...]`, from the client export; NOT in git: assets/scene/<map>/):
+Build (`python -m neuro assets scene [MAP ...]`, from the client export; NOT in git: assets/scene/<map>/):
   scene.png   tiles + objects composited in draw order, PREMULTIPLIED BGRA, map coordinates from (x0, y0)
   anim.png    255 where an animated object draws (any frame): its pixels are unknown (only if the map has one)
   scene.json  {x0, y0, w, h, backs: [{file, x, y, rx, ry, cx, cy, type, a, front, flip, origin, blend, known,

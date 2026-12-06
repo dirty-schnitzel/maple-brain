@@ -94,7 +94,7 @@ def _mode(v):
 
 class SelfMeasure:
     def __init__(self, facts, profile, skills: dict | None = None):
-        """`facts`: track/facts.Facts; `profile`: maplebrain/profile.Profile (the keys: jump, the skills, the
+        """`facts`: track/facts.Facts; `profile`: neuro/profile.Profile (the keys: jump, the skills, the
         items); `skills`: assets/mcw/skills.json (None: read) - each skill's MP cost at the profile's level."""
         if skills is None:
             from ..gamedata import load_skills

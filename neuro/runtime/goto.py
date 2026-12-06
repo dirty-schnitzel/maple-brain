@@ -1,4 +1,4 @@
-"""`python -m maplebrain goto OUT [--to PLATFORM [X]] [--seconds S]` - brain-v2 movement, live (M1 step 4).
+"""`python -m neuro goto OUT [--to PLATFORM [X]] [--seconds S]` - brain-v2 movement, live (M1 step 4).
 
 No fighting: our position (nav/selfstate on the scene camera: clean maps, native window only; camera not found ->
 keys released until it is) -> Travel along NavMap routes

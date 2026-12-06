@@ -1,7 +1,7 @@
 """The hotkey reader (PLAN-tracker step 7; the reference: tools/perc/track/proto_slots.py, measurement 8): for every
 key of the quickslot bar at the bottom right of the game window, what is on it (an item, a skill, a key-binding
 action, nothing) and the item's amount, read EXACTLY from the frame. What a key holds over time (the amounts' steps)
-is tracked in maplebrain/track/us.py; this module only says what one frame shows (FrameFacts `slots`).
+is tracked in neuro/track/us.py; this module only says what one frame shows (FrameFacts `slots`).
 
 WHAT THE CLIENT DRAWS (measured 2026-11-23 on frames of 2026-11-16 .. 11-23; every picture is the client's own,
 tools/cwdata/export_slots.ps1 -> `assets build` -> assets/mcw/slots; nothing here is a guess unless it says ASSUMED):
@@ -59,7 +59,7 @@ SIG_GAP = 3                            # the bar's own pixels this far from ever
 SIG_BOTTOM = 107                       # ... above this panel row: from it down the status bar's shadow lies over the
                                        # bar (measured: 155 of the 438 opaque border px differ there on a clean frame)
 
-# scan code of UI/QuickSlot.img key/<code> -> the key's name as maplebrain names keys (keyboard.SCAN / EXTENDED,
+# scan code of UI/QuickSlot.img key/<code> -> the key's name as neuro names keys (keyboard.SCAN / EXTENDED,
 # runtime/keylog.py)
 KEY_NAMES = {1: "esc", 12: "-", 13: "=", 26: "[", 27: "]", 29: "ctrl", 39: ";", 40: "'", 41: "`", 42: "shift",
              43: "\\", 51: ",", 52: ".", 56: "alt", 57: "space", 70: "scrolllock", 71: "home", 73: "pageup",
@@ -257,7 +257,7 @@ class Pack:
     def __init__(self, rows: int = 2, root: Path | None = None):
         root = Path(root or PACK_DIR)
         if not (root / "pack.npz").exists():
-            raise FileNotFoundError(f"{root / 'pack.npz'} is missing: python -m maplebrain assets build")
+            raise FileNotFoundError(f"{root / 'pack.npz'} is missing: python -m neuro assets build")
         z = np.load(root / "pack.npz")
         self.meta = json.loads((root / "pack.json").read_text(encoding="utf-8"))
         self.rows = rows

@@ -1,5 +1,5 @@
 [project]
-name = "maplebrain"
+name = "neuro"
 version = "0.1.0"
 requires-python = ">=3.11"
 dependencies = ["numpy", "opencv-python-headless", "mss", "dxcam", "torch", "pillow"]   # pinned: requirements.txt
