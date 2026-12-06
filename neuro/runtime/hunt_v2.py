@@ -11,7 +11,7 @@ import time
 import traceback
 
 from ..brain.brain_v2 import BrainV2
-from ..keyboard import FocusLost, foreground_title, sender_mark, sender_stats
+from ..keyboard import FocusLost, foreground_title, key_info, sender_mark, sender_stats
 from . import window
 from ..nav.selfstate import SelfTracker
 from ..perception.perceiver import Perceiver
@@ -45,6 +45,9 @@ def hunt_v2(rig, rec, t0: float, until, area=None) -> str:
     say(f"brain v2 (combat): weapon {brain.reach.weapon} (attack speed {brain.reach.attack_speed}, swing "
         f"{brain.reach.swing_s:.2f} s), sure reach {s0.lo:.0f}..{s0.hi:.0f} px in front "
         f"(maybe {m0.lo:.0f}..{m0.hi:.0f}), attack {cfg.keys.attack} / plain {cfg.keys.basic_attack}")
+    keys = key_info()
+    say(f"keys through {keys['path']}" + (", the user's own keyboard forwarded through the board"
+                                          if keys["forward_keys"] else ""))
     driver = KeyDriver(kb.send, kb.focused, hz, cfg.humanize).start()
     sent0 = sender_mark()                        # --arduino: the board's counters at this hunt's start
     status, start, frames_n = "ok", time.perf_counter(), 0
