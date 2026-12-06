@@ -42,6 +42,7 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(ROOT))
 import dump  # noqa: E402
 import load  # noqa: E402
+import oldpickle  # noqa: E402   (step 5's saved events name maplebrain.*)
 
 from neuro.config import corpus_root  # noqa: E402
 
@@ -115,7 +116,7 @@ def cache(cap):
     same = None
     p3 = replay_mobs.out_path(cap, None, "t5a3")
     if p3.exists():                             # step 3's rows unchanged (the tracker untouched by step 5)
-        old = pickle.loads(p3.read_bytes())["rows"]
+        old = oldpickle.loads(p3.read_bytes())["rows"]
         same = (len(old), sum(1 for x, y in zip(old, res["rows"]) if x["mobs"] == y["mobs"]))
     OUT.mkdir(parents=True, exist_ok=True)
     path(cap, "frames").write_bytes(pickle.dumps({"cap": cap, "map": mp.id, "frames": frames, "keys": keys,
@@ -148,7 +149,7 @@ def build(cap, character=None):
 
 
 def run(cap, character=None, verbose=True):
-    d = pickle.loads(path(cap, "frames").read_bytes())
+    d = oldpickle.loads(path(cap, "frames").read_bytes())
     ev, hits, mp = build(cap, character)
     keys = d["keys"]
     out, ki, recs_all = [], 0, {}
@@ -434,12 +435,12 @@ def sheet_corpse(cap):
     """OUT/sheets/<cap>_corpse.png: every pair the loose corpse count lists, one row each - crops at the dying track's
     die pose, the other track's first sighting, +0.3 s and +0.6 s after it; the dying one boxed red, the other green."""
     import cv2
-    res = pickle.loads(path(cap, "events").read_bytes())
+    res = oldpickle.loads(path(cap, "events").read_bytes())
     pairs = {(a, b): t for n, a, b, t in res["corpse_loose"][0] + res["corpse_loose"][1]}
     if not pairs:
         print("no pairs")
         return
-    d = pickle.loads(path(cap, "frames").read_bytes())
+    d = oldpickle.loads(path(cap, "frames").read_bytes())
     T = np.array([f[1] for f in d["frames"]])
     where = {}                                   # (id, n) -> (x, y, pose)
     for f in d["frames"]:
@@ -528,7 +529,7 @@ def cmd_l4():
     for cap in ("20261121_000219_2#0", "20261120_235747_1#0"):
         p = Path(CORPUS) / "labels" / cap / "labels" / "L4.json"
         lab = J.loads(p.read_text(encoding="utf-8"))["frames"]
-        res = pickle.loads(path(cap, "events" + ("_whatif" if WHAT_IF else "")).read_bytes())
+        res = oldpickle.loads(path(cap, "events" + ("_whatif" if WHAT_IF else "")).read_bytes())
         W = res["witnesses"]
         kept = {r["n"]: r for r in dump.rows(cap) if str(r["n"]) in lab}
         for n, v in lab.items():

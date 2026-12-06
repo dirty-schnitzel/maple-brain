@@ -63,3 +63,13 @@ def test_the_swap_serves_a_module_from_git_under_the_working_trees_file_name():
     assert "neuro.geometry" not in sys.modules or sys.modules["neuro.geometry"] is not mod
     with pytest.raises(SystemExit):
         run.GitSource("HEAD", ["no_such_file.py"])
+
+
+def test_the_swap_refuses_a_ref_from_before_the_rename_instead_of_replaying_the_working_tree():
+    run = _load("run")
+    before = "70948c6~1"                                          # the last commit with maplebrain/, no neuro/
+    if subprocess.run(["git", "rev-parse", "--verify", "--quiet", before + "^{commit}"], cwd=ROOT,
+                      capture_output=True).returncode:
+        pytest.skip(f"{before} not in this clone")
+    with pytest.raises(SystemExit, match="neuro/"):
+        run.GitSource(before)

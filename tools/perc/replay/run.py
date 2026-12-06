@@ -56,6 +56,9 @@ class GitSource(importlib.abc.MetaPathFinder):
                                capture_output=True, text=True, check=True).stdout.split("\n")
         self.ref = ref
         self.files = {n for n in names if n.endswith(".py")}
+        if not self.files:        # else nothing is swapped and the working tree runs under REF's name
+            raise SystemExit(f"--old: no neuro/ in {ref} (before the rename maplebrain -> neuro, 70948c6?): "
+                             f"use a ref at or after it")
         if only:
             pick = {n for n in self.files if any(n == f"neuro/{o}" or n.endswith("/" + o) for o in only)}
             missing = [o for o in only if not any(n == f"neuro/{o}" or n.endswith("/" + o) for n in pick)]
