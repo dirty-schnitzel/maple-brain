@@ -36,7 +36,9 @@ SWING_LAND_S = 0.45                  # press -> the hit lands (the tracker shows
 # levels.1.range) = 5..250 px in front. Our footage agrees with meowdb's base: at Keen Eyes 15 (+200) the mobs hit
 # stood 5-430 px in front (docs/game_rules.md, "Observed, a throw"). +-50 px of our feet and the stances swingO1 /
 # swingO2 (800 ms each at speed factor 1) are v83's (HeavenClient CharStats.cpp:52, :248, CharLook.cpp:487-493).
-STAR_RANGE, KEEN_EYES = 200, 50
+# [no-merge] kick-hunt (the user, 2026-12-06, PLAN-arduino-kick step 1): JenkinsJob2 / 4 have Keen Eyes level 6 =
+# +100 (skills.json 4000001 levels.6.range) -> 5..300 px in front.
+STAR_RANGE, KEEN_EYES = 200, 100
 RANGED = {"claw": {st: [-STAR_RANGE - KEEN_EYES, -50, -5, 50] for st in ("swingO1", "swingO2")}}
 
 
