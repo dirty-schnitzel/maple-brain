@@ -14,10 +14,11 @@ from .config import Combat, Keys, corpus_root
 # branch and is never merged (its commits are marked "[no-merge]"). Config keeps the warrior's values, so the tests
 # keep their polearm reach. Restore: Combat.weapon / None / Keys.basic_attack in the run / serve defaults below,
 # drop the two cfg lines marked TEMP and this block.
-# The weapon: Beginner's Garnier (item 1472022), a claw throwing stars (brain/reach.py RANGED), attackSpeed 5 in
-# the client ("Fast"): a throw lasts 800 ms x (10 + 5) / 16 = 0.75 s. Keen Eyes level 1 (reach.py KEEN_EYES).
-TEMP_WEAPON = "claw"
-TEMP_ATTACK_SPEED = 5
+# The weapon (the user, 2026-12-06: back from the claw): the Sword (item 1302000, sword1H), afterImage swordOL =
+# attacks.json's swing boxes for its reach, attackSpeed 4 in the client (assets/mcw/weapons.json). The claw is
+# still there for a run: --weapon claw --attack-speed 5 (Beginner's Garnier, 1472022; brain/reach.py RANGED).
+TEMP_WEAPON = "swordOL"
+TEMP_ATTACK_SPEED = 4
 # Q is the plain attack (no skill, no MP): the out-of-MP fallback is the same key and never needed.
 TEMP_BASIC_ATTACK = "q"
 TEMP_SKILL_MP = 0

@@ -70,8 +70,8 @@ def test_the_command_line_picks_the_character(monkeypatch, capsys):
     import neuro.runtime.runner as R
     monkeypatch.setattr(R, "run", fake_run)
     monkeypatch.setattr("neuro.procperf.prefer_performance", lambda: "")
-    # [no-merge] TEMP (branch lie-record): run / serve default to the claw and its attack speed (__main__.py's TEMP
-    # block), so the refusal of a profile's claw cannot be reached from the command line here. dev's check, to restore:
+    # [no-merge] TEMP (branch lie-record): run / serve default to the Sword's swordOL and its attack speed (__main__.py's
+    # TEMP block), so the refusal of a profile's claw cannot be reached from the command line here. dev's check, to restore:
     #     with pytest.raises(SystemExit):                 # a claw: brain v2 has no ranged reach (brain/reach.py)
     #         M.main(["run", "x", "--character", "Beeperz"])
     #     assert "is a claw" in capsys.readouterr().err
