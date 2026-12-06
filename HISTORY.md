@@ -4999,3 +4999,11 @@ The row of the order table, the open item and the waiting item as they stood bef
 - **Drops in the tracker:** "expect the loot to be there for 2 mins (max loot decay time) and if it disappears
   then update the model" - a drop stays in the model from its first resting sighting until its place is seen
   without it, or until it is 130 s old when we never look there again.
+
+## 2026-12-06 - open items moved at the rename (moved from HANDOFF.md)
+- **The bot speed** depends on the machine (18.9 ms a tick at step 5b's close, quiet; 22.2 at step 5's, the game in
+  front); in a worktree without `assets/scene` the bench skips the fit (~3.7 ms, meaningless).
+- **Older items, not re-checked since the perception rework of 2026-11-16/17 - they may be moot:** the "P2" plan A1-A6
+  and "turning too slowly" (2026-11-08); a rope top read as rope, "air" with no way out, ladder 778's tag +10 px; the Lie
+  Detector not looked for while the game is unfocused, no capture watchdog; a phone alert on a Lie Detector.
+- (The rename pass's pytest, 2026-12-06: 697 passed, tick 14.5 ms against the 18.4 ms baseline - the machine, not code.)
