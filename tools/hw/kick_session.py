@@ -53,7 +53,8 @@ CAP_S = 60 * 60                 # the wait: a kick or 60 minutes after the dose'
 AFTER_S = 60                    # the logs are read up to the end + 60 s
 WATCH_PERIOD = 0.5
 WATCH_AFTER = 10.0              # new windows listed for 10 s after the kick
-PNP_CLASSES = ("HIDClass", "Keyboard", "Mouse", "USB", "Ports")
+GAMEISH = re.compile(r"(?i)maple|nexon|crash|ngs|grap|dwarf|werfault")   # the game's and its guards' processes
+PNP_CLASSES =("HIDClass", "Keyboard", "Mouse", "USB", "Ports")
 EVENT_LOGS = ("Application", "System", "Microsoft-Windows-Kernel-PnP/Configuration",
               "Microsoft-Windows-Kernel-PnP/Device Management", "Microsoft-Windows-UserPnp/DeviceInstall")
 
@@ -267,10 +268,11 @@ class Watcher:
         dialogs = []
         for x in new:
             self.known.add(x.hwnd)
-            texts = self.texts(x.hwnd) if (x.pid == self.pid or x.cls == "#32770") else [["caption", x.title]]
-            row = {"t": now, "wall": _iso(now), "phase": self.phase(), "pid": x.pid,
-                   "exe": (names.get(x.pid) or ["?"])[0], "game": x.pid == self.pid, "class": x.cls,
-                   "title": x.title, "texts": texts}
+            exe = (names.get(x.pid) or ["?"])[0]
+            if not (x.pid == self.pid or x.cls == "#32770" or GAMEISH.search(exe)):
+                continue                # the user's own windows: the PC stays in use during the wait
+            row = {"t": now, "wall": _iso(now), "phase": self.phase(), "pid": x.pid, "exe": exe,
+                   "game": x.pid == self.pid, "class": x.cls, "title": x.title, "texts": self.texts(x.hwnd)}
             self.seen.append(row)
             if x.pid == self.pid:
                 dialogs.append(row)
@@ -500,7 +502,7 @@ def extend(a) -> int:
     watcher = Watcher(hwnd, lambda: phase[0], shot=lambda: screenshot(out / "kick.png") and "kick.png",
                       say=say).start()
     say(f"extending {S['session']}: the wait goes on to {datetime.fromtimestamp(cap):%H:%M:%S} "
-        f"({a.cap_min} min after the last key); hands off")
+        f"({a.cap_min} min after the last key); leave the game alone, the PC is yours")
     interrupted = False
     try:
         next_note = time.time() + 60
@@ -638,7 +640,8 @@ def start(a) -> int:
     phase[0] = "wait"
     if watcher.kick is None and not interrupted:
         say(f">>> the dose is over ({dose['keys_sent']} key events). Walk {a.character} to its wait spot "
-            f"({wait_spot}) with your own keyboard, then hands off keyboard and mouse.")
+            f"({wait_spot}) with your own keyboard, then click OUT of the game and leave it alone (not minimized); "
+            "the PC is yours.")
         say(f"    waiting for a kick or the cap at {datetime.fromtimestamp(cap):%H:%M:%S}")
     try:
         next_note = time.time() + 60

@@ -31,7 +31,11 @@ about the board's keys causes it - the cheapest and most reversible check first,
 - **Session:** one start of the client to its end (a kick, or the user closing it at the cap).
 - **Dose:** the board's keys of one session. Step 1: one hunt of 120 s (`run --seconds 120 --arduino COM8`).
 - **Wait, cap:** after the dose's last key the character stands with no key and no mouse; the session ends at a kick
-  or 15 minutes after the last key (the cap; the user's longest delay: "up to 10 mins approx").
+  or **60 minutes** after the last key (the cap). Changed by the user during the pilot, 2026-12-06: "Can we increase
+  to 1h wait, keep the 3 mins play time" (was 15 minutes, from their longest delay "up to 10 mins approx"); and
+  "so I can keep using the PC instead of hands off, just hands off maple is enough": in the wait the game is left
+  alone, not minimized and not in front, and the PC is in use (`kick_session.py` lists only the game's windows,
+  dialog boxes and the game's own processes' windows, never the user's).
 - **The board, the adapter:** the Leonardo that enumerates as a Logitech receiver (046D:C52B); the FT232R (0403:6001,
   COM8) that carries the commands. Both are plugged in before the client starts. **The old dongle** (the real
   receiver the board copies) stays unplugged in every session. `--forward-keys` is off unless an arm says so.
@@ -108,8 +112,10 @@ tool prints each line when it is due):
    session is `void` and is run again. So is a dose that sent no key (our name tag not found on the borrowed
    profile); twice for one character: stop, that character gets its own profile first.
 3. At the dose's end walk the character to its wait spot (the own keyboard, the same spot every session, question
-   1), then hands off keyboard and mouse until the tool says "kicked" or "cap".
-4. At the cap close the client by its own menu. The next session is a new start of the client.
+   1), then click out of the game and leave it alone (not minimized; the PC is the user's) until the tool says
+   "kicked" or "cap" (60 minutes, "Words").
+4. At the cap close the client by its own menu. The next session is a new start of the client. The pilot ran with
+   the 15-minute cap and was carried on to 60 by `kick_session.py extend --cap-min 60` (the client left open).
 
 **The pilot:** the first session. It must end with the kick seen by the tool within 2 s of the user's own note of
 it, and `kick.png` or the dialog's text must show the error. If the tool misses it: fix the watcher and repeat; the
@@ -123,7 +129,7 @@ pilot counts among the 6 only when the protocol was followed.
   `game_files.txt` show at a kick that they do not show in a survived session; the dialog's exact text.
 
 **STOP RULES of step 1** (and the plan's rules below):
-- **Kicked in 1 or none of 6:** the kick is not reproduced by a 120 s hunt and a 15-minute wait. The plan stops
+- **Kicked in 1 or none of 6:** the kick is not reproduced by a 120 s hunt and a 60-minute wait. The plan stops
   here with every session's row; the user closes it or names what the kicked sessions had that these did not.
 - **Kicked in 2 or 3 of 6:** stop with the numbers; the user decides on a second block of 6.
 - More than 3 void sessions, or the pilot failing twice: stop.

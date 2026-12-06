@@ -69,6 +69,14 @@ def test_report_gate():
 
 
 # ---------------------------------------------------------------- the watcher on fakes
+def test_a_new_window_of_another_process_is_no_kick():
+    wins = [ks.Win(1, 100, "MapleStoryClass", "MapleStory", True)]
+    wt = ks.Watcher(1, lambda: "wait", enum=lambda: list(wins), alive=lambda h: True, texts=lambda h: [],
+                    procs=lambda: {400: ["chrome.exe", 1]}, say=lambda s: None)
+    wins.append(ks.Win(5, 400, "Chrome_WidgetWin_1", "the user's own tab", True))
+    assert wt.poll() is None and wt.seen == []
+
+
 def test_watcher_kick_is_set_once_and_lists_later_windows():
     wins = [ks.Win(1, 100, "MapleStoryClass", "MapleStory", True), ks.Win(2, 200, "Chrome", "x", True)]
     alive = {1: True}
@@ -86,6 +94,7 @@ def test_watcher_kick_is_set_once_and_lists_later_windows():
     alive[1] = False
     clock[0] = 6.0
     wins.append(ks.Win(4, 300, "#32770", "Crash", True))
+    wins.append(ks.Win(5, 400, "Chrome_WidgetWin_1", "the user's own tab", True))    # the PC in use: not listed
     assert wt.poll()["t"] == 5.0 and wt.gone_at == 6.0 and len(wt.seen) == 2
     assert not wt.done()
     clock[0] = 15.0
