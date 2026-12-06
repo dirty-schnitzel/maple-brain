@@ -2,14 +2,14 @@
 layer L, the tiles / objects of layers <= L over the backs (B, what a mob on L is drawn over) and those of layers > L
 + the front backs (F, A: what is drawn over it); F over B = expected() - the pre-composed picture - on the real clean
 maps at cameras over their whole area. The bot loads only the front alphas since 3.3 (Scene.split dropped): the
-planes are read from disk here. Needs the scene builds with layers (`python -m maplebrain assets scene MAP`, not in
+planes are read from disk here. Needs the scene builds with layers (`python -m neuro assets scene MAP`, not in
 git): skipped without."""
 import cv2
 import numpy as np
 import pytest
 
 torch = pytest.importorskip("torch")
-from maplebrain import scene as sc  # noqa: E402
+from neuro import scene as sc  # noqa: E402
 
 MAPS = (10005063, 10005065, 10003061, 10003062)     # Ant Tunnel IV (1 layer), Dangerous Steam (2), Line 1 (4), Transfer (5)
 
@@ -41,7 +41,7 @@ def split(s, d, C, L, w=sc.W, h=sc.PLAY_H):
 @pytest.mark.parametrize("map_id", MAPS)
 def test_front_over_behind_is_the_expected_scene(map_id):
     if not sc.Scene.have(map_id):
-        pytest.skip(f"needs python -m maplebrain assets scene {map_id}")
+        pytest.skip(f"needs python -m neuro assets scene {map_id}")
     s = sc.Scene.load(map_id)
     if not s.layers:
         pytest.skip("scene built before 3.2 (no layers/)")

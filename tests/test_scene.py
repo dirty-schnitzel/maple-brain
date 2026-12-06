@@ -1,10 +1,10 @@
-"""maplebrain/scene.py: the scene model (PLAN-perception.md step 1) on a small made-up map - the background
+"""neuro/scene.py: the scene model (PLAN-perception.md step 1) on a small made-up map - the background
 arithmetic, the expected picture, the camera from registration, the build from client-style data."""
 import numpy as np
 import pytest
 
 torch = pytest.importorskip("torch")
-from maplebrain import scene as sc  # noqa: E402
+from neuro import scene as sc  # noqa: E402
 
 
 def _back(**kw):
@@ -225,7 +225,7 @@ def test_the_two_flat_pictures_have_their_real_colours():
     for f, bgr in (("back_midForest/back_0.png", (255, 158, 66)), ("back_dryRock/back_0.png", (239, 134, 82))):
         p = sc.ROOT / "backs" / f
         if not p.exists():
-            pytest.skip(f"needs python -m maplebrain assets scene ({p})")
+            pytest.skip(f"needs python -m neuro assets scene ({p})")
         im = cv2.imread(str(p), cv2.IMREAD_UNCHANGED)
         assert (im[..., :3] == bgr).all() and (im[..., 3] == 255).all(), f
 
@@ -264,7 +264,7 @@ def test_pre_composed_backgrounds_on_line1_are_the_same_and_fast():
     """Line 1 <Area 1> (29 layers, rx -30 / -50 / -80 / -100): the real scene, pre-composed vs layer by layer."""
     import time
     if not sc.Scene.have(10003061):
-        pytest.skip("needs python -m maplebrain assets scene 10003061")
+        pytest.skip("needs python -m neuro assets scene 10003061")
     s = sc.Scene.load(10003061)
     assert sum(it[0] == "group" for it in s.groups[0]) >= 3
     sync = torch.cuda.synchronize if s.dev == "cuda" else (lambda: None)
@@ -440,7 +440,7 @@ def _mover_frames(s, X0, v, C0, n, dt=1 / 60, w=640, h=420, hide=()):
 
 
 def test_mover_follow_finds_a_mover_follows_it_to_the_pixel_coasts_when_hidden_and_finds_it_again():
-    from maplebrain.config import Perception
+    from neuro.config import Perception
     s = _mover_world()
     fol = sc.MoverFollow(s, Perception(mover_samples=1500))
     assert fol.M == 1 and fol.update(torch.zeros((420, 640, 3), dtype=torch.uint8), (0, 0), 0.0) == {1: None}
@@ -460,7 +460,7 @@ def test_a_mover_with_few_opaque_pixels_is_not_found_by_chance_matches():
     """3-Way Road-Split's back_vicportTown/back_7 has 175 opaque pixels: drawn 4,000 times over (each pixel ~23 x),
     every chance match counted ~23 times and the peak rule passed at wrong places (904 frames, p50 75 px off its
     law). Each pixel is one sample: frames without the mover, in the mover's own few colours, find nothing."""
-    from maplebrain.config import Perception
+    from neuro.config import Perception
     rng = np.random.default_rng(5)
     palette = np.array([[40, 80, 120], [200, 30, 60], [10, 220, 90], [250, 250, 20]], np.uint8)
     canvas = np.zeros((700, 900, 4), np.uint8)
@@ -483,7 +483,7 @@ def test_a_mover_with_few_opaque_pixels_is_not_found_by_chance_matches():
 
 def test_mover_follow_finds_nothing_where_the_mover_is_not():
     """A frame of another picture: never found, no place - and the full look waits `mover_lost_s` between tries."""
-    from maplebrain.config import Perception
+    from neuro.config import Perception
     s = _mover_world()
     other = _mover_world(seed=99)
     fol = sc.MoverFollow(s, Perception(mover_samples=1500))

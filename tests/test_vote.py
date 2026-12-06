@@ -1,4 +1,4 @@
-"""The fit's vote (maplebrain/perception/vote.py, PLAN-fit-speed.md S1) on the synthetic fixture (tests/fixtures/
+"""The fit's vote (neuro/perception/vote.py, PLAN-fit-speed.md S1) on the synthetic fixture (tests/fixtures/
 synth_ant4: 40 frames, exact truth): every opaque mob's true (pose, feet) cell - or an identical-picture alias of it
 (Zombie Mushroom stand_1 = move_2, origins 4 px apart) - gets >= 24 exclusive votes, without any scene. Needs only the
 fixture, assets/mcw and a GPU."""
@@ -13,7 +13,7 @@ torch = pytest.importorskip("torch")
 if not torch.cuda.is_available():
     pytest.skip("no GPU", allow_module_level=True)
 
-from maplebrain.perception.vote import PLAY_H, SW, TINTS, Voter, load_poses, tinted  # noqa: E402
+from neuro.perception.vote import PLAY_H, SW, TINTS, Voter, load_poses, tinted  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 FIX = ROOT / "tests" / "fixtures" / "synth_ant4"

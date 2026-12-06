@@ -1,4 +1,4 @@
-"""maplebrain/profile.py (PLAN-tracker.md step 6, design 9): one TOML file per character; config.Keys' game keys
+"""neuro/profile.py (PLAN-tracker.md step 6, design 9): one TOML file per character; config.Keys' game keys
 come from the active one; a changed file is read again while running."""
 import dataclasses
 import os
@@ -10,10 +10,10 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from maplebrain import profile
-from maplebrain.config import Config, Keys
-from maplebrain.gamedata import load_skills
-from maplebrain.profile import ProfileError, Watcher
+from neuro import profile
+from neuro.config import Config, Keys
+from neuro.gamedata import load_skills
+from neuro.profile import ProfileError, Watcher
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -61,15 +61,15 @@ def test_another_character_gives_its_own_keys_and_tag(monkeypatch):
 
 
 def test_the_command_line_picks_the_character(monkeypatch, capsys):
-    from maplebrain import __main__ as M
+    from neuro import __main__ as M
     seen = {}
 
     def fake_run(out, seconds, cfg, **kw):
         seen["keys"] = cfg.keys
         return 0
-    import maplebrain.runtime.runner as R
+    import neuro.runtime.runner as R
     monkeypatch.setattr(R, "run", fake_run)
-    monkeypatch.setattr("maplebrain.procperf.prefer_performance", lambda: "")
+    monkeypatch.setattr("neuro.procperf.prefer_performance", lambda: "")
     with pytest.raises(SystemExit):                     # a claw: brain v2 has no ranged reach (brain/reach.py)
         M.main(["run", "x", "--character", "Beeperz"])
     assert "is a claw" in capsys.readouterr().err
@@ -200,7 +200,7 @@ def test_a_role_the_profile_lacks_is_named(tmp_path, monkeypatch):
 
 
 def _main_error(capsys, argv) -> str:
-    from maplebrain import __main__ as M
+    from neuro import __main__ as M
     with pytest.raises(SystemExit) as e:
         M.main(argv)
     assert e.value.code == 2                            # argparse's error, not a traceback
@@ -210,8 +210,8 @@ def _main_error(capsys, argv) -> str:
 def test_a_command_checks_only_the_roles_it_uses(tmp_path, monkeypatch, capsys):
     """Review 2026-11-29: a profile without an MP item made every Config() raise, `record` (which presses nothing)
     too. Now the hunt names what it lacks, by argparse; `record` starts."""
-    from maplebrain import __main__ as M
-    monkeypatch.setattr("maplebrain.procperf.prefer_performance", lambda: "")
+    from neuro import __main__ as M
+    monkeypatch.setattr("neuro.procperf.prefer_performance", lambda: "")
     text = (ROOT / "profiles" / "JenkinsJob.toml").read_text(encoding="utf-8")
     text = text.replace("../assets/", (ROOT / "assets").as_posix() + "/")
     no_mp = re.sub(r'\[\[item\]\]\nname = "Lemon"\nkey = "end"\nuse = "mp"\n', "", text)
@@ -219,7 +219,7 @@ def test_a_command_checks_only_the_roles_it_uses(tmp_path, monkeypatch, capsys):
     p = tmp_path / "NoMp.toml"
     p.write_text(no_mp, encoding="utf-8")
     assert "nothing is bound for `mp_potion`" in _main_error(capsys, ["run", "x", "--character", str(p)])
-    import maplebrain.runtime.record as R
+    import neuro.runtime.record as R
     seen = {}
     monkeypatch.setattr(R, "record", lambda out, cfg, **kw: seen.setdefault("mp", cfg.keys.mp_potion) or 0)
     assert M.main(["record", str(tmp_path), "--character", str(p)]) == 0 and seen == {"mp": None}
@@ -240,7 +240,7 @@ def _touch(p: Path, text: str):
 def test_a_profile_edit_is_read_without_a_restart_and_gives_fact_events(tmp_path):
     """Step 6's gate: the file edited while running -> the registry holds the new values, each change a `fact`
     event with its old and new value; the derived Speed follows; a half-saved file keeps the last good profile."""
-    from maplebrain.track import facts as F
+    from neuro.track import facts as F
     p = _jenkins(tmp_path)
     w = Watcher(profile.load(p), every_s=1.0)
     f = F.base()
@@ -298,7 +298,7 @@ def test_a_profile_edit_that_does_not_read_never_ends_the_hunt(tmp_path, monkeyp
 
 
 def test_a_recording_keeps_the_profile(tmp_path):
-    from maplebrain.runtime import session
+    from neuro.runtime import session
     s = session.facts(Config(), "test", ROOT / "assets")
     assert s["profile"]["name"] == "JenkinsJob" and "[[skill]]" in s["profile"]["text"]
     assert s["config"]["keys"]["attack"] == "q"

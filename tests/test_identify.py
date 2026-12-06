@@ -9,8 +9,8 @@ import cv2
 import numpy as np
 import pytest
 
-from maplebrain.nav.identify import NAME_FONT, MapIdentifier
-from maplebrain.nav.localize import Window, find_window
+from neuro.nav.identify import NAME_FONT, MapIdentifier
+from neuro.nav.localize import Window, find_window
 
 ROOT = Path(__file__).resolve().parents[1]
 MCW = ROOT / "assets" / "mcw"
@@ -18,7 +18,7 @@ MCW = ROOT / "assets" / "mcw"
 def ident():
     i = MapIdentifier.load(MCW)
     if len(i.canvases) < 250:
-        pytest.skip("needs every map's minimap: python -m maplebrain assets update --all")
+        pytest.skip("needs every map's minimap: python -m neuro assets update --all")
     return i
 
 

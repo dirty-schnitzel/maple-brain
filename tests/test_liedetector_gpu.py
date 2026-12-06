@@ -14,7 +14,7 @@ ASSETS = ROOT / "assets"
 
 
 def _tpls():
-    from maplebrain.perception.liedetector import NAMES
+    from neuro.perception.liedetector import NAMES
     return [np.load(ASSETS / n) for n in NAMES]
 
 
@@ -27,7 +27,7 @@ def _up(frame):
 
 
 def test_gpu_grey_is_cv2s_bit_for_bit():
-    from maplebrain.perception.liedetector import GpuLieLook
+    from neuro.perception.liedetector import GpuLieLook
     look = GpuLieLook(_tpls(), torch.device("cuda"))
     frame = np.random.default_rng(1).integers(0, 256, (768, 1366, 3), dtype=np.uint8)
     assert np.array_equal(look.gray(_up(frame)).cpu().numpy().astype(np.uint8),
@@ -37,7 +37,7 @@ def test_gpu_grey_is_cv2s_bit_for_bit():
 @pytest.mark.parametrize("name", ["lie_detector_game.jpg", "lie_detector_panel.jpg", "lie_detector_blue_game.jpg",
                                   "lie_detector_question.jpg", "lie_detector_none.jpg", "perf_ant4/022.webp"])
 def test_gpu_scores_and_places_are_cv2s(name):
-    from maplebrain.perception.liedetector import GpuLieLook
+    from neuro.perception.liedetector import GpuLieLook
     tpls = _tpls()
     frame = cv2.imread(str(FX / name))
     if frame.shape[:2] != (768, 1366):
@@ -51,7 +51,7 @@ def test_gpu_scores_and_places_are_cv2s(name):
 
 def test_flat_and_noisy_frames_follow_cv2s_rule_for_flat_windows():
     """Sky / plain walls: windows with (near) no variance - cv2 gives 0 / +-1 there, not noise over noise."""
-    from maplebrain.perception.liedetector import GpuLieLook
+    from neuro.perception.liedetector import GpuLieLook
     tpls = _tpls()
     rng = np.random.default_rng(3)
     frame = np.full((768, 1366, 3), 90, np.uint8)
@@ -66,7 +66,7 @@ def test_flat_and_noisy_frames_follow_cv2s_rule_for_flat_windows():
 
 
 def test_check_looks_on_the_gpu_frame_now_and_throttles_like_the_thread():
-    from maplebrain.perception.liedetector import LieDetector
+    from neuro.perception.liedetector import LieDetector
     lie = LieDetector(_tpls(), background=True)
     lie.use_gpu(torch.device("cuda"))
     none, game = cv2.imread(str(FX / "lie_detector_none.jpg")), cv2.imread(str(FX / "lie_detector_game.jpg"))

@@ -1,7 +1,7 @@
-"""The user's keys through the board (maplebrain/forward.py): the rule on hook events, no hook and no board."""
-from maplebrain.forward import BACK, KEYS, USAGE, Forwarder
-from maplebrain.keyboard import EXTENDED, SCAN
-from maplebrain.leonardo import CODES, DEADMAN
+"""The user's keys through the board (neuro/forward.py): the rule on hook events, no hook and no board."""
+from neuro.forward import BACK, KEYS, USAGE, Forwarder
+from neuro.keyboard import EXTENDED, SCAN
+from neuro.leonardo import CODES, DEADMAN
 from test_leonardo import link
 
 Q, LEFT, TAB = (SCAN["q"], False), (EXTENDED["left"], True), (0x0F, False)

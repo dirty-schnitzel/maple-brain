@@ -9,12 +9,12 @@ from types import SimpleNamespace
 
 import cv2
 
-import maplebrain.runtime.hunt_v2 as hunt_v2
-import maplebrain.runtime.runner as runner
-from maplebrain.config import Config
-from maplebrain.keyboard import FocusLost
-from maplebrain.nav.navmap import NavMap
-from maplebrain.perception.perceiver import Observation
+import neuro.runtime.hunt_v2 as hunt_v2
+import neuro.runtime.runner as runner
+from neuro.config import Config
+from neuro.keyboard import FocusLost
+from neuro.nav.navmap import NavMap
+from neuro.perception.perceiver import Observation
 
 START, STOP = Config().keys.start, Config().keys.stop
 
@@ -310,7 +310,7 @@ def test_mark_reads_the_platform_from_the_frame_at_the_press_not_after_the_map_l
     """Live 2026-11-15 (runs/v2/20261115_013124_1): the first F9 on Ant Tunnel IV loaded the map for 20.6 s; the
     platform was read after it (the user had walked on, so the wrong one got marked) and the 2nd F9 meanwhile was
     never polled. The press's frame decides; a slow mark says an F9 meanwhile was missed."""
-    from maplebrain.runtime.marks import Marks
+    from neuro.runtime.marks import Marks
     grabs = iter(["at press", "after load"])
     rig = SimpleNamespace(cfg=Config(), kb=SimpleNamespace(focused=lambda: True),
                           screen=SimpleNamespace(calibrate=lambda: None, grab=lambda: next(grabs)))
@@ -329,7 +329,7 @@ def test_mark_reads_the_platform_from_the_frame_at_the_press_not_after_the_map_l
 
 
 def test_marks_are_kept_per_map_and_modes_cycle():
-    from maplebrain.runtime.marks import Marks
+    from neuro.runtime.marks import Marks
     m = Marks()
     assert m.mode == "auto" and m.next_mode() == "platform" and m.next_mode() == "auto"
     assert m.toggle(1, 273) and m.toggle(1, 79) and m.toggle(2, 5)
@@ -398,7 +398,7 @@ def test_serve_measures_the_game_picture_at_every_start(tmp_path, monkeypatch, h
 
 def test_cli_parses():
     """pkg_sight2 never started: a flag edit broke __main__.py and no test imported it."""
-    import maplebrain.__main__ as cli
+    import neuro.__main__ as cli
     for cmd in ("run", "serve", "goto"):
         with pytest.raises(SystemExit) as e:
             cli.main([cmd, "--help"])
@@ -417,7 +417,7 @@ class StubIdent:
         self.answers, self.calls = list(answers), []
 
     def identify(self, frames):
-        from maplebrain.nav.identify import MapMatch
+        from neuro.nav.identify import MapMatch
         self.calls.append(len(frames))
         a = self.answers.pop(0)
         if a is None:
@@ -426,7 +426,7 @@ class StubIdent:
 
 
 def _serve_ident(tmp_path, monkeypatch, capsys, answers, script, max_hunts):
-    import maplebrain.nav.identify as identify
+    import neuro.nav.identify as identify
     stub, loaded = StubIdent(answers), []
     monkeypatch.setattr(identify.MapIdentifier, "load", classmethod(lambda cls, root, **kw: stub))
     monkeypatch.setattr(runner, "_load_map", lambda rig, mid, say: loaded.append(mid) or True)
@@ -461,7 +461,7 @@ def test_each_f7_checks_the_map_again(tmp_path, monkeypatch, capsys):
 
 
 def test_map_given_with_option_skips_recognition(tmp_path, monkeypatch, capsys):
-    import maplebrain.nav.identify as identify
+    import neuro.nav.identify as identify
     monkeypatch.setattr(identify.MapIdentifier, "load", classmethod(lambda cls, root, **kw: pytest.fail("no ident")))
     loaded = []
     monkeypatch.setattr(runner, "_load_map", lambda rig, mid, say: loaded.append(mid) or True)
@@ -526,7 +526,7 @@ def test_serve_observe_records_a_lie_detector_too(tmp_path, monkeypatch):
 
 
 def test_a_lie_detector_that_cannot_be_recorded_still_sounds_the_siren(monkeypatch):
-    import maplebrain.runtime.record as record
+    import neuro.runtime.record as record
     sirens, said = [], []
     monkeypatch.setattr(record, "record_lie", lambda *a, **k: (None, "only 2 GB free on the drive of X:"))
     monkeypatch.setattr(runner, "lie_alarm", lambda still_there, max_s=120.0: sirens.append(1))

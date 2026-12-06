@@ -1,7 +1,7 @@
 """The mob path in the Perceiver (PLAN-perception.md step 3.4; the only one since 2026-11-17): on the perf fixture (45
 native frames, Ant Tunnel IV) through the live rig (tools/perf/bench.build), every frame with the scene camera gets
 the fit's mobs as the tracker's sightings and the fit's look at each track it did not find; a frame without the
-camera has no camera and no mobs. Needs the scene build (`python -m maplebrain assets scene 10005063`), assets/mcw
+camera has no camera and no mobs. Needs the scene build (`python -m neuro assets scene 10005063`), assets/mcw
 and a GPU: skipped without."""
 import importlib.util
 import json
@@ -22,9 +22,9 @@ _spec.loader.exec_module(bench)
 
 
 def _run(n: int = 10):
-    from maplebrain.scene import Scene
+    from neuro.scene import Scene
     if not Scene.have(bench.ANT4):
-        pytest.skip(f"needs python -m maplebrain assets scene {bench.ANT4}")
+        pytest.skip(f"needs python -m neuro assets scene {bench.ANT4}")
     sys.path.insert(0, str(ROOT / "tools" / "perc"))
     import frames as rec
     per = bench.build(bench.ANT4)[0]

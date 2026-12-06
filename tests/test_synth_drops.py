@@ -26,7 +26,7 @@ def meta():
 
 @pytest.fixture(scope="module")
 def items():
-    from maplebrain import gamedata
+    from neuro import gamedata
     if not (gamedata.ROOT / "items" / "items.npz").exists():
         pytest.skip("assets/mcw/items not built")
     return gamedata.load_items()

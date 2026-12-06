@@ -4,10 +4,10 @@ from types import SimpleNamespace
 
 import pytest
 
-import maplebrain.capture as capture
-import maplebrain.runtime.runner as runner
-from maplebrain.config import Config
-from maplebrain.runtime import window
+import neuro.capture as capture
+import neuro.runtime.runner as runner
+from neuro.config import Config
+from neuro.runtime import window
 from test_runner import FakeScreen, _run, hunting  # noqa: F401 (a fixture)
 
 BOX = {"left": 8, "top": 32, "width": 1366, "height": 768}
@@ -233,7 +233,7 @@ def test_dark_cave_drag_is_caught_on_its_first_tick_and_reaimed_once_at_rest(mon
     """What the live loop sees with the guard: the tick at 16.40 s (the first with the window off its place) is
     dropped, nothing is re-aimed during the 1.15 s drag (not even at its 0.08 s rest at -46 / -38 ... if a look
     pair lands in it, the next guard catches the move back), and the capture ends on the final place."""
-    from maplebrain.humanize import Humanizer
+    from neuro.humanize import Humanizer
     s, said = Win(_dark_cave), []
     s.t = 16.0
     monkeypatch.setattr(window.time, "sleep", lambda secs: setattr(s, "t", s.t + secs))

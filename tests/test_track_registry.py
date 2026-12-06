@@ -1,4 +1,4 @@
-"""maplebrain/track/facts.py and measure.py (PLAN-tracker.md step 6): the facts registry - every fact of
+"""neuro/track/facts.py and measure.py (PLAN-tracker.md step 6): the facts registry - every fact of
 docs/state_model.md section 5 with its source, observed beats the rules, a change is a `fact` event, the graph's
 edges follow a changed value on the worker - and the live measurers on synthetic play."""
 import json
@@ -9,13 +9,13 @@ from types import SimpleNamespace
 import numpy as np
 import pytest
 
-from maplebrain import profile
-from maplebrain.config import Config, Nav, Track
-from maplebrain.gamedata import load_skills
-from maplebrain.track import facts as F
-from maplebrain.track.graph import PLACES, Graph
-from maplebrain.track.kinds import kinds
-from maplebrain.track.measure import Hits, MobSpeed, SelfMeasure, plateau
+from neuro import profile
+from neuro.config import Config, Nav, Track
+from neuro.gamedata import load_skills
+from neuro.track import facts as F
+from neuro.track.graph import PLACES, Graph
+from neuro.track.kinds import kinds
+from neuro.track.measure import Hits, MobSpeed, SelfMeasure, plateau
 
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / "assets" / "mcw"

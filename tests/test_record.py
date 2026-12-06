@@ -1,4 +1,4 @@
-"""`python -m maplebrain record` (runtime/record.py) with a fake screen, keyboard and video writer: the start key
+"""`python -m neuro record` (runtime/record.py) with a fake screen, keyboard and video writer: the start key
 starts a recording, the stop key ends it, every grabbed frame is handed to the video with its number / time, never
 a key sent; paused while the game is not focused; not started on a window that is not native or a full drive; the
 Lie Detector watched on its own thread."""
@@ -9,9 +9,9 @@ from pathlib import Path
 import cv2
 import pytest
 
-import maplebrain.runtime.record as record
-import maplebrain.runtime.runner as runner
-from maplebrain.config import Config
+import neuro.runtime.record as record
+import neuro.runtime.runner as runner
+from neuro.config import Config
 
 from test_runner import FX, START, STOP, FakeKeyboard, FakeScreen, ScriptedKeys
 
@@ -163,7 +163,7 @@ def test_ctrl_c_ends_the_recording_with_its_numbers_and_quits(tmp_path, monkeypa
 
 
 def test_lie_watch_sounds_the_siren_until_the_window_is_gone_and_saves_the_frame(tmp_path):
-    from maplebrain.perception.liedetector import LieDetector
+    from neuro.perception.liedetector import LieDetector
     lie = LieDetector.load(FX, background=False)
     game, none = cv2.imread(str(FX / "lie_detector_game.jpg")), cv2.imread(str(FX / "lie_detector_none.jpg"))
     said, sirens, done = [], [], threading.Event()
@@ -205,8 +205,8 @@ class AnsweredLieScreen(FakeScreen):
 def test_serve_records_a_lie_detector_until_it_has_been_gone_a_while_then_files_it_into_lie(tmp_path, monkeypatch):
     """record_lie: every frame from the sighting on into incoming/<date_time>_lie, the siren from its watch; once
     no look has seen it for lie_gone_s the clip ends by itself and is handed to `corpus.py lie-add`."""
-    from maplebrain.humanize import Humanizer
-    from maplebrain.perception.liedetector import LieDetector
+    from neuro.humanize import Humanizer
+    from neuro.perception.liedetector import LieDetector
     monkeypatch.setattr(record, "VideoWriter", FakeVideo)
     monkeypatch.setattr(record, "free_gb", lambda path: 500.0)
     filed, sirens = [], []
@@ -235,8 +235,8 @@ def test_serve_records_a_lie_detector_until_it_has_been_gone_a_while_then_files_
 
 
 def test_a_lie_detector_clip_ends_at_its_limit(tmp_path, monkeypatch):
-    from maplebrain.humanize import Humanizer
-    from maplebrain.perception.liedetector import LieDetector
+    from neuro.humanize import Humanizer
+    from neuro.perception.liedetector import LieDetector
     monkeypatch.setattr(record, "VideoWriter", FakeVideo)
     monkeypatch.setattr(record, "free_gb", lambda path: 500.0)
     monkeypatch.setattr(record, "file_later", lambda out, say=print, cmd="add": None)
@@ -286,7 +286,7 @@ def test_a_recording_outside_a_corpus_is_not_filed_by_itself(tmp_path):
 
 # ---------------------------------------------------------------- serve: F5 starts a recording, F6 ends it
 from test_runner import hunting  # noqa: E402,F401 - the fixture: a clean map + a stand-in Perceiver
-import maplebrain.runtime.hunt_v2 as hunt_v2  # noqa: E402
+import neuro.runtime.hunt_v2 as hunt_v2  # noqa: E402
 
 REC, REC_END = Config().keys.rec_start, Config().keys.rec_stop
 

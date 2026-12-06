@@ -7,7 +7,7 @@ from types import SimpleNamespace
 
 import numpy as np
 
-from maplebrain.perception.meters import MeterReader, offsets
+from neuro.perception.meters import MeterReader, offsets
 from test_track_mobs import a_tracker, ev, mob
 
 H, W = 768, 1366

@@ -12,9 +12,9 @@ import cv2
 import numpy as np
 import pytest
 
-from maplebrain.perception.perceiver import Observation
-from maplebrain.runtime import video
-from maplebrain.runtime.recorder import Recorder
+from neuro.perception.perceiver import Observation
+from neuro.runtime import video
+from neuro.runtime.recorder import Recorder
 
 ROOT = Path(__file__).resolve().parents[1]
 _spec = importlib.util.spec_from_file_location("frames", ROOT / "tools" / "perc" / "frames.py")

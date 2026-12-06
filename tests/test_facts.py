@@ -7,10 +7,10 @@ import cv2
 import numpy as np
 import pytest
 
-from maplebrain.config import Config
-from maplebrain.perception.facts import VERSION, FrameFacts
-from maplebrain.perception.perceiver import Perceiver
-from maplebrain.runtime.recorder import Recorder
+from neuro.config import Config
+from neuro.perception.facts import VERSION, FrameFacts
+from neuro.perception.perceiver import Perceiver
+from neuro.runtime.recorder import Recorder
 
 ROOT = Path(__file__).resolve().parents[1]
 FX = Path(__file__).parent / "fixtures" / "perf_ant4"

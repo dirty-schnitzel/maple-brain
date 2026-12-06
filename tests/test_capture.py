@@ -1,6 +1,6 @@
 import numpy as np
 
-from maplebrain.capture import game_columns, normalize, picture
+from neuro.capture import game_columns, normalize, picture
 
 
 def _screen(w=3440, h=1440):

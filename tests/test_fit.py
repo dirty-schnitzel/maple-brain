@@ -1,9 +1,9 @@
-"""The fit (maplebrain/perception/fit.py, PLAN-fit-speed.md) on the synthetic fixture (tests/fixtures/synth_ant4: 40
+"""The fit (neuro/perception/fit.py, PLAN-fit-speed.md) on the synthetic fixture (tests/fixtures/synth_ant4: 40
 frames, exact truth; the stored window over the expected scene, as tests/test_scene_diff.py): every mob found (its
 type within 25 px, as tools/perc/fit/sweep.py matches), 0 false mobs (unmatched and not at an "unsure" spot / in a
 "dontcare" box: our blob and the UI the base frame could not erase), none on the mob-free frames, and the opaque
 clear mobs exact: pose + facing (or an identical-picture alias) and feet to the pixel. A frozen mob pasted on bare
-scenery: found with tint "frozen", pose and feet exact. Needs the scene build (`python -m maplebrain assets scene
+scenery: found with tint "frozen", pose and feet exact. Needs the scene build (`python -m neuro assets scene
 10005063`, not in git), assets/mcw and a GPU: skipped without."""
 import json
 import sys
@@ -17,10 +17,10 @@ torch = pytest.importorskip("torch")
 if not torch.cuda.is_available():
     pytest.skip("no GPU", allow_module_level=True)
 
-from maplebrain import scene as sc  # noqa: E402
-from maplebrain.perception import hud  # noqa: E402
-from maplebrain.perception.fit import Fitter  # noqa: E402
-from maplebrain.perception.vote import PLAY_H, SW, TINTS, tinted  # noqa: E402
+from neuro import scene as sc  # noqa: E402
+from neuro.perception import hud  # noqa: E402
+from neuro.perception.fit import Fitter  # noqa: E402
+from neuro.perception.vote import PLAY_H, SW, TINTS, tinted  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 FIX = ROOT / "tests" / "fixtures" / "synth_ant4"
@@ -32,7 +32,7 @@ import sweep  # noqa: E402
 def setup():
     meta = json.loads((FIX / "synth.json").read_text())
     if not sc.Scene.have(meta["map"]):
-        pytest.skip(f"needs python -m maplebrain assets scene {meta['map']}")
+        pytest.skip(f"needs python -m neuro assets scene {meta['map']}")
     s = sc.Scene.load(meta["map"])
     ui = hud.ui_mask((768, sc.W)) > 0
     ui[630:PLAY_H, 285:850] = True                  # the chat rect is world at native (tools/perc/fit/run.py)
@@ -114,7 +114,7 @@ def test_hints_look_once_at_tracks_the_fit_did_not_find(setup):
     """Fitter.hints (3.3): a track the fit found gets no look; one at a mob-free foothold spot reads ABSENT (the scene
     shows where its sprite would be); one at a real mob reads SEEN when nothing else explained those pixels, and
     COVERED when an accepted fit mob did."""
-    from maplebrain.perception.world import Track
+    from neuro.perception.world import Track
     meta, s, ui_t, fitter = setup
     f = next(fr for fr in meta["frames"].values() if fr["case"] == "clear" and any(t["opacity"] >= 1 for t in fr["mobs"]))
     t = next(t for t in f["mobs"] if t["opacity"] >= 1)

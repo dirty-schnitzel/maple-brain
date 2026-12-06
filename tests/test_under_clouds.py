@@ -12,18 +12,18 @@ import pytest
 torch = pytest.importorskip("torch")
 ROOT = Path(__file__).resolve().parents[1]
 MAP = 10004040                                   # Perion Street Corner
-from maplebrain.scene import PLAY_H, ROOT as SCENES, W  # noqa: E402
+from neuro.scene import PLAY_H, ROOT as SCENES, W  # noqa: E402
 
 if not ((SCENES / str(MAP) / "scene.json").exists() and (SCENES / "clouds" / "clouds.json").exists()
         and (ROOT / "assets" / "mcw" / "maps" / str(MAP)).exists()):
-    pytest.skip("needs assets/mcw + python -m maplebrain assets scene (Perion Street Corner, the clouds)",
+    pytest.skip("needs assets/mcw + python -m neuro assets scene (Perion Street Corner, the clouds)",
                 allow_module_level=True)
 sys.path.append(str(ROOT / "tools" / "perc" / "synth"))
 import under_clouds as uc  # noqa: E402
-from maplebrain.config import Perception  # noqa: E402
-from maplebrain.perception.clouds import Clouds  # noqa: E402
-from maplebrain.perception.fit import Fitter  # noqa: E402
-from maplebrain.scene import Scene  # noqa: E402
+from neuro.config import Perception  # noqa: E402
+from neuro.perception.clouds import Clouds  # noqa: E402
+from neuro.perception.fit import Fitter  # noqa: E402
+from neuro.scene import Scene  # noqa: E402
 
 
 @pytest.fixture(scope="module")

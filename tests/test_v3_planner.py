@@ -4,11 +4,11 @@ from types import SimpleNamespace
 
 import pytest
 
-from maplebrain.brain.v3.planner import Goal, Planner, Task
-from maplebrain.brain.v3.tasks import Fight, Goto, Rest, Roam
-from maplebrain.humanize import Humanizer
-from maplebrain.nav.navmap import NavMap
-from maplebrain.nav.selfstate import SelfState
+from neuro.brain.v3.planner import Goal, Planner, Task
+from neuro.brain.v3.tasks import Fight, Goto, Rest, Roam
+from neuro.humanize import Humanizer
+from neuro.nav.navmap import NavMap
+from neuro.nav.selfstate import SelfState
 from test_brain_v2 import ASSETS, Drv, _brain, _mob, _rope_spot, _tick
 
 

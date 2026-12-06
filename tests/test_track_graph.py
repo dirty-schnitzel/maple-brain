@@ -1,4 +1,4 @@
-"""maplebrain/track/graph.py (PLAN-tracker.md step 2): the nodes, floors, the placement rule, the edges and the seconds
+"""neuro/track/graph.py (PLAN-tracker.md step 2): the nodes, floors, the placement rule, the edges and the seconds
 table. Synthetic maps for each rule; real maps (assets/mcw) for the reference tool's chains, a slow plain reference of
 the placement rule against the fast one, navmap's own edges and route()'s seconds."""
 import importlib.util
@@ -11,9 +11,9 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from maplebrain.config import Nav, Track
-from maplebrain.nav.navmap import NavMap
-from maplebrain.track.graph import AIR, EPS, FLY, NONE, ROPE, STAND, Graph, chains, route_table
+from neuro.config import Nav, Track
+from neuro.nav.navmap import NavMap
+from neuro.track.graph import AIR, EPS, FLY, NONE, ROPE, STAND, Graph, chains, route_table
 
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / "assets" / "mcw"

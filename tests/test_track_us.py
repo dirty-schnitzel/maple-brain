@@ -1,4 +1,4 @@
-"""maplebrain/track/us.py (PLAN-tracker step 4b): our feet from our tag (or a piece of it in the tag list), placed by
+"""neuro/track/us.py (PLAN-tracker step 4b): our feet from our tag (or a piece of it in the tag list), placed by
 the graph's one rule, and every stuck case nav/selfstate.py's docstring lists (the same cases as test_selfstate.py,
 on Line 1 <Area 1>'s real graph: our feet = the tag's top - 1, SelfState's y = the tag's top)."""
 from pathlib import Path
@@ -6,9 +6,9 @@ from types import SimpleNamespace
 
 import pytest
 
-from maplebrain.config import Track
-from maplebrain.track.graph import Graph
-from maplebrain.track.us import Us
+from neuro.config import Track
+from neuro.track.graph import Graph
+from neuro.track.us import Us
 
 ASSETS = Path(__file__).resolve().parents[1] / "assets" / "mcw"
 TAG = (100, 300, 74, 17)                 # our tag on the screen: centre x 137, top 300 -> feet (137, 299) + camera

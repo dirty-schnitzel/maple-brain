@@ -8,8 +8,8 @@ import cv2
 import numpy as np
 import pytest
 
-from maplebrain.perception import slots as S
-from maplebrain.track.us import Slots, Us
+from neuro.perception import slots as S
+from neuro.track.us import Slots, Us
 
 FX = Path(__file__).parent / "fixtures" / "slots"
 
@@ -154,7 +154,7 @@ def test_us_tracks_the_amounts():
 
 
 def test_us_reads_the_frame_facts():
-    from maplebrain.perception.facts import FrameFacts
+    from neuro.perception.facts import FrameFacts
     us = Us()
     us.update(FrameFacts(t=0.5, slots={"pagedown": ["item", 2000000, 288]}))
     ev = us.update(FrameFacts(t=0.6, slots={"pagedown": ["item", 2000000, 287]}))
@@ -163,8 +163,8 @@ def test_us_reads_the_frame_facts():
 
 
 def test_the_perceiver_fills_facts_slots():
-    from maplebrain.config import Config
-    from maplebrain.perception.perceiver import Perceiver
+    from neuro.config import Config
+    from neuro.perception.perceiver import Perceiver
     root = Path(__file__).resolve().parents[1]
     per = Perceiver(Config(), np.load(root / "assets" / "self_tag_gray.npy"))
     per.observe(frame_of("line1_100"), 0.0)
