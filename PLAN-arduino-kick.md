@@ -161,7 +161,11 @@ are not run. A step that changes nothing: the next one.
 4. One change per arm, and only a difference that was measured (D1-D9, or a field step 3 finds). No guess about what
    the client checks: a step's result is a kick count.
 5. `neuro/` does not change in any step. `firmware/` changes only in steps 5-6 (step 4 flashes an earlier commit's
-   sketch); Arduino's installed core never.
+   sketch); Arduino's installed core never. **Except kick recording (the user, 2026-12-06: "I allow changing neuro
+   for this, logging and analyzing kick messages should be part of the main project"):** branch `kick-watch` (00fc0c5,
+   off `dev`) - `neuro/runtime/kick.py`, run / serve record every kick into `<corpus>/kicks/` and serve saves its
+   console; merged into `kick-hunt`. The user's reason: "it seems like it is not reproduced in our tests, I had a
+   very different experience with serve --arduino".
 6. Findings 3 and 5-9 of REPORT-arduino-review.md stay out unless a measurement here lands on one.
 
 ## Session prompt, step 1 (ready to paste; Opus, medium; ends with the `handoff` skill)
