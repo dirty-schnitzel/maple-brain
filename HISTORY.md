@@ -5007,3 +5007,17 @@ The row of the order table, the open item and the waiting item as they stood bef
   and "turning too slowly" (2026-11-08); a rope top read as rope, "air" with no way out, ladder 778's tag +10 px; the Lie
   Detector not looked for while the game is unfocused, no capture watchdog; a phone alert on a Lie Detector.
 - (The rename pass's pytest, 2026-12-06: 697 passed, tick 14.5 ms against the 18.4 ms baseline - the machine, not code.)
+
+## 2026-12-06 - the rename merged (moved from HANDOFF.md)
+- **`rename`** (off `dev` at c09fbb4, pushed, 5 commits; the main folder is on it): `maplebrain` -> `neuro` and
+  `maple-work` -> `neuro` everywhere in the repo; pytest 697 green. Not merged: the user looks first, then merges.
+- **The rename** (branch `rename`): a look, the merge into `dev`, then delete the old memory folder `...\projects\
+  C--Users-Yoav-dev-maple-work` (`...-neuro\memory` has all 52 files; `maplebrain-*.md` -> `neuro-*.md`). Left outside
+  git: `.venv`'s pyvenv.cfg and `Scripts\*.exe` launchers name the old folder (pip.exe fails, `python -m pip` works; a
+  new `.venv` fixes it); the GitHub repo `maple-brain`; `.idea\maple-work.iml`; the bank's README.txt, old kept replays'
+  `maplebrain_dirty`. Kept on purpose: HISTORY.md, PLAN-moving-scenery.md, claude_architecture.md's quoted incident.
+- (The review, 2026-12-06: leftovers, line endings, paths, firmware FQBN, rules globs all clean; fixed on `rename`
+  (04d8458): step 5's 8 saved `*_events*.pkl` named `maplebrain.track.events` (oldpickle.py), `run.py --old` on a
+  pre-rename ref replayed the working tree silently (now stops), `tools/acc/analyze.py` lines 84-88 LF again; not
+  fixed: `gate.py --base` before the rename. pytest 701 passed, tick 14.7 ms. Merged as bfcbd4d; `rename` deleted;
+  the old project folder's `memory\` deleted after checking the 52 copies, its transcripts kept.)

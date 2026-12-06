@@ -111,9 +111,12 @@ that led to it: HISTORY.md, the block of 2026-11-24).
   (`20261118_232410_1#11`: 22 s blind; REPORT-track-before.md, "What surprised me" 1-2). **PLAN-data.md:** no `refile`
   command for a walk cut in the wrong place; "ONE gate list" on the bank agreed as a future plan session.
 
+- **After the rename:** `gate.py --base` before 70948c6 stops with a git error (not fixed, the user's choice); old
+  pickles naming `maplebrain.*` load through `tools/perc/track/oldpickle.py`; old kept replays say `maplebrain_dirty`.
+
 ## Branches (2026-12-06)
-- **`rename`** (off `dev` at c09fbb4, pushed, 5 commits; the main folder is on it): `maplebrain` -> `neuro` and
-  `maple-work` -> `neuro` everywhere in the repo; pytest 697 green. Not merged: the user looks first, then merges.
+- **The rename is in `dev`** (bfcbd4d, 2026-12-06; branch `rename` deleted here and on origin; the main folder is on
+  `dev`): the package is `neuro/` (`python -m neuro`), the repo `C:\Users\Yoav\dev\neuro`; pytest 701 green.
 - `dev` holds everything up to the tracker plan and the Arduino key path; merged into it and deletable: `rules`,
   `claude-arch`, `tracker`, `data`, `moving-scenery`, `tracker-plan`. `wt64` (detached at 64f9713, in another
   session's scratchpad) is not this layout's worktree - leave it to that session. `.claude/worktrees/` is empty.
@@ -127,11 +130,9 @@ that led to it: HISTORY.md, the block of 2026-11-24).
 - `main` has not moved since 2026-11-09 (02a639a) and has no CLAUDE.md. Parked: `vnc-keys` (the VM attempt).
 
 ## Waiting on the user
-- **The rename** (branch `rename`): a look, the merge into `dev`, then delete the old memory folder `...\projects\
-  C--Users-Yoav-dev-maple-work` (`...-neuro\memory` has all 52 files; `maplebrain-*.md` -> `neuro-*.md`). Left outside
-  git: `.venv`'s pyvenv.cfg and `Scripts\*.exe` launchers name the old folder (pip.exe fails, `python -m pip` works; a
-  new `.venv` fixes it); the GitHub repo `maple-brain`; `.idea\maple-work.iml`; the bank's README.txt, old kept replays'
-  `maplebrain_dirty`. Kept on purpose: HISTORY.md, PLAN-moving-scenery.md, claude_architecture.md's quoted incident.
+- **The rename's leftovers outside git:** the old Claude project folder `...\.claude\projects\C--Users-Yoav-dev-maple-work`
+  (`memory\` deleted; ~270 old transcripts, 4.3 GB, kept until the user says) + 8 `...-claude-worktrees-*` siblings;
+  `.venv`'s `Scripts\*.exe` (pip.exe fails, `python -m pip` works); the GitHub repo `maple-brain`; `.idea\maple-work.iml`.
 - **A Lie Detector on video** (`record`): hunt `20261129_122124_4` missed one (best score 0.50; failed, Lie Detector
   room) - new kind or GPU look, unknown; no fix without footage (the user, 2026-11-29). Then
   `docs/prompts/lie-detector-miss.md`.
