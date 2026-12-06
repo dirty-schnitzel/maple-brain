@@ -242,6 +242,11 @@ class ScriptedKeys:
         return self.script(name, self.n[name])
 
 
+def _hunt_dirs(out):
+    """serve's hunt folders (not its console file serve_<date_time>.txt)."""
+    return [p for p in out.iterdir() if p.is_dir()]
+
+
 def _serve(tmp_path, monkeypatch, script, focus_script=None, max_hunts=2, observe=False, screen=None,
            keys=(START, STOP)):
     holder = {}
@@ -342,7 +347,7 @@ def test_serve_f7_starts_a_hunt_f8_stops_it_and_f7_starts_another(tmp_path, monk
     script = lambda name, n: (3 <= n <= 4 or 30 <= n <= 31) if name == START else (20 <= n <= 21 or 45 <= n <= 46)  # noqa: E731
     code, kb, out = _serve(tmp_path, monkeypatch, script)
     assert code == 0
-    hunts = sorted(out.iterdir())
+    hunts = sorted(_hunt_dirs(out))
     assert len(hunts) == 2
     for h in hunts:
         log = (h / "log.txt").read_text(encoding="utf-8")
@@ -360,7 +365,7 @@ def test_serve_observe_records_but_never_touches_a_key(tmp_path, monkeypatch):
     script = lambda name, n: (name == START and 3 <= n <= 4) or (name == STOP and 20 <= n <= 21)  # noqa: E731
     code, kb, out = _serve(tmp_path, monkeypatch, script, max_hunts=1, observe=True)
     assert code == 0
-    (hunt,) = list(out.iterdir())
+    (hunt,) = _hunt_dirs(out)
     ticks = (hunt / "ticks.jsonl").read_text(encoding="utf-8").splitlines()
     assert len(ticks) > 5 and all('"actions": []' in t and '"mode": "OBSERVE"' in t for t in ticks)
     assert "no camera, no mobs" in (hunt / "log.txt").read_text(encoding="utf-8")
@@ -370,7 +375,7 @@ def test_serve_observe_records_but_never_touches_a_key(tmp_path, monkeypatch):
 def test_serve_holding_f7_starts_only_one_hunt(tmp_path, monkeypatch, hunting):
     script = lambda name, n: (name == START and n >= 2) or (name == STOP and n == 15)  # noqa: E731
     _, _, out = _serve(tmp_path, monkeypatch, script, max_hunts=1)
-    assert len(list(out.iterdir())) == 1
+    assert len(_hunt_dirs(out)) == 1
 
 
 def test_serve_ignores_f7_when_the_game_is_not_focused(tmp_path, monkeypatch, hunting):
@@ -378,7 +383,7 @@ def test_serve_ignores_f7_when_the_game_is_not_focused(tmp_path, monkeypatch, hu
     script = lambda name, n: (3 <= n <= 4 or 40 <= n <= 41) if name == START else n == 20  # noqa: E731
     focus = lambda n: n > 1                     # focused() is asked on each F7 press: the 1st is unfocused  # noqa: E731
     _, kb, out = _serve(tmp_path, monkeypatch, script, focus_script=focus, max_hunts=1)
-    hunts = list(out.iterdir())
+    hunts = _hunt_dirs(out)
     assert len(hunts) == 1
 
 
@@ -440,7 +445,7 @@ def test_f7_recognises_the_map_and_loads_it_before_hunting(tmp_path, monkeypatch
     assert code == 0 and loaded == [10004050]
     assert stub.calls == [3]                                     # a few frames, averaged
     assert "map is recognised from the minimap" in console and "map recognised: 10004050" in console
-    assert len(list(out.iterdir())) == 1
+    assert len(_hunt_dirs(out)) == 1
 
 
 def test_f7_does_not_hunt_when_the_map_cant_be_told(tmp_path, monkeypatch, capsys):
@@ -457,7 +462,7 @@ def test_each_f7_checks_the_map_again(tmp_path, monkeypatch, capsys):
     """The player may walk to another map between hunts."""
     script = lambda name, n: (3 <= n <= 4 or 30 <= n <= 31) if name == START else (20 <= n <= 21 or 45 <= n <= 46)  # noqa: E731
     _, out, stub, loaded, _ = _serve_ident(tmp_path, monkeypatch, capsys, [42, 50], script, 2)
-    assert loaded == [42, 50] and len(list(out.iterdir())) == 2
+    assert loaded == [42, 50] and len(_hunt_dirs(out)) == 2
 
 
 def test_map_given_with_option_skips_recognition(tmp_path, monkeypatch, capsys):

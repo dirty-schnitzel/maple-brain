@@ -471,8 +471,10 @@ def test_potions_and_hp_stop(line1):
     br, drv = _brain(line1), Drv()
     s = SelfState(0, 1400, 198, "tag", "ground", 273)
     assert _tick(br, drv, 0.0, [], s, hp=0.3, mp=0.05) is None
-    assert _taps(drv, HP_POTION) and _taps(drv, MP_POTION)
-    assert _tick(br, drv, 0.1, [], s, hp=0.3, hp_potions=False) is not None
+    assert not _taps(drv, HP_POTION) and _taps(drv, MP_POTION)     # HP 30 %: above Safety.hp_potion_at (15 %)
+    assert _tick(br, drv, 5.0, [], s, hp=0.1) is None
+    assert _taps(drv, HP_POTION)
+    assert _tick(br, drv, 5.1, [], s, hp=0.3, hp_potions=False) is not None
 
 
 # ---------------------------------------------------------------- targets

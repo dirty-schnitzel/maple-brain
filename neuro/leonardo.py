@@ -74,6 +74,7 @@ class Leonardo:
         self._ok, self.error = True, ""
         self.sent = self.answered = self.refused = self.deadman = 0
         self.last_write = 0.0
+        self.last_key = None                   # wall time of the last key command (heartbeats are not keys)
         self._unanswered = None                # when the first command since the last answer was written
         self._keyseq: dict = {}                # seq -> (code, up) of a key command not answered yet
         self._buf = b""
@@ -182,6 +183,7 @@ class Leonardo:
             return self._bot_codes() | set(self.user)
 
     def _key(self, code: int, up: bool) -> None:
+        self.last_key = time.time()                    # the bot's or the user's: a kick's "last key" (runtime/kick.py)
         if self.on_key is not None:
             self.on_key(code, up)                      # before the write: the key comes back within milliseconds
         self._write("U" if up else "D", code)

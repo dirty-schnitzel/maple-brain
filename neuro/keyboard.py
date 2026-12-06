@@ -73,7 +73,21 @@ def sender_stats(mark) -> str:
     return _sender.stats(mark) if _sender is not None else ""
 
 
+_last_key = None        # wall time (time.time) of the last key event the bot sent, either path (runtime/kick.py)
+
+
+def key_info() -> dict:
+    """The key path for a kick's record: SendInput or the board, --forward-keys, the last key event's wall time (the
+    bot's, or the user's own forwarded through the board), the board's counters."""
+    s = _sender
+    last = [t for t in (_last_key, getattr(s, "last_key", None)) if t]
+    return {"path": f"arduino {s.port}" if s is not None else "SendInput", "forward_keys": _forwarder is not None,
+            "last_key": max(last) if last else None, "board": s.stats() if s is not None else None}
+
+
 def _send(key: str, up: bool) -> None:
+    global _last_key
+    _last_key = time.time()
     if _sender is not None:
         _sender.send(key, up)
         return

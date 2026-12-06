@@ -19,6 +19,8 @@ Safety that does not depend on the brain:
   * Stop (Lie Detector) -> release, keep sounding a siren until its window is gone (the user answers it), end;
     serve records every Lie Detector meanwhile, between hunts too, into the corpus' lie/ (`_lie_clip`)
   * every key released when a hunt ends, whatever happened
+  * a kick (the game window gone, or an error box of the game: runtime/kick.py) -> the hunt ends, the kick goes
+    into the kick bank (<corpus>/kicks/) with what the bot was doing and its last key; serve quits
 """
 import ctypes
 import json
@@ -37,7 +39,7 @@ from ..config import Config
 from ..humanize import Humanizer
 from ..keyboard import FocusLost, Keyboard, bring_to_front, foreground_title
 from ..perception.perceiver import MapKit, Perceiver
-from . import window
+from . import kick, window
 from .marks import Marks
 from .recorder import Recorder
 
@@ -120,6 +122,8 @@ class Rig:
                                     # included; `_lie_clip`); None (`run`): the siren alone
     tap: object = None              # serve: tap(frame, t) takes every frame a hunt grabs, for the recording its
                                     # F5 / F6 keys start and end (runtime/record.py Tape.frame); None: `run`
+    kick: object = None             # runtime/kick.py KickWatch on the game window (None: no real window, tests)
+    phase: str = "starting"         # what the bot is doing, for a kick's record ("hunt #2", "idle after hunt #2")
 
 
 def _map_name(map_id: int) -> str:
@@ -274,6 +278,10 @@ def _setup(cfg: Config, say, focus: bool):
     prof = active()                                 # the character: perception finds US by its name tag's picture
     say(f"character: {prof.name} ({prof.path})")
     rig = Rig(cfg, hz, kb, screen, None, LieDetector.load(ASSETS), prof.self_tag())
+    rig.kick = kick.watch(hwnd, lambda: rig.phase, say)
+    if rig.kick is not None:
+        say("watching for a kick (the game window gone or an error box of the game) -> the kick bank "
+            f"{kick.kicks_root()}")
     if cfg.perception.map_id is not None:
         if not _load_map(rig, cfg.perception.map_id, say):
             return None
@@ -288,6 +296,31 @@ def _setup(cfg: Config, say, focus: bool):
             say("no --map and no minimaps on disk (`assets build`): no map - hunts are refused, observe records "
                 "without mobs")
     return rig
+
+
+def _kicked(rig: Rig, say, cmd: str, **context) -> Path | None:
+    """A kick seen by `rig.kick`: wait out its 10 s of after-looks, write it into the kick bank (runtime/kick.py),
+    say where, sound the alarm. `context`: what this command knows (the hunt's folder, the console file, ...)."""
+    import sys
+    from ..keyboard import key_info
+    from ..profile import active
+    kw = rig.kick
+    say("KICKED - the game is closing; its error box is read for 10 s")
+    kw.wait_done()
+    try:
+        character = active().name
+    except Exception:                                       # noqa: BLE001 - the record matters more
+        character = None
+    try:
+        where = kick.record(kw, {"command": cmd, "argv": sys.argv, "keys": key_info(), "character": character,
+                                 "map": rig.cfg.perception.map_id, **context})
+    except OSError as e:
+        say(f"the kick could not be written into the bank: {e}")
+        return None
+    say(f"KICKED at {kw.kick['wall']} ({kw.kick['how']}, {kw.kick['phase']}): {kick.text(kw.kick, kw.seen)}")
+    say(f"the kick is in the bank: {where}")
+    alarm()
+    return where
 
 
 def _on_lie(rig: Rig, say, what: str) -> None:
@@ -345,7 +378,12 @@ def _hunt(rig: Rig, rec: Recorder, t0: float, until, observe: bool = False, area
     """A hunt (runtime/hunt_v2.py; `area`: platform mode's marked platforms) or, `observe`, a recording: perceive
     and record only until `until()` returns a reason - no brain, no key ever sent or released (the player plays;
     Keyboard.release_all would send key-ups for the arrows / shift / attack and cut the player's own jumps), the
-    player's keys -> keys.jsonl. A Lie Detector still sounds the siren. Returns the status."""
+    player's keys -> keys.jsonl. A Lie Detector still sounds the siren. A kick (`rig.kick`) ends it: "KICKED".
+    Returns the status."""
+    kw = getattr(rig, "kick", None)
+    if kw is not None:
+        inner = until
+        until = lambda: "KICKED" if kw.kick else inner()           # noqa: E731
     if not observe:
         from .hunt_v2 import hunt_v2
         return hunt_v2(rig, rec, t0, until, area=area)
@@ -446,8 +484,13 @@ def run(out: Path, seconds: float, cfg: Config, focus: bool = True, frames_every
             bring_to_front(rig.kb.hwnd)
             time.sleep(rig.hz.vary(0.5))
         end = time.perf_counter() + seconds
+        rig.phase = "run"
         status = _hunt(rig, rec, t0, lambda: "time" if time.perf_counter() >= end else None)
+        if status == "KICKED":
+            _kicked(rig, say, "run", hunt=str(out))
     finally:
+        if rig.kick is not None:
+            rig.kick.stop()
         rig.screen.close()
         rec.close()
     return 0 if status == "ok" else 2
@@ -525,14 +568,37 @@ def serve(out_root: Path, cfg: Config, frames: int = 0,
     it is in that recording (`_lie_taped`); while a clip runs the hotkeys are not read, so F5 does nothing.
     **cfg.keys.rec_start / rec_stop (F5 / F6)** start and end a recording of every frame + the keys at any moment,
     in a hunt or between hunts (the user, 2026-12-03): into `rec_root` (default: the corpus' incoming/), filed
-    into the corpus when it ends (runtime/record.py Tape). Nothing runs for it until F5."""
+    into the corpus when it ends (runtime/record.py Tape). Nothing runs for it until F5.
+    **The console is saved** into `out_root/serve_<date_time>.txt` (its first lines: the command line and the key
+    path), and **a kick ends serve** (in a hunt or between hunts; exit code 3): written into the kick bank with the
+    phase, the last key's time and this console's name (runtime/kick.py; the user, 2026-12-06)."""
+    import sys
     out_root = Path(out_root)
     out_root.mkdir(parents=True, exist_ok=True)
     t0 = time.perf_counter()
+    console = out_root / f"serve_{datetime.now():%Y%m%d_%H%M%S}.txt"     # the whole console, the board's lines too
+    tee = kick.Tee(sys.stdout, console)
+    sys.stdout = tee
+    try:
+        return _serve(out_root, cfg, t0, console, frames, hotkeys, poll_s, max_hunts, observe, frames_png, video,
+                      lie_root, rec_root)
+    finally:
+        sys.stdout = tee.stream
+        tee.close()
+
+
+def _serve(out_root, cfg, t0, console, frames, hotkeys, poll_s, max_hunts, observe, frames_png, video, lie_root,
+           rec_root) -> int:
+    import sys
 
     def say(msg):
         print(f"{time.perf_counter() - t0:7.2f}s {msg}".encode("ascii", "replace").decode(), flush=True)
 
+    from ..keyboard import key_info
+    keys = key_info()
+    say(f"{datetime.now():%Y-%m-%d %H:%M:%S} command: {' '.join(sys.argv)}")
+    say(f"keys through {keys['path']}" + (", your own keyboard forwarded through the board" if keys["forward_keys"]
+                                          else "") + f"; this console -> {console}")
     rig = _setup(cfg, say, focus=False)
     if rig is None:
         return 1
@@ -569,6 +635,7 @@ def serve(out_root: Path, cfg: Config, frames: int = 0,
             "unmark the platform you stand on (platform mode, between hunts)")
     hunts, next_look, n_lie = 0, 0.0, 0
     aim = window.Aim(rig.screen, say)                    # between hunts: is the capture still on the window?
+    rig.phase, last_hunt, code = "idle, no hunt yet", None, 0
 
     def until():
         tape_keys(True)
@@ -581,6 +648,10 @@ def serve(out_root: Path, cfg: Config, frames: int = 0,
 
     try:
         while max_hunts is None or hunts < max_hunts:
+            if rig.kick is not None and rig.kick.kick:  # kicked between hunts: the game is gone, serve ends
+                _kicked(rig, say, "serve", hunt=last_hunt, console=str(console))
+                code = 3
+                break
             if not observe and hk.pressed(mode_key):
                 say(f"mode: {marks.next_mode()}" + (f" - {mark_key.upper()} on each platform to hunt on"
                                                      if marks.mode == "platform" else ""))
@@ -642,12 +713,18 @@ def serve(out_root: Path, cfg: Config, frames: int = 0,
             chirp(True)
             tape.hunt_began(hunts, out, bot=not observe)
             status = "aborted"
+            rig.phase, last_hunt = f"hunt #{hunts}", str(out)
             try:
                 status = _hunt(rig, rec, time.perf_counter(), until, observe, area=area)
             finally:
                 rec.close()
                 tape.hunt_ended(status)
+                rig.phase = f"idle after hunt #{hunts} (ended {datetime.now():%H:%M:%S})"
             chirp(False)
+            if status == "KICKED":
+                _kicked(rig, say, "serve", hunt=last_hunt, console=str(console))
+                code = 3
+                break
             say(f"hunt #{hunts} ended: {status} - {start_key.upper()} to start again")
     except KeyboardInterrupt:
         say("quit")
@@ -656,7 +733,9 @@ def serve(out_root: Path, cfg: Config, frames: int = 0,
             rig.kb.release_all()
         tape.close()                                     # a running recording ends here and is filed
         rig.screen.close()
-    return 0
+        if rig.kick is not None:
+            rig.kick.stop()
+    return code
 
 
 def watch(out: Path, seconds: float, every_s: float = 1.0, gpu: bool = False) -> int:
