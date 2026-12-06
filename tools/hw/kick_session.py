@@ -48,7 +48,8 @@ HUNT_TREE = MAIN / ".claude" / "worktrees" / "tmp-assassin-brain"
 OUT_ROOT = Path(r"F:\dev\maple-corpus\work\arduino-kick\step1")
 GAME_DIR = Path(r"C:\Nexon\Library\maplestorycw")
 GAME_TITLE = "MapleStory"
-CAP_S = 15 * 60                 # the wait: a kick or 15 minutes after the dose's last key
+CAP_S = 60 * 60                 # the wait: a kick or 60 minutes after the dose's last key (the user, 2026-12-06,
+                                # during the pilot: "increase to 1h wait"; the plan's 15 minutes before)
 AFTER_S = 60                    # the logs are read up to the end + 60 s
 WATCH_PERIOD = 0.5
 WATCH_AFTER = 10.0              # new windows listed for 10 s after the kick
@@ -464,6 +465,95 @@ def previous(character: str, root: Path = OUT_ROOT) -> dict | None:
     return mine[-1] if mine else None
 
 
+def extend(a) -> int:
+    """Keep watching the last session (or `--session`) whose client is still open, to `--cap-min` minutes after
+    its dose's last key (the user, 2026-12-06: the wait raised from 15 minutes to 1 hour during the pilot)."""
+    rows = [s for s in sessions() if not a.session or s["session"] == a.session]
+    if not rows:
+        print("REFUSED: no such session")
+        return 2
+    S = rows[-1]
+    out = OUT_ROOT / S["session"]
+    hwnd = user32.FindWindowW(None, GAME_TITLE)
+    problems = []
+    if S.get("outcome") != "survived":
+        problems.append(f"{S['session']} is {S.get('outcome')}: only a survived session is extended")
+    if not hwnd:
+        problems.append("no game window: the client was closed, the session cannot go on")
+    if not S.get("last_key"):
+        problems.append("the session has no last key")
+    if problems:
+        print("REFUSED:\n  " + "\n  ".join(problems))
+        return 2
+    last_key = datetime.fromisoformat(S["last_key"]).timestamp()
+    cap = last_key + a.cap_min * 60
+    t_from = time.time()
+    proc0 = processes()
+    con = open(out / "console.txt", "a", encoding="utf-8")
+
+    def say(s: str):
+        print(s, flush=True)
+        con.write(f"{_iso(time.time())} | [kick_session extend] {s}\n")
+        con.flush()
+
+    phase = ["wait"]
+    watcher = Watcher(hwnd, lambda: phase[0], shot=lambda: screenshot(out / "kick.png") and "kick.png",
+                      say=say).start()
+    say(f"extending {S['session']}: the wait goes on to {datetime.fromtimestamp(cap):%H:%M:%S} "
+        f"({a.cap_min} min after the last key); hands off")
+    interrupted = False
+    try:
+        next_note = time.time() + 60
+        while watcher.kick is None and time.time() < cap:
+            time.sleep(0.25)
+            if time.time() >= next_note:
+                say(f"    still in game, {(cap - time.time()) / 60:.1f} min to the cap")
+                next_note += 60
+    except KeyboardInterrupt:
+        interrupted = True
+    kick = watcher.kick
+    t_end = kick["t"] if kick else time.time()
+    phase[0] = "after"
+    if kick:
+        say(f">>> KICKED at {kick['wall']}: note your own time of it. Leave the error box as it is for 10 s.")
+        while not watcher.done():
+            time.sleep(0.25)
+    else:
+        say(">>> " + ("interrupted" if interrupted else "the cap: close the client by its own menu now."))
+    watcher.stop()
+    say(f"reading the logs up to the end + {AFTER_S} s ...")
+    while time.time() < t_end + AFTER_S:
+        time.sleep(0.5)
+    t_start = datetime.fromisoformat(S["start"]).timestamp()
+    first = datetime.fromisoformat(S["first_key"]).timestamp() if S.get("first_key") else None
+    res = "void" if interrupted else ("kicked" if kick else "survived")
+    S.setdefault("extended", []).append({"from": _iso(t_from), "old_cap_s": S["cap_s"], "cap_s": a.cap_min * 60})
+    S.update({"cap_s": a.cap_min * 60, "end": _iso(t_end), "outcome": res,
+              "void_why": "the wait was interrupted (Ctrl+C)" if interrupted else S.get("void_why"),
+              "kicked": kick is not None, "phase": kick["phase"] if kick else None,
+              "first_key_to_kick_s": round(kick["t"] - first, 2) if kick and first else None,
+              "last_key_to_kick_s": round(kick["t"] - last_key, 2) if kick else None,
+              "kick": kick, "window_gone_at": _iso(watcher.gone_at),
+              "new_windows": S.get("new_windows", []) + watcher.seen})
+    (out / "pnp_after.txt").write_text(pnp(), encoding="utf-8")
+    (out / "events.txt").write_text(events(t_start, t_end + AFTER_S), encoding="utf-8")
+    (out / "services_extended.txt").write_text("running at the end:\n  " + "\n  ".join(running_services()) + "\n",
+                                               encoding="utf-8")
+    proc1 = processes()
+    (out / "processes_extended.txt").write_text("started during the extension:\n  " + "\n  ".join(sorted(
+        f"{v[0]} (pid {k}, parent {v[1]} {(proc0.get(v[1]) or proc1.get(v[1]) or ['?'])[0]})"
+        for k, v in proc1.items() if k not in proc0) or ["(none)"]) + "\n", encoding="utf-8")
+    since = int(t_start * 1e9)
+    changed = {p: v for p, v in files_of(GAME_DIR).items() if v[1] >= since}
+    (out / "game_files.txt").write_text(
+        "(extended session: every file under the game's folder written since the session's start)\n"
+        + game_files_diff({}, changed, out / "game_files") + "\n", encoding="utf-8")
+    (out / "session.json").write_text(json.dumps(S, indent=1, ensure_ascii=False), encoding="utf-8")
+    con.close()
+    print(f"\n{row(S)}\nwritten: {out}")
+    return 0
+
+
 def is_admin() -> bool:
     try:
         return bool(ctypes.windll.shell32.IsUserAnAdmin())
@@ -667,10 +757,15 @@ def main() -> int:
     s.add_argument("--character", required=True)
     s.add_argument("--hunt-spot", default=None, help="where the dose hunts (asked at a character's first session)")
     s.add_argument("--wait-spot", default=None, help="where the character stands for the wait")
+    e = sub.add_parser("extend", help="keep watching a survived session whose client is still open")
+    e.add_argument("--session", default=None, help="the session folder's name (default: the last one)")
+    e.add_argument("--cap-min", type=float, default=CAP_S / 60)
     sub.add_parser("report")
     a = ap.parse_args()
     if a.cmd == "start":
         return start(a)
+    if a.cmd == "extend":
+        return extend(a)
     text = report(sessions())
     print(text)
     OUT_ROOT.mkdir(parents=True, exist_ok=True)
