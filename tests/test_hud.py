@@ -2,7 +2,7 @@
 
 def test_exp_points_is_none_without_the_hud_text():
     import numpy as np
-    from maplebrain.perception import hud
+    from neuro.perception import hud
     assert hud.exp_points(np.zeros((768, 1366, 3), np.uint8)) is None
 
 
@@ -11,7 +11,7 @@ def test_minimap_dot_ignores_a_party_dots_yellowish_rim_in_a_raw_frame():
     enough to pass as a 2nd 'dot' -> only 23 of 1903 ticks had a position. Ours is hue 26-28."""
     import cv2
     import numpy as np
-    from maplebrain.perception import hud
+    from neuro.perception import hud
     hsv = np.zeros((768, 1366, 3), np.uint8)
     hsv[:, :] = (110, 200, 90)                                         # dark blue minimap background
     cv2.circle(hsv, (100, 100), 3, (21, 230, 240), -1)                 # party dot: yellowish rim (raw frame)
@@ -27,7 +27,7 @@ def test_exp_points_reads_the_native_1366x768_window():
     windows put it; 0 of 11,576 ticks were read. 14 numbers checked by eye, every digit (PNG frames)."""
     import numpy as np
     from pathlib import Path
-    from maplebrain.perception import hud
+    from neuro.perception import hud
     d = np.load(Path(__file__).parent / "fixtures" / "exp_points_native.npz")
     x0, y0 = hud.EXP_TEXT
     for strip, label in zip(d["strips"], d["labels"]):
@@ -42,7 +42,7 @@ def test_hud_text_cache_reads_what_the_readers_read():
     exp_points read, and one changed pixel inside a crop forces a re-read while one outside doesn't."""
     import cv2
     from pathlib import Path
-    from maplebrain.perception import hud
+    from neuro.perception import hud
     fx = Path(__file__).parent / "fixtures"
     seq = [cv2.imread(str(p)) for p in sorted((fx / "perf_ant4").glob("*.webp"))]
     seq = seq[:10] + seq[30:40] + seq[10:30] + seq[40:][::-1] + seq[:3]           # repeats + jumps between numbers

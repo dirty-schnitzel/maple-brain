@@ -343,7 +343,7 @@ def main():
     ap.add_argument("--list", nargs="?", const="gated", default=None)
     ap.add_argument("--misses", default="")
     a = ap.parse_args()
-    from maplebrain.gamedata import load_items
+    from neuro.gamedata import load_items
     items = load_items()
     if a.set == "labels":                       # S6: RUN/loot/labels.json of every recording
         sd = HERE.parents[1] / "runs" / "loot_labels"

@@ -35,8 +35,8 @@ ap.add_argument("--old-mask", action="store_true", help="the default minimap rec
 a = ap.parse_args()
 
 import torch  # noqa: E402
-from maplebrain.perception import hud  # noqa: E402
-from maplebrain.scene import Scene  # noqa: E402
+from neuro.perception import hud  # noqa: E402
+from neuro.scene import Scene  # noqa: E402
 
 run = Path(a.run)
 ticks = [k for k in run_ticks(run) if a.t0 <= (k["t"] or 0) <= a.t1][::a.every]
@@ -45,7 +45,7 @@ scene = Scene.load(mid)
 fhs = Footholds(mid)
 fitter = None
 if a.fit:
-    from maplebrain.perception.fit import Fitter
+    from neuro.perception.fit import Fitter
     fitter = Fitter(scene, mid, ROOT / "assets" / "mcw")
 fz = DropFinder(kinds=tuple(a.kinds.split(",")) if a.kinds else None, cand_votes=a.votes)
 v = fz.voter

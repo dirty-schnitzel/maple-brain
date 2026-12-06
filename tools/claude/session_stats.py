@@ -24,7 +24,7 @@ def project_dirs():
     """The transcript folders of this repo: the main checkout's and its worktrees'."""
     common = subprocess.run(["git", "rev-parse", "--path-format=absolute", "--git-common-dir"],
                             capture_output=True, text=True, check=True).stdout.strip()
-    root = os.path.dirname(common)                       # .../maple-work/.git -> .../maple-work
+    root = os.path.dirname(common)                       # .../neuro/.git -> .../neuro
     name = re.sub(r"[^A-Za-z0-9]", "-", os.path.normpath(root))
     return sorted(glob.glob(os.path.join(os.path.expanduser("~"), ".claude", "projects", name + "*")))
 

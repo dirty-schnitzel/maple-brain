@@ -33,15 +33,15 @@ CLASSES = {"": "clear", "e": "effect", "p": "player", "s": "scenery", "u": "ui",
 
 def setup(map_id):
     import torch
-    from maplebrain.perception import hud
-    from maplebrain.scene import Scene
+    from neuro.perception import hud
+    from neuro.scene import Scene
     scene = Scene.load(map_id)
     ui = hud.ui_mask((768, SW)) > 0
     return scene, ui, torch.from_numpy(np.ascontiguousarray(ui[:PLAY_H])).to(scene.dev)
 
 
 def d_patches(scene, ui_t, frame, C, tol=4):
-    from maplebrain.scene import patches
+    from neuro.scene import patches
     return patches(scene.diff(frame, tuple(int(v) for v in C), tol=tol, mask=ui_t))
 
 

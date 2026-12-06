@@ -2,7 +2,7 @@ Tracker replay (PLAN-perception.md step 0): the gate "replay same or better" for
 Run with the venv python from the repo root; outputs go to RUN/replay/ (runs/ is not committed).
 
     run.py RUN                      the working tree's Perceiver over RUN's saved frames -> RUN/replay/work.jsonl
-    run.py RUN --old REF [--only perception/world.py,...]     the same with maplebrain's code from a git ref
+    run.py RUN --old REF [--only perception/world.py,...]     the same with neuro's code from a git ref
     compare.py RUN A B              tracks of A vs B: real / weak tracks, track-frames found, camera
     compare.py RUN --live B         the live run's own tracks (ticks.jsonl) vs a replay
 
@@ -32,7 +32,7 @@ Proven 2026-11-16 (press1, fix3):
 Clips = ~1 min of each clean native PNG recording (Ant Tunnel IV x2, Dangerous Steam, Line 1, Transfer Area, Dark
 Cave); the FHD JPEG clip (fix3) went with the old perception 2026-11-17. `run.py --old REF` builds only refs from
 that commit on (older ones: the cached fp_* replays, or a worktree of REF). Replays are cached as
-RUN/replay/fp_<fingerprint>_<clip>.jsonl; the fingerprint = git ids of maplebrain/, assets/ (tracked) and the replay
+RUN/replay/fp_<fingerprint>_<clip>.jsonl; the fingerprint = git ids of neuro/, assets/ (tracked) and the replay
 tools, so the working tree's replay of one sub-step IS the base of the next (each code state replayed once). Equal
 fingerprints = nothing to replay (docs, tools, code off the live path: pytest + the speed line are the gate).
 `run.py --old` swaps only code, NOT assets: a base whose assets differ must be cached first (`--base-only` with the

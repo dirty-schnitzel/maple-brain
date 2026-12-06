@@ -1,5 +1,5 @@
 """PLAN-second-pc.md, test P3: the key grid as a PC sees it. The Leonardo types a recorded key stream; the
-recorder's own key hook (maplebrain/runtime/keylog.py, in its own process as when recording) logs what arrives.
+recorder's own key hook (neuro/runtime/keylog.py, in its own process as when recording) logs what arrives.
 
     .venv\\Scripts\\python tools\\hw\\p3_grid.py COM7 "20261126_202434_4#0" [--seconds 300] [--mode 0|1] [--out NAME]
 
@@ -32,7 +32,7 @@ FKEYS = [0xF0 + i for i in range(12)]            # Arduino codes of F13..F24
 
 
 def run_logger(path: str, t0: float):
-    from maplebrain.runtime.keylog import KeyLogger
+    from neuro.runtime.keylog import KeyLogger
     log = KeyLogger(path, t0).start()
     print("ready", flush=True)
     sys.stdin.readline()
@@ -40,7 +40,7 @@ def run_logger(path: str, t0: float):
 
 
 def stay_keys(cap: str):
-    from maplebrain import config
+    from neuro import config
     corpus = Path(config.CORPUS)
     for p in glob.glob(str(corpus / "*" / "*" / "*" / "stay.json")):
         if json.loads(Path(p).read_text(encoding="utf-8")).get("seg") == cap:

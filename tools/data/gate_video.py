@@ -27,7 +27,7 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "tools" / "perc"))
 sys.path.insert(0, str(Path(__file__).parent))
 import frames as fr  # noqa: E402
-from maplebrain.runtime.video import VideoWriter  # noqa: E402
+from neuro.runtime.video import VideoWriter  # noqa: E402
 
 K = 240
 

@@ -1,4 +1,4 @@
-"""PLAN-moving-scenery.md step 4's gate: maplebrain's clouds (perception/clouds.py, followed over time) against the
+"""PLAN-moving-scenery.md step 4's gate: neuro's clouds (perception/clouds.py, followed over time) against the
 per-frame finder (run_clouds.py's OUT/clouds_<tag>.json: CloudFinder alone on each of its frames, the reference).
     python tools/perc/scenery/live4.py CAP --finds TAG
 Every frame with a camera (cam.py), as the Perceiver does it: the movers followed, the expected picture, the valid
@@ -19,10 +19,10 @@ import torch
 import cam as camlib
 import msl
 import proto
-from maplebrain.config import Perception
-from maplebrain.perception import hud
-from maplebrain.perception.clouds import Clouds
-from maplebrain.scene import MoverFollow, Scene
+from neuro.config import Perception
+from neuro.perception import hud
+from neuro.perception.clouds import Clouds
+from neuro.scene import MoverFollow, Scene
 
 
 def main():

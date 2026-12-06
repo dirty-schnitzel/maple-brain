@@ -272,7 +272,7 @@ def test_every_frame_of_a_session_is_in_exactly_one_stay():
 
 def _recording(run: Path, frames: list, keys: list = (), close: bool = True):
     """A `record`-style recording: the frames as video at 60 fps, the player's keys [(t, key) or (t, key, down)]."""
-    from maplebrain.runtime.video import VideoWriter
+    from neuro.runtime.video import VideoWriter
     vw = VideoWriter(run, note={"by": "record"})
     for i, f in enumerate(frames):
         vw.put(f, i, i / 60, cursor=(100 + i, 50), wait=True, buttons=1 if i == 5 else 0)
@@ -508,7 +508,7 @@ def test_presses_of_a_bot_hunt_come_from_its_ticks(tmp_path):
 
 def test_attack_presses_are_counted_with_the_recordings_own_keys(tmp_path):
     """Which key is the attack can change: a recording's session.json says which it was that day."""
-    from maplebrain.config import Keys
+    from neuro.config import Keys
     (tmp_path / "keys.jsonl").write_text("".join(
         json.dumps({"t": t, "key": k, "down": True}) + "\n"
         for t, k in [(0.1, "a"), (0.2, Keys().attack), (0.3, "f11"), (0.4, "a")]))
@@ -521,7 +521,7 @@ def test_a_lie_detector_met_while_recording_is_copied_to_lie_with_the_keys_and_t
     """3 s of Ant Tunnel IV with the Lie Detector's title on frames 50..130: `add` copies those frames and a
     little before and after into lie/, with the keys pressed and the mouse inside that time. The stay under maps/
     still holds every frame."""
-    from maplebrain.perception.liedetector import NAMES
+    from neuro.perception.liedetector import NAMES
     title = np.load(ROOT / "assets" / NAMES[0])
     frames = [f.copy() for f in _frames(180)]
     for f in frames[50:131]:
@@ -556,7 +556,7 @@ def test_serve_s_lie_detector_clip_goes_straight_into_lie_and_nothing_else_is_ke
     """`lie-add`: serve's clip (incoming/<date_time>_lie) -> one section in lie/ (named for the map its minimap
     shows), sessions/SESSION/ with its facts, no stay under maps/, the original gone. A clip without a Lie Detector
     in it is refused and left where it is."""
-    from maplebrain.perception.liedetector import NAMES
+    from neuro.perception.liedetector import NAMES
     title = np.load(ROOT / "assets" / NAMES[0])
     frames = [f.copy() for f in _frames(180)]
     for f in frames[:150]:
@@ -623,7 +623,7 @@ def test_the_class_and_level_are_read_off_the_status_bar():
 def _walk(run: Path, parts: list, keys: list = ()) -> list:
     """A walk as `record` writes it since 2026-11-19: 8 black frames (a loading screen) between two parts, the
     video cut into a new piece at the 4th of them, the dark frames marked. Returns the frames in order."""
-    from maplebrain.runtime import video
+    from neuro.runtime import video
     seq = []
     for k, part in enumerate(parts):
         seq += ([np.zeros((768, 1366, 3), np.uint8)] * 8 if k else []) + list(part)

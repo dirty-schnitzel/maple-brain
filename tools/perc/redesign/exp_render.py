@@ -10,9 +10,9 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-ROOT = Path(r"C:\Users\Yoav\dev\maple-work")
+ROOT = Path(r"C:\Users\Yoav\dev\neuro")
 sys.path.insert(0, str(ROOT))
-from maplebrain.gamedata import EXPORT, load_xml  # noqa: E402
+from neuro.gamedata import EXPORT, load_xml  # noqa: E402
 
 HERE = Path(__file__).parent
 MAP = 10005063

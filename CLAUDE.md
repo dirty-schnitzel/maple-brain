@@ -1,4 +1,4 @@
-# maplebrain
+# neuro
 
 A MapleStory end-to-end human-emulation project, on MapleStory Classic World (official GMS Classic, launched
 2026-10-21). The goal is twofold (the user, 2026-11-21): to create the most realistic software in the world that
@@ -19,7 +19,7 @@ lives: the last section.
   compressed style of HANDOFF.md or the plans.
 - Hard problems run as three kinds of session. A planner (Fable, max) measures and prototypes first, then writes
   PLAN-<topic>.md with a gate per step, stop rules and session prompts: PROPOSED until the user's OK, nothing
-  built in maplebrain/. An executor (Opus, or Fable at medium) follows the plan's steps and gates exactly and stops with numbers
+  built in neuro/. An executor (Opus, or Fable at medium) follows the plan's steps and gates exactly and stops with numbers
   when one fails - no workarounds. When its question to the user is about cases that can be seen, it draws a
   picture sheet of exactly those cases and names its path in the plan (the user, 2026-11-26: not required - a
   question with nothing to show needs none). A plan manager (Opus, medium) runs beside the executors from the plan's
@@ -55,7 +55,7 @@ lives: the last section.
   worktree (claude_architecture.md, "Parallel work").
 
 ## Environment
-- Repo `C:\Users\Yoav\dev\maple-work`: package `maplebrain/`, tests `tests/`, analysis tools `tools/`, run output
+- Repo `C:\Users\Yoav\dev\neuro`: package `neuro/`, tests `tests/`, analysis tools `tools/`, run output
   `runs/` (not in git). Python is `.venv\Scripts\python.exe` only (3.12, torch + CUDA; the system python has no
   cv2 / torch). cv2 is the headless build: no windows - write a PNG or a local page.
 - The game runs elevated, so the bot's console must too (`whoami /groups | Select-String Mandatory` -> High).
@@ -70,13 +70,13 @@ lives: the last section.
 ## Commands (from the repo root)
 ```powershell
 .venv\Scripts\python -m pytest                                        # no game needed; ends with the "bot speed" line
-.venv\Scripts\python -m maplebrain watch runs\watch --seconds 14400   # the Lie Detector siren, no hunt
-.venv\Scripts\python -m maplebrain serve runs\v2 [--frames-png | --video]   # stays loaded: F7 hunt, F8 stop, F5 / F6 record -> the bank, Ctrl+C quit
-.venv\Scripts\python -m maplebrain run runs\v2\NAME --seconds 180 [--frames-png]
-.venv\Scripts\python -m maplebrain record [--label NAME]              # the user plays -> the bank (F7 / F8); no perception, nothing pressed
-.venv\Scripts\python -m maplebrain goto OUT [--to P [X]]              # movement test
-.venv\Scripts\python -m maplebrain assets build                       # client export -> assets/mcw (assets/README.md)
-.venv\Scripts\python -m maplebrain assets scene                       # -> assets/scene, every map (not in git)
+.venv\Scripts\python -m neuro watch runs\watch --seconds 14400   # the Lie Detector siren, no hunt
+.venv\Scripts\python -m neuro serve runs\v2 [--frames-png | --video]   # stays loaded: F7 hunt, F8 stop, F5 / F6 record -> the bank, Ctrl+C quit
+.venv\Scripts\python -m neuro run runs\v2\NAME --seconds 180 [--frames-png]
+.venv\Scripts\python -m neuro record [--label NAME]              # the user plays -> the bank (F7 / F8); no perception, nothing pressed
+.venv\Scripts\python -m neuro goto OUT [--to P [X]]              # movement test
+.venv\Scripts\python -m neuro assets build                       # client export -> assets/mcw (assets/README.md)
+.venv\Scripts\python -m neuro assets scene                       # -> assets/scene, every map (not in git)
 .venv\Scripts\python tools\data\corpus.py list [--stays]              # what the bank holds
 .venv\Scripts\python tools\data\unpack.py RUN [frames] [--out DIR]    # PNG files out of a video
 .venv\Scripts\python tools\perf\bench.py [--baseline]                 # tick speed against the baseline
@@ -85,7 +85,7 @@ lives: the last section.
 A hunt writes `<out>\<date_time>_<n>\`: log.txt, ticks.jsonl, frames. Analysis tools: `tools/combat/probe/README.md`,
 `tools/perc/replay/README.md`, `tools/play/`, `tools/nav/live_check.py`.
 
-## Code map (`maplebrain/`)
+## Code map (`neuro/`)
 | Where | What |
 |---|---|
 | `config.py` | every threshold and timing, the bot's own hotkeys: `Keys`, `Combat`, `Perception`, `Nav`, `Humanize`, `CORPUS` |
@@ -120,7 +120,7 @@ A hunt writes `<out>\<date_time>_<n>\`: log.txt, ticks.jsonl, frames. Analysis t
   Edit tool or Python on bytes, and check `git diff --numstat` after a bulk edit. No string-patch scripts on code.
 - Windows' default encoding is cp1252: always `encoding="utf-8"`.
 - Every GAME key lives once, in the character's profile (`profiles/<character>.toml`: which key holds which skill,
-  action or item; `maplebrain/profile.py`; the character is `--character NAME`, JenkinsJob by default). `Keys`
+  action or item; `neuro/profile.py`; the character is `--character NAME`, JenkinsJob by default). `Keys`
   (config.py) is filled from it and keeps only the bot's own hotkeys (F7-F12): never name a game key in code.
   Thresholds and timings live in config.
 - A file edited and restored within the same second leaves a stale .pyc: delete `__pycache__` after such tricks.

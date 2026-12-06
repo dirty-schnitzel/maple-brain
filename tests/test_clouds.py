@@ -1,17 +1,17 @@
-"""maplebrain/perception/clouds.py (PLAN-moving-scenery.md step 4): the weather clouds found, followed and undone on
+"""neuro/perception/clouds.py (PLAN-moving-scenery.md step 4): the weather clouds found, followed and undone on
 made-up frames - one of the client's cloud pictures blended over a known picture at its opacity, drifting at a
-constant speed. Needs the cloud pictures (`python -m maplebrain assets scene`, assets/scene/clouds): skipped
+constant speed. Needs the cloud pictures (`python -m neuro assets scene`, assets/scene/clouds): skipped
 without."""
 import numpy as np
 import pytest
 
 torch = pytest.importorskip("torch")
-from maplebrain.config import Perception  # noqa: E402
-from maplebrain.scene import PLAY_H, ROOT, W  # noqa: E402
+from neuro.config import Perception  # noqa: E402
+from neuro.scene import PLAY_H, ROOT, W  # noqa: E402
 
 if not (ROOT / "clouds" / "clouds.json").exists():
-    pytest.skip("needs python -m maplebrain assets scene (assets/scene/clouds)", allow_module_level=True)
-from maplebrain.perception.clouds import Clouds  # noqa: E402
+    pytest.skip("needs python -m neuro assets scene (assets/scene/clouds)", allow_module_level=True)
+from neuro.perception.clouds import Clouds  # noqa: E402
 
 
 def _scene(seed=0):

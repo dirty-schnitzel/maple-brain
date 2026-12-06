@@ -9,7 +9,7 @@
 2. Stand or air. Truth = inside a fitted hop: air; on a surface for 10+ frames: stand. Four rules are graded:
    today's (within 16 px of a surface = on it), 3 px on the raw feet, 3 px on the settled feet, and the model's
    rule (3 px + not moving up or down: 3 frames still before "standing"). PLAN-tracker step 2 adds the real
-   placement (maplebrain/track/graph.py, `Graph.place`) on the settled feet, frame by frame with the step and the
+   placement (neuro/track/graph.py, `Graph.place`) on the settled feet, frame by frame with the step and the
    last frame's node: its gate is air frames called standing <= 0.8 %, standing frames called air <= 0.2 %.
 3. Speed: what each kind's sightings do in a quarter second against the client files' top speed (the possible
    set widens at that speed).
@@ -66,7 +66,7 @@ def height(nav, x, y):
 
 def real_placement(gr, ser) -> list:
     """Graph.place frame by frame along a tracklet's settled feet: [standing?]."""
-    from maplebrain.track.graph import NONE, STAND
+    from neuro.track.graph import NONE, STAND
     out, last, frm = [], NONE, NONE
     for q in range(len(ser)):
         dx, dy = (ser[q][1] - ser[q - 1][1], ser[q][3] - ser[q - 1][3]) if q else (0.0, 0.0)
@@ -78,7 +78,7 @@ def real_placement(gr, ser) -> list:
 
 
 def main():
-    from maplebrain.track.graph import Graph
+    from neuro.track.graph import Graph
     caps = cache.SOUND if "--sound" in sys.argv else [a for a in sys.argv[1:] if not a.startswith("--")]
     hops = []                                  # (kind, rms raw, rms settled, apex px, air s, gravity px/s2, frames)
     REAL = "the real placement (graph.py)"

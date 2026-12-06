@@ -43,7 +43,7 @@ def main():
     import dump
     import load
     from nav_audit import Index, nav_nolinks
-    from maplebrain.config import Config
+    from neuro.config import Config
     mid = dump.meta(cap)["map"]
     mj = json.loads((ROOT / "assets" / "mcw" / "maps" / str(mid) / "map.json").read_text(encoding="utf-8"))
     ix = Index(nav_nolinks(mj, Config().nav))

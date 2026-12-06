@@ -3,8 +3,8 @@ import json
 import cv2
 import numpy as np
 
-from maplebrain.perception.perceiver import Observation
-from maplebrain.runtime.recorder import Recorder
+from neuro.perception.perceiver import Observation
+from neuro.runtime.recorder import Recorder
 
 
 def _record(tmp_path, **kw):

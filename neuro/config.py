@@ -15,7 +15,7 @@ def corpus_root() -> Path:
 
 
 def _game_key(role: str):
-    """A game key's default: what the ACTIVE character's profile binds to that role (maplebrain/profile.py); None
+    """A game key's default: what the ACTIVE character's profile binds to that role (neuro/profile.py); None
     when it binds nothing there - a command checks the roles it uses (`Keys.unbound`)."""
     def get() -> str | None:
         from .profile import active
@@ -189,7 +189,7 @@ class Nav:
 
 @dataclass
 class Track:
-    """The tracker (maplebrain/track, PLAN-tracker.md). Placement = its design 3 / docs/state_model.md section 2,
+    """The tracker (neuro/track, PLAN-tracker.md). Placement = its design 3 / docs/state_model.md section 2,
     measured in PLAN-tracker.md measurement 3 (tools/perc/track/proto_feet.py, 918 hops)."""
     stand_tol: float = 3.0          # stand: the feet within this of a flat surface (px; mobs' feet sit on it to the
                                     # pixel, us and players 1 px under it: the name tag's offset)...
@@ -366,7 +366,7 @@ class Track:
 
 @dataclass
 class Events:
-    """The events (maplebrain/track/events.py; PLAN-tracker design 8, step 5). The numbers are measurement 6's
+    """The events (neuro/track/events.py; PLAN-tracker design 8, step 5). The numbers are measurement 6's
     (tools/perc/track/proto_events.py, the 30-minute capture), step 5a's (the HP meter) and step 5b's (the assassin:
     Lucky Seven's flight and box, tools/perc/track/replay_ranged.py; the warrior's meter windows widened); per SKILL
     NAME, never a key (the keys are the profile's). A skill not named here takes the `*_default`."""

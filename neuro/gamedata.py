@@ -1,7 +1,7 @@
 """MapleStory Classic World game data, built from the game's own client files: the bot's single source of game data.
 
 `tools/cwdata/export.ps1` exports a copy of the client's Data folder with HaRepacker's MapleLib to XML + PNG;
-`python -m maplebrain assets build` turns that export into what the bot reads at run time (see assets/README.md):
+`python -m neuro assets build` turns that export into what the bot reads at run time (see assets/README.md):
     manifest.json               where it came from, when it was built; per map / mob: name and counts
     changes.txt                 what the last build changed vs the one before (after a game patch: what to re-check)
     maps/<id>/map.json          footholds, ladderRopes, mobs (spawns), npcs, portals, miniMap (+ canvas as base64),
@@ -143,7 +143,7 @@ def build_weapons(export: Path) -> dict:
     """Character/weapons.json + String/Eqp.img.xml -> {"weapons": {id: {name (Classic World's own), class
     (WEAPON_CLASSES), afterImage (attacks.json's weapon type: its swing boxes), attackSpeed (the tier, 2 fastest ..
     9), attack (the plain attack's stance list number: 2 spear / polearm, 7 claw ...)}}, "unnamed": [ids]}. A
-    profile names its weapon; maplebrain/profile.py finds it here."""
+    profile names its weapon; neuro/profile.py finds it here."""
     export = Path(export)
     weap_p, eqp_p = export / "Character" / "weapons.json", export / "String" / "Eqp.img.xml"
     if not weap_p.exists() or not eqp_p.exists():

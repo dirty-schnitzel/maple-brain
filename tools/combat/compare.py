@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))          # run as a plain script too
-from maplebrain.config import Keys
+from neuro.config import Keys
 
 SWING_KEYS = Keys().swing_keys
 

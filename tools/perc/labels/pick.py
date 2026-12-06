@@ -46,7 +46,7 @@ def reasons(o: dict, swing_ago: float) -> list:
 
 
 def main():
-    from maplebrain.config import Keys
+    from neuro.config import Keys
     ap = argparse.ArgumentParser()
     ap.add_argument("run")
     ap.add_argument("--n", type=int, default=300)

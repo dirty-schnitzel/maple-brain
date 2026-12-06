@@ -97,7 +97,7 @@ FLY_S = 1.6                     # s of unclaimed sightings kept to follow a new 
 
 
 def out_root() -> Path:
-    from maplebrain.config import CORPUS
+    from neuro.config import CORPUS
     p = Path(CORPUS) / "work" / "track-plan" / "drops"
     p.mkdir(parents=True, exist_ok=True)
     return p
@@ -114,7 +114,7 @@ class Pictures:
     KIND = {"Consume": "use", "Etc": "etc", "Install": "setup"}
 
     def __init__(self):
-        from maplebrain import gamedata
+        from neuro import gamedata
         it = gamedata.load_items()
         self.meta, self.masks = it.meta, {}
         for g, pic in enumerate(it.pics):

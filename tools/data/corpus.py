@@ -10,11 +10,11 @@ map with nobody looking at it - the one bank perception, the live map, tracking 
     python tools/data/corpus.py lie-add RUN [RUN ...] [--keep]                  serve's Lie Detector clips into lie/
     python tools/data/corpus.py char [--again]                                  the class and level of every stay
 
-The corpus is a folder (maplebrain/config.py CORPUS: F:\\dev\\maple-corpus for now, E: later; the environment variable
+The corpus is a folder (neuro/config.py CORPUS: F:\\dev\\maple-corpus for now, E: later; the environment variable
 MAPLE_CORPUS or --corpus DIR names another - nothing in it holds a drive letter, so the folder moves as it is):
   README.txt             this layout, in the bank itself
   index.txt              `list`'s report, rewritten by every `add`
-  incoming/              where `python -m maplebrain record` writes; `add` empties it
+  incoming/              where `python -m neuro record` writes; `add` empties it
   maps/<map name> (<map id>)/<stay>/      THE FOOTAGE: one folder per stay = one visit to one map
   maps/_unknown/<stay>/                   stretches nobody could name (a shop has no minimap; the minimap closed)
   holdout/<map name> (<map id>)/<stay>/   the same for the hold-out maps (below): apart, nothing opens them by accident
@@ -170,7 +170,7 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "tools" / "perc"))
 sys.path.insert(0, str(Path(__file__).parent))
 import frames as fr  # noqa: E402
-from maplebrain.runtime.video import DARK_RUN, is_dark  # noqa: E402
+from neuro.runtime.video import DARK_RUN, is_dark  # noqa: E402
 
 MCW = ROOT / "assets" / "mcw"
 DEV_FIRST = (10003061, 10003062, 10004040, 10004041, 10005063, 10005064, 10005065)   # recorded before the corpus
@@ -204,7 +204,7 @@ class Problem(Exception):
 
 # ---------------------------------------------------------------------------------------------- the corpus folder
 def root() -> Path:
-    from maplebrain.config import corpus_root
+    from neuro.config import corpus_root
     return corpus_root()
 
 
@@ -344,7 +344,7 @@ def portals_out(map_id: int) -> set:
 
 def client_build() -> str:
     """Which client data the names came from: when assets/mcw was built from the client export."""
-    from maplebrain.gamedata import load_manifest
+    from neuro.gamedata import load_manifest
     return load_manifest(MCW).get("built") or "?"
 
 
@@ -492,7 +492,7 @@ class Namer:
     some other map (0.6-0.76) and nothing is confirmed. No minimap at all (a shop) confirms nothing either."""
 
     def __init__(self, run: Path, rows: list, ident, window=None):
-        from maplebrain.nav.localize import find_window
+        from neuro.nav.localize import find_window
         self.run, self.rows, self.ident = run, rows, ident
         self.window = window or find_window
         self.seen, self.luma = {}, {}
@@ -751,7 +751,7 @@ def presses(run: Path, own: dict | None = None) -> tuple:
     (brain v2 presses once per swing; the hunts of 2026-11-17: 75 and 45, the logs' own counts), or for older
     brains the attack key going down in the held keys. `own`: the recording's own keys (session.json
     `config.keys`: which key was the attack that day); without them, today's (config.Keys)."""
-    from maplebrain.config import Keys
+    from neuro.config import Keys
     own = own or {}
     attack, marks = [], []
     keys = ({own.get("attack") or Keys().attack, own.get("basic_attack") or Keys().basic_attack} if own
@@ -1042,7 +1042,7 @@ def file_stay(src: Path, rows: list, line: dict, bound: tuple, index: list, keys
     `index`: the recorder's own lines per frame (frames.jsonl; [] when the recording has none), `keys`: `_keys`.
     Fills in `line` (files, bytes) and returns it. The proof is `read_back`, which the caller runs before it
     trusts the stay. Raises Problem; the caller removes what was made."""
-    from maplebrain.runtime.video import VideoWriter
+    from neuro.runtime.video import VideoWriter
     dest = stay_dir(line)
     if dest.exists():
         raise Problem(f"{dest} exists already")
@@ -1288,7 +1288,7 @@ def add(run: Path, dry: bool = False, full: bool = False, keep: bool = False, sa
 
 def _add(run: Path, dry: bool, full: bool, keep: bool, say, look_s: float, unknown: bool, recut: bool) -> list:
     import time
-    from maplebrain.nav.identify import MapIdentifier
+    from neuro.nav.identify import MapIdentifier
     run = Path(run).resolve()
     ses = run.name
     if any(l["session"] == ses for l in load()):
@@ -1538,7 +1538,7 @@ def file_lie(ses: str, k: int, a: int, b: int, order: list, vids: list, keys: li
     """One section into lie/ (module docstring): frames `a`..`b` of `order` with the Lie Detector on screen, and
     LIE_PAD_S around them. `stays`: the stays it is a copy of (default: those of `vids`; `lie_add`: none). Raises
     Problem; nothing half-made is left."""
-    from maplebrain.runtime.video import VideoWriter
+    from neuro.runtime.video import VideoWriter
     ta, tb = order[a][2]["t"], order[b][2]["t"]
     lo, hi = a, b
     while lo > 0 and order[lo - 1][2]["t"] >= ta - LIE_PAD_S:
@@ -1620,7 +1620,7 @@ def lie_sections(sessions: list = (), again: bool = False, seen=None, say=print)
     if missing:
         raise Problem(f"no such session: {', '.join(missing)}")
     if seen is None:
-        from maplebrain.perception.liedetector import LieDetector
+        from neuro.perception.liedetector import LieDetector
         seen = LieDetector.load(ROOT / "assets", background=False).seen
     made = []
     for ses in sessions or have:
@@ -1662,7 +1662,7 @@ def lie_add(run: Path, keep: bool = False, say=print, seen=None) -> list:
 
 
 def _lie_add(run: Path, keep: bool, say, seen) -> list:
-    from maplebrain.nav.identify import MapIdentifier
+    from neuro.nav.identify import MapIdentifier
     ses = run.name
     if any(l["session"] == ses for l in load()) or (root() / "sessions" / ses).exists():
         raise Problem(f"{ses} is in the corpus already")
@@ -1681,7 +1681,7 @@ def _lie_add(run: Path, keep: bool, say, seen) -> list:
             "name": map_json(m).get("name") if m is not None else None, "group": group_of(m)}
     order, vids = [(0, i, r) for i, r in enumerate(index[:len(v)])], [(line, v)]
     if seen is None:
-        from maplebrain.perception.liedetector import LieDetector
+        from neuro.perception.liedetector import LieDetector
         seen = LieDetector.load(ROOT / "assets", background=False).seen
     made = []
     try:
@@ -1729,7 +1729,7 @@ def write_index() -> None:
     report(say=said.append)
     (root() / "index.txt").write_text("\n".join(said) + "\n", encoding="utf-8")
     (root() / "README.txt").write_text(
-        "The maplebrain recording corpus. Made and read by tools/data/corpus.py of the maple-work repo; what follows "
+        "The neuro recording corpus. Made and read by tools/data/corpus.py of the neuro repo; what follows "
         "is that file's own description.\n\n" + __doc__, encoding="utf-8")
 
 
@@ -1774,7 +1774,7 @@ def report(stays: bool = False, say=print) -> None:
     maps, mobs = map_cover.load()
     if not maps:
         say("")
-        say("coverage: needs the scene models (python -m maplebrain assets scene)")
+        say("coverage: needs the scene models (python -m neuro assets scene)")
         return
     clean = [m for m in maps.values() if m["clean"]]
     all_items = set().union(*[map_cover.items(m) for m in maps.values()])

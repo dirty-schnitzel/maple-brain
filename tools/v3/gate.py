@@ -39,7 +39,7 @@ def _sha(h) -> str:
 def sim_print(seed: int, seconds: float) -> dict:
     """One sim hunt's fingerprint (module doc)."""
     import test_brain_v2 as T
-    from maplebrain.nav.navmap import NavMap
+    from neuro.nav.navmap import NavMap
 
     ticks, lines, checks = hashlib.sha256(), hashlib.sha256(), []
     state = {"n": 0, "now": 0.0, "next_check": CHECK_S}

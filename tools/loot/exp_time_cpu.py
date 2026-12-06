@@ -37,9 +37,9 @@ ap.add_argument("--votes", type=int, default=16)
 a = ap.parse_args()
 
 import torch  # noqa: E402
-from maplebrain import procperf  # noqa: E402
-from maplebrain.perception.fit import Fitter  # noqa: E402
-from maplebrain.scene import Scene  # noqa: E402
+from neuro import procperf  # noqa: E402
+from neuro.perception.fit import Fitter  # noqa: E402
+from neuro.scene import Scene  # noqa: E402
 
 print(procperf.prefer_performance())
 run = Path(a.run)

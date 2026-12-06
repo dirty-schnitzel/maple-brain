@@ -1,4 +1,4 @@
-# maplebrain - handoff: the current state
+# neuro - handoff: the current state
 
 This file is already in your context: CLAUDE.md imports it, so there is no need to read it again. It holds only
 what is true NOW and what comes NEXT. The `handoff` skill rewrites it at the end of a session - it is never
@@ -94,12 +94,9 @@ that led to it: HISTORY.md, the block of 2026-11-24).
   screen's edge; the play area's bottom two rows (y 698-699) are not masked; our tag reader misses our tag when front
   scenery hides part of it; the mob finder's misses (PLAN-tracker "Step 3, 2026-11-24"); step 6b: no pose of ours is
   read (a cast with no MP cost cannot be timed).
-- **The bot speed** depends on the machine (18.9 ms a tick at step 5b's close, quiet; 22.2 at step 5's, the game in
-  front); in a worktree without `assets/scene` the bench skips the fit (~3.7 ms, meaningless).
 - **Found by step 4b tries 3-4:** the body question (`ask_columns`) costs ~0.3 ms on any frame that asks one tag or more - a cheaper check must cut the call, not the tags (open, only if the brain's speed budget needs it - step 9 is gone, the user 2026-11-29); a name cut by a rail whose other piece is not in the tag list looks whole ("FreakyRafiki"
   as "Rafiki"); find_tags stretches a box over dark scenery ("FunKneel", perception); a light pillar reads 120 px.
-- **`PLAN-moving-scenery.md` is not valid UTF-8** (the Read tool says so; the Edit tool refuses it): to be
-  converted on the user's word.
+- **`PLAN-moving-scenery.md` is not valid UTF-8** (Read and Edit refuse it): converted on the user's word.
 - **Wide maps:** F7 recognises sideways-scrolling minimaps, but their canvas is not found (HISTORY.md, "minimap canvas
   on its opaque pixels"); locator + perception untested. To plan and execute (the user, 2026-11-22), idea above.
 - **The Arduino key path, after its merge (REPORT-arduino-review.md, in `dev`):** findings 3 (a slow hook dropped by
@@ -113,31 +110,28 @@ that led to it: HISTORY.md, the block of 2026-11-24).
 - **The scene camera waits ~1 s on every map entry**, and **after a 6.4 s hole in a recording it never came back**
   (`20261118_232410_1#11`: 22 s blind; REPORT-track-before.md, "What surprised me" 1-2). **PLAN-data.md:** no `refile`
   command for a walk cut in the wrong place; "ONE gate list" on the bank agreed as a future plan session.
-- **Older items, not re-checked since the perception rework of 2026-11-16/17 - they may be moot:** the "P2" plan A1-A6
-  and "turning too slowly" (2026-11-08); a rope top read as rope, "air" with no way out, ladder 778's tag +10 px; the Lie
-  Detector not looked for while the game is unfocused, no capture watchdog; a phone alert on a Lie Detector.
 
 ## Branches (2026-12-06)
-- `dev` holds everything up to the tracker plan and the Arduino key path; the main folder is on `dev`; merged into it and deletable: `rules`, `claude-arch`, `tracker`,
-  `data`, `moving-scenery`, `tracker-plan`. `wt64` (detached at 64f9713, in another session's scratchpad) is not this
-  layout's worktree - leave it to that session.
-- **`tracker-build`** (off `dev` at 8f00b8e): PLAN-tracker's steps (step 5b, 4ca4bbb + its
-  docs, pushed). Deletable: `tracker-build-drops` + `.claude/worktrees/drops`,
-  `.claude/worktrees/slots` (an empty leftover), `tracker-build-facts` + `.claude/worktrees/facts` (its `runs` is a junction to the main folder's: remove the
-  junction first, never by a recursive delete). `utility-plan` and `brain-plan`: other sessions' plans. The main
-  folder's untracked `profiles/yoav.toml` and `PLAN-mouse-logger.md` are another session's: their owner decides.
-- **`lie-record`** (`.claude/worktrees/lie-record`, off `dev`): serve records every Lie Detector into the bank's `lie\`
-  (f907df9, green; not merged - the user tests it live). Its `[no-merge] brain:` commits are another session's, never
-  merged. The worktree's `assets\scene` is a junction: remove it first, never by a recursive delete. Next session:
-  `docs/prompts/lie-detector-miss.md` (Opus, medium).
-- **The Arduino key path is in `dev`** (088162e, 2026-12-06: `--arduino COM8`, `serve --forward-keys`, `docs/arduino.md`,
-  with the review's fixes 1-2); its branches and worktrees are deleted (their runs moved to `runs\v2\`). Left: the empty
-  folder `.claude/worktrees/serve-arduino`, held open by a console - `rmdir` it once that is closed.
+- **`rename`** (off `dev` at c09fbb4, pushed, 5 commits; the main folder is on it): `maplebrain` -> `neuro` and
+  `maple-work` -> `neuro` everywhere in the repo; pytest 697 green. Not merged: the user looks first, then merges.
+- `dev` holds everything up to the tracker plan and the Arduino key path; merged into it and deletable: `rules`,
+  `claude-arch`, `tracker`, `data`, `moving-scenery`, `tracker-plan`. `wt64` (detached at 64f9713, in another
+  session's scratchpad) is not this layout's worktree - leave it to that session. `.claude/worktrees/` is empty.
+- **`tracker-build`** (off `dev` at 8f00b8e): PLAN-tracker's steps (step 5b, 4ca4bbb + its docs, pushed). Deletable
+  on origin: `tracker-build-drops`, `tracker-build-facts`. `utility-plan`: the utility / motor plans.
+- **`lie-record` is gone** (here and on origin): f907df9 (serve records every Lie Detector, unmerged) is on no branch -
+  `git branch lie-record f907df9` keeps it, on the user's word; `docs/prompts/lie-detector-miss.md` names its worktree.
+- **The Arduino key path is in `dev`** (088162e, `docs/arduino.md`); its branches and worktrees are deleted.
 - **`tmp-assassin-brain`** (off `dev` at cc606da, pushed, no worktree): the `[no-merge] brain:` Beginner fixes (91909a9)
   on top of today's `dev` - for hunts with the Arduino; never merged.
 - `main` has not moved since 2026-11-09 (02a639a) and has no CLAUDE.md. Parked: `vnc-keys` (the VM attempt).
 
 ## Waiting on the user
+- **The rename** (branch `rename`): a look, the merge into `dev`, then delete the old memory folder `...\projects\
+  C--Users-Yoav-dev-maple-work` (`...-neuro\memory` has all 52 files; `maplebrain-*.md` -> `neuro-*.md`). Left outside
+  git: `.venv`'s pyvenv.cfg and `Scripts\*.exe` launchers name the old folder (pip.exe fails, `python -m pip` works; a
+  new `.venv` fixes it); the GitHub repo `maple-brain`; `.idea\maple-work.iml`; the bank's README.txt, old kept replays'
+  `maplebrain_dirty`. Kept on purpose: HISTORY.md, PLAN-moving-scenery.md, claude_architecture.md's quoted incident.
 - **A Lie Detector on video** (`record`): hunt `20261129_122124_4` missed one (best score 0.50; failed, Lie Detector
   room) - new kind or GPU look, unknown; no fix without footage (the user, 2026-11-29). Then
   `docs/prompts/lie-detector-miss.md`.

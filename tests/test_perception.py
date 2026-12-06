@@ -5,8 +5,8 @@ import cv2
 import numpy as np
 import pytest
 
-from maplebrain.perception import hud
-from maplebrain.perception.selfpos import find_self
+from neuro.perception import hud
+from neuro.perception.selfpos import find_self
 
 FX = Path(__file__).parent / "fixtures"
 TAG = np.load(Path(__file__).parents[1] / "assets" / "self_tag_gray.npy")      # the bot's own (1:1 native)
@@ -19,7 +19,7 @@ TAG = np.load(Path(__file__).parents[1] / "assets" / "self_tag_gray.npy")      #
 
 
 def _lie(background=False):
-    from maplebrain.perception.liedetector import LieDetector
+    from neuro.perception.liedetector import LieDetector
     return LieDetector.load(FX, background=background)
 
 
@@ -64,8 +64,8 @@ def test_the_blue_lie_detector_is_seen_too(name):
 def test_the_quiz_lie_detector_is_seen_and_ships_with_the_bot():
     """The user's screenshot 2026-11-02 14:07: a third kind - a translucent blue box in the centre, 'Question in 10
     seconds' / 'Answer within 10 seconds' (a quiz). No window title, so it matches the words 'Question in'."""
-    from maplebrain.perception.liedetector import LieDetector
-    from maplebrain.runtime.runner import ASSETS
+    from neuro.perception.liedetector import LieDetector
+    from neuro.runtime.runner import ASSETS
     frame = cv2.imread(str(FX / "lie_detector_question.jpg"))
     s, loc = _lie().score(frame)
     assert s >= 0.9 and 600 < loc[0] < 700
@@ -73,8 +73,8 @@ def test_the_quiz_lie_detector_is_seen_and_ships_with_the_bot():
 
 
 def test_the_blue_lie_detector_template_ships_with_the_bot():
-    from maplebrain.perception.liedetector import LieDetector
-    from maplebrain.runtime.runner import ASSETS
+    from neuro.perception.liedetector import LieDetector
+    from neuro.runtime.runner import ASSETS
     assert LieDetector.load(ASSETS).seen(cv2.imread(str(FX / "lie_detector_blue_game.jpg")))
 
 
@@ -127,7 +127,7 @@ def test_lie_detector_on_its_thread_answers_a_look_later_and_never_blocks():
 
 
 def test_a_new_max_needs_two_reads_and_a_covered_hud_keeps_the_last():
-    from maplebrain.perception.perceiver import Perceiver
+    from neuro.perception.perceiver import Perceiver
     p = Perceiver.__new__(Perceiver)
     p.new_max = {}
     reads = [(700, 783), (701, 7831), (700, 783), None, (650, 800), (650, 800)]   # FrameFacts.hp per frame
@@ -142,8 +142,8 @@ def test_a_new_max_needs_two_reads_and_a_covered_hud_keeps_the_last():
 def test_one_misread_hud_max_makes_no_fact_event():
     """Review 2026-11-29: the registry took each frame's raw max, so one misread MP 185 -> 165 gave two false
     'level-up' events. It takes the accepted pair now (`_pair`); a max read twice is one event."""
-    from maplebrain.perception.perceiver import Perceiver
-    from maplebrain.track import facts as F
+    from neuro.perception.perceiver import Perceiver
+    from neuro.track import facts as F
     p = Perceiver.__new__(Perceiver)
     p.new_max, last, f, ev = {}, None, F.base(), []
     for t, r in enumerate([(120, 185), (120, 165), (120, 185), (130, 190), (130, 190)]):
@@ -162,7 +162,7 @@ def test_an_error_in_the_shadow_trackers_never_ends_the_hunt(capsys):
     """Review 2026-11-29: nothing reads the shadow trackers, so an error there switches them off (said once)
     instead of raising out of observe()."""
     from types import SimpleNamespace
-    from maplebrain.perception.perceiver import Perceiver
+    from neuro.perception.perceiver import Perceiver
     p = Perceiver.__new__(Perceiver)
     p.mob_tracker, p.us, p.mob_events, p.shadow_error = object(), _Boom(), ["old"], None
     p._shadow(SimpleNamespace(t=12.5))
@@ -175,7 +175,7 @@ def test_an_error_in_the_shadow_trackers_never_ends_the_hunt(capsys):
 def test_the_ui_mask_takes_the_minimap_window_as_measured():
     """The minimap window's size differs per map (Line 1 <Area 1> 277x152, Transfer Area 175x201; UI_RECTS assumed
     215x195): measured by the locator (find_window = its inside), the frame adds 5 px right and 14 px below."""
-    from maplebrain.nav.localize import Window, find_window
+    from neuro.nav.localize import Window, find_window
     assert hud.minimap_rect(Window(6, 72, 266, 66)) == (0, 0, 277, 152)
     m = hud.ui_mask((768, 1366, 3), (0, 0, 277, 152))
     assert m[151, 276] == 0 and m[152, 276] == 1 and m[100, 277] == 1 and m[740, 1000] == 0
@@ -193,7 +193,7 @@ def test_the_minimap_canvas_is_found_on_its_opaque_pixels(name, map_id):
     canvas' transparent 76 %; matched over every pixel the canvas scored 0.35 (< canvas_score 0.4): never found, no
     seed for the scene camera, 7.3 minutes blind. Perion Street Corner (`20261123_163711_1#2` frame 14) was found
     before and must stay found. Both windows sit at (6, 72) with the canvas filling them."""
-    from maplebrain.nav.localize import MinimapLocator
+    from neuro.nav.localize import MinimapLocator
     corner = cv2.imread(str(FX / "minimap" / f"{name}.webp"))
     frame = np.full((768, 1366, 3), 90, np.uint8)
     frame[:corner.shape[0], :corner.shape[1]] = corner
@@ -206,7 +206,7 @@ def test_the_gpu_tag_look_finds_what_the_cpu_look_finds():
     """Step 2.7b: selfpos.GpuTagLook (whole frame, on the GPU) + the CPU's near search at its best place = the CPU's
     whole-frame look: same place, score within 0.002 (perf fixture: 45 native frames, our tag on most)."""
     torch = pytest.importorskip("torch")
-    from maplebrain.perception.selfpos import GpuTagLook
+    from neuro.perception.selfpos import GpuTagLook
     dev = "cuda" if torch.cuda.is_available() else "cpu"
     look = GpuTagLook(TAG, dev)
     fx = Path(__file__).parent / "fixtures" / "perf_ant4"

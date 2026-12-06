@@ -1,4 +1,4 @@
-"""PLAN-tracker step 6: THE DYNAMIC VALUES MEASURED ON A CAPTURE - maplebrain/track/measure.py (SelfMeasure,
+"""PLAN-tracker step 6: THE DYNAMIC VALUES MEASURED ON A CAPTURE - neuro/track/measure.py (SelfMeasure,
 MobSpeed, Hits) and the facts registry (track/facts.py) over every frame of a capture's kept replay (dump.py), our
 keys from the capture's keys.jsonl, the character from its profile.
 
@@ -30,7 +30,7 @@ sys.path.insert(0, str(ROOT))
 import dump  # noqa: E402
 from load import ASSETS, keys as key_log, map_of, name_of  # noqa: E402
 
-from maplebrain.config import corpus_root  # noqa: E402
+from neuro.config import corpus_root  # noqa: E402
 
 OUT = corpus_root() / "work" / "track-plan" / "step6"
 OUT3 = corpus_root() / "work" / "track-plan" / "step3"
@@ -63,13 +63,13 @@ def mob_rows(cap, fresh=False, tag=None):
 
 def build(cap, character):
     import json
-    from maplebrain import profile
-    from maplebrain.config import Config
-    from maplebrain.gamedata import load_skills
-    from maplebrain.perception.vote import load_poses
-    from maplebrain.track import facts as F
-    from maplebrain.track.graph import Graph
-    from maplebrain.track.kinds import kinds
+    from neuro import profile
+    from neuro.config import Config
+    from neuro.gamedata import load_skills
+    from neuro.perception.vote import load_poses
+    from neuro.track import facts as F
+    from neuro.track.graph import Graph
+    from neuro.track.kinds import kinds
     cfg = Config()
     prof = profile.load(character)
     mid = map_of(cap)
@@ -89,13 +89,13 @@ def build(cap, character):
 def cmd_registry(character, mid):
     cap_like = None
     import json
-    from maplebrain import profile
-    from maplebrain.config import Config
-    from maplebrain.gamedata import load_skills
-    from maplebrain.perception.vote import load_poses
-    from maplebrain.track import facts as F
-    from maplebrain.track.graph import Graph
-    from maplebrain.track.kinds import kinds
+    from neuro import profile
+    from neuro.config import Config
+    from neuro.gamedata import load_skills
+    from neuro.perception.vote import load_poses
+    from neuro.track import facts as F
+    from neuro.track.graph import Graph
+    from neuro.track.kinds import kinds
     cfg = Config()
     f = F.base(cfg)
     prof = profile.load(character)
@@ -116,8 +116,8 @@ def cmd_registry(character, mid):
 
 
 def cmd_run(cap, character, fresh, tag):
-    from maplebrain.track.measure import Hits, MobSpeed, SelfMeasure
-    from maplebrain.track.us import Us
+    from neuro.track.measure import Hits, MobSpeed, SelfMeasure
+    from neuro.track.us import Us
     from replay_players import Facts
     a = time.perf_counter()
     cfg, prof, skills, g, f, kd, missing = build(cap, character)

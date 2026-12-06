@@ -1,5 +1,5 @@
-"""PLAN-tracker step 7's gate: the REAL hotkey reader (maplebrain/perception/slots.py) and the amounts tracked by
-maplebrain/track/us.py, run over recorded footage and against the step 1 labels L7. The checks of a capture are the
+"""PLAN-tracker step 7's gate: the REAL hotkey reader (neuro/perception/slots.py) and the amounts tracked by
+neuro/track/us.py, run over recorded footage and against the step 1 labels L7. The checks of a capture are the
 prototype's (tools/perc/track/proto_slots.py `report`: the HUD's potion rises against the -1 steps, the presses of
 the key log, the flicks), run on this code's reads.
 
@@ -29,9 +29,9 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(HERE.parent))
 sys.path.insert(0, str(HERE))
 
-from maplebrain.config import CORPUS  # noqa: E402
-from maplebrain.perception import slots as S  # noqa: E402
-from maplebrain.track.us import Slots  # noqa: E402
+from neuro.config import CORPUS  # noqa: E402
+from neuro.perception import slots as S  # noqa: E402
+from neuro.track.us import Slots  # noqa: E402
 
 BASE = Path(os.environ.get("MAPLE_CORPUS") or CORPUS) / "work" / "track-plan"
 OUT = BASE / "slots7"
@@ -101,7 +101,7 @@ def run(cap: str, every: int = 1, audit: int = 499) -> None:
     cap_dir/reads.npz + events.json (the prototype's format, so its `report` reads them). Every `audit`-th frame and
     every frame with a slot event is also read from scratch and compared."""
     import frames as rec
-    from maplebrain.perception import hud
+    from neuro.perception import hud
     c = rec.clip(cap, False, "slots_gate")
     fr = c.frames()[::every]
     p = S.pack()

@@ -4,7 +4,7 @@
 //
 // The values come from the user's own receiver (tools/hw/usb_dump.py, tools/hw/hid_caps.py; the dumps:
 // F:\dev\maple-corpus\work\second-pc\usb-identity\). The vendor / product ids, the strings, bcdDevice and the
-// power come from the board entry (firmware/hardware/maplebrain/avr/boards.txt), not from this file.
+// power come from the board entry (firmware/hardware/neuro/avr/boards.txt), not from this file.
 #pragma once
 
 #include <Arduino.h>

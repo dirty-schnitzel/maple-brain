@@ -3,7 +3,7 @@ Needs only assets/mcw (in git); skipped when the items are not built."""
 import numpy as np
 import pytest
 
-from maplebrain import gamedata
+from neuro import gamedata
 
 ROOT = gamedata.ROOT
 

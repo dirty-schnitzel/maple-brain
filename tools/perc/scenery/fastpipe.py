@@ -21,7 +21,7 @@ import clouds as cl
 import fastexp
 import msl
 import proto
-from maplebrain.scene import HOFF
+from neuro.scene import HOFF
 
 SW, PLAY_H = 1366, 700
 
@@ -152,7 +152,7 @@ class FastClouds:
 
 def main():
     import cam as camlib
-    from maplebrain.perception import hud
+    from neuro.perception import hud
     ap = argparse.ArgumentParser()
     ap.add_argument("cap")
     ap.add_argument("--clouds", default=None)

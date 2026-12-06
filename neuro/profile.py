@@ -53,7 +53,7 @@ def find_weapon(name: str, weapons: dict | None = None, where: str = "profile") 
         weapons = load_weapons()
     if not weapons:
         raise ProfileError(f"{where}: weapon {name!r}: assets/mcw/weapons.json is not built (tools/cwdata/export.ps1 "
-                           f"with String/Eqp.img, then `python -m maplebrain assets build`)")
+                           f"with String/Eqp.img, then `python -m neuro assets build`)")
     hits = [(int(i), w) for i, w in weapons.items() if w.get("name") == name]
     if len(hits) > 1:
         raise ProfileError(f"{where}: weapon {name!r}: {len(hits)} weapons have that name "

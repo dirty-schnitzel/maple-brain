@@ -64,8 +64,8 @@ class Map:
     """One base recording: scene, footholds, mob sprites, front planes, players cut from it, its usable frames."""
 
     def __init__(self, key: str):
-        from maplebrain.gamedata import EXPORT
-        from maplebrain.scene import Scene
+        from neuro.gamedata import EXPORT
+        from neuro.scene import Scene
         self.key, self.run = key, ROOT / RUNS[key]
         self.map_id = ms.rec.map_of(self.run)
         self.scene = Scene.load(self.map_id)
@@ -582,7 +582,7 @@ def window_for(fr_base, mp: Map, rng, case):
 
 
 def generate(out: Path, seed: int, plan: list, fixture: bool, cat_n: int, log=print) -> dict:
-    from maplebrain.gamedata import load_items
+    from neuro.gamedata import load_items
     import time
     items = load_items()
     rng = np.random.default_rng(seed)
@@ -671,7 +671,7 @@ def main():
     ap.add_argument("--per-case", type=int, default=25)
     ap.add_argument("--free", type=int, default=50)
     a = ap.parse_args()
-    from maplebrain.gamedata import load_items
+    from neuro.gamedata import load_items
     n_pics = int((~load_items().cash).sum())        # the pictures that can drop
     cat_frames = -(-n_pics // a.cat_n) + 4          # every picture at least once (a few placements fail)
     plan = plan_for(a.fixture, cat_frames, a.per_case, a.free, np.random.default_rng(a.seed))

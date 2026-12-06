@@ -1,10 +1,10 @@
-"""Keys through the Arduino Leonardo (maplebrain/leonardo.py): the frames on the wire, no board needed."""
+"""Keys through the Arduino Leonardo (neuro/leonardo.py): the frames on the wire, no board needed."""
 import time
 
 import pytest
 
-from maplebrain import keyboard
-from maplebrain.leonardo import CODES, DEADMAN, Leonardo, frame
+from neuro import keyboard
+from neuro.leonardo import CODES, DEADMAN, Leonardo, frame
 
 
 class FakeSerial:

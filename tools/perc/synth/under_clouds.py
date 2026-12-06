@@ -1,4 +1,4 @@
-"""Mobs under the weather clouds, truth by construction (PLAN-moving-scenery.md step 5's synthetic gate). maplebrain's
+"""Mobs under the weather clouds, truth by construction (PLAN-moving-scenery.md step 5's synthetic gate). neuro's
 own code end to end: perception/clouds.py's layer and undo, fit.py with the cloud (the tolerant vote, the cloud
 numbers). The reference it ports: tools/perc/scenery/synth_clouds.py (the prototype's, measurement 5).
 
@@ -125,11 +125,11 @@ def main():
     import cam as camlib
     import msl
     import proto
-    from maplebrain.config import Perception
-    from maplebrain.perception import hud
-    from maplebrain.perception.clouds import Clouds
-    from maplebrain.perception.fit import Fitter
-    from maplebrain.scene import MoverFollow, Scene
+    from neuro.config import Perception
+    from neuro.perception import hud
+    from neuro.perception.clouds import Clouds
+    from neuro.perception.fit import Fitter
+    from neuro.scene import MoverFollow, Scene
     ap = argparse.ArgumentParser()
     ap.add_argument("cap")
     ap.add_argument("--n", type=int, default=600)

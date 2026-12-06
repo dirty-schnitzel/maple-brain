@@ -1,4 +1,4 @@
-from maplebrain.perception.mapascii import render
+from neuro.perception.mapascii import render
 
 M = {"footholds": {"1": {"x1": 0, "y1": 100, "x2": 300, "y2": 100},
                    "2": {"x1": 300, "y1": 100, "x2": 300, "y2": 200},
@@ -25,7 +25,7 @@ def test_marked_platforms_are_drawn_with_stars():
 
 
 def test_livemap_shows_the_platforms_marked_in_the_hunts_log(tmp_path):
-    from maplebrain.livemap import View
+    from neuro.livemap import View
     run = tmp_path / "20261109_120000_1"
     run.mkdir()
     (run / "log.txt").write_text("map 10003061 Victoria Road / Line 1 <Area 1>\nmarked platforms 79\n", encoding="utf-8")

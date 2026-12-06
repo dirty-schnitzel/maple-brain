@@ -29,10 +29,10 @@ def meta():
 
 @pytest.fixture(scope="module")
 def finder():
-    from maplebrain import gamedata
+    from neuro import gamedata
     if not (gamedata.ROOT / "items" / "items.npz").exists():
         pytest.skip("assets/mcw/items not built")
-    from maplebrain.perception.drops import DropFinder
+    from neuro.perception.drops import DropFinder
     fz = DropFinder()
     fz.warm()
     return fz
@@ -99,7 +99,7 @@ def test_every_catalogue_picture_found_alone(finder):
     """Each searchable picture alone (48 a frame, 170 x 116 px apart) on a plain known scene, its bottom on a
     foothold: found REST with its class, meso frame and box."""
     from types import SimpleNamespace
-    from maplebrain.perception.drops import Footholds, PLAY_H, SW
+    from neuro.perception.drops import Footholds, PLAY_H, SW
     fz, dev = finder, finder.dev
     bg = np.array([23, 41, 67], np.uint8)
     rows = {str(r): {"x1": 0, "y1": 100 + 116 * r, "x2": SW, "y2": 100 + 116 * r, "layerId": 1} for r in range(6)}

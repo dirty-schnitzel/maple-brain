@@ -1,4 +1,4 @@
-"""maplebrain/track/events.py (PLAN-tracker step 5): casts confirmed by the MP step (holds, two in one repaint, the
+"""neuro/track/events.py (PLAN-tracker step 5): casts confirmed by the MP step (holds, two in one repaint, the
 server's show-back), hits by us / another from the HP meter and the hit pose against our windows and reach, the
 death's credit and our share of the damage, the HUD steps' causes, the other trackers' events passed through.
 JenkinsJob's real profile and Skill.img (q Power Strike MP 12, w Slash Blast MP 13 HP 15, e Rush MP 35); a Bubbling
@@ -7,11 +7,11 @@ from types import SimpleNamespace
 
 import pytest
 
-from maplebrain import profile
-from maplebrain.config import Config
-from maplebrain.gamedata import load_skills
-from maplebrain.track import facts as registry
-from maplebrain.track.events import Events
+from neuro import profile
+from neuro.config import Config
+from neuro.gamedata import load_skills
+from neuro.track import facts as registry
+from neuro.track.events import Events
 
 DT = 1 / 60
 BUB = 14

@@ -93,12 +93,12 @@ def main():
     ap.add_argument("--out", default="before")
     ap.add_argument("--votes", type=int, default=16)
     ap.add_argument("--no-fit", action="store_true")
-    ap.add_argument("--product", action="store_true", help="S9: maplebrain/perception/drops.py (the CUDA graph) "
+    ap.add_argument("--product", action="store_true", help="S9: neuro/perception/drops.py (the CUDA graph) "
                     "instead of the reference, the same inputs")
     a = ap.parse_args()
     import torch
-    from maplebrain.scene import Scene
-    from maplebrain.perception.fit import Fitter
+    from neuro.scene import Scene
+    from neuro.perception.fit import Fitter
     labels = a.set == "labels"
     set_dir = ROOT / "runs" / "loot_labels" if labels else Path(a.set)
     if labels:
@@ -114,7 +114,7 @@ def main():
         ft.warm()
     fhs = {m: Footholds(m) for m in maps}
     if a.product:
-        from maplebrain.perception.drops import DropConfig, DropFinder as Product
+        from neuro.perception.drops import DropConfig, DropFinder as Product
         pz = Product(cfg=DropConfig(cand_votes=a.votes))
         pz.warm()
         print(pz.describe())

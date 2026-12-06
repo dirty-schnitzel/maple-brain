@@ -1,6 +1,6 @@
 """Prototype: the expected picture WITH the moving background layers (PLAN-moving-scenery.md, the planner's).
 
-MScene wraps maplebrain.scene.Scene (nothing in maplebrain/ is changed):
+MScene wraps neuro.scene.Scene (nothing in neuro/ is changed):
   * the two flat-colour pictures the export decodes wrong (pixel format 1537, export.ps1's `-shl` on a byte) get
     their real colour at load (FIX);
   * every moving layer (type 4-7) is a Mover: its picture, its place on the map X (screen x of the picture's left
@@ -18,7 +18,7 @@ import numpy as np
 import torch
 
 import msl
-from maplebrain.scene import H_TILED, MOVING, ROOT as SCENE_ROOT, V_TILED, Scene, back_pos
+from neuro.scene import H_TILED, MOVING, ROOT as SCENE_ROOT, V_TILED, Scene, back_pos
 
 FIX = {"back_midForest/back_0.png": (255, 158, 66), "back_dryRock/back_0.png": (239, 134, 82)}   # BGR (raw 0x44FF, 0x543D)
 SW, PLAY_H = 1366, 700

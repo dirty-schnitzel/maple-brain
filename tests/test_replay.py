@@ -1,4 +1,4 @@
-"""tools/perc/replay: the module swap (maplebrain's code from a git ref under the working tree's file names) and the
+"""tools/perc/replay: the module swap (neuro's code from a git ref under the working tree's file names) and the
 old-vs-new comparison of tracks. The replay itself needs recorded runs + the GPU: proven by hand (its README)."""
 import importlib.util
 import subprocess
@@ -53,13 +53,23 @@ def test_the_swap_serves_a_module_from_git_under_the_working_trees_file_name():
     if subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True).returncode:
         pytest.skip("not a git checkout")
     src = run.GitSource("HEAD", ["geometry.py"])
-    assert src.files == {"maplebrain/geometry.py"}
-    assert src.find_spec("maplebrain.config") is None and src.find_spec("json") is None      # not swapped: as always
-    spec = src.find_spec("maplebrain.geometry")
-    assert Path(spec.origin) == ROOT / "maplebrain" / "geometry.py"
+    assert src.files == {"neuro/geometry.py"}
+    assert src.find_spec("neuro.config") is None and src.find_spec("json") is None      # not swapped: as always
+    spec = src.find_spec("neuro.geometry")
+    assert Path(spec.origin) == ROOT / "neuro" / "geometry.py"
     mod = importlib.util.module_from_spec(spec)                   # (not put into sys.modules: nothing else sees it)
     spec.loader.exec_module(mod)
-    assert Path(mod.__file__) == ROOT / "maplebrain" / "geometry.py" and mod.cx((10, 0, 20, 5)) == 20
-    assert "maplebrain.geometry" not in sys.modules or sys.modules["maplebrain.geometry"] is not mod
+    assert Path(mod.__file__) == ROOT / "neuro" / "geometry.py" and mod.cx((10, 0, 20, 5)) == 20
+    assert "neuro.geometry" not in sys.modules or sys.modules["neuro.geometry"] is not mod
     with pytest.raises(SystemExit):
         run.GitSource("HEAD", ["no_such_file.py"])
+
+
+def test_the_swap_refuses_a_ref_from_before_the_rename_instead_of_replaying_the_working_tree():
+    run = _load("run")
+    before = "70948c6~1"                                          # the last commit with maplebrain/, no neuro/
+    if subprocess.run(["git", "rev-parse", "--verify", "--quiet", before + "^{commit}"], cwd=ROOT,
+                      capture_output=True).returncode:
+        pytest.skip(f"{before} not in this clone")
+    with pytest.raises(SystemExit, match="neuro/"):
+        run.GitSource(before)

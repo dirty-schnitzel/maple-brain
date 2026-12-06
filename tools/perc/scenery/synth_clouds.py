@@ -19,8 +19,8 @@ import clouds as cl
 import fastpipe
 import msl
 import proto
-from maplebrain.perception import hud
-from maplebrain.perception.fit import Fitter
+from neuro.perception import hud
+from neuro.perception.fit import Fitter
 
 SW, PLAY_H = 1366, 700
 ap = argparse.ArgumentParser()

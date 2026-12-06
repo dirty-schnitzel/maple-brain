@@ -39,8 +39,8 @@ ap.add_argument("--seen-min", type=float, default=0.25)
 a = ap.parse_args()
 
 import torch  # noqa: E402
-from maplebrain.perception import hud  # noqa: E402
-from maplebrain.scene import Scene  # noqa: E402
+from neuro.perception import hud  # noqa: E402
+from neuro.scene import Scene  # noqa: E402
 
 rng = np.random.default_rng(a.seed)
 run = Path(a.run)

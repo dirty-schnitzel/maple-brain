@@ -1,4 +1,4 @@
-"""PLAN-moving-scenery.md step 2's gate: maplebrain's movers (scene.MoverFollow + Scene.expected(C, X)) against the
+"""PLAN-moving-scenery.md step 2's gate: neuro's movers (scene.MoverFollow + Scene.expected(C, X)) against the
 prototype (proto.MScene: locate + expected, the slow exact reference), on every frame of a capture with a camera.
     python tools/perc/scenery/live2.py CAP [--exp-every 10] [--shows-every 4] [--max N]
 Per capture, printed and written to OUT/live2_<cap>.json:
@@ -21,8 +21,8 @@ import torch
 import cam as camlib
 import msl
 import proto
-from maplebrain.perception import hud
-from maplebrain.scene import MoverFollow, Scene
+from neuro.perception import hud
+from neuro.scene import MoverFollow, Scene
 
 
 def main():

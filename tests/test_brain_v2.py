@@ -7,16 +7,16 @@ from types import SimpleNamespace
 
 import pytest
 
-from maplebrain.brain.brain_v2 import BrainV2
-from maplebrain.brain.reach import SWING_LAND_S, Reach, body, boxes_vs, stance_ms
-from maplebrain.brain.v2.breaks import Breaks
-from maplebrain.brain.v2.scene import Scene
-from maplebrain.brain.v3.model import Character, Map, Mob
-from maplebrain.config import Config
-from maplebrain.humanize import Humanizer
-from maplebrain.nav.navmap import NavMap
-from maplebrain.nav.selfstate import SelfState
-from maplebrain.nav.sim import Sim, SimDriver
+from neuro.brain.brain_v2 import BrainV2
+from neuro.brain.reach import SWING_LAND_S, Reach, body, boxes_vs, stance_ms
+from neuro.brain.v2.breaks import Breaks
+from neuro.brain.v2.scene import Scene
+from neuro.brain.v3.model import Character, Map, Mob
+from neuro.config import Config
+from neuro.humanize import Humanizer
+from neuro.nav.navmap import NavMap
+from neuro.nav.selfstate import SelfState
+from neuro.nav.sim import Sim, SimDriver
 
 ASSETS = Path(__file__).resolve().parents[1] / "assets" / "mcw"
 BUBBLING = 14
@@ -95,8 +95,8 @@ def test_swing_length_from_the_client_stances_and_the_profiles_weapon():
 
 def test_the_attack_speed_is_the_profiles_weapons(tmp_path, monkeypatch):
     """Another weapon named in the profile -> its own attackSpeed from the files (a spear at 6: 0.80 s)."""
-    from maplebrain import profile
-    from maplebrain.gamedata import load_weapons
+    from neuro import profile
+    from neuro.gamedata import load_weapons
     w = load_weapons()
     sid, spear = next((i, x) for i, x in sorted(w.items()) if x["class"] == "spear" and x["attackSpeed"] == 6)
     text = (profile.PROFILES / "JenkinsJob.toml").read_text(encoding="utf-8")

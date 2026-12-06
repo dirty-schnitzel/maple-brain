@@ -1,6 +1,6 @@
-"""python -m maplebrain run <out_dir> [--seconds 60] [--character NAME] [--attack KEY] [--jump KEY]
-   python -m maplebrain record [OUT]                  (you play, everything is recorded as lossless video; PLAN-data.md)
-   python -m maplebrain assets build [--export DIR]   (game data from the client export, see assets/README.md)
+"""python -m neuro run <out_dir> [--seconds 60] [--character NAME] [--attack KEY] [--jump KEY]
+   python -m neuro record [OUT]                  (you play, everything is recorded as lossless video; PLAN-data.md)
+   python -m neuro assets build [--export DIR]   (game data from the client export, see assets/README.md)
 
 Must run elevated (the game is elevated; Windows drops simulated keys from a lower-integrity process).
 """
@@ -16,7 +16,7 @@ CHARACTER_HELP = ("the character played: its profile profiles/NAME.toml gives th
                   "JenkinsJob)")
 KEY_HELP = " (default: the character's profile)"
 ARDUINO_HELP = ("send every key through an Arduino Leonardo on this serial port (COM7) instead of SendInput: the "
-                "board is a real USB keyboard (maplebrain/leonardo.py; firmware/leonardo_hid on branch second-pc)")
+                "board is a real USB keyboard (neuro/leonardo.py; firmware/leonardo_hid on branch second-pc)")
 FORWARD_HELP = ("with --arduino: every key you press on your own keyboard is swallowed and typed by the board "
                 "instead, so the game gets your play from the same USB device as the bot's (forward.py); the mouse "
                 "is left alone")
@@ -31,7 +31,7 @@ VIDEO_HELP = ("every frame into a lossless video in the run folder (frames_0000.
 
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(prog="maplebrain")
+    ap = argparse.ArgumentParser(prog="neuro")
     sub = ap.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("run", help="hunt live (elevated)")
     r.add_argument("out", type=Path)
@@ -83,7 +83,7 @@ def main(argv=None) -> int:
                    help="one folder per recording in here (default: the corpus' incoming folder)")
     c.add_argument("--corpus", type=Path, default=None, metavar="DIR",
                    help=f"where the recordings go: the corpus folder, recordings land in DIR\\incoming (default: "
-                        f"{corpus_root()} = CORPUS in maplebrain/config.py, or the environment variable MAPLE_CORPUS)")
+                        f"{corpus_root()} = CORPUS in neuro/config.py, or the environment variable MAPLE_CORPUS)")
     c.add_argument("--character", default=None, metavar="NAME", help=CHARACTER_HELP + " - kept with the recording")
     c.add_argument("--start-key", default=Keys.start)
     c.add_argument("--stop-key", default=Keys.stop)

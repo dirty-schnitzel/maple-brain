@@ -1,4 +1,4 @@
-"""maplebrain/track/players.py (PLAN-tracker step 4b): the tag list sorted (ours, log lines, mobs' own tags, text, pets,
+"""neuro/track/players.py (PLAN-tracker step 4b): the tag list sorted (ours, log lines, mobs' own tags, text, pets,
 players), players followed by the tag's width, two tags side by side split by the widths known, the 2 s cover, the
 placement; the evidence's `columns` (the body over a tag) from the bitmaps and the GPU alike. Its numbers on recorded
 footage: tools/perc/track/replay_players.py (the port against proto_players.py, L5, the cover, us)."""
@@ -7,10 +7,10 @@ from types import SimpleNamespace
 import numpy as np
 import pytest
 
-from maplebrain.config import Track
-from maplebrain.track.evidence import PLAY_H, SW, Bitmaps
-from maplebrain.track.graph import Graph
-from maplebrain.track.players import Players, col_body, sorted_boxes
+from neuro.config import Track
+from neuro.track.evidence import PLAY_H, SW, Bitmaps
+from neuro.track.graph import Graph
+from neuro.track.players import Players, col_body, sorted_boxes
 from test_track_graph import fh, mk
 
 DT = 1 / 60
@@ -298,7 +298,7 @@ def test_gpu_columns_equal_the_bitmaps():
     torch = pytest.importorskip("torch")
     if not torch.cuda.is_available():
         pytest.skip("no CUDA")
-    from maplebrain.track.evidence import Gpu
+    from neuro.track.evidence import Gpu
     rng = np.random.default_rng(4)
     frame_ = rng.integers(0, 256, (PLAY_H, SW, 3), dtype=np.uint8)
     exp = frame_.astype(np.float32) + rng.choice([0.0, 3.0, 9.0], (PLAY_H, SW, 1)).astype(np.float32)

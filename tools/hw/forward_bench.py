@@ -3,7 +3,7 @@
     .venv\\Scripts\\python tools\\hw\\forward_bench.py COM8 [--seconds 60] [--lead 6] [--tick 0] [--out NAME]
 
 Between the two beeps every key typed on the user's keyboard is swallowed and typed by the board
-(maplebrain/forward.py), as `serve --arduino COM8 --forward-keys` does; nothing else of the bot runs. Type into
+(neuro/forward.py), as `serve --arduino COM8 --forward-keys` does; nothing else of the bot runs. Type into
 Notepad: text, a key held for its auto-repeat, Shift / Ctrl combinations, the arrows.
 
 The audit: Raw Input names the device of a key event, but only after the hook has decided, and - found on the
@@ -33,8 +33,8 @@ sys.path.append(str(HERE))
 sys.path.append(str(HERE.parent.parent))
 from link import KEY_F15  # noqa: E402
 from rawsrc_probe import RawLog, device_name  # noqa: E402
-from maplebrain.forward import LLKHF_UP, Forwarder, KeyHook  # noqa: E402
-from maplebrain.leonardo import Leonardo  # noqa: E402
+from neuro.forward import LLKHF_UP, Forwarder, KeyHook  # noqa: E402
+from neuro.leonardo import Leonardo  # noqa: E402
 
 OUT = Path(r"F:\dev\maple-corpus\work\second-pc")
 F15_MAKE = 0x66

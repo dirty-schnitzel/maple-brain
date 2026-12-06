@@ -2,8 +2,8 @@ from pathlib import Path
 
 import pytest
 
-from maplebrain.nav.navmap import NavMap
-from maplebrain.nav.selfstate import SelfTracker
+from neuro.nav.navmap import NavMap
+from neuro.nav.selfstate import SelfTracker
 
 ASSETS = Path(__file__).resolve().parents[1] / "assets" / "mcw"
 

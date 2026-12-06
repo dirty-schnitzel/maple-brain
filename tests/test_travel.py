@@ -4,12 +4,12 @@ from pathlib import Path
 
 import pytest
 
-from maplebrain.brain.moves import Jump, Wish, node_of
-from maplebrain.brain.travel import Travel
-from maplebrain.humanize import Humanizer
-from maplebrain.nav.navmap import NavMap
-from maplebrain.nav.selfstate import SelfState
-from maplebrain.nav.sim import Sim, SimDriver
+from neuro.brain.moves import Jump, Wish, node_of
+from neuro.brain.travel import Travel
+from neuro.humanize import Humanizer
+from neuro.nav.navmap import NavMap
+from neuro.nav.selfstate import SelfState
+from neuro.nav.sim import Sim, SimDriver
 
 ASSETS = Path(__file__).resolve().parents[1] / "assets" / "mcw"
 

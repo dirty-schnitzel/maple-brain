@@ -369,7 +369,7 @@ class _R:
 
 
 class Events:
-    """`profile`: maplebrain/profile.Profile; `skills`: assets/mcw/skills.json's; `mobs`: the map's mob.json dicts
+    """`profile`: neuro/profile.Profile; `skills`: assets/mcw/skills.json's; `mobs`: the map's mob.json dicts
     {id: dict}; `stance_ms`: the registry's `us.stance_ms` (the rule); `hits`: track/measure.Hits to feed (or None)."""
 
     def __init__(self, profile, skills: dict, mobs: dict, stance_ms: dict | None, cfg: EventsCfg | None = None,

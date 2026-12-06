@@ -1,8 +1,8 @@
 ---
 paths:
-  - "maplebrain/nav/**"
-  - "maplebrain/brain/moves.py"
-  - "maplebrain/brain/travel.py"
+  - "neuro/nav/**"
+  - "neuro/brain/moves.py"
+  - "neuro/brain/travel.py"
   - "tools/nav/**"
 ---
 # Maps and movement: standing rules

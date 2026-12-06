@@ -90,7 +90,7 @@ def main():
             print("wrote", n, k, cut(*k)[0].shape)
         return
     import torch
-    from maplebrain.perception.liedetector import NAMES, GpuLieLook
+    from neuro.perception.liedetector import NAMES, GpuLieLook
     dev = torch.device("cuda")
     cands = {}
     for name in ("standby", "game", "sound"):

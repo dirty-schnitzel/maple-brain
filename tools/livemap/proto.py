@@ -1,6 +1,6 @@
 """Livemap v2 prototype (PLAN-livemap.md, 2026-11-17): the whole map as a PICTURE with the data model drawn on it.
 
-Evidence for the plan and the reference to productionize - not the product (nothing in maplebrain/ reads it).
+Evidence for the plan and the reference to productionize - not the product (nothing in neuro/ reads it).
 Run from the repo root with the venv python; pictures go to runs/tmp_livemap/ (runs/ is not committed).
 
     proto.py base MAP ...            the whole-map picture of each MAP from the scene model, on the CPU: time + PNG
@@ -40,7 +40,7 @@ W, H, PLAY_H = 1366, 768, 700
 def base_picture(map_id: int):
     """(bgr uint8 (h, w, 3), (x0, y0)) of the whole map: tiles + objects over the background layers as ONE camera
     with the map's size would see them (the scene model's expected(), CPU). Map (x, y) is pixel (x - x0, y - y0)."""
-    from maplebrain.scene import Scene
+    from neuro.scene import Scene
     sc = Scene.load(map_id, device="cpu")
     out, _ = sc.expected((sc.x0, sc.y0), sc.meta["w"], sc.meta["h"], pre=False)
     return np.clip(out.numpy() + 0.5, 0, 255).astype(np.uint8), (sc.x0, sc.y0)
@@ -410,7 +410,7 @@ def main():
     rows = [norm(x) for x in read_rows(a.rows)]
     mid, run = map_of(a.rows), run_of(a.rows)
     if a.cmd in ("cut", "cuts"):
-        from maplebrain.scene import Scene
+        from neuro.scene import Scene
         sc = Scene.load(mid, device="cpu")
         if a.cmd == "cuts":                                      # a sheet of the narrowest cuts: pick one by eye
             got = []

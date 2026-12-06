@@ -2,9 +2,9 @@
 paths:
   - "tools/data/**"
   - "tools/perc/frames.py"
-  - "maplebrain/runtime/record.py"
-  - "maplebrain/runtime/video.py"
-  - "maplebrain/runtime/session.py"
+  - "neuro/runtime/record.py"
+  - "neuro/runtime/video.py"
+  - "neuro/runtime/session.py"
 ---
 # The recording bank ("the corpus"): standing rules
 

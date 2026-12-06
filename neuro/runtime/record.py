@@ -1,4 +1,4 @@
-"""`python -m maplebrain record [OUT]`: the user plays, everything the game shows is recorded (PLAN-data.md
+"""`python -m neuro record [OUT]`: the user plays, everything the game shows is recorded (PLAN-data.md
 sections 4-5). Nothing is pressed, and **no perception runs**: the bot's perception is tied to one map, a walk
 crosses many, and the corpus replays perception offline anyway.
 

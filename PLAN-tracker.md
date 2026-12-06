@@ -1,7 +1,7 @@
 # PLAN-tracker: the tracker that fills the state model
 
 **Status: APPROVED by the user 2026-11-24** (proposed the same day by the tracker plan session, Part 2:
-`docs/prompts/tracker-plan.md`). Built in `maplebrain/`: step 2 (`track/graph.py`), step 7 (`perception/slots.py`). **Questions 1-7 answered** (written under
+`docs/prompts/tracker-plan.md`). Built in `neuro/`: step 2 (`track/graph.py`), step 7 (`perception/slots.py`). **Questions 1-7 answered** (written under
 "Questions for the user" and into the design and steps). **The empty-place rule stays at 40 %** (the user: "keep
 40%"; 60 % measured on all 13 captures, under measurement 1). **Question 8 (EXP in the kill rule) is postponed to
 step 5** (the user): step 5's session puts it to the user before building the events.
@@ -471,7 +471,7 @@ written with arrays, not loops, to stay at today's 0.7 ms.
 ---
 
 ## The design
-**1. One tracker, one state, the same code live and from a recording.** A new package `maplebrain/track/`;
+**1. One tracker, one state, the same code live and from a recording.** A new package `neuro/track/`;
 nothing in it knows the brain. Per frame it gets perception's facts (`FrameFacts`: the fit's sightings, the drop
 finder's, the name tags, our tag, the HUD's numbers, the slots, the camera), our key events since the last frame,
 and an *evidence* handle; it returns the state of `docs/state_model.md` (the frame, us, mobs, drops, players)
@@ -577,7 +577,7 @@ added later.
 ## Steps (one executor session each, Opus; branch `tracker-build` off `dev`, after `tracker-plan` is merged into `dev`)
 Every step: its area's pytest green, the `bot speed` line reported, the gate's numbers written under the step in
 this file. Nothing reads the new state before step 9: `world.py` and the brain stay as they are until then.
-"From the kept replay" = the real `maplebrain/track` code run over a capture's kept replay with the bitmap
+"From the kept replay" = the real `neuro/track` code run over a capture's kept replay with the bitmap
 evidence (a tool step 3 builds), graded by `score.py` and the fair counts of `proto_mobs.py`. "Within tolerance"
 = a percentage within 0.3 points of the prototype's, a count within 1 %, and never below today's. The prototypes
 in `tools/perc/track/` are the reference: port their rules and constants, do not redesign them.
@@ -585,7 +585,7 @@ in `tools/perc/track/` are the reference: port their rules and constants, do not
 | # | What | Gate (on footage) | Could run beside |
 |---|---|---|---|
 | **0** | **The user:** the footage and the answers of the last two sections | filed in the bank; answers written here | - |
-| **1** | **Label sets, by eye** (no code in `maplebrain/`; labels in the bank's `labels\`, picked from the prototypes' output so every class is in them): L1 200 frames - us and every mob: stand / air / rope and the node; L2 100 covered mobs - what covers them; L3 50 births - how born; L4 100 hit-pose begins - by us or not (the swing seen); L5 200 frames - every name tag's class, each player's node; L6 50 drops - the mob it came from; L7 100 frames - the 8 slots' item and amount; L8 40 remembered mobs - there / not there / cannot tell | each set readable by `tools/perc/label_eval.py`; 10 % of each labelled twice: the two agree on >= 95 % | 2, 7 |
+| **1** | **Label sets, by eye** (no code in `neuro/`; labels in the bank's `labels\`, picked from the prototypes' output so every class is in them): L1 200 frames - us and every mob: stand / air / rope and the node; L2 100 covered mobs - what covers them; L3 50 births - how born; L4 100 hit-pose begins - by us or not (the swing seen); L5 200 frames - every name tag's class, each player's node; L6 50 drops - the mob it came from; L7 100 frames - the 8 slots' item and amount; L8 40 remembered mobs - there / not there / cannot tell | each set readable by `tools/perc/label_eval.py`; 10 % of each labelled twice: the two agree on >= 95 % | 2, 7 |
 | **2** | **The graph and the placement** (`track/graph.py`; `tools/model/` is the reference): chains from complete links, floors, the nodes as arrays, rule 3 as one array call for every thing, the seconds table, the edges and the table rebuilt on a worker thread | 364 maps build; 10,873 chains, 39 maps differ from `navmap`, ids unchanged on the other 325; the 19 level joints are one floor each; the node = `platform_at`'s on 72,800 of 72,800 test points; 20 things placed in <= 20 us (median map), <= 70 us (the largest); on `proto_feet.py`'s hops: air frames called standing <= 0.8 %, standing called air <= 0.2 %; the table = `route()`'s seconds on 1,000 random pairs, built in <= 5 ms on Line 1; a rebuild does not block a frame (a test) | 1, 7 |
 | **3** | **Mobs, in shadow** (`track/kinds.py`, `evidence.py`, `mobs.py`, the mob records of `state.py`; the Perceiver calls it beside `world.py`; the replay tool): design 2-4 | *From the kept replay, 13 sound captures:* measurement 1's table within tolerance - found >= 98.4 %, id kept across a cover >= 93.1 % (by length >= 96.7 / 96.2 / 93.3 / 79.1 / 77.1), one id for life not beside another mob >= 90.6 %, extra ids <= 1,032, "the track changed mob" <= 10, next to its set >= 99.0 %, a death seen noticed p90 <= 0.05 s, no seen track-frame without a truth mob; measurement 3's feet: hops within 1.5 px rms >= 91 %, jolts <= 556 (the prototype's own tracks counted alike; was 500, measured on the truth's tracklets - the user, 2026-11-24). *Labels:* L1 mobs: stand / air >= 99 %, the node >= 99.5 % of standing mobs; L2 >= 90 %, L3 >= 95 %, both counted on the agreed cases only (L2 21, L3 22: `"agreed": true` in the bank's files; step 1, try 3); L8: reported. *Live, on `20261120_235747_1#0` (Line 1, 4.2 min) with a new kept replay of it on today's scene build in its own folder (stop rule 5):* the GPU evidence = the bitmaps' on >= 99.9 % of the places asked; the shadow rows = that capture's replay rows on >= 99.5 % of track-frames; the tracker's ms p50 <= 1.0, p90 <= 2.5 (today's `world` + looks: 0.7 / 2.0), the whole frame's p50 not above today's + 0.3; `gate.py` SAME | - (the GPU, and a speed number) |
 | **3b** | **Spawn points as tracked things** (added by the user 2026-11-25; `track/spawns.py`, the spawn point records of `state.py`; "Step 3b" below) | first, measured: do new mobs appear on their spawn point (the faded-in births of the 13 sound captures against map.json's points of their kind) - >= 95 % within 10 px, else stop with the distribution; then from the kept replay: every faded-in birth near a point of its kind is that point's spawn, a 30-case sheet checked by eye >= 29 right; the live path's shadow rows = the replay's; ms p50 <= 0.1 | 4a, 4b (a new file: reads the mob tracker's births) |
@@ -744,7 +744,7 @@ Not in the gate, noted: the prototype's stored bar signature on frame 43357 of t
 this run and in a re-read with either pack - its run read that frame differently; nothing depends on it.
 
 ### Step 2 - built 2026-11-24 (branch `tracker-build-graph`): gate MET; one reading for the user (the rebuild)
-Built: `maplebrain/track/graph.py` (its docstring holds the rules) + `tests/test_track_graph.py` (23 tests);
+Built: `neuro/track/graph.py` (its docstring holds the rules) + `tests/test_track_graph.py` (23 tests);
 `config.Track` (stand_tol 3, stand_step 1, stand_slope 0.9, rope_tol 7 = today's SelfTracker value for our exact
 tag). The gate tools: `tools/model/nav_audit.py graph` (new), `tools/perc/track/proto_feet.py` (a row for the real
 placement). nav/navmap.py is not changed: the edges are its own `_find_links` run over the graph's nodes, the table
@@ -1942,7 +1942,7 @@ meter). "I will provide multi hit per kill footage" - this footage is mostly one
 **The tie (2026-11-28): "keep"** - (a) as built, the wrong ties outside L9 (<= 36 of 15,809) accepted. **Step 5a DONE.**
 
 ### Step 6, 2026-11-28: facts, the profile, Skill.img built (branch `tracker-build-facts`); every row of the gate MET - two readings for the user
-Built: `maplebrain/profile.py` + `profiles/JenkinsJob.toml`, `profiles/Beeperz.toml` (+ `profiles/Beeperz_tag.npy`);
+Built: `neuro/profile.py` + `profiles/JenkinsJob.toml`, `profiles/Beeperz.toml` (+ `profiles/Beeperz_tag.npy`);
 `track/facts.py` (the registry), `track/measure.py` (the live measurers), `gamedata.build_skills` ->
 `assets/mcw/skills.json`; `track/kinds.py` reads the registry; `config.Keys`' game keys come from the active profile;
 `--character NAME` on run / serve / goto / record (else the environment variable MAPLE_CHARACTER, else JenkinsJob).
@@ -2115,7 +2115,7 @@ hits per kill, the meter as witness, the credit against EXP - beside it. The ass
 unchanged; pytest + the bot speed line.
 
 ### Step 5, 2026-11-28: the events built and run on the real tracks; the gate MISSED on 4 rows - stopped, the user decides
-**Built** (branch `tracker-build`; nothing reads it): `maplebrain/track/events.py` (the module's docstring holds every
+**Built** (branch `tracker-build`; nothing reads it): `neuro/track/events.py` (the module's docstring holds every
 rule), `config.Events` (every window and number, per skill NAME), `tests/test_track_events.py` (25; the five rules added
 while porting each fail with the rule patched out). Tools: `tools/perc/track/replay_events.py` (`cache`: the real
 tracker + us + the players + the spawn points + the drops over the kept replay, every frame's records kept; `run`: the
@@ -2274,8 +2274,8 @@ with the poses; the poses alone fly at ~720-770 px/s.
    Booster); one was the cost shown back and taken again with a +3 tick in the same repaint (-13, frame 17440).
 Haste: 3 + 5 casts, its step 0.14-0.25 s after the key-down; Claw Booster 3 + 5, 0.06-0.46 s.
 
-**Built** (branch `tracker-build`; `maplebrain/track/events.py` - its docstring holds every rule - `config.Events`,
-`maplebrain/gamedata.py` + `assets/mcw/attacks.json`):
+**Built** (branch `tracker-build`; `neuro/track/events.py` - its docstring holds every rule - `config.Events`,
+`neuro/gamedata.py` + `assets/mcw/attacks.json`):
 - **Lucky Seven's windows and box** (config `flight`, `flight_tol`, `reach`, per skill name): its hit / die pose window =
   the line at the mob's distance + -0.12..+0.12 s; its meter window 0.20-0.85 s; its box the measured one, front 0-430
   px, dy -60..90, **with no reach_pad** (the box is where the mob stood AT THE KEY-DOWN: its walk until the hit is in
@@ -2665,7 +2665,7 @@ the one frame. Then step 4 (trace + the sheet) and spawns.py.
 ## Session prompts (ready to paste; Opus; each ends with the `handoff` skill)
 ```text
 Tracker, step 1 (label sets by eye). Read PLAN-tracker.md - Words, measurements 1-8, step 1 - and
-tools/perc/label_eval.py. Build nothing in maplebrain/. Make the eight sets L1-L8 exactly as step 1 lists them:
+tools/perc/label_eval.py. Build nothing in neuro/. Make the eight sets L1-L8 exactly as step 1 lists them:
 pick the frames from the prototypes' output (tools/perc/track/proto_*.py, mem_sheet.py) so every class is in
 them, look at each case as a crop, write the labels into the bank's labels\ folder. Label 10 % of each set a
 second time without looking at the first labels; report the agreement. Gate as written; numbers into the plan.
@@ -2673,7 +2673,7 @@ second time without looking at the first labels; report the agreement. Gate as w
 ```text
 Tracker, step 2 (the graph and the placement). Read PLAN-tracker.md - measurement 3, design 3, step 2, the stop
 rules - docs/state_model.md sections 1-2 and tools/model/ (nav_audit.py, chains_fixed.py: the reference).
-Branch tracker-build. Build maplebrain/track/graph.py with tests; nav/navmap.py stays as it is (the edges are
+Branch tracker-build. Build neuro/track/graph.py with tests; nav/navmap.py stays as it is (the edges are
 read from it). Gate as written (tools/model/nav_audit.py, tools/perc/track/proto_feet.py with the real placement
 in place of the prototype's); numbers into the plan; a gate missed: stop.
 ```
@@ -2858,7 +2858,7 @@ Tracker, step 5a (the HP meter; added by the user 2026-11-26, before step 5). Re
 user's observations are the spec), its row in the steps table, measurement 6, design 1, the stop rules -
 docs/state_model.md sections 3-4, perception/slots.py and hud.py (readers of the same kind). Branch tracker-build
 (the main folder). No v83 references: everything from the recordings.
-FIRST MEASURE, build nothing in maplebrain/, on the 13 sound captures and their keys: the meter's picture (size,
+FIRST MEASURE, build nothing in neuro/, on the 13 sound captures and their keys: the meter's picture (size,
 colours: green = HP left, dark red = lost); its place above the mob for small / mid / big / flying kinds against the
 sprite box and mob.json's head point (one rule for every size?); the delay from our hit (q / w / e windows,
 measurement 6) to the meter appearing and from the death to its going; whether a meter ever shows on a mob we did
@@ -2876,7 +2876,7 @@ pytest + the bot speed line. Numbers into the plan under "Step 5a"; a gate misse
 ```
 ```text
 Tracker, step 5a, try 2 (the tie: trust the candidate). Read PLAN-tracker.md - "Step 5a, 2026-11-26" and the user's
-answers under it, design 1, the stop rules - and maplebrain/track/mobs.py `_meters` / `_overlapped`,
+answers under it, design 1, the stop rules - and neuro/track/mobs.py `_meters` / `_overlapped`,
 perception/meters.py, tools/perc/track/replay_meters.py. Branch tracker-build (the main folder).
 Change only the tie in track/mobs.py: a meter whose candidate is one seen sighting, its fill read, teaches that
 sighting's track even when another SEEN track overlaps it; the overlap guard stays only against tracks NOT seen on
@@ -2890,7 +2890,7 @@ stop with the case and its picture); the not-tied ones by reason; the 27 unread 
 13 captures: taught / refused by reason against try 1's (10,560 taught; refused 5,249 overlap, 2,270 fill, 1,423 no
 track, 125 two sightings). Step 3's rows identical to t5a; the ms row as in try 1 (accepted 0.101, the whole frame
 +0.00); the bot speed line. Numbers into the plan under "Step 5a, try 2"; a gate missed: stop.
-Then, REPORT ONLY (no gate, nothing in maplebrain/ changed for it; the user's answer 4 under "Step 5a, 2026-11-26"):
+Then, REPORT ONLY (no gate, nothing in neuro/ changed for it; the user's answer 4 under "Step 5a, 2026-11-26"):
 does a ranged class change the meter? One assassin capture, 2026-11-26_2008_assassin_farming_idle_7m35s_s00 (Ant
 Tunnel IV), its keys from the user: space = Lucky Seven (the attack), shift jump, z loot, 1 Haste, 2 Claw Booster,
 Del / End / Home potions - passed to the tools as an argument, not into config.Keys (step 6's profile). Its dropped
@@ -2909,7 +2909,7 @@ in the status lines, the steps table and HANDOFF.md (the handoff skill), the ass
 ```text
 Tracker, step 5a, close (the guard goes) + the meters at overlaps, measured. Read PLAN-tracker.md - design 1 (relaxed
 by the user 2026-11-27), "Step 5a, try 2" and the user's answers under it, measurement 1, the stop rules - and
-maplebrain/track/mobs.py `_meters` / `_overlapped`, tools/perc/track/replay_meters.py, replay_mobs.py, proto_mobs.py
+neuro/track/mobs.py `_meters` / `_overlapped`, tools/perc/track/replay_meters.py, replay_mobs.py, proto_mobs.py
 (the fair counts), oracle.py. Branch tracker-build (the main folder). No GPU needed.
 PART 1, build: the tie's guard against unseen tracks goes - a meter whose candidate is one seen sighting, its fill
 read, teaches that sighting's track. Still refused: a meter naming two sightings, an unread fill, no track. Keep
@@ -2982,7 +2982,7 @@ Tracker, step 5b (the assassin's events; added by the user 2026-11-29). Opus, hi
 folder). Read PLAN-tracker.md - design 8, "Step 5 - the user's answers", "Step 5, 2026-11-28" (its assassin report and
 "The user's decision (2026-11-29)"), "Step 5b", the stop rules - PLAN-utility.md on branch utility-plan
 (`git show origin/utility-plan:PLAN-utility.md`): "What must exist first" and measurements 1-2 -
-maplebrain/track/events.py (its docstring), config.Events, profiles/Beeperz.toml, tools/perc/track/replay_events.py.
+neuro/track/events.py (its docstring), config.Events, profiles/Beeperz.toml, tools/perc/track/replay_events.py.
 Footage: the assassin capture 20261126_200826_2#0 (Ant Tunnel IV, 7.6 min, its kept replay with its own tag); make
 the kept replay of 20261126_202434_4#0 first (dump.py --self-tag, the GPU, its own folder - stop rule 5; PLAN-utility
 uses it too); the user's 30-minute assassin reference too if it is filed.
@@ -3005,12 +3005,12 @@ the bot speed line. Numbers under "Step 5b" in the plan; a gate missed: stop. Co
 with the handoff skill.
 ```
 ```text
-Tracker, step 6 (facts, the profile, Skill.img). Worktree C:\Users\Yoav\dev\maple-work\.claude\worktrees\facts,
+Tracker, step 6 (facts, the profile, Skill.img). Worktree C:\Users\Yoav\dev\neuro\.claude\worktrees\facts,
 branch tracker-build-facts (off tracker-build at 43d52e7); assets\scene is linked in (the bot speed is valid there);
-Python = C:\Users\Yoav\dev\maple-work\.venv\Scripts\python.exe. Step 5 will run in the main folder later: touch
+Python = C:\Users\Yoav\dev\neuro\.venv\Scripts\python.exe. Step 5 will run in the main folder later: touch
 nothing there. Read PLAN-tracker.md - measurements 4 and 6, design 9 (the user's profile form, 2026-11-27/28: read it
 whole), step 6's row, the stop rules - docs/state_model.md sections 5-6, assets/README.md, tools/model/self_measure.py
-(the reference for what is measured live), maplebrain/config.py `Keys`, and the main folder's untracked
+(the reference for what is measured live), neuro/config.py `Keys`, and the main folder's untracked
 profiles/yoav.toml (another session's per-PLAYER draft: read only; its measured values and skill levels are starting
 content, its layout is NOT the agreed one).
 Build:
@@ -3050,7 +3050,7 @@ the handoff skill.
 Tracker, step 6b (the weapon and the swing; added by the user 2026-11-28, before step 5). Fable, medium. Branch
 tracker-build (the main folder). Read PLAN-tracker.md - "Step 6b" (the user's words are the spec), its row, design 9,
 "Step 6, 2026-11-28" (reading 1), the stop rules - docs/game_rules.md "the swing's length", docs/meowdb.md section 4,
-.claude/rules/gamedata.md, maplebrain/profile.py, brain/reach.py, gamedata.py, track/facts.py, track/measure.py.
+.claude/rules/gamedata.md, neuro/profile.py, brain/reach.py, gamedata.py, track/facts.py, track/measure.py.
 Needs the user's `swing` recording ("Footage asked of the user" 6): JenkinsJob `20261128_201228_1#0` (q held 13.07 s,
 w 11.49 s, space 9.65 s = the plain attack - the user moved it from c to space, 2026-11-28 - and `c` only tapped), Beeperz `20261128_201547_1#0`
 (space 9.32 s with no Booster; Haste + Claw Booster at 11.35-12.27 s; space 8.00 s; no `c` hold). Beeperz's weapon:
@@ -3092,7 +3092,7 @@ pytest, the bench, step 3's carry-over 3 (the whole frame's p50 not above today'
 ask the user for the 3-minute hunt on Line 1. Numbers into the plan; a gate missed: stop.
 ```
 
-## Footage asked of the user (`python -m maplebrain record --label farming`, chat minimized, today's settings)
+## Footage asked of the user (`python -m neuro record --label farming`, chat minimized, today's settings)
 1. ~~**Line 1 <Area 1>, 5 minutes of farming**~~ - **dropped 2026-11-24**: step 3's live check uses the 4.2-minute
    Line 1 capture `20261120_235747_1#0` with a new kept replay of it on today's scene build (stop rule 5).
 2. **The quickslot bar, 1-2 minutes** - step 7: a skill on one of the 8 keys and used a few times; an item used

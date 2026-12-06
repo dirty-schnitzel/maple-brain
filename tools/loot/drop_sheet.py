@@ -53,7 +53,7 @@ def main():
     ap.add_argument("--out", default="before")
     ap.add_argument("--max", type=int, default=40)
     a = ap.parse_args()
-    from maplebrain.gamedata import load_items
+    from neuro.gamedata import load_items
     items = load_items()
     labels = a.set == "labels"
     if labels:

@@ -9,16 +9,16 @@ commands over a serial line; the board turns each into a USB HID report. Nothing
 `--forward-keys` the user's own keyboard goes through the board too.
 
 ```
- maplebrain  --  keyboard._send  --  leonardo.Leonardo(port)  --  USB-to-TTL adapter, 115,200 baud  --  the Leonardo  --  USB HID  --  the game's PC
+ neuro  --  keyboard._send  --  leonardo.Leonardo(port)  --  USB-to-TTL adapter, 115,200 baud  --  the Leonardo  --  USB HID  --  the game's PC
  the user's keyboard  --  forward.KeyHook (swallows)  --  forward.Forwarder  --^
 ```
 
 | Piece | Where |
 |---|---|
-| The PC side: `--arduino PORT [--arduino-tick MS]` on `run` / `serve` / `goto` | `maplebrain/leonardo.py` (the protocol in its docstring), `maplebrain/keyboard.py` (`use_sender`), `maplebrain/__main__.py`; tests `tests/test_leonardo.py` |
-| The user's keys through the board: `serve --arduino PORT --forward-keys` | `maplebrain/forward.py` (THE RULE in its docstring); tests `tests/test_forward.py` |
+| The PC side: `--arduino PORT [--arduino-tick MS]` on `run` / `serve` / `goto` | `neuro/leonardo.py` (the protocol in its docstring), `neuro/keyboard.py` (`use_sender`), `neuro/__main__.py`; tests `tests/test_leonardo.py` |
+| The user's keys through the board: `serve --arduino PORT --forward-keys` | `neuro/forward.py` (THE RULE in its docstring); tests `tests/test_forward.py` |
 | The firmware | `firmware/leonardo_hid/leonardo_hid.ino` (commands, the queue, the 1 s dead-man), `logi_hid.h / .cpp` (the USB HID side) |
-| The board entries (the USB identity) | `firmware/hardware/maplebrain/avr/boards.txt`: `receiver`, `receiver_nocdc` (flashed) |
+| The board entries (the USB identity) | `firmware/hardware/neuro/avr/boards.txt`: `receiver`, `receiver_nocdc` (flashed) |
 | Build / flash | `firmware/build.ps1` (arduino-cli 1.6.0 at `C:\Users\Yoav\dev\arduino-cli\`, core `arduino:avr` 1.8.8) |
 | Dumps | `tools/hw/usb_dump.py` (device / configuration / strings through the hub), `tools/hw/hid_caps.py` (the HID collections Windows parsed) |
 | Bench tools | `tools/hw/link.py`, `p2_link.py`, `p3_grid.py` (PLAN-second-pc P2 / P3); `keys_check.py` (every key name and the mouse, read back); `swallow_test.py`, `rawsrc_probe.py`, `forward_bench.py`, `late_repeat.py` (key forwarding) |
@@ -127,7 +127,7 @@ ruled out.
   SendInput hunt on the same code would tell. Not run (the board's counters show no key refused or lost).
 
 ## The user's own keys through the board (`--forward-keys`, 2026-12-06)
-The rule is `maplebrain/forward.py`'s docstring. What was measured for it:
+The rule is `neuro/forward.py`'s docstring. What was measured for it:
 - **The game does not see a key a low-level hook swallowed** (`swallow_test.py`, the user in the game: no
   reaction for 30 s). So one PC is enough; the mouse is left alone (the user: "let's leave it like that").
 - **The hook cannot know a key's device.** Raw Input names it, but its message arrives after the hook was called

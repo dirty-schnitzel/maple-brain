@@ -44,7 +44,7 @@ Every number below was measured in this session; the commands are at the end. To
 
 ## 1. The graph: fixed per map, built before play
 
-Audit of `maplebrain/nav/navmap.py` on all 364 maps (82,632 footholds: 56,007 walkable, 26,526 walls, 99
+Audit of `neuro/nav/navmap.py` on all 364 maps (82,632 footholds: 56,007 walkable, 26,526 walls, 99
 ceilings). Timed pinned to the performance cores, `serve` loaded and idle.
 
 | Part | Today | Measured | Verdict |

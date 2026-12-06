@@ -1,7 +1,7 @@
 """No fixed intervals between actions: press lengths, pauses and waits are all randomized (bot-detection)."""
-import maplebrain.keyboard as keyboard
-from maplebrain.config import Config, Humanize
-from maplebrain.humanize import Humanizer
+import neuro.keyboard as keyboard
+from neuro.config import Config, Humanize
+from neuro.humanize import Humanizer
 
 
 def test_vary_stays_within_the_jitter_band_and_is_never_constant():

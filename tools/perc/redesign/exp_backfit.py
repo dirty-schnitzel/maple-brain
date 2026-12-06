@@ -29,7 +29,7 @@ from frames import map_of, read  # noqa: E402  (read: a recording's 1 px capture
 
 def fit(run: Path, n: int = 40):
     import torch
-    from maplebrain.scene import PLAY_H, Scene, back_pos
+    from neuro.scene import PLAY_H, Scene, back_pos
     from scene_check import ui_mask
     scene = Scene.load(map_of(run))
     ticks = [json.loads(l) for l in open(run / "ticks.jsonl", encoding="utf-8")]

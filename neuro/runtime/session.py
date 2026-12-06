@@ -85,7 +85,7 @@ def display() -> dict:
 
 
 def _profile() -> dict:
-    """The active character's profile as it was (maplebrain/profile.py): its name and the file's own text - the
+    """The active character's profile as it was (neuro/profile.py): its name and the file's own text - the
     game keys in `config.keys` came from it."""
     try:
         from ..profile import active

@@ -2,7 +2,7 @@
 (tests/fixtures/synth_ant4, exact truth): the GPU blobs are the label tool's rule (tools/perc/labels/patches.py: cv2
 erode 3x3 / dilate 13x13 / >= 60 px) to the pixel; every pasted mob lies in one patch's box (>= 90 % of its body box
 on screen outside the UI); on mob-free frames patches lie only at our blob / the UI ("dontcare") or at a pasted
-distractor. Needs the scene build (`python -m maplebrain assets scene 10005063`, not in git): skipped without it."""
+distractor. Needs the scene build (`python -m neuro assets scene 10005063`, not in git): skipped without it."""
 import json
 import sys
 from pathlib import Path
@@ -12,8 +12,8 @@ import numpy as np
 import pytest
 
 torch = pytest.importorskip("torch")
-from maplebrain import scene as sc  # noqa: E402
-from maplebrain.perception import hud  # noqa: E402
+from neuro import scene as sc  # noqa: E402
+from neuro.perception import hud  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 FIX = ROOT / "tests" / "fixtures" / "synth_ant4"
@@ -25,7 +25,7 @@ sys.path.insert(0, str(ROOT / "tools" / "perc" / "labels"))
 def setup():
     meta = json.loads((FIX / "synth.json").read_text())
     if not sc.Scene.have(meta["map"]):
-        pytest.skip(f"needs python -m maplebrain assets scene {meta['map']}")
+        pytest.skip(f"needs python -m neuro assets scene {meta['map']}")
     s = sc.Scene.load(meta["map"])
     ui = hud.ui_mask((768, sc.W)) > 0
     return meta, s, ui, torch.from_numpy(np.ascontiguousarray(ui[:sc.PLAY_H])).to(s.dev)

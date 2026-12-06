@@ -164,8 +164,8 @@ def pick():
 # ------------------------------------------------------------------ sheets
 def sheets(only=None):
     import torch
-    from maplebrain.scene import Scene
-    from maplebrain.perception.fit import Fitter
+    from neuro.scene import Scene
+    from neuro.perception.fit import Fitter
     picks = json.loads((HERE / "picks.json").read_text(encoding="utf-8"))
     (OUT / "sheets").mkdir(parents=True, exist_ok=True)
     pp = HERE / "patches.json"
@@ -268,7 +268,7 @@ def sheets(only=None):
 
 # ------------------------------------------------------------------ legend
 def legend():
-    from maplebrain.gamedata import load_items
+    from neuro.gamedata import load_items
     it = load_items()
     tiles, labels = [], []
     for code, iid in LEGEND.items():
@@ -341,7 +341,7 @@ def still(it, key, name, d, rows, gs, dts=(-0.6, -0.3, 0.3, 0.6)):
 
 
 def build():
-    from maplebrain.gamedata import load_items
+    from neuro.gamedata import load_items
     it = load_items()
     patches = json.loads((HERE / "patches.json").read_text(encoding="utf-8"))
     out = defaultdict(dict)

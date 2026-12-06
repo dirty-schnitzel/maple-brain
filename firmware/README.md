@@ -1,10 +1,10 @@
 # firmware
 
 `leonardo_hid/` is the Arduino Leonardo's sketch: a USB keyboard + mouse for the PC its USB plug is in, driven by
-6-byte commands (the protocol: the sketch's header; the PC side: `maplebrain/leonardo.py`, `--arduino PORT`).
+6-byte commands (the protocol: the sketch's header; the PC side: `neuro/leonardo.py`, `--arduino PORT`).
 
 ## The USB identity
-The board does not enumerate as an Arduino. `hardware/maplebrain/avr/boards.txt` holds two board entries that
+The board does not enumerate as an Arduino. `hardware/neuro/avr/boards.txt` holds two board entries that
 reference Arduino's own core (nothing of the installed core is copied or edited):
 
 | Board | What the PC sees |

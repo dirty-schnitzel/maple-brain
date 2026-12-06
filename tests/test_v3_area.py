@@ -5,15 +5,15 @@ import random
 
 import pytest
 
-from maplebrain.brain.brain_v2 import BrainV2
-from maplebrain.brain.v2.targeting import FIGHT_BACK_PX
-from maplebrain.brain.v3.goals import LEASH_S, HuntArea
-from maplebrain.brain.v3.tasks import Back
-from maplebrain.config import Config
-from maplebrain.humanize import Humanizer
-from maplebrain.nav.navmap import NavMap
-from maplebrain.nav.selfstate import SelfState
-from maplebrain.nav.sim import Body, Sim
+from neuro.brain.brain_v2 import BrainV2
+from neuro.brain.v2.targeting import FIGHT_BACK_PX
+from neuro.brain.v3.goals import LEASH_S, HuntArea
+from neuro.brain.v3.tasks import Back
+from neuro.config import Config
+from neuro.humanize import Humanizer
+from neuro.nav.navmap import NavMap
+from neuro.nav.selfstate import SelfState
+from neuro.nav.sim import Body, Sim
 from test_brain_v2 import ASSETS, ATTACK, BASIC, Drv, FakeMobs, _obs
 
 JUMP = Config().keys.jump      # the brain presses this; nav/sim.py only knows "jump" (test_brain_v2._hunt doesn't

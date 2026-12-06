@@ -26,8 +26,8 @@ HERE = Path(__file__).resolve().parent
 sys.path.append(str(HERE))
 sys.path.append(str(HERE.parent.parent))
 from link import Link  # noqa: E402
-from maplebrain.keyboard import EXTENDED, SCAN  # noqa: E402
-from maplebrain.leonardo import CODES  # noqa: E402
+from neuro.keyboard import EXTENDED, SCAN  # noqa: E402
+from neuro.leonardo import CODES  # noqa: E402
 
 OUT = Path(r"F:\dev\maple-corpus\work\second-pc")
 WH_KEYBOARD_LL, WH_MOUSE_LL, WM_QUIT = 13, 14, 0x12

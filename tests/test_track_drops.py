@@ -1,4 +1,4 @@
-"""maplebrain/track/drops.py (PLAN-tracker.md step 4a): the drop tracker's rules on synthetic frames - birth from a
+"""neuro/track/drops.py (PLAN-tracker.md step 4a): the drop tracker's rules on synthetic frames - birth from a
 resting sighting and the 0.25 s confirmation, the bob, gone by the hop / by the place shown empty / at 130 s, "we
 took it" by the pickup key's STATE (held through the window counts, not only a press in it), from_mob by the death
 before it, blind frames - and the look against the prototype's own counting. Its numbers on recorded footage:
@@ -8,9 +8,9 @@ from types import SimpleNamespace
 
 import numpy as np
 
-from maplebrain.config import Track
-from maplebrain.track.drops import DropTracker, Fronts, Pictures
-from maplebrain.track.evidence import PLAY_H, SW, Bitmaps
+from neuro.config import Track
+from neuro.track.drops import DropTracker, Fronts, Pictures
+from neuro.track.evidence import PLAY_H, SW, Bitmaps
 
 DT = 1 / 60
 YF = 500                                            # the foothold's y; the camera is (0, 0): screen = map

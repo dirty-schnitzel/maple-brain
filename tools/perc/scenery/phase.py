@@ -14,7 +14,7 @@ import torch
 
 import cam as camlib
 import msl
-from maplebrain.scene import MOVING, back_pos
+from neuro.scene import MOVING, back_pos
 
 DYS = (-2, -1, 0, 1, 2)
 

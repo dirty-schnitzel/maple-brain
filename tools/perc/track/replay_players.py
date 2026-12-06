@@ -1,4 +1,4 @@
-"""PLAN-tracker step 4b: OTHER PLAYERS AND US FROM A KEPT REPLAY - maplebrain/track/players.py and us.py (with
+"""PLAN-tracker step 4b: OTHER PLAYERS AND US FROM A KEPT REPLAY - neuro/track/players.py and us.py (with
 track/graph.py's placement and the bitmap evidence's `columns`) over every frame of a capture's kept replay (dump.py),
 our keys from the capture's keys.jsonl; graded against the prototype (proto_players.py), the labels (L5, L1's us),
 nav/selfstate.SelfTracker and the 2 s players' cover.
@@ -65,7 +65,7 @@ class LazyBits:
         self.sh, self.wo, self.ready, self.dec, self._b = sh, wo, sh is not None, 0.0, None
 
     def _bits(self):
-        from maplebrain.track.evidence import Bitmaps
+        from neuro.track.evidence import Bitmaps
         if self._b is None:
             a = time.perf_counter()
             self._b = Bitmaps(dump.bits(self.sh), dump.bits(self.wo))
@@ -79,14 +79,14 @@ class LazyBits:
         return self._bits().columns(cx, top, reach, half)
 
     def ask_columns(self, cx, top, reach, half):
-        from maplebrain.track.evidence import Answer
+        from neuro.track.evidence import Answer
         return Answer(self.columns(cx, top, reach, half))
 
 
 def minimap_ui(cap):
     """The UI rectangles the tag finder did not see on this capture: the minimap window measured as proto_players
     does (its slim cache's value when it has one), + hud.UI_RECTS' others."""
-    from maplebrain.perception import hud
+    from neuro.perception import hud
     import proto_players as PP
     p = PP.out_dir() / "slim" / f"{cap}.pkl"
     mm = pickle.loads(p.read_bytes())["minimap"] if p.exists() else PP.minimap_rect(cap)
@@ -129,12 +129,12 @@ def out_path(cap, port=False, tag=None) -> Path:
 
 
 def run(cap, port=False) -> dict:
-    from maplebrain.config import Config, Track
-    from maplebrain.nav.navmap import NavMap
-    from maplebrain.nav.selfstate import SelfTracker
-    from maplebrain.track.graph import PLACES, Graph
-    from maplebrain.track.players import Players
-    from maplebrain.track.us import Us
+    from neuro.config import Config, Track
+    from neuro.nav.navmap import NavMap
+    from neuro.nav.selfstate import SelfTracker
+    from neuro.track.graph import PLACES, Graph
+    from neuro.track.players import Players
+    from neuro.track.us import Us
     import proto_players as PP
     mid = map_of(cap)
     mj = json.loads((ASSETS / "maps" / str(mid) / "map.json").read_text(encoding="utf-8"))
@@ -230,7 +230,7 @@ def cmd_port(cap):
     res = load(cap, True)
     F = PP.frames_of(cap)
     trk, tracks, g, mt, _ = PP.run(F, cover=2.0, minimap=F["minimap"])     # as its report (measurement 7)
-    from maplebrain.config import Track
+    from neuro.config import Track
     c = Track()
     a = {t["id"]: t for t in res["tracks"]}
     b = {tr.id: tr for tr in tracks}
@@ -250,7 +250,7 @@ def cmd_port(cap):
     cls_b = Counter(tr.cls() for tr in tracks)
     print(f"   classes: real {dict(cls_a)}\n            proto {dict(cls_b)}")
     # the body per tag: the slim cache's col_body against the real code's columns (the bitmaps)
-    from maplebrain.track.players import col_body
+    from neuro.track.players import col_body
     d = dump.out_dir(cap)
     n_eq = n_all = 0
     bad = []
@@ -607,7 +607,7 @@ def cmd_time(cap, n):
     sys.path.insert(0, str(ROOT / "tools" / "perc" / "replay"))
     import frames as rec
     import run as replay
-    from maplebrain.procperf import prefer_performance
+    from neuro.procperf import prefer_performance
     print(prefer_performance())
     c = dump.clip_of(cap)
     fr = c.frames(0.0, 1e9)[:n]

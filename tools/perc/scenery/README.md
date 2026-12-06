@@ -2,7 +2,7 @@
 
 Written by the plan session (2026-11-21). Nothing here is on the live path: these tools measure footage and
 prototype the plan's parts, and they are the **reference** the plan's executor sessions port from and check against
-(the `live*.py` gate tools run maplebrain's ported code against them). Run from the repo root with the venv python. They read the bank
+(the `live*.py` gate tools run neuro's ported code against them). Run from the repo root with the venv python. They read the bank
 (dev group only; a hold-out capture is refused) and write to `F:\dev\maple-corpus\work\scenery\` (`msl.OUT`: sheets,
 JSON results, the cached cameras - safe to delete, made again by the tools). GPU: not while the user records
 (`msl.guard`).
@@ -23,11 +23,11 @@ drawn for a camera; **undone** = the frame with the clouds taken out again.
 ## Prototypes (slow, exact: the reference)
 | Tool | What it is |
 |---|---|
-| `proto.py` | `MScene`: maplebrain's `Scene` + the two flat pictures' real colours + the ADDED layers + every mover found on the frame (`locate`, top-most first) and drawn at its place (`expected`) |
+| `proto.py` | `MScene`: neuro's `Scene` + the two flat pictures' real colours + the ADDED layers + every mover found on the frame (`locate`, top-most first) and drawn at its place (`expected`) |
 | `clouds.py` | `CloudFinder`: the clouds of one frame alone - the thickness the frame implies per pixel, matched against the 7 pictures at every place (FFT), each match checked with the exact model (its own opacity) |
 | `run_proto.py CAP`, `run_clouds.py CAP` | Those two over a capture: the share of the play area the frame equals the expected picture, before / after |
 | `sound_proto.py CAP ..` | `tools/perc/track/sound.py`'s verdict (the `model` share) for today's picture and the prototype's |
-| `run_fit.py CAP [--clouds FILE]` | maplebrain's fit, unchanged, three ways: today's picture / movers explained / + clouds undone; sheets of the mobs only one way finds |
+| `run_fit.py CAP [--clouds FILE]` | neuro's fit, unchanged, three ways: today's picture / movers explained / + clouds undone; sheets of the mobs only one way finds |
 | `synth_clouds.py CAP` | Truth by construction: a mob sprite pasted on a foothold, a cloud blended over it, found or not per cloud thickness - cloud left in / undone / undone + the tolerant vote (`cloudvote.py`) |
 
 ## Prototypes (fast: what a frame would cost)
@@ -37,7 +37,7 @@ drawn for a camera; **undone** = the frame with the clouds taken out again.
 | `fastpipe.py CAP [--clouds FILE]` | `FastMovers.step` (all movers x 7 places in one batch, sample pixels, a peak rule), `FastClouds.step / layer / undo` (followed clouds, one batch); agreement with the slow reference + ms per part |
 | `cloudtrack.py CAP [--fit] [--tolvote]` | The clouds FOLLOWED over time, end to end: follow -> the cloud layer -> new clouds by the coarse finder only where the frame is still whitened -> the frame undone -> the fit; sheets of random mobs for a look by eye |
 
-## Gates: maplebrain's code against the reference (the plan's executor steps)
+## Gates: neuro's code against the reference (the plan's executor steps)
 | Tool | Step | What it checks |
 |---|---|---|
 | `live2.py CAP` | 2 | `scene.MoverFollow` + `Scene.expected(C, X)` against `proto.MScene` on every frame: the picture at the reference's places (levels), the share of the reference's mover-frames the live follow finds on its own and on the same pixel, frame = expected (`shows`), the ms -> `live2_<cap>.json` |

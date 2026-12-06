@@ -1,7 +1,7 @@
 """KeyDriver (brain-v2 executor): driven by pump(now) with a fake clock - no thread, no real keys."""
-from maplebrain.config import Humanize
-from maplebrain.humanize import Humanizer
-from maplebrain.runtime.keys import KeyDriver
+from neuro.config import Humanize
+from neuro.humanize import Humanizer
+from neuro.runtime.keys import KeyDriver
 
 
 class Rig:

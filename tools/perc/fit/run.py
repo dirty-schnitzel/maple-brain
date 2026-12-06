@@ -1,4 +1,4 @@
-"""The fit (maplebrain/perception/fit.py, PLAN-fit-speed.md) offline, frame by frame (no tracker, no memory).
+"""The fit (neuro/perception/fit.py, PLAN-fit-speed.md) offline, frame by frame (no tracker, no memory).
 
     python tools/perc/fit/run.py synth OUT [--loose]          synthetic set (synth.json truth) -> OUT/fit/synth.jsonl
     python tools/perc/fit/run.py labels RUN [--loose]         the labelled frames (labels.json v2, cams.json)
@@ -37,9 +37,9 @@ PLAY_H, SW = 700, 1366
 
 def setup(map_id, cfg):
     import torch
-    from maplebrain.perception import hud
-    from maplebrain.perception.fit import Fitter
-    from maplebrain.scene import Scene
+    from neuro.perception import hud
+    from neuro.perception.fit import Fitter
+    from neuro.scene import Scene
     scene = Scene.load(map_id)
     ui = hud.ui_mask((768, SW)) > 0
     ui[630:PLAY_H, 285:850] = True        # the chat rect: world at native unless a chat line is drawn
@@ -80,7 +80,7 @@ def run_frame(scene, ui_t, fitter, frame, C, me=None, tlog=None, n=0):
 
 
 def cfg_of(a):
-    from maplebrain.perception.fit import FitConfig
+    from neuro.perception.fit import FitConfig
     c = FitConfig()
     if a.loose:
         c.seen_min, c.absent_max, c.min_seen, c.cand_votes = 0.02, 1.0, 10, 8
@@ -105,7 +105,7 @@ def main():
     ap.add_argument("--tint-log", action="store_true", help="log mob-shaped unexplained blobs (unknown tints, "
                     "tintlog.py) -> OUT's folder / tint_log/")
     a = ap.parse_args()
-    from maplebrain import procperf
+    from neuro import procperf
     print(procperf.prefer_performance())
     cfg = cfg_of(a)
     path = Path(a.path)

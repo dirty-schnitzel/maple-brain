@@ -1,5 +1,5 @@
-# maplebrain's Python environment (Python 3.12), pinned to the versions every gate ran on.
-# Make it (from maple-work):
+# neuro's Python environment (Python 3.12), pinned to the versions every gate ran on.
+# Make it (from the repo root, C:\Users\Yoav\dev\neuro):
 #   C:\Users\Yoav\AppData\Local\Programs\Python\Python312\python.exe -m venv .venv
 #   .venv\Scripts\python -m pip install -r requirements.txt
 --extra-index-url https://download.pytorch.org/whl/cu128

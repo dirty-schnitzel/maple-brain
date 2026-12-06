@@ -27,7 +27,7 @@ fr = c.frames()
 cams = {r[0]: r for r in camlib.cams(a.cap)["rows"]}
 ms = proto.MScene(c.map_id)
 cf = cl.CloudFinder(ms.dev)
-from maplebrain.perception import hud
+from neuro.perception import hud
 show = {int(x) for x in a.show.split(",") if x}
 tag = a.tag or a.cap.replace("#", "_")
 rows, ui = [], None

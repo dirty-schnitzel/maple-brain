@@ -1,5 +1,5 @@
 # Build (and, only with -Upload, flash) firmware\leonardo_hid for one of the boards of
-# firmware\hardware\maplebrain\avr\boards.txt.   firmware\README.md
+# firmware\hardware\neuro\avr\boards.txt.   firmware\README.md
 #
 #   firmware\build.ps1                               # compile for "receiver"
 #   firmware\build.ps1 -Board receiver_nocdc         # compile without the USB serial port
@@ -16,7 +16,7 @@ $ErrorActionPreference = 'Stop'
 # arduino-cli looks for extra boards in <its user folder>\hardware: point that folder here, so the board entry
 # lives in the repo and the installed core is left as it is.
 $env:ARDUINO_DIRECTORIES_USER = $PSScriptRoot
-$fqbn = "maplebrain:avr:$Board"
+$fqbn = "neuro:avr:$Board"
 $sketch = Join-Path $PSScriptRoot 'leonardo_hid'
 $out = Join-Path $PSScriptRoot "build\$Board"
 

@@ -1,4 +1,4 @@
-# Export Classic World's own client data for maplebrain (the single source of game data; see assets/README.md).
+# Export Classic World's own client data for neuro (the single source of game data; see assets/README.md).
 # Reads a COPY of the game's Data folder ($D in load.ps1), never the install. Writes to -Out:
 #   Map\*.img.xml                    Map.wz's top images (Physics, ...)
 #   Map\Map<N>\<9-digit id>.img.xml  every map (footholds, ladderRope, life, portal, miniMap, info)
@@ -299,7 +299,7 @@ foreach ($w in Get-ChildItem "$D\Character\Weapon" -Filter 'Weapon_*.wz') {
 $weapons | ConvertTo-Json | Set-Content -Encoding utf8 "$Out\Character\weapons.json"
 "swing data: body stances + $($weapons.Count) weapons"
 
-# names (Eqp.img: every equip's name - a profile names its weapon by it, maplebrain/profile.py; PLAN-tracker step 6b)
+# names (Eqp.img: every equip's name - a profile names its weapon by it, neuro/profile.py; PLAN-tracker step 6b)
 foreach ($s in Get-ChildItem "$D\String" -Filter '*_000.wz' -Recurse) {
   foreach ($i in (Open-Bms $s.FullName).WzDirectory.WzImages | ? Name -in 'Mob.img', 'Map.img', 'Skill.img', 'Eqp.img') { Save-Xml $i "$Out\String\$($i.Name).xml" }
 }

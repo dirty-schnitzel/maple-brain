@@ -53,7 +53,7 @@ def main():
     sys.path.insert(0, str(ROOT / "tools" / "perc" / "replay"))
     from run import bench_module, frames_module
     from dropvote import DropFinder as Ref, facts
-    from maplebrain.perception.drops import PLAY_H as PH
+    from neuro.perception.drops import PLAY_H as PH
     bench = bench_module()
     picks = json.loads((HERE / "labels" / "picks.json").read_text(encoding="utf-8"))
     want = {(p["run"], p["frame"]) for p in picks}

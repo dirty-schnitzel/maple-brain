@@ -1,10 +1,10 @@
 ---
 paths:
-  - "maplebrain/brain/**"
-  - "maplebrain/runtime/keys.py"
-  - "maplebrain/runtime/hunt_v2.py"
-  - "maplebrain/keyboard.py"
-  - "maplebrain/humanize.py"
+  - "neuro/brain/**"
+  - "neuro/runtime/keys.py"
+  - "neuro/runtime/hunt_v2.py"
+  - "neuro/keyboard.py"
+  - "neuro/humanize.py"
 ---
 # Brain, combat and input: standing rules
 

@@ -4,9 +4,9 @@ from types import SimpleNamespace
 
 import pytest
 
-from maplebrain.brain.v3.model import Character, Map, Mob, World
-from maplebrain.nav.navmap import NavMap
-from maplebrain.nav.selfstate import SelfState
+from neuro.brain.v3.model import Character, Map, Mob, World
+from neuro.nav.navmap import NavMap
+from neuro.nav.selfstate import SelfState
 
 ASSETS = Path(__file__).resolve().parents[1] / "assets" / "mcw"
 

@@ -20,8 +20,8 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
-from maplebrain.gamedata import EXPORT, load_xml  # noqa: E402
-from maplebrain.perception import hud  # noqa: E402
+from neuro.gamedata import EXPORT, load_xml  # noqa: E402
+from neuro.perception import hud  # noqa: E402
 
 HERE = Path(__file__).parent
 MAP = 10005063

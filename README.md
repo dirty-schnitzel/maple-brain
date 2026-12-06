@@ -81,12 +81,12 @@ flowchart LR
 ```
 
 All game knowledge comes from the **game's own client files**, exported once with HaRepacker
-(`python -m maplebrain assets build`): footholds, ropes, spawns and minimaps for 336 maps; every animation frame,
+(`python -m neuro assets build`): footholds, ropes, spawns and minimaps for 336 maps; every animation frame,
 body box and stat for 117 mobs; weapon attack boxes, stance lengths and attack speeds. There are no hand-drawn maps.
 
 ### The live map
 
-`python -m maplebrain livemap` draws the running hunt in the console. Here is the tick from the screenshot above:
+`python -m neuro livemap` draws the running hunt in the console. Here is the tick from the screenshot above:
 `@` is us, `M`/`Z` are Horny/Zombie Mushroom tracks with their facing, `?` = unseen right now, `^` = in the air.
 
 ```text
@@ -129,40 +129,40 @@ The combat code started from measurements of the game and of a person playing, n
 ## 🚀 Quick start
 
 **You need:** Windows, Python 3.12, an NVIDIA GPU with CUDA PyTorch, and the game windowed at exactly 1366x768.
-Hunts run only on maps with a clean scene model (`python -m maplebrain assets scene`; maps with moving backgrounds
+Hunts run only on maps with a clean scene model (`python -m neuro assets scene`; maps with moving backgrounds
 such as Perion's clouds are refused for now).
 The game runs elevated, so the bot must run from an **admin terminal**. Otherwise Windows silently drops its key
 presses.
 
 ```powershell
 # one-time: build the game data from your own client export (see assets/README.md)
-python -m maplebrain assets build
+python -m neuro assets build
 
 # stay loaded: F7 starts a hunt (the map is recognised then), F8 stops it, Ctrl+C quits
-python -m maplebrain serve runs\v2 --frames
+python -m neuro serve runs\v2 --frames
 
 # a timed hunt that saves every 3rd frame
-python -m maplebrain run runs\v2\my_run --seconds 180 --frames-every 3
+python -m neuro run runs\v2\my_run --seconds 180 --frames-every 3
 
 # no hunt: only the Lie Detector siren (keep it running between hunts)
-python -m maplebrain watch runs\watch
+python -m neuro watch runs\watch
 
 # watch a hunt (or replay a recorded one) as a console map
-python -m maplebrain livemap runs\v2
-python -m maplebrain livemap runs\v2\press1 --replay
+python -m neuro livemap runs\v2
+python -m neuro livemap runs\v2\press1 --replay
 
 # record yourself playing (the bot presses nothing): keylog + ticks + frames
-python -m maplebrain serve runs\play --observe --frames-png
+python -m neuro serve runs\play --observe --frames-png
 
 # the recording corpus: record a walk as lossless video (no perception), then file it by map
-# (F:\dev\maple-corpus\maps\<map>\<date>_<time>_<farming|traveling|...>_<length>_sK\; the folder: CORPUS in maplebrain/config.py)
-python -m maplebrain record --label exploration
+# (F:\dev\maple-corpus\maps\<map>\<date>_<time>_<farming|traveling|...>_<length>_sK\; the folder: CORPUS in neuro/config.py)
+python -m neuro record --label exploration
 python tools\data\corpus.py add F:\dev\maple-corpus\incoming\<recording>
 python tools\data\corpus.py list --stays
 python tools\data\corpus.py verify
 ```
 
-Every key the bot uses is defined in one place, `Keys` in `maplebrain/config.py`.
+Every key the bot uses is defined in one place, `Keys` in `neuro/config.py`.
 
 ## 🧪 Tests
 
@@ -179,11 +179,11 @@ slower than this machine's baseline.
 
 | Path | What's there |
 |---|---|
-| `maplebrain/config.py` | every threshold and timing: `Keys`, `Combat`, `Perception`, `Nav`, `Humanize` |
-| `maplebrain/perception/` | frame → `Observation`: scene camera + the fit (mobs by their sprites over the map's own scenery), tracker, own tag, HUD digits, Lie Detector |
-| `maplebrain/nav/` | nav map (platforms, ropes, links, routes), minimap localisation, map identification, self state, simulator |
-| `maplebrain/brain/` | `brain_v2.py` + `v2/` (reflexes, ledger, scene, breaks, targeting, combat, trips), reach, moves, travel |
-| `maplebrain/runtime/` | run / serve / watch, the v2 hunt loop, KeyDriver, keylogger, recorder, EXP meter |
+| `neuro/config.py` | every threshold and timing: `Keys`, `Combat`, `Perception`, `Nav`, `Humanize` |
+| `neuro/perception/` | frame → `Observation`: scene camera + the fit (mobs by their sprites over the map's own scenery), tracker, own tag, HUD digits, Lie Detector |
+| `neuro/nav/` | nav map (platforms, ropes, links, routes), minimap localisation, map identification, self state, simulator |
+| `neuro/brain/` | `brain_v2.py` + `v2/` (reflexes, ledger, scene, breaks, targeting, combat, trips), reach, moves, travel |
+| `neuro/runtime/` | run / serve / watch, the v2 hunt loop, KeyDriver, keylogger, recorder, EXP meter |
 | `assets/mcw/` | game data converted from the client export |
 | `tests/` | regressions on real frames, behaviour scenarios, the speed baseline |
 | `tools/` | analysis and probe scripts (combat, nav, perception, perf, the README pictures) |

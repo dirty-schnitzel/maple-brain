@@ -1,4 +1,4 @@
-# maplebrain perception redesign: the scene model (AGREED by the user 2026-11-16; steps 0-3 DONE, see HANDOFF)
+# neuro perception redesign: the scene model (AGREED by the user 2026-11-16; steps 0-3 DONE, see HANDOFF)
 
 **2026-11-17: the old perception is deleted** (branch `perception-only` off `perception`): the scene camera + D + the
 fit + Fitter.look feeding world.py are the only mob perception; clean maps + the native window only (else no hunt);
@@ -110,7 +110,7 @@ Then ROADMAP phase 2 (recording data model): FrameFacts IS its perception record
 (the rest is covered): pixels are exact or something else. Tolerance +-4. JPEG frames are useless for this (22 % of
 exact sprite pixels within +-4): reference recordings are PNG (`--frames-png`). Details: HANDOFF "Step 0 state".
 
-**Step 1 result (2026-11-16, Ant Tunnel IV):** `maplebrain/scene.py`. Backgrounds: origin at
+**Step 1 result (2026-11-16, Ant Tunnel IV):** `neuro/scene.py`. Backgrounds: origin at
 `b + off + trunc(r * (C + off) / 100)`, off 682 / 468, integer division (exact on 65 of 65 fitted positions). Camera
 by landmark registration: found on 3858 of 3858 frames, the best of its 25 neighbours on 120 of 120; the scene
 explains 99.82 % of the pixels outside moving things; 3.0 ms on the GPU. Today's camera is > 8 px off on 39 % of
@@ -186,7 +186,7 @@ bench needs the game running (GPU P-state: 40-43 ms idle vs 27-30 with the game)
   Lie Detector tests kept); the perf fixture is lossless now. New gate footage: HANDOFF task.
 
 ### Lie Detector watch (added by the user, 2026-11-16) - part of step 2
-- **`maplebrain watch` looks once per second** (today every 0.3 s; the Lie Detector gives 10+ s). Each look = 4
+- **`neuro watch` looks once per second** (today every 0.3 s; the Lie Detector gives 10+ s). Each look = 4
   full-frame template matches on the CPU (~13 ms each) in a second process, beside the hunt.
 - **Investigate: the Lie Detector match on the GPU** - does it cut the frame time? In the hunt: on the frame that
   is already uploaded (step 2: one upload), instead of the CPU thread that competes with the HUD / tag readers; in

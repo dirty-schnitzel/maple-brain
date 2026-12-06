@@ -45,7 +45,7 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.append(str(ROOT))
-from maplebrain.nav.navmap import NavMap  # noqa: E402
+from neuro.nav.navmap import NavMap  # noqa: E402
 
 ASSETS = ROOT / "assets" / "mcw"
 BANNER = ROOT / ".claude" / "skills" / "draw-map" / "8bit"  # the maple-banner mod picks one at session start

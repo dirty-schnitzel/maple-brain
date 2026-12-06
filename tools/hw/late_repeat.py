@@ -25,8 +25,8 @@ import winsound
 from pathlib import Path
 
 sys.path.append(str(Path(__file__).resolve().parent.parent.parent))
-from maplebrain.forward import Forwarder, KeyHook  # noqa: E402
-from maplebrain.leonardo import CODES, Leonardo  # noqa: E402
+from neuro.forward import Forwarder, KeyHook  # noqa: E402
+from neuro.leonardo import CODES, Leonardo  # noqa: E402
 
 
 def main() -> int:

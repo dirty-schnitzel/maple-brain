@@ -1,7 +1,7 @@
 """PLAN-tracker step 5a, try 2 - REPORT ONLY (no gate; the user's answer 4 under "Step 5a, 2026-11-26"): does a ranged
 class change the HP meter? The real reader (replay_meters.py `read`), the whole-screen finder (proto_meter.py `scan`)
 and the mob tracker's rows (replay_mobs.py run --meters --tag T) of one capture, with ITS attack keys given here (a
-class's keys belong in step 6's profile, not in config.Keys). Nothing in maplebrain/ is read but through those files.
+class's keys belong in step 6's profile, not in config.Keys). Nothing in neuro/ is read but through those files.
 
     python tools/perc/track/meter_ranged.py report CAP --attack space [--buffs 1,2] [--tag t5a2]
     python tools/perc/track/meter_ranged.py report 20261118_232410_1#3 --attack q,w,e      the spearman, same map
@@ -405,7 +405,7 @@ def cmd_odd(cap, attack, buffs, tag):
 
 # ------------------------------------------------------------------ our own name tag (another character)
 def tag_path(cap) -> Path:
-    from maplebrain.config import CORPUS
+    from neuro.config import CORPUS
     return Path(CORPUS) / "work" / cap / "self_tag_gray.npy"
 
 
@@ -416,7 +416,7 @@ def cmd_tag(cap, seed_n, box, step=15):
     on every `step`-th frame; the per-pixel median of the aligned crops drops the scenery behind the see-through box.
     Kept beside the capture's kept replay (CORPUS/work/<cap>/self_tag_gray.npy) - not in assets/: dump.py --self-tag."""
     import frames as fr
-    from maplebrain.perception.selfpos import _hp, _match, find_self
+    from neuro.perception.selfpos import _hp, _match, find_self
     x, y, w, h = box
     run = load.run_path(cap)
     v = fr.video(run)
@@ -447,7 +447,7 @@ def cmd_tag(cap, seed_n, box, step=15):
         if f is None:
             continue
         g = cv2.cvtColor(f, cv2.COLOR_BGR2GRAY).astype(np.float32)
-        from maplebrain.perception.hud import ui_mask
+        from neuro.perception.hud import ui_mask
         g[ui_mask(f.shape, None) == 0] = 0
         r = _match(_hp(g), _hp(tpl.astype(np.float32)))
         _, s, _, loc = cv2.minMaxLoc(r)

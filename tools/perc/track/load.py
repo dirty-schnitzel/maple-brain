@@ -89,8 +89,8 @@ def keys(cap) -> list:
 
 class Map:
     def __init__(self, map_id: int):
-        from maplebrain.config import Config
-        from maplebrain.nav.navmap import NavMap
+        from neuro.config import Config
+        from neuro.nav.navmap import NavMap
         self.id = map_id
         self.json = json.loads((ASSETS / "maps" / str(map_id) / "map.json").read_text(encoding="utf-8"))
         self.nav = NavMap.for_map(map_id, ASSETS, Config().nav)

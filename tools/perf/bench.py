@@ -44,13 +44,13 @@ def build(map_id: int, scene_tol: int = 4, self_tag=None):
     """The live rig for `map_id` (runner._load_map), a Perceiver, SelfTracker and BrainV2. `scene_tol`: the scene
     camera's tolerance (native PNG frames: 4; a JPEG run: 30). `self_tag`: another character's own-tag picture
     (tools/perc/track/meter_ranged.py `tag`; None = the warrior's assets/self_tag_gray.npy)."""
-    from maplebrain.brain.brain_v2 import BrainV2
-    from maplebrain.config import Config
-    from maplebrain.humanize import Humanizer
-    from maplebrain.nav.selfstate import SelfTracker
-    from maplebrain.perception.liedetector import LieDetector
-    from maplebrain.perception.perceiver import Perceiver
-    from maplebrain.runtime.runner import ASSETS, Rig, _load_map
+    from neuro.brain.brain_v2 import BrainV2
+    from neuro.config import Config
+    from neuro.humanize import Humanizer
+    from neuro.nav.selfstate import SelfTracker
+    from neuro.perception.liedetector import LieDetector
+    from neuro.perception.perceiver import Perceiver
+    from neuro.runtime.runner import ASSETS, Rig, _load_map
     cfg = Config()
     cfg.perception.scene_tol = scene_tol
     hz = Humanizer(cfg.humanize.jitter, 1)
@@ -65,8 +65,8 @@ def build(map_id: int, scene_tol: int = 4, self_tag=None):
 
 def bench(frames: list, map_id: int = ANT4) -> dict:
     """Median / p90 ms per part over `frames` (paths, in order), and the tick total -> fps."""
-    from maplebrain.capture import normalize
-    from maplebrain.nav.sim import SimDriver
+    from neuro.capture import normalize
+    from neuro.nav.sim import SimDriver
     sys.path.insert(0, str(ROOT / "tools" / "perc"))
     import frames as rec                                           # a recording's 1 px capture error undone
     jpeg = bool(frames) and Path(frames[0]).suffix.lower() == ".jpg"
@@ -124,7 +124,7 @@ def main():
     ap.add_argument("--baseline", action="store_true", help="write the result as this machine's baseline")
     ap.add_argument("--json", action="store_true", help="print only the result as JSON (tests/test_perf.py)")
     a = ap.parse_args()
-    from maplebrain.procperf import prefer_performance
+    from neuro.procperf import prefer_performance
     note = prefer_performance()                      # as the bot does (__main__): the bench measures what it gets
     if not a.json:
         print(note)

@@ -1,4 +1,4 @@
-"""maplebrain/track/mobs.py, kinds.py, evidence.py (PLAN-tracker.md step 3): the mob tracker's rules on synthetic
+"""neuro/track/mobs.py, kinds.py, evidence.py (PLAN-tracker.md step 3): the mob tracker's rules on synthetic
 frames - memory by evidence (kept while something is drawn over it, gone at once when its places show the scene, the
 4 s limits), the tentative stage, look-alike feet, deaths, blind frames - and the GPU evidence against the bitmaps.
 Its numbers on recorded footage: tools/perc/track/replay_mobs.py (PLAN-tracker step 3's gate)."""
@@ -7,11 +7,11 @@ from types import SimpleNamespace
 import numpy as np
 import pytest
 
-from maplebrain.config import Track
-from maplebrain.track.evidence import PLAY_H, SW, Bitmaps
-from maplebrain.track.graph import Graph
-from maplebrain.track.kinds import Kind, kind
-from maplebrain.track.mobs import MobTracker
+from neuro.config import Track
+from neuro.track.evidence import PLAY_H, SW, Bitmaps
+from neuro.track.graph import Graph
+from neuro.track.kinds import Kind, kind
+from neuro.track.mobs import MobTracker
 from test_track_graph import fh, mk
 
 DT = 1 / 60
@@ -340,7 +340,7 @@ def test_how_it_came_into_sight_and_its_first_pose_are_two_fields():
 
 
 def test_kind_from_poses_core_and_look_alikes():
-    from maplebrain.perception.vote import Pose
+    from neuro.perception.vote import Pose
     pic = np.zeros((40, 30, 4), np.uint8)
     pic[5:40, 5:25, 3] = 255
     poses = [Pose(7, "stand_0", "left", 15, 40, pic), Pose(7, "move_0", "left", 15, 40, pic),
@@ -358,7 +358,7 @@ def test_gpu_evidence_equals_the_bitmaps():
     torch = pytest.importorskip("torch")
     if not torch.cuda.is_available():
         pytest.skip("no CUDA")
-    from maplebrain.track.evidence import Gpu
+    from neuro.track.evidence import Gpu
     rng = np.random.default_rng(3)
     frame = rng.integers(0, 256, (PLAY_H, SW, 3), dtype=np.uint8)
     exp = frame.astype(np.float32) + rng.choice([0.0, 3.0, 9.0], (PLAY_H, SW, 1)).astype(np.float32)

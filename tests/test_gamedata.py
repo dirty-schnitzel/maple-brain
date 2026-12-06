@@ -1,4 +1,4 @@
-"""assets/mcw built from the client export (maplebrain/gamedata.py): a tiny fake export in the exporter's XML + PNG
+"""assets/mcw built from the client export (neuro/gamedata.py): a tiny fake export in the exporter's XML + PNG
 layout, then the real assets (the client's own data, built 2026-11-03)."""
 import base64
 import json
@@ -8,9 +8,9 @@ import cv2
 import numpy as np
 import pytest
 
-from maplebrain import gamedata
-from maplebrain.nav.localize import MinimapLocator
-from maplebrain.nav.navmap import NavMap
+from neuro import gamedata
+from neuro.nav.localize import MinimapLocator
+from neuro.nav.navmap import NavMap
 
 MCW = Path(__file__).resolve().parents[1] / "assets" / "mcw"
 
@@ -299,7 +299,7 @@ SKILL_STRINGS = """<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 
 
 def test_skills_are_built_from_the_client_files(tmp_path):
-    from maplebrain.gamedata import build_skills
+    from neuro.gamedata import build_skills
     (tmp_path / "Skill").mkdir()
     (tmp_path / "String").mkdir()
     (tmp_path / "Skill" / "130.img.xml").write_text(SKILL_XML, encoding="utf-8")
@@ -318,7 +318,7 @@ def test_skills_are_built_from_the_client_files(tmp_path):
 
 # ------------------------------------------------------------------ weapons by name (PLAN-tracker.md step 6b)
 def test_weapons_are_built_with_their_classic_world_names(tmp_path):
-    from maplebrain.gamedata import build_weapons
+    from neuro.gamedata import build_weapons
     (tmp_path / "Character").mkdir()
     (tmp_path / "String").mkdir()
     (tmp_path / "Character" / "weapons.json").write_text(
@@ -339,7 +339,7 @@ def test_weapons_are_built_with_their_classic_world_names(tmp_path):
 
 
 def test_real_weapons_name_the_profiles_weapons():
-    from maplebrain.gamedata import load_weapons
+    from neuro.gamedata import load_weapons
     w = load_weapons()
     assert (w["1442004"]["name"], w["1442004"]["attackSpeed"]) == ("Mithril Pole Arm", 8)
     assert w["1442001"]["name"] == "Iron Ball"            # v83 calls 1442001 the Mithril Pole Arm; Classic World not
@@ -347,7 +347,7 @@ def test_real_weapons_name_the_profiles_weapons():
 
 
 def test_real_skills_hold_what_the_profiles_need():
-    from maplebrain.gamedata import load_manifest, load_skills
+    from neuro.gamedata import load_manifest, load_skills
     sk = load_skills()
     assert load_manifest()["skills"]["jobs"] == [0, 100, 130, 300, 400, 410]
     assert sk["1001001"]["name"] == "Power Strike" and sk["1001001"]["levels"]["20"]["mpCon"] == 12

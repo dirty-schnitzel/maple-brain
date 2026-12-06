@@ -13,8 +13,8 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "tools" / "perc"))
-from maplebrain.config import Config  # noqa: E402
-from maplebrain.nav.navmap import NavMap  # noqa: E402
+from neuro.config import Config  # noqa: E402
+from neuro.nav.navmap import NavMap  # noqa: E402
 import frames as rec  # noqa: E402
 
 run = Path(sys.argv[1])

@@ -64,7 +64,7 @@ N, T, X, Y, W, H, KIND, OFF, SX, SY, BODY = range(11)       # a track's sighting
 
 
 def corpus() -> Path:
-    from maplebrain.config import corpus_root
+    from neuro.config import corpus_root
     return corpus_root()
 
 
@@ -162,8 +162,8 @@ def minimap_rect(cap) -> tuple:
     frame; hud's default when it cannot be measured."""
     try:
         import frames as rec
-        from maplebrain.nav.localize import find_window
-        from maplebrain.perception.hud import minimap_rect as rect
+        from neuro.nav.localize import find_window
+        from neuro.perception.hud import minimap_rect as rect
         c = rec.clip(str(cap), False, "proto_players")
         fr = c.frames()
         for i in (len(fr) // 2, len(fr) // 4, 3 * len(fr) // 4):
@@ -180,7 +180,7 @@ class Ground:
     """Every walkable foothold as arrays (tools/model/nav_audit.Index' layout) + the ropes: the placement rule."""
 
     def __init__(self, map_id: int):
-        from maplebrain.config import Config
+        from neuro.config import Config
         from nav_audit import Index, nav_nolinks
         self.json = json.loads((ROOT / "assets" / "mcw" / "maps" / str(map_id) / "map.json").read_text(encoding="utf-8"))
         nm = nav_nolinks(self.json, Config().nav)
@@ -1254,7 +1254,7 @@ def report(cap, a) -> dict:
     mm = F["minimap"]
     if a.time:
         try:
-            from maplebrain.procperf import prefer_performance
+            from neuro.procperf import prefer_performance
             print("   pinned:", prefer_performance())
         except Exception as e:                              # noqa: BLE001
             print("   not pinned:", e)

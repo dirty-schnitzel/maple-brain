@@ -8,8 +8,8 @@ from types import SimpleNamespace
 import numpy as np
 import pytest
 
-import maplebrain.capture as capture
-from maplebrain.capture import output_name, pick_output, region_on
+import neuro.capture as capture
+from neuro.capture import output_name, pick_output, region_on
 
 BIG = (0, 0, 3440, 1440)                                 # the primary
 RIGHT = (3440, 0, 4806, 768)                             # the second monitor, set to 1366x768, right of it

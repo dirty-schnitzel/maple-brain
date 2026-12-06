@@ -1,6 +1,6 @@
 """The hunt's tick with the Lie Detector looked at in different ways (PLAN-perception.md step 2.8, part 3).
 
-Each setting = the hunt's own look (CPU thread / GPU on the uploaded frame) x a `maplebrain watch` process beside
+Each setting = the hunt's own look (CPU thread / GPU on the uploaded frame) x a `neuro watch` process beside
 it (off / every 0.3 s / every 1 s, CPU or GPU). The tick is bench.py's (the live Perceiver + brain v2 on the perf
 fixture), played forth and back `--reps` times in one build, so a run has ~45 x 2 x reps ticks. The watch processes
 end by themselves (--seconds): nothing is killed. The game must be running (the GPU idles slow without it) and
@@ -30,7 +30,7 @@ SETTINGS = [("hunt cpu-thread, watch off", False, None),           # before 2.8 
 def run_ticks(lie_gpu: bool, frames, reps: int) -> list:
     import cv2
     import bench
-    import maplebrain.config as C
+    import neuro.config as C
     sys.path.insert(0, str(ROOT / "tools" / "perc"))
     import frames as rec
     orig = C.Config
@@ -44,7 +44,7 @@ def run_ticks(lie_gpu: bool, frames, reps: int) -> list:
         per, me, brain, rig = bench.build(bench.ANT4, scene_tol=30)
     finally:
         C.Config = orig
-    from maplebrain.nav.sim import SimDriver
+    from neuro.nav.sim import SimDriver
     drv = SimDriver()
     shift = rec.xshift(Path(frames[0]).parent)
     imgs = [rec.unshift(cv2.imread(str(p)), shift) for p in frames]
@@ -66,7 +66,7 @@ def run_ticks(lie_gpu: bool, frames, reps: int) -> list:
 
 
 def start_watch(every: float, gpu: bool, seconds: float, out: Path):
-    cmd = [sys.executable, "-m", "maplebrain", "watch", str(out), "--seconds", str(seconds), "--every", str(every)]
+    cmd = [sys.executable, "-m", "neuro", "watch", str(out), "--seconds", str(seconds), "--every", str(every)]
     if gpu:
         cmd.append("--gpu")
     p = subprocess.Popen(cmd, cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
@@ -89,7 +89,7 @@ def main():
     ap.add_argument("--cycles", type=int, default=2)
     a = ap.parse_args()
     import bench
-    from maplebrain.procperf import prefer_performance
+    from neuro.procperf import prefer_performance
     print(prefer_performance())
     frames = bench.fixture_frames()
     tmp = Path(tempfile.mkdtemp(prefix="ld_speed_"))

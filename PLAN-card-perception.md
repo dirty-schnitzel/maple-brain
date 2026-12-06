@@ -11,7 +11,7 @@ uncompressed) or better; the MS2109 is not planned for (its losses change with e
 **This file is a layout, not yet a plan by the rules of CLAUDE.md:** its steps, gates and stop rules are drafted from
 reading the code; no prototype has run. The planner session (Fable, max; prompt at the end) measures first, then
 fixes the numbers marked "to measure", may merge, split or reorder steps, and sets the status to PROPOSED for the
-user's OK. Nothing is built in `maplebrain/` before that OK.
+user's OK. Nothing is built in `neuro/` before that OK.
 
 ## Before this plan: from PLAN-second-pc.md
 - **P1** (the picture, still): the card's chip, its formats, frames a second really delivered, the colour error
@@ -180,14 +180,14 @@ PLAN-second-pc.md with P1's findings. Prototype before you write: fit `card()` o
 today's perception on simulated footage of two bank captures (step 2's table, a first cut), prototype the
 card-matched comparison on one capture (its loss and ms), and check the mirrored-display pairing if the card is
 here. Then rewrite this plan with measured gates, stop rules and one executor prompt a step; status PROPOSED. Build
-nothing in maplebrain/. Ask the user the open questions."
+nothing in neuro/. Ask the user the open questions."
 
 **The MJPEG prototype (Fable, max; before the planner above, on the MS2109 the user has now):**
 ```
 Read PLAN-card-perception.md (the layout and "Ideas to measure" 1-4), PLAN-second-pc.md (P1, stop rule 1) and
 .claude/rules/perception.md. Your job: find out, by prototype and numbers, whether today's perception design runs on
 the user's MS2109 (USB 345F:2109) through its 1080p MJPEG stream - and which comparison makes it work. Build nothing
-in maplebrain/: prototypes in tools/hw/, outputs in F:\dev\maple-corpus\work\card-mjpeg\ (its own folder).
+in neuro/: prototypes in tools/hw/, outputs in F:\dev\maple-corpus\work\card-mjpeg\ (its own folder).
 
 The design under test (agreed with the user 2026-11-30): the method stays - scene model -> the expected frame ->
 subtraction -> the unexplained blobs -> the fit tries every kind / pose / facing of the map's mobs -> the best

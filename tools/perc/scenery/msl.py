@@ -12,8 +12,8 @@ ROOT = Path(__file__).resolve().parents[3]
 for p in (ROOT, ROOT / "tools" / "perc", ROOT / "tools" / "perc" / "track", ROOT / "tools" / "perc" / "replay"):
     if str(p) not in sys.path:
         sys.path.insert(0, str(p))
-from maplebrain.config import corpus_root                      # noqa: E402
-from maplebrain.gamedata import EXPORT                         # noqa: E402
+from neuro.config import corpus_root                      # noqa: E402
+from neuro.gamedata import EXPORT                         # noqa: E402
 
 OUT = Path(corpus_root()) / "work" / "scenery"
 OUT.mkdir(parents=True, exist_ok=True)
@@ -49,7 +49,7 @@ def kept(cap):
 
 
 def scene_of(map_id):
-    from maplebrain.scene import Scene
+    from neuro.scene import Scene
     return Scene.load(int(map_id))
 
 

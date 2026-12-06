@@ -1,15 +1,15 @@
-"""maplebrain/track/spawns.py (PLAN-tracker step 3b): spawn points as tracked things - a mob born faded in, traced
+"""neuro/track/spawns.py (PLAN-tracker step 3b): spawn points as tracked things - a mob born faded in, traced
 back to its point (rule (c): its kind, its node, reachable in the time since it appeared, one hop up, a flyer at
 spriteY; two candidates -> none), the record (last_spawn_t, last_mob, spawns, in_view), blind frames. Its numbers on
 recorded footage: tools/perc/track/proto_spawns.py (the measure) and replay_mobs.py (the real code)."""
 from types import SimpleNamespace
 
-from maplebrain.config import Track
-from maplebrain.track.graph import Graph
-from maplebrain.track.spawns import Spawns
+from neuro.config import Track
+from neuro.track.graph import Graph
+from neuro.track.spawns import Spawns
 from test_track_graph import fh, mk
 from test_track_mobs import DT, a_kind, ev, facts, mob
-from maplebrain.track.mobs import MobTracker
+from neuro.track.mobs import MobTracker
 
 C = (0, 0)
 FLOOR, HIGH = 1, 2                                  # node ids = the first foothold's id of each chain

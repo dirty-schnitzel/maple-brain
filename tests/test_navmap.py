@@ -6,8 +6,8 @@ from pathlib import Path
 
 import pytest
 
-from maplebrain.config import Nav
-from maplebrain.nav.navmap import NavMap
+from neuro.config import Nav
+from neuro.nav.navmap import NavMap
 
 ASSETS = Path(__file__).resolve().parents[1] / "assets" / "mcw"
 

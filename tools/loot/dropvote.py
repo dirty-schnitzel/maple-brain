@@ -27,7 +27,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from lootlib import Items, PLAY_H, SW  # noqa: E402
-from maplebrain.perception.vote import Pose, Voter  # noqa: E402
+from neuro.perception.vote import Pose, Voter  # noqa: E402
 
 EQUIP = ("Accessory", "Cap", "Cape", "Coat", "Glove", "Longcoat", "Pants", "Ring", "Shield", "Shoes", "Weapon")
 
@@ -139,7 +139,7 @@ class DropFinder:
                  tol: int = 4, min_seen: int = 40, seen_min: float = 0.25, absent_max: float = 0.15,
                  max_entries: int = 64, pictures: str = "npz"):
         if pictures == "npz" and kinds is None and ids is None and not isinstance(items, Items):
-            from maplebrain.gamedata import load_items
+            from neuro.gamedata import load_items
             self.items = items or load_items()
             self.poses, self.meta, self.alias = npz_poses(self.items)
         else:

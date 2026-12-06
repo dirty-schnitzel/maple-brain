@@ -1,10 +1,10 @@
-"""maplebrain/procperf.py: the bot's process on the performance cores (2026-11-16: in the background beside the
+"""neuro/procperf.py: the bot's process on the performance cores (2026-11-16: in the background beside the
 game it ran on the efficiency cores, tick 42-46 ms instead of 29)."""
 import sys
 
 import pytest
 
-from maplebrain import procperf as pp
+from neuro import procperf as pp
 
 
 def test_the_mask_is_the_highest_efficiency_class_only():
