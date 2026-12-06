@@ -121,7 +121,7 @@ class Perception:
 @dataclass
 class Safety:
     hp_stop: float = 0.45           # no HP potions left and HP below this -> stop + alarm
-    hp_potion_at: float = 0.50      # HP below this and potions in the HP potion's quickslot -> drink (the user's call, 2026-11-02)
+    hp_potion_at: float = 0.15      # HP below this and potions in the HP potion's quickslot -> drink (the user, 2026-12-06; was 0.50)
     mp_potion_at: float = 0.10
 
 
