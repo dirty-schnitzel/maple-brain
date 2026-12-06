@@ -1,8 +1,8 @@
 # PLAN-arduino-kick: why the game is kicked after the Arduino's keys
 
-**Status: PROPOSED 2026-12-06** (the plan session; branch `arduino-kick-plan`). Nothing is built. Step 1 is written
-out; steps 2-6 are scoped only and are written out (numbers, gate, prompt) after step 1's result. Open: "Questions for
-the user" 1-2.
+**Status: APPROVED by the user 2026-12-06** ("plan ok"; proposed the same day by the plan session, branch
+`arduino-kick-plan`). Nothing is built. Step 1 is written out; steps 2-6 are scoped only and are written out (numbers,
+gate, prompt) after step 1's result. Next: step 1 ("Session prompt, step 1").
 
 ## The goal (the user, 2026-12-06)
 "I clearly have a problem when arduino keys are used (no capture); getting kicked shortly after. Injected software keys
@@ -38,7 +38,9 @@ about the board's keys causes it - the cheapest and most reversible check first,
 
 ## What is known (do not re-derive)
 **Seen by the user (2026-12-06; none of it captured):**
-- SendInput: "I leveled for days 1-32 without a single kick, tons and tons of lie detectors tho."
+- SendInput: "I leveled for days 1-32 without a single kick, tons and tons of lie detectors tho." **So the bot's play
+  itself is out as the cause** (the user: "we can rule out the human vs bot gameplay"): what is left is how the keys
+  arrive.
 - JenkinsJob2 (assassin, level 12, its own account): 5-10 kicks since the Arduino work began. JenkinsJob4 (a fresh
   character on another account): kicked after an Arduino hunt; then a SendInput hunt **with the board and the adapter
   still plugged in**, and no kick in the hour after.
@@ -78,7 +80,8 @@ no key sent) puts it back.
 - `start --arm A --character NAME`: **refuses** when the plug state is not the arm's (present devices: exactly one
   046D:C52B and the adapter 0403:6001) or when no game window exists. It writes the "before" files, starts the
   watcher, runs the dose from the hunt worktree (`.claude/worktrees/tmp-assassin-brain`: `python -m neuro run OUT
-  --seconds 120 --character NAME --arduino COM8`) with its console teed, then waits until the kick or the cap. The
+  --seconds 120 --character JenkinsJob --arduino COM8`: both characters hunt on the JenkinsJob profile, as the kicked
+  sessions did - the user, 2026-12-06) with its console teed, then waits until the kick or the cap. The
   arm is a named recipe (the dose's command, the plug state), so later steps add arms without changing the tool.
 - **The watcher** runs from the dose's start (a kick inside the hunt is caught too) and uses only the window list, as
   the bot's focus guard does: no handle on the game's process, no screen grab while the game runs. Every 0.5 s: the
@@ -102,7 +105,8 @@ tool prints each line when it is due):
 1. The board and the adapter are plugged in, the old dongle is not; then start the client (never plug or unplug
    while it runs). Log in, walk to the character's hunt spot, chat minimized, the window as CLAUDE.md asks.
 2. `kick_session.py start --arm A --character NAME`; the dose runs 120 s. A Lie Detector in the dose: answer it; the
-   session is `void` and is run again.
+   session is `void` and is run again. So is a dose that sent no key (our name tag not found on the borrowed
+   profile); twice for one character: stop, that character gets its own profile first.
 3. At the dose's end walk the character to its wait spot (the own keyboard, the same spot every session, question
    1), then hands off keyboard and mouse until the tool says "kicked" or "cap".
 4. At the cap close the client by its own menu. The next session is a new start of the client.
@@ -130,7 +134,7 @@ cause** when its changed arm is not kicked while A, the same day, still is: **th
 are not run. A step that changes nothing: the next one.
 | Step | What it measures | Needed when | Cost |
 |---|---|---|---|
-| 2 - the smallest dose | arm K1: the link opened, ONE tap of one walk key from the board, the wait. Kicked -> arm K0: the link opened and its heartbeats for 120 s, no key (D6). Not kicked -> arm H: the user's own play for 120 s typed by the board, no bot key (`serve --forward-keys --observe`) | step 1's gate met | no firmware, a tool arm |
+| 2 - the smallest dose | arm K1: the link opened, ONE tap of one walk key from the board, the wait. Kicked -> arm K0: the link opened and its heartbeats for 120 s, no key (D6). Not kicked -> step 2b (no arm of the user's own play through the board: the bot's play is out, above) | step 1's gate met | no firmware, a tool arm |
 | 2b - the key stream | only when K1 is not kicked (the stream matters, D8): the board's keys against SendInput's and the own keyboard's from Raw Input, no game (`rawsrc_probe.py`, `forward_bench.py`): the grid, Windows' repeats, press lengths; each property the PC side can change (`--arduino-tick`, no held keys) becomes an arm | K1 not kicked | PC side only |
 | 3 - what Windows holds on the board | K1 kicked = one key from this device is enough. A dump in a session's conditions: the descriptors again (`usb_dump.py`, `hid_caps.py`), what Raw Input names as the key's device, and what Windows keeps per device - parent, driver stack (Logitech's package claims the board's interface 0), ids, descriptions, container, install dates, the history's Arduino entries (D7), the answers to feature and HID++ requests. Each field unlike a real keyboard's = a candidate with its cost; the reversible ones (D7's entries removed, exported first) become arms here | K1 kicked | a dump script, registry entries |
 | 4 - the other identity | the board under the stock Arduino identity (2341:8036; the earlier sketch from git history, no new code), arm A. Not kicked -> the copied identity is the cause: steps 5-6 narrow it. Kicked too -> no detail of the copy is the cause (D1-D3, D5 out): the plan stops with "any key of this board" | step 3's arms changed nothing | one flash, the current build re-flashable |
@@ -152,14 +156,15 @@ are not run. A step that changes nothing: the next one.
 ## Session prompt, step 1 (ready to paste; Opus, medium; ends with the `handoff` skill)
 ```
 Execute PLAN-arduino-kick.md step 1 exactly: read the plan's "Words", "What is known", "Step 1" and "Stop rules"
-first. Branch `arduino-kick` off `dev` with `arduino-kick-plan` merged in, worktree `.claude/worktrees/arduino-kick`.
+first. Branch `arduino-kick` off `arduino-kick-plan`, worktree `.claude/worktrees/arduino-kick`.
 Build `tools/hw/kick_session.py` (start, report; an arm is a named recipe) and `tests/test_kick_session.py` as the
 step describes; run only that test file. Nothing in `neuro/` or `firmware/` changes. The dose runs from the hunt
 worktree `.claude/worktrees/tmp-assassin-brain` (do not edit it, do not switch its branch). Reuse
 `tools/hw/usb_dump.py` and `hid_caps.py` for the "before" files and `neuro/runtime/window.py` to find the game
 window; the watcher opens no handle on the game's process and grabs no screen while the game runs.
 Then run the 6 sessions of arm A with the user at the game, JenkinsJob2 and JenkinsJob4 in turn, the pilot first:
-before each one say which character and which plugs; after each one give its row. Do not change the dose (120 s)
+before each one say which character and which plugs; after each one give its row. Both hunt on the JenkinsJob
+profile; at a character's first session ask the user for its hunt spot and its wait spot and keep them in session.json. Do not change the dose (120 s)
 or the cap (15 min). No SendInput session is run. Everything goes to F:\dev\maple-corpus\work\arduino-kick\step1\ .
 Stop when a stop rule fires. At the end write step1\report.md and the block "Step 1, <date>" into the plan: kicked
 of 6, first key -> kick and last key -> kick (n, min, median, max, each value), each kick's phase, the table per
@@ -167,11 +172,11 @@ character, what the event, service and game-file snapshots show at a kick, the d
 surprised me". Lead the report with the decision the user must make.
 ```
 
-## Questions for the user
-1. The profile JenkinsJob2 and JenkinsJob4 each hunt with (`--character`; a character needs its own name tag
-   picture), and for each a hunt spot and a wait spot no mob reaches.
-2. Step 1's size: 6 sessions, a 120 s dose, a 15-minute cap - at most ~2 hours, about 1 when the kicks come within
-   minutes as you describe.
+## Questions for the user (answered 2026-12-06)
+1. The profiles: "I was running JenkinsJob2 and 4 on with the JenkinsJob profile, it's a hack that was working, no
+   problem creating profiles for them." Step 1 keeps the JenkinsJob profile. The hunt spot and the wait spot of each
+   character: asked at its first session.
+2. Step 1's size (6 sessions, a 120 s dose, a 15-minute cap): OK'd with the plan.
 
 ## Commands (from the repo root)
 ```powershell
