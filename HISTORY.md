@@ -5021,3 +5021,23 @@ The row of the order table, the open item and the waiting item as they stood bef
   pre-rename ref replayed the working tree silently (now stops), `tools/acc/analyze.py` lines 84-88 LF again; not
   fixed: `gate.py --base` before the rename. pytest 701 passed, tick 14.7 ms. Merged as bfcbd4d; `rename` deleted;
   the old project folder's `memory\` deleted after checking the 52 copies, its transcripts kept.)
+
+## 2026-12-06 - the rename's and the Arduino key path's lines (moved from HANDOFF.md)
+
+From "Open items":
+- **The Arduino key path, after its merge (REPORT-arduino-review.md, in `dev`):** findings 3 (a slow hook dropped by
+  Windows: queue in the hook, write on a thread), 5-9; 4 is fixed by 13c84d1; the timings into a config class. Live
+  2026-12-06: the Leonardo's USB pulled -> "link ... lost (no answer for 417 ms)". Not run live: a wrong port at start;
+  the "1-2 dropped keys" (finding 2 likely; serve's Ctrl+C line now counts refused / echoes skipped / dead-man).
+
+From "Branches (2026-12-06)":
+- **The rename is in `dev`** (bfcbd4d, 2026-12-06; branch `rename` deleted here and on origin; the main folder is on
+  `dev`): the package is `neuro/` (`python -m neuro`), the repo `C:\Users\Yoav\dev\neuro`; pytest 701 green.
+- `.claude/worktrees/` is empty.
+- **The Arduino key path is in `dev`** (088162e, `docs/arduino.md`); its branches and worktrees are deleted.
+- **`tmp-assassin-brain`** (off `dev` at cc606da, pushed, no worktree): the `[no-merge] brain:` Beginner fixes (91909a9)
+  on top of today's `dev` - for hunts with the Arduino; never merged.
+
+From "Waiting on the user":
+- **The rename's last leftover:** `.idea\maple-work.iml` (the IDE's project file, not in git). The GitHub repo is
+  `dirty-schnitzel/neuro` (origin updated) and `.venv` was made anew (2026-12-06).
