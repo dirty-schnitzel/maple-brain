@@ -800,7 +800,7 @@ differ, so HC's and CO's per-skill code does not apply by id (table 3). Values: 
   1024 px client; the original client's vertical offset of the character and its follow speed: **NOT FOUND**
   (question 20).
 - Fields: map.json `vrBounds` (356 of 364 maps), info `VRLeft/Top/Right/Bottom`.
-- Ours: `maplebrain/scene.py` finds the camera from the picture each frame (exact to the pixel) and uses
+- Ours: `neuro/scene.py` finds the camera from the picture each frame (exact to the pixel) and uses
   `vrBounds` only for the rendered area (`scene.py:35, 98-100`) - the follow rule is **missing** (not needed by
   perception; the engine and the viewer need it).
 - **How the scenery is drawn over that view** (for the viewer): **HC** places a background at

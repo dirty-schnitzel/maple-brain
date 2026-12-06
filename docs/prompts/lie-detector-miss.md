@@ -1,7 +1,7 @@
 # Session prompt: the Lie Detector serve missed (branch `lie-record`)
 
 Run as: Opus, medium. Work in the worktree `.claude\worktrees\lie-record` (branch `lie-record`; run Python as
-`C:\Users\Yoav\dev\maple-work\.venv\Scripts\python.exe` from that folder).
+`C:\Users\Yoav\dev\neuro\.venv\Scripts\python.exe` from that folder).
 
 ## What is built (f907df9, tests green)
 `serve` records every Lie Detector it sees: `runtime/record.py` `record_lie` (from the sighting until no look has

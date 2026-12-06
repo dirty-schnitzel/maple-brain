@@ -1,6 +1,8 @@
 # maplebrain - history (moved out of HANDOFF.md on 2026-11-08, verbatim, original order)
 Old sessions, the old brain (v1), superseded plans and the old reference sections. Nothing here is the
 current state: HANDOFF.md is. "below / above" pointers inside refer to the old HANDOFF layout.
+Names: since 2026-12-06 the package is `neuro/` (`python -m neuro`) and the repo `C:\Users\Yoav\dev\neuro`; the
+entries below keep the names of their time, `maplebrain` and `maple-work` - grep for both when searching.
 A second block - HANDOFF.md as it stood on 2026-11-21, when it was split into CLAUDE.md, .claude/rules/ and a
 small HANDOFF.md (see claude_architecture.md) - is at the end of this file: search "HANDOFF.md as it stood on
 2026-11-21". Later wrap-ups add finished work after it, newest last.

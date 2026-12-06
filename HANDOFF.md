@@ -1,4 +1,4 @@
-# maplebrain - handoff: the current state
+# neuro - handoff: the current state
 
 This file is already in your context: CLAUDE.md imports it, so there is no need to read it again. It holds only
 what is true NOW and what comes NEXT. The `handoff` skill rewrites it at the end of a session - it is never

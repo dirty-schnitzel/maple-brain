@@ -7,16 +7,16 @@ PLAN-motor is re-evaluated against what is found. This plan takes precedence.
 The private-server security challenge ("my friend's server": pass its server-side humanness checks and its Lie
 Detectors) is played on a second PC that carries **no software of ours** (the user: "only human emulation"). This
 PC sees it through an HDMI capture card and drives it through an Arduino Leonardo that the second PC sees as a
-USB keyboard and mouse. **The whole of maplebrain is to run through this path** (the user), not only the Lie
+USB keyboard and mouse. **The whole of neuro is to run through this path** (the user), not only the Lie
 Detector solver - so the card's picture must carry today's perception, or the plan stops there with numbers.
 
-**This plan measures; it builds nothing in `maplebrain/`.** Its tools live in `tools/hw/`, its firmware in
+**This plan measures; it builds nothing in `neuro/`.** Its tools live in `tools/hw/`, its firmware in
 `firmware/leonardo_hid/`, its outputs in `F:\dev\maple-corpus\work\second-pc\`. It ends with a report and a list
 of changes for PLAN-motor. The real capture source and the real sender are built after that re-evaluation.
 
 ## The setup
 ```
- THIS PC (maplebrain)                                   SECOND PC (challenge client [+ server])
+ THIS PC (neuro)                                   SECOND PC (challenge client [+ server])
    capture card (USB)  <-------- HDMI ----------------  graphics output, 1920x1080 @ 60, RGB full range
    USB-to-TTL adapter  -- TX/RX/GND --> Leonardo pins 0/1 (Serial1);  Leonardo USB --> a USB port (HID)
 ```
@@ -65,7 +65,7 @@ the clock alone, "sent" = the SendInput time, frame times = now, no mouse (E6) -
 with the measured number. Then the user decides how PLAN-motor is amended and what is built first.
 
 ## What this plan does NOT do
-- No capture source or sender in `maplebrain/`; no Lie Detector solver; no mouse style (PLAN-mouse-logger.md feeds it).
+- No capture source or sender in `neuro/`; no Lie Detector solver; no mouse style (PLAN-mouse-logger.md feeds it).
 - Nothing changes for play on this PC. No use against Classic World: the card and the Leonardo serve the second PC.
 
 ## Open questions for the user
@@ -83,8 +83,8 @@ Leonardo, the USB-to-TTL adapter and the cables; the card on hand is the MS2109,
 ```text
 Second PC, tests P2 and P3 (the link, then the key grid). Read PLAN-second-pc.md - the setup, the wiring, rows P2
 and P3, the stop rules - and PLAN-motor.md's measurements 1, 3, 4 and E2 (`git show origin/utility-plan:PLAN-motor.md`),
-tools/brain/keys_anatomy.py and proto_motor_clock.py, maplebrain/runtime/keylog.py. Work in a worktree on a branch
-`second-pc` off dev. Build nothing in maplebrain/: tools in tools/hw/, the firmware in firmware/leonardo_hid/,
+tools/brain/keys_anatomy.py and proto_motor_clock.py, neuro/runtime/keylog.py. Work in a worktree on a branch
+`second-pc` off dev. Build nothing in neuro/: tools in tools/hw/, the firmware in firmware/leonardo_hid/,
 outputs in F:\dev\maple-corpus\work\second-pc\.
 
 Ask the user first: (1) the bench - recommended: the Leonardo's USB plugged into THIS PC with the game closed, so

@@ -1,6 +1,6 @@
 # PLAN: loot, part 1 - PERCEIVE drops
 **Status: OK'd by the user 2026-11-17 (proposed the same day by Fable, max effort; plan session: measure +
-prototype). NEXT = Session 1. Nothing of it is built in maplebrain/ yet; nothing reads drops until the tracker /
+prototype). NEXT = Session 1. Nothing of it is built in neuro/ yet; nothing reads drops until the tracker /
 loot-behaviour sessions. The three recordings of section 13 are still to come (the user: soon).**
 **2026-11-21: section 13's scenes 1-2 are ANSWERED from the user's 30-minute Line 1 capture (a drop lies 2 minutes
 and fades out in place; our own pickups: the result block in section 13); scene 3 (windows over drops) is DROPPED
@@ -283,7 +283,7 @@ itself writes every pickup as text at the right edge ("Stirge Wing x1 earned. (E
 pickup worked). Out of scope here.
 
 ## 11. Steps (each: pytest + the 'bot speed' line; no live behaviour changes in any session)
-**Session 1 - data + synthetic truth + the eval tool (no maplebrain/perception code)**
+**Session 1 - data + synthetic truth + the eval tool (no neuro/perception code)**
 - S1 export: tools/cwdata/export.ps1 gets the item section (tools/loot/export_items.ps1 is the working draft):
   `Item\png\<8-digit id>_raw.png` for every Etc / Consume / Install item and every equip of Character\<slot>
   (Accessory, Cap, Cape, Coat, Glove, Longcoat, Pants, Ring, Shield, Shoes, Weapon), the meso frames
@@ -305,7 +305,7 @@ pickup worked). Out of scope here.
   false per class, identity; every miss and every false looked at (sheets). **Session gate: section 7.3 on labels.
   Fails -> stop with the cases; a rule change is the user's call.**
 **Session 3 - the product, in shadow**
-- S7 `maplebrain/perception/drops.py`: `DropFinder` (items.npz -> perception/vote.py's Voter with item pictures
+- S7 `neuro/perception/drops.py`: `DropFinder` (items.npz -> perception/vote.py's Voter with item pictures
   as poses, tints off, no fade tables; the fixed-size pass of tools/loot/dropgraph.py as a CUDA graph on its own
   stream, + the FRONT counts per foothold layer; `launch(frame, expected, known, ui, explained, C)` / `fetch() ->
   [dict]`; the pick + kinds with the fit's taken pixels, character boxes, the map's footholds and layers). tests/test_drops.py on the fixture: the same drops as the
@@ -387,14 +387,14 @@ resting drops linked by item + map place (`tools/loot/life_capture.py`): 537 dro
 **Session 1 (Opus, high):**
 ```
 Loot rework part 1 (perceive drops), Session 1. Work in the git worktree C:\Users\Yoav\dev\maple-loot (branch
-`loot`, pushed; its assets\scene and runs are junctions to maple-work's) - NOT in maple-work. Read its HANDOFF.md
+`loot`, pushed; its assets\scene and runs are junctions to neuro's) - NOT in neuro. Read its HANDOFF.md
 top to bottom, then PLAN-loot.md (I OK'd it on 2026-11-17): execute its "Session 1" (S1-S4) exactly.
 tools/loot/export_items.ps1, dropvote.py, exp_synth.py, lootlib.py are the working drafts / reference; the memory
 cw-client-data-harepacker has the export procedure (BMS key, DOTNET_ReadyToRun=0). No code in
-maplebrain/perception, nothing on the live path. Budget matters: be terse.
+neuro/perception, nothing on the live path. Budget matters: be terse.
 Gates as written (S2's counts; S4: section 7.3 on synth). A gate fails or a design point proves wrong on the data ->
 stop and tell me with numbers; no change of course without my word.
-Rules: Python = .venv (maple-work's own, since 2026-11-18); `watch` is running - never stop it; no live / scripted input; no sed on repo
+Rules: Python = .venv (neuro's own, since 2026-11-18); `watch` is running - never stop it; no live / scripted input; no sed on repo
 files (CRLF: Edit, or byte-safe Python); long jobs with run_in_background; pytest + the 'bot speed' line; commit +
 push on this branch; numbers into HANDOFF.
 ```

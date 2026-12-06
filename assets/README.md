@@ -29,7 +29,7 @@ mcw/items/items.npz         what a DROP shows (PLAN-loot.md): every distinct ite
                             09000000-3), BGRA packed: pix, start, hw, org, item (class id), f (meso frame), delay,
                             n_feat / kept (the vote's features / usable ones), weak, cash (every id showing it is a
                             cash-shop item: never drops, not searched). Read with gamedata.load_items()
-mcw/slots/pack.npz, .json   the hotkey reader's pictures (maplebrain/perception/slots.py, PLAN-tracker step 7): the
+mcw/slots/pack.npz, .json   the hotkey reader's pictures (neuro/perception/slots.py, PLAN-tracker step 7): the
                             quickslot bar's two panels, its 71 key labels ("0" and "O" share one), the amount digits,
                             every item's info/icon (WITH its shadow), every skill's icon / disabled / mouse-over and
                             the key-binding actions ("JUMP" ...) as a cell shows them: 5,059 distinct pictures; the
@@ -67,9 +67,9 @@ x1.00, width x0.98, 1 px). The live Snail matches `hit1_0.png` exactly.
    ```
    -> `C:\Users\Yoav\dev\cw-data\export`: every map and mob as XML, every minimap and mob frame as PNG (links
    resolved). Key `WzMapleVersion.BMS`; mobs are in the encrypted pack `Packs\Mob_00000.ms`.
-3. **Build** (~7 s): `.venv\Scripts\python -m maplebrain assets build` -> `assets/mcw`, rebuilt from
+3. **Build** (~7 s): `.venv\Scripts\python -m neuro assets build` -> `assets/mcw`, rebuilt from
    scratch next to the old one and swapped in; prints and writes `changes.txt`.
-4. **The scene models** (~5 min, EVERY map - no map list): `.venv\Scripts\python -m maplebrain assets scene` ->
+4. **The scene models** (~5 min, EVERY map - no map list): `.venv\Scripts\python -m neuro assets scene` ->
    `assets/scene` (not in git, so nothing shows when it is stale: until 2026-11-21 only the 5 maps of the replay
    gate's clips had been rebuilt since 2026-11-16, every other map lacked the fit's front planes and the
    2026-11-18 patch's 28 maps had none).

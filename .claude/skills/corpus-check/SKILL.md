@@ -7,7 +7,7 @@ description: Check the user's new recordings and what the recording bank (the co
 (Moved here on 2026-11-21 from HANDOFF.md, "HOW THE USER'S RECORDINGS GET INTO THE BANK"; the method is the
 user's, 2026-11-19.)
 
-**The recorder files its own recordings.** The user runs `python -m maplebrain record --label NAME` (F7 start,
+**The recorder files its own recordings.** The user runs `python -m neuro record --label NAME` (F7 start,
 F8 stop; chat MINIMIZED - the user's rule since 2026-11-19: the bot plays so, and an open chat hides the lowest
 strip of the map). While it records it notices every loading screen (a run of black frames: the game always
 shows one between two maps) and starts a new video file there. At F8 it starts `tools/data/corpus.py add` on the

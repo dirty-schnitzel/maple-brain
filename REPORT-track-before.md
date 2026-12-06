@@ -1,6 +1,6 @@
 # REPORT: the kept replay of the bank, and today's tracker scored on it ("before")
 
-Written 2026-11-21 by the executor of `docs/prompts/tracker-before.md` (HANDOFF step 2). Nothing in `maplebrain/`
+Written 2026-11-21 by the executor of `docs/prompts/tracker-before.md` (HANDOFF step 2). Nothing in `neuro/`
 changed: this session only measured. Code at `eefbe41` (`dev`), branch `tracker`. All numbers below can be
 re-made from the kept replay without the GPU (the commands are at the end).
 

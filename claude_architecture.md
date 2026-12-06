@@ -75,7 +75,7 @@ own work. The manager's context holds the plan and the conversation about it, no
 - Resolves small things: notes and questions added to the plan, HANDOFF.md and REWORKS.md kept true, memory
   updated, merges and branches on the user's word.
 
-**What it does not do:** a step's own work (code in `maplebrain/`, a gate's measurement), or anything an
+**What it does not do:** a step's own work (code in `neuro/`, a gate's measurement), or anything an
 executor is running on: it never switches a folder an executor works in, and edits docs from its own worktree or
 a detached copy of `dev`. A fix bigger than a note or a question becomes an executor session with its own prompt.
 
@@ -155,9 +155,9 @@ branch name and the base yourself: `git worktree add .claude/worktrees/viewer -b
 in that folder. When the work is merged: `git worktree remove .claude/worktrees/viewer`. Memory is shared with
 the main folder; the session list is the worktree's own.
 **What a worktree lacks here:** `runs\` and `.venv\` are not in git. Use the main folder's Python by its full
-path (`C:\Users\Yoav\dev\maple-work\.venv\Scripts\python.exe`); the bank is reached by its own path
+path (`C:\Users\Yoav\dev\neuro\.venv\Scripts\python.exe`); the bank is reached by its own path
 (`F:\dev\maple-corpus`); a tool that reads `runs\...` needs a link (`cmd /c mklink /J runs
-C:\Users\Yoav\dev\maple-work\runs`) - or the documented setting `worktree.symlinkDirectories: ["runs"]`, not
+C:\Users\Yoav\dev\neuro\runs`) - or the documented setting `worktree.symlinkDirectories: ["runs"]`, not
 tried on this machine yet. `assets\scene\` is not in git either: link it the same way, or work on the kept replay.
 
 **Two plans at once** (drawn up 2026-11-23 for moving-scenery's executor beside the tracker plan; the user then

@@ -6,7 +6,7 @@ the end. Reference implementation, already working: `tools/livemap/proto.py` (+ 
 no new perception, nothing the bot depends on. When in doubt, leave it out.**
 
 ## 1. What it is
-Today `python -m maplebrain livemap` draws the hunt as ASCII in a console. v2 draws the same data as a picture:
+Today `python -m neuro livemap` draws the hunt as ASCII in a console. v2 draws the same data as a picture:
 the whole map rebuilt from the client's assets (the scene model perception already uses), every tracked mob as its
 real sprite at its map position, us as one fixed sprite, the game's screen as a rectangle - and a second view, "the
 bot's screen", 1:1 at the camera: it looks like the game, drawn only from what the bot believes.
@@ -68,11 +68,11 @@ change to the bot, the recorder or FrameFacts | speed work (it is 3 ms a picture
 
 ## 5. Steps
 **Session 1 - the feature**
-- S1 `maplebrain/mapview.py` (new): from the prototype as is - `base_picture` (+ the `whole.png` cache),
+- S1 `neuro/mapview.py` (new): from the prototype as is - `base_picture` (+ the `whole.png` cache),
   `lines_picture`, `Sprites` (`picture` follows `_inlink` + the mob's `link`; reuse `vote._pic` only if importing
   it does not import torch), `prep`, `blit`, `norm`, `View` (`draw`, both views). A frame with no picture -> frame
   0 of its animation. No torch import at module level.
-- S2 `maplebrain/livemap.py`: v1's `follow` / `replay` loops stay the single source of rows (newest hunt, map from
+- S2 `neuro/livemap.py`: v1's `follow` / `replay` loops stay the single source of rows (newest hunt, map from
   the log, a new hunt or map -> a new `View`); what they do with a row becomes a choice: `--ascii` -> today's
   `View.frame` + `_draw` (rename, don't rewrite), default -> `mapview.View.draw` -> `serve_page` (from the
   prototype; port 0 must work for the test). Live: read all new lines, draw only the last complete one. No tracks
@@ -87,7 +87,7 @@ change to the bot, the recorder or FrameFacts | speed work (it is 3 ms a picture
   view: a track at a known map point -> its sprite's opaque pixels exactly there, an unseen one differs; whole-map
   view: size <= fit, the screen rectangle at the scaled corner; `norm` on one ticks.jsonl record and one replay row
   (inline dicts); the page on port 0: `/` names `/stream`, the first MJPEG part decodes to the picture's shape,
-  `/view/cam` switches; in a subprocess: importing `maplebrain.runtime.runner` does not import `maplebrain.mapview`,
+  `/view/cam` switches; in a subprocess: importing `neuro.runtime.runner` does not import `neuro.mapview`,
   and drawing from a cached base does not import torch.
 - S5 docs: README's livemap lines (commands; the console map = `--ascii`), HANDOFF code map + one "livemap v2"
   line, this plan's status. `tools/readme/make_images.py` builds `livemap.txt` from the ASCII path: still works.
@@ -118,7 +118,7 @@ change to the bot, the recorder or FrameFacts | speed work (it is 3 ms a picture
 ## 6. Risks and notes
 - torch on the CPU for a few seconds per NEW map in a second process (not per start: cached). If a live run shows
   a tick bump at that moment, build the cache beforehand: `livemap --map ID` once, or at `assets scene`.
-- New files under `maplebrain/` and `assets/` change the replay gate's fingerprint (tools/perc/replay/gate.py): the
+- New files under `neuro/` and `assets/` change the replay gate's fingerprint (tools/perc/replay/gate.py): the
   next perception gate run replays its base once. Nothing to judge.
 - The page shows the data model, mistakes included (the old tracker's wrong mob type at 154819_1 n=900 is plainly
   visible next to the frame). That is the feature.
@@ -137,7 +137,7 @@ the plan is the user's: keep it simple; anything beyond the plan's section 3 -> 
 Gate as written there (pytest + the 'bot speed' line unchanged; draw + JPEG <= 5 ms p90; >= 10 pictures / s over HTTP
 in both views; cached start <= 1 s; the four pictures by eye next to the prototype's; --ascii unchanged). If a gate
 fails, stop and tell me with numbers.
-Rules: Python = .venv/Scripts/python.exe (maple-work's own, since 2026-11-18); no GPU and no torch at draw time; the viewer never opens a
+Rules: Python = .venv/Scripts/python.exe (neuro's own, since 2026-11-18); no GPU and no torch at draw time; the viewer never opens a
 window and the bot never imports it; no live run, no keys sent; if `watch` is running never stop it; no sed on files
 (CRLF: Edit or byte-safe Python); scripts via the Write tool, not shell heredocs; commit + push on the branch, no
 Claude attribution.

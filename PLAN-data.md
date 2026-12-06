@@ -116,7 +116,7 @@ Sharing a map, kill-stealing and party play get into the corpus this way; they c
 (section 6). Both are reasons to walk a map again, never obligations.
 
 ## 5. The recorder and the corpus (Session 1)
-- **`python -m maplebrain record [OUT]`** (default `E:\maple-corpus\incoming`; start / stop keys as `serve`): the
+- **`python -m neuro record [OUT]`** (default `E:\maple-corpus\incoming`; start / stop keys as `serve`): the
   user plays, nothing is pressed. Every frame the game draws -> video; the player's keys -> keys.jsonl (the
   observe key logger); per frame its number, time and the cursor -> frames.jsonl. **No perception runs**: the
   bot's perception is tied to one map, a walk crosses many, and the corpus replays perception offline anyway.
@@ -251,7 +251,7 @@ than ~300 separate cases across the corpus is reported as "too few", with the ma
 ## 10. Session prompts
 **Session 1 (Opus, high):** "You are the executor of PLAN-data.md, Session 1. Read PLAN-data.md top to bottom
 (the work is section 5; sections 3 and 4 say what was measured and what the recordings will be) and HANDOFF's
-START HERE. Branch `data` off `dev`. Build exactly what section 5 says: `python -m maplebrain record`, the video
+START HERE. Branch `data` off `dev`. Build exactly what section 5 says: `python -m neuro record`, the video
 writer (also `--video` on run / serve), the frame reader in tools/perc/frames.py, tools/data/unpack.py and
 tools/data/corpus.py. Port only the tools section 5 names; build nothing of section 6. Run gates (a), (d), (e)
 yourself. For (b), (c) and (f) give me the exact commands for a recorded walk of 10+ minutes through 3+ maps and

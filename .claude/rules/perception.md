@@ -1,9 +1,9 @@
 ---
 paths:
-  - "maplebrain/perception/**"
-  - "maplebrain/scene.py"
-  - "maplebrain/cover.py"
-  - "maplebrain/capture.py"
+  - "neuro/perception/**"
+  - "neuro/scene.py"
+  - "neuro/cover.py"
+  - "neuro/capture.py"
   - "tools/perc/**"
   - "tools/loot/**"
 ---
